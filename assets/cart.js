@@ -30,6 +30,15 @@ class CartItems extends HTMLElement {
   cartUpdateUnsubscriber = undefined;
 
   connectedCallback() {
+    // snippets/kite-recheck.liquid: Kite added or removed its gift after these rows were drawn. Redraw them from
+    // the real cart (never opens the drawer); waits while a change of ours is in flight.
+    this.onKiteLines = debounce(() => {
+      if (this.busy) return this.onKiteLines();
+      if (this.isConnected) this.renderFreshSections();
+      // This element was replaced by a redraw meanwhile: hand the event to the one now on the page.
+      else document.querySelector(this.localName)?.onKiteLines?.();
+    }, 400);
+    document.addEventListener("kite:lines-changed", this.onKiteLines);
     this.cartUpdateUnsubscriber = subscribe(
       PUB_SUB_EVENTS.cartUpdate,
       (event) => {
@@ -42,6 +51,7 @@ class CartItems extends HTMLElement {
   }
 
   disconnectedCallback() {
+    document.removeEventListener("kite:lines-changed", this.onKiteLines);
     if (this.cartUpdateUnsubscriber) {
       this.cartUpdateUnsubscriber();
     }
@@ -179,16 +189,13 @@ class CartItems extends HTMLElement {
     const eventTarget =
       event.currentTarget instanceof CartRemoveButton ? "clear" : "change";
 
-    // Shopify.routes.root, not routes.cart_change_url: on Weglot markets the latter is /sv-dk/ and redirects, dropping the POST body.
-    fetch(`${(window.Shopify && Shopify.routes && Shopify.routes.root) || "/"}cart/change`, {
-      ...fetchConfig(),
-      ...{ body },
-    })
-      .then((response) => {
-        return response.text();
-      })
-      .then((state) => {
-        const parsedState = JSON.parse(state);
+    // Quantity the stale row showed (rendered value, not what the shopper typed): guards the key retry.
+    const shownInput = key && this.keyElement(key, "input");
+    const shown = shownInput ? parseInt(shownInput.getAttribute("value")) : NaN;
+    this.busy = (this.busy || 0) + 1; // after every line that can throw, so it is always lowered in finally
+    this.changeLine(key, body, shown)
+      .then(({ parsedState, usedKey }) => {
+        key = usedKey;
         let failed = false;
         let redraw = null; // the fresh redraw after an error; returned so the cart stays locked until it lands
 
@@ -211,9 +218,12 @@ class CartItems extends HTMLElement {
                 quantityElement.value = quantityElement.getAttribute("value");
               this.updateLiveRegions(line, errorMessage);
               // The rows on screen no longer match the cart (e.g. 400 for a line key already gone): redraw them.
-              redraw = this.renderFreshSections().then(() => {
+              redraw = this.renderFreshSections(true).then(() => {
                 const freshLine = key ? this.lineOfKey(key) : line;
+                const errors =
+                  document.getElementById("cart-errors") || document.getElementById("CartDrawer-CartErrors");
                 if (freshLine) this.updateLiveRegions(freshLine, errorMessage);
+                else if (errors) errors.textContent = errorMessage; // the row is gone: say so above the cart
                 // No cartData: subscribers (goal bars, price-per-item) read the cart themselves.
                 publish(PUB_SUB_EVENTS.cartUpdate, { source: "cart-items" });
               });
@@ -332,13 +342,44 @@ class CartItems extends HTMLElement {
           document.getElementById("CartDrawer-CartErrors");
         errors.textContent = window.cartStrings.error;
         // The change may have reached the cart before the network failed: tell subscribers to re-read it.
-        return this.renderFreshSections().then(() =>
+        return this.renderFreshSections(true).then(() =>
           publish(PUB_SUB_EVENTS.cartUpdate, { source: "cart-items" }),
         );
       })
       .finally(() => {
+        this.busy--;
         this.disableLoading(line);
       });
+  }
+
+  // POST /cart/change. A line's key changes with its discount (e.g. a bottle at 43,99 gets a new key at the
+  // 2-bottle price), so a key read from rows drawn before such a change can be gone (400 "no valid id"). Then
+  // retry once with the current key of the same product, only when exactly one paid line of it is in the cart and
+  // it holds the quantity the stale row showed (same line, new key; not lines merged or split meanwhile).
+  changeLine(key, body, shown) {
+    // Shopify.routes.root, not routes.cart_change_url: on Weglot markets the latter is /sv-dk/ and redirects,
+    // dropping the POST body.
+    const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || "/";
+    const post = (payload) =>
+      fetch(`${root}cart/change`, { ...fetchConfig(), ...{ body: payload } })
+        .then((response) => response.text())
+        .then((text) => JSON.parse(text));
+    return post(body).then((parsedState) => {
+      if (!key || parsedState.sections || !parsedState.status) return { parsedState, usedKey: key };
+      const variant = key.split(":")[0];
+      return fetch(`${root}cart.js?_=${Date.now()}`)
+        .then((response) => response.json())
+        .then((cart) => {
+          const same = cart.items.filter(
+            (item) => String(item.variant_id) === variant && !(item.properties && item.properties._free_product)
+          );
+          if (same.length !== 1 || same[0].key === key || same[0].quantity !== shown)
+            return { parsedState, usedKey: key };
+          const retryBody = JSON.stringify(Object.assign(JSON.parse(body), { id: same[0].key }));
+          return post(retryBody).then((retried) => ({ parsedState: retried, usedKey: same[0].key }));
+        })
+        .catch(() => ({ parsedState, usedKey: key }));
+    });
   }
 
   // Elements of one cart line by its key, inside this cart's container (drawer or cart page).
@@ -352,17 +393,22 @@ class CartItems extends HTMLElement {
     return element ? element.dataset.index : null;
   }
 
-  // Redraw this cart from a fresh Section Rendering read (no cart write), for when a change failed.
-  renderFreshSections() {
+  // Redraw this cart from a fresh Section Rendering read (no cart write): after a failed change, or after Kite
+  // changed the lines. Same path as the page, so a translated page gets translated sections.
+  renderFreshSections(reloadOnFail = false) {
     const sections = this.getSectionsToRender();
-    return fetch(
-      `${window.location.pathname}?sections=${sections.map((section) => section.section).join(",")}&_=${Date.now()}`,
+    // Cart writes counted by kite-recheck: one landing while this read is in flight makes the read stale.
+    const writes = () => window.__kiteRecheck && window.__kiteRecheck.writes;
+    const seq = writes();
+    const redraw = fetch(
+      `${window.location.pathname}?sections=${sections.map((section) => section.section).join(",")}&_=${Date.now()}`
     )
       .then((response) => {
         if (!response.ok) throw new Error(`sections ${response.status}`);
         return response.json();
       })
       .then((html) => {
+        if (writes() !== seq) return this.renderFreshSections(reloadOnFail); // read again after that write
         sections.forEach((section) => {
           const container = document.getElementById(section.id);
           if (!container || !html[section.section]) return;
@@ -378,9 +424,11 @@ class CartItems extends HTMLElement {
       })
       .catch((e) => {
         console.error(e);
-        // Cart page: a reload is the only way left to show the real cart (the drawer is redrawn on next open).
-        if (this.tagName === "CART-ITEMS") window.location.reload();
+        // Cart page after a failed change: a reload is the only way left to show the real cart (the drawer is
+        // redrawn on next open). Not after a Kite redraw: a stale row there recovers on its next tap.
+        if (reloadOnFail && this.tagName === "CART-ITEMS") window.location.reload();
       });
+    return redraw;
   }
 
   updateLiveRegions(line, message) {

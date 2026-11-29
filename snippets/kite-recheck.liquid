@@ -1,7 +1,7 @@
 {%- comment -%}
-  Kite re-check (free gift). Rendered in <head> right after pm-net-dedupe and before content_for_header, so it
-  wraps fetch/XHR before any app script keeps its own reference to them. Kite itself loads later (app embed);
-  this waits for it. Test copy for Playwright injection: same code as fix-v2/inject/kite-recheck.js.
+  Kite re-check (free gift). Rendered in <head> right before content_for_header, so it wraps fetch/XHR before
+  any app script keeps its own reference to them. Kite loads later (app embed); this waits for it.
+  Also fires `kite:lines-changed` when Kite adds/removes its gift, so assets/cart.js redraws rows already on screen.
   Off switch: remove the render from layout/theme.liquid.
 {%- endcomment -%}
 <script>
@@ -150,10 +150,15 @@
   function end(w) {
     var i = inflight.indexOf(w);
     if (i >= 0) inflight.splice(i, 1);
+    // Kite added or removed its gift: rows already on screen (cart page, drawer) predate it. assets/cart.js redraws.
+    if (w.kite && w.line) {
+      try { document.dispatchEvent(new CustomEvent('kite:lines-changed')); } catch (e) {}
+    }
+    // Counted even after the cap: assets/cart.js drops a cart redraw read that a newer write overtook.
+    if (!w.kite && w.line) S.writes++;
     if (S.rechecks >= LIFETIME_CAP) return; // done for this page: no more polling
     lastWriteEnd = Date.now();
     if (!w.kite && w.line) {
-      S.writes++;
       budget = KITE_RACE_BUDGET;
       note('write done ' + w.url);
       if (!dirty) dirtySince = Date.now();
