@@ -1,0 +1,192 @@
+{%- comment -%}
+  Kite re-check (free gift). Rendered in <head> right after pm-net-dedupe and before content_for_header, so it
+  wraps fetch/XHR before any app script keeps its own reference to them. Kite itself loads later (app embed);
+  this waits for it. Test copy for Playwright injection: same code as fix-v2/inject/kite-recheck.js.
+  Off switch: remove the render from layout/theme.liquid.
+{%- endcomment -%}
+<script>
+/* Kite re-check. Kite (free gift) drops cart events while it is busy and, after its own add/remove, stores the
+   cart it re-read as "handled", so a theme/app cart change that lands during its pass is never evaluated
+   (gift stays with too few bottles, or a second gift is never added).
+   1. After every non-Kite cart write finishes (fetch or XHR POST to /cart/add|change|update|clear, or a
+      Storefront API cartLines mutation), the cart is marked dirty.
+   2. Kite races itself: when it removes or adds its gift it sends the line write and an attribute-only
+      /cart/update.js (_kite_ccdData) in the same millisecond; the update can land last and bring the old lines
+      back (gift stays with too few bottles). When a Kite line write overlapped any other cart write, the cart is
+      marked suspect; once every cart write has settled (SETTLE_MS), Kite is asked to look once more. Kite then
+      sees the gift it re-added by accident and removes it.
+   As soon as Kite is idle (no pass running, no gift animation, no cart read or write in flight), Kite's
+   handled-hash and its 5 s cart cache are cleared and Kite's own debounced check is called once.
+   It never holds back, reorders or merges any request: it only watches requests and calls Kite afterwards.
+   No-op without Kite. Bounded: polls only while dirty/suspect (<= 30 s); a Kite-race re-check needs budget, which
+   only a non-Kite write refills (KITE_RACE_BUDGET per write), so Kite's own writes can chain it at most that many
+   times; plus max 10 re-checks per 20 s and 40 per page. */
+(function () {
+  if (window.__kiteRecheck) return;
+  var WRITE = /\/cart\/(add|change|update|clear)(\.js)?(\?|#|$)|\/api\/[^/]+\/graphql\.json/;
+  var GRAPHQL = /\/graphql\.json/;
+  var KITE_REQ = /[?&]app=gfgfreegift/;
+  var POLL_MS = 150, NO_KITE_MS = 20000, MAX_WAIT_MS = 30000, LOAD_WAIT_MS = 8000;
+  var SETTLE_MS = 800, STALE_REQ_MS = 15000, KITE_RACE_BUDGET = 2;
+  var CAP = 10, CAP_WINDOW_MS = 20000, LIFETIME_CAP = 40;
+  var S = (window.__kiteRecheck = { writes: 0, rechecks: 0, raceRechecks: 0, log: [] });
+  var dirty = false, dirtySince = 0, suspect = false, suspectSince = 0, timer = null, recent = [];
+  var inflight = [], lastWriteEnd = 0, budget = 1; // 1 on page load: covers a Kite race before any shopper write
+
+  function note(m) {
+    S.log.push(Math.round(performance.now()) + 'ms ' + m);
+    if (S.log.length > 60) S.log.shift();
+  }
+  function urlOf(input) {
+    return typeof input === 'string' ? input : (input && input.url) || String(input);
+  }
+  function isWrite(method, url) {
+    return String(method || 'GET').toUpperCase() === 'POST' && WRITE.test(url);
+  }
+  // /cart/update with only attributes/note (lang, aimPK, _kite_ccdData, ...) cannot change lines.
+  function linesMayChange(url, body) {
+    // Storefront API: only cart line mutations count (cartLinesAdd/Update/Remove), not the queries apps run.
+    if (GRAPHQL.test(url)) return typeof body === 'string' && /cartLines(Add|Update|Remove)/.test(body);
+    if (!/\/cart\/update/.test(url) || typeof body !== 'string') return true;
+    try {
+      var o = JSON.parse(body);
+      return !!(o && (o.updates || o.id || o.line || o.items));
+    } catch (e) {}
+    return /(^|&)updates/.test(body);
+  }
+  function kite() {
+    var f = window.gfg && window.gfg.gfgFreeGiftV2;
+    if (!f || f._isStub || !f.state) return null;
+    if (typeof f._debouncedOnCartChange === 'function') return f;
+    return f.state.campaigns && f.state.campaigns.length && typeof f.onCartChange === 'function' ? f : null;
+  }
+  function liveInflight() {
+    var now = Date.now();
+    // A request that never settles must not block re-checks forever.
+    inflight = inflight.filter(function (w) { return now - w.t < STALE_REQ_MS; });
+    return inflight.length;
+  }
+  function busy(f, since) {
+    var st = f.state;
+    var cache = window.gfg.state && window.gfg.state.cartCache;
+    if (st.isProcessing) return 'pass';
+    if (st.animatingCampaigns && st.animatingCampaigns.size) return 'animating';
+    if (liveInflight()) return 'write';
+    // A cart read already in flight may predate the write; Kite would reuse it. Wait for it (bounded).
+    if (cache && cache.isLoading && Date.now() - since < LOAD_WAIT_MS) return 'loading';
+    return '';
+  }
+  function schedule(ms) {
+    if (!timer) timer = setTimeout(tick, ms);
+  }
+  function stop(m) {
+    dirty = suspect = false;
+    note(m);
+  }
+  function tick() {
+    timer = null;
+    if (!dirty && !suspect) return;
+    var since = dirty ? dirtySince : suspectSince;
+    var age = Date.now() - since;
+    var f = kite();
+    if (!f) {
+      if (age < NO_KITE_MS) return schedule(250);
+      return stop('no Kite, stop');
+    }
+    var why = busy(f, since);
+    if (why) {
+      if (age < MAX_WAIT_MS) return schedule(POLL_MS);
+      return stop('Kite busy (' + why + ') for 30 s, stop');
+    }
+    // After a Kite race, let the server settle so Kite's read sees the final cart.
+    var quiet = Date.now() - lastWriteEnd;
+    // Bounded: a steady stream of writes cannot hold the re-check back past MAX_WAIT_MS.
+    if (suspect && quiet < SETTLE_MS && age < MAX_WAIT_MS) return schedule(SETTLE_MS - quiet + 10);
+    var race = suspect && !dirty; // a dirty re-check covers a race too, at no budget cost
+    var covers = suspect && dirty;
+    if (race && budget <= 0) return stop('Kite race: budget used, stop');
+    if (S.rechecks >= LIFETIME_CAP) return stop('lifetime cap reached, stop');
+    var now = Date.now();
+    recent = recent.filter(function (t) { return now - t < CAP_WINDOW_MS; });
+    if (recent.length >= CAP) {
+      // Keep the last write: re-check when the window frees up. The wait restarts the busy/settle clocks.
+      dirtySince = suspectSince = now + CAP_WINDOW_MS - (now - recent[0]) + 50;
+      schedule(CAP_WINDOW_MS - (now - recent[0]) + 50);
+      return note('cap reached, retry later');
+    }
+    dirty = suspect = false;
+    if (race) {
+      budget--;
+      S.raceRechecks++;
+    }
+    recent.push(now);
+    S.rechecks++;
+    try {
+      f.state.lastCartHash = null;
+      var cache = window.gfg.state && window.gfg.state.cartCache;
+      if (cache) cache.timestamp = 0;
+      if (typeof f._debouncedOnCartChange === 'function') f._debouncedOnCartChange();
+      else f.onCartChange();
+      note('re-check #' + S.rechecks + (race ? ' (Kite race, budget left ' + budget + ')' : covers ? ' (also covers Kite race)' : ''));
+    } catch (e) {
+      note('re-check error ' + (e && e.message));
+    }
+  }
+  // Every cart write is watched while in flight. Returns the entry, or null for reads / GraphQL queries.
+  function begin(url, body) {
+    var line = linesMayChange(url, body);
+    if (GRAPHQL.test(url) && !line) return null;
+    liveInflight(); // drop stale entries so a request that never settled cannot mark every later write suspect
+    var w ={ t: Date.now(), kite: KITE_REQ.test(url), line: line, url: String(url).split('?')[0] };
+    var hit = inflight.some(function (o) { return (w.kite && w.line) || (o.kite && o.line); });
+    if (hit) {
+      if (!suspect) suspectSince = Date.now();
+      suspect = true;
+      note('Kite race: ' + w.url + ' overlaps ' + inflight.map(function (o) { return o.url; }).join(', '));
+    }
+    inflight.push(w);
+    return w;
+  }
+  function end(w) {
+    var i = inflight.indexOf(w);
+    if (i >= 0) inflight.splice(i, 1);
+    if (S.rechecks >= LIFETIME_CAP) return; // done for this page: no more polling
+    lastWriteEnd = Date.now();
+    if (!w.kite && w.line) {
+      S.writes++;
+      budget = KITE_RACE_BUDGET;
+      note('write done ' + w.url);
+      if (!dirty) dirtySince = Date.now();
+      dirty = true;
+    }
+    if (dirty || suspect) schedule(0);
+  }
+
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      var url = urlOf(input);
+      var method = (init && init.method) || (input && input.method);
+      var w = isWrite(method, url) ? begin(url, init && init.body) : null;
+      var p = nativeFetch.apply(this, arguments);
+      if (w) p.then(function () { end(w); }, function () { end(w); });
+      return p;
+    };
+  }
+  var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__krUrl = isWrite(method, String(url)) ? String(url) : null;
+    return open.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function (body) {
+    var w = this.__krUrl ? begin(this.__krUrl, body) : null;
+    if (w) this.addEventListener('loadend', function () { end(w); }, { once: true });
+    try {
+      return send.apply(this, arguments);
+    } catch (e) {
+      if (w) end(w); // send threw (no loadend will come): do not leave the entry in flight
+      throw e;
+    }
+  };
+})();
+</script>
