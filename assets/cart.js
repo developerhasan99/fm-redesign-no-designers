@@ -6,7 +6,7 @@ class CartRemoveButton extends HTMLElement {
       event.preventDefault();
       const cartItems =
         this.closest("cart-items") || this.closest("cart-drawer-items");
-      cartItems.updateQuantity(this.dataset.index, 0, event);
+      cartItems.updateQuantity(this.dataset.index, 0, event, null, null, this.dataset.key);
     });
   }
 }
@@ -93,6 +93,7 @@ class CartItems extends HTMLElement {
         event,
         document.activeElement.getAttribute("name"),
         event.target.dataset.quantityVariantId,
+        event.target.dataset.key,
       );
     }
   }
@@ -164,11 +165,13 @@ class CartItems extends HTMLElement {
     ];
   }
 
-  updateQuantity(line, quantity, event, name, variantId) {
+  updateQuantity(line, quantity, event, name, variantId, key) {
     this.enableLoading(line);
 
+    // By line key, not row number: Kite inserts its gift at the top of the cart ~1 s after a change, so a row
+    // number can point at another product when the request lands. `line` = the row the shopper clicked on screen.
     const body = JSON.stringify({
-      line,
+      ...(key ? { id: key } : { line }),
       quantity,
       sections: this.getSectionsToRender().map((section) => section.section),
       sections_url: window.location.pathname,
@@ -186,18 +189,34 @@ class CartItems extends HTMLElement {
       })
       .then((state) => {
         const parsedState = JSON.parse(state);
+        let failed = false;
+        let redraw = null; // the fresh redraw after an error; returned so the cart stays locked until it lands
 
         CartPerformance.measure(
           `${eventTarget}:paint-updated-sections"`,
           () => {
             const quantityElement =
+              (key && this.keyElement(key, "input")) ||
               document.getElementById(`Quantity-${line}`) ||
               document.getElementById(`Drawer-quantity-${line}`);
             const items = document.querySelectorAll(".cart-item");
+            const errorMessage =
+              parsedState.errors ||
+              (!parsedState.sections &&
+                (parsedState.description || window.cartStrings.error));
 
-            if (parsedState.errors) {
-              quantityElement.value = quantityElement.getAttribute("value");
-              this.updateLiveRegions(line, parsedState.errors);
+            if (errorMessage) {
+              failed = true;
+              if (quantityElement)
+                quantityElement.value = quantityElement.getAttribute("value");
+              this.updateLiveRegions(line, errorMessage);
+              // The rows on screen no longer match the cart (e.g. 400 for a line key already gone): redraw them.
+              redraw = this.renderFreshSections().then(() => {
+                const freshLine = key ? this.lineOfKey(key) : line;
+                if (freshLine) this.updateLiveRegions(freshLine, errorMessage);
+                // No cartData: subscribers (goal bars, price-per-item) read the cart themselves.
+                publish(PUB_SUB_EVENTS.cartUpdate, { source: "cart-items" });
+              });
               return;
             }
 
@@ -227,11 +246,31 @@ class CartItems extends HTMLElement {
                 section.selector,
               );
             });
-            const updatedValue = parsedState.items[line - 1]
-              ? parsedState.items[line - 1].quantity
+            // Row of this line in the fresh render (0 = no longer in the cart). Without a key: the old row number.
+            const updatedLine = key
+              ? parsedState.items.findIndex((item) => item.key === key) + 1
+              : line;
+            const updatedValue = parsedState.items[updatedLine - 1]
+              ? parsedState.items[updatedLine - 1].quantity
               : undefined;
             let message = "";
-            if (
+            if (key) {
+              // Shopify can split a line (discount on part of it) or give it a new key: compare the variant's
+              // paid total with what was asked, not this one line.
+              const keyVariant = parseInt(key.split(":")[0]);
+              const paid = parsedState.items
+                .filter(
+                  (item) =>
+                    item.variant_id === keyVariant &&
+                    !(item.properties && item.properties._free_product),
+                )
+                .reduce((sum, item) => sum + item.quantity, 0);
+              if (paid < parseInt(quantity)) {
+                message = paid
+                  ? window.cartStrings.quantityError.replace("[quantity]", paid)
+                  : window.cartStrings.error;
+              }
+            } else if (
               items.length === parsedState.items.length &&
               updatedValue !== parseInt(quantityElement.value)
             ) {
@@ -244,11 +283,11 @@ class CartItems extends HTMLElement {
                 );
               }
             }
-            this.updateLiveRegions(line, message);
+            this.updateLiveRegions(updatedLine, message);
 
             const lineItem =
-              document.getElementById(`CartItem-${line}`) ||
-              document.getElementById(`CartDrawer-Item-${line}`);
+              document.getElementById(`CartItem-${updatedLine}`) ||
+              document.getElementById(`CartDrawer-Item-${updatedLine}`);
             if (lineItem && lineItem.querySelector(`[name="${name}"]`)) {
               cartDrawerWrapper
                 ? trapFocus(
@@ -275,11 +314,14 @@ class CartItems extends HTMLElement {
 
         CartPerformance.measureFromEvent(`${eventTarget}:user-action`, event);
 
-        publish(PUB_SUB_EVENTS.cartUpdate, {
-          source: "cart-items",
-          cartData: parsedState,
-          variantId: variantId,
-        });
+        // An error response is not a cart: publishing it would hand subscribers a cart without items.
+        if (!failed)
+          publish(PUB_SUB_EVENTS.cartUpdate, {
+            source: "cart-items",
+            cartData: parsedState,
+            variantId: variantId,
+          });
+        return redraw;
       })
       .catch(() => {
         this.querySelectorAll(".loading__spinner").forEach((overlay) =>
@@ -289,9 +331,55 @@ class CartItems extends HTMLElement {
           document.getElementById("cart-errors") ||
           document.getElementById("CartDrawer-CartErrors");
         errors.textContent = window.cartStrings.error;
+        // The change may have reached the cart before the network failed: tell subscribers to re-read it.
+        return this.renderFreshSections().then(() =>
+          publish(PUB_SUB_EVENTS.cartUpdate, { source: "cart-items" }),
+        );
       })
       .finally(() => {
         this.disableLoading(line);
+      });
+  }
+
+  // Elements of one cart line by its key, inside this cart's container (drawer or cart page).
+  keyElement(key, tag = "") {
+    const root = document.getElementById(this.getSectionsToRender()[0].id);
+    return root && root.querySelector(`${tag}[data-key="${CSS.escape(key)}"]`);
+  }
+
+  lineOfKey(key) {
+    const element = this.keyElement(key);
+    return element ? element.dataset.index : null;
+  }
+
+  // Redraw this cart from a fresh Section Rendering read (no cart write), for when a change failed.
+  renderFreshSections() {
+    const sections = this.getSectionsToRender();
+    return fetch(
+      `${window.location.pathname}?sections=${sections.map((section) => section.section).join(",")}&_=${Date.now()}`,
+    )
+      .then((response) => {
+        if (!response.ok) throw new Error(`sections ${response.status}`);
+        return response.json();
+      })
+      .then((html) => {
+        sections.forEach((section) => {
+          const container = document.getElementById(section.id);
+          if (!container || !html[section.section]) return;
+          (container.querySelector(section.selector) || container).innerHTML =
+            this.getSectionInnerHTML(html[section.section], section.selector);
+        });
+        const empty = !document.querySelector(`#${sections[0].id} .cart-item`);
+        [
+          this,
+          document.querySelector("cart-drawer"),
+          document.getElementById("main-cart-footer"),
+        ].forEach((element) => element && element.classList.toggle("is-empty", empty));
+      })
+      .catch((e) => {
+        console.error(e);
+        // Cart page: a reload is the only way left to show the real cart (the drawer is redrawn on next open).
+        if (this.tagName === "CART-ITEMS") window.location.reload();
       });
   }
 
