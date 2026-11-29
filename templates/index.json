@@ -623,6 +623,7 @@
         "video_13",
         "video_14"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Älskad av tusentals"
       }
@@ -714,6 +715,7 @@
         "heading_ax7WWJ",
         "text_gzPVkb"
       ],
+      "disabled": true,
       "settings": {
         "background_color": "#ffffff",
         "image": "shopify://shop_images/MAGYX_Site_02.webp",
