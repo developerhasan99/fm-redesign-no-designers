@@ -313,20 +313,20 @@
     "fm_home_tabs": {
       "type": "fm-home-tabs",
       "blocks": {
-        "collection_xmzNMX": {
-          "type": "collection",
-          "settings": {
-            "tab_title": "Utique Kollektion",
-            "collection": "black-utique",
-            "description": "",
-            "button_text": "Visa alla"
-          }
-        },
         "tab_best": {
           "type": "collection",
           "settings": {
             "tab_title": "Bästsäljare",
             "collection": "bestseller-singles",
+            "description": "",
+            "button_text": "Visa alla"
+          }
+        },
+        "collection_xmzNMX": {
+          "type": "collection",
+          "settings": {
+            "tab_title": "Utique Kollektion",
+            "collection": "black-utique",
             "description": "",
             "button_text": "Visa alla"
           }
@@ -361,8 +361,8 @@
         }
       },
       "block_order": [
-        "collection_xmzNMX",
         "tab_best",
+        "collection_xmzNMX",
         "tab_new",
         "tab_her",
         "tab_him"
