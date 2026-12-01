@@ -353,6 +353,17 @@
   }
 }
 
+/* 990-1131: the 480px frame makes the picture wider than the screen, so the gift box (bottom-left of the product
+   group) starts at about 100vw - 600px: the buttons stack so they end well before it (the text above sits on empty
+   background). */
+@media (min-width: 990px) and (max-width: 1131px) {
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* 6. overlay_style = fade: a wash behind the copy only, in the opposite colour of the text tone
    (white under dark copy, black under light copy). --pm-hero-overlay sets its strength.
    Phones: the wash rises from the bottom and the copy sits there; desktop: it runs in from the left. */
