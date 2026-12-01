@@ -135,7 +135,7 @@
     "show_cart_note": false,
     "cart_drawer_collection": "cart-upsell",
     "cart_color_scheme": "scheme-1",
-    "product_card_promo_text": "Black Friday: 40 % rabatt + 2 flaskor på köpet!",
+    "product_card_promo_text": "Julrea: 30 % rabatt på hela varukorgen!",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -296,11 +296,6 @@
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
-      },
-      "2786716548061469553": {
-        "type": "shopify://apps/applovin/blocks/app-embed/baa0f014-62ea-462f-a8aa-a94befb1cbad",
-        "disabled": true,
-        "settings": {}
       }
     },
     "color_schemes": {
@@ -357,6 +352,17 @@
           "button_label": "#334fb4",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
+        }
+      },
+      "scheme-xmas": {
+        "settings": {
+          "background": "#0e3b27",
+          "background_gradient": "",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#0e3b27",
+          "secondary_button_label": "#ffffff",
+          "shadow": "#0a2a1c"
         }
       },
       "scheme-4ecf9bcf-7887-4727-9c21-991f25dd397a": {
