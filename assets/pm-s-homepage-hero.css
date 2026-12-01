@@ -269,55 +269,79 @@
   }
 }
 
-/* 5a. Desktop overlay (990+): the frame grows with the width (full picture), so the copy grows with it too and sits
-   in the free left part of the picture (products on the right from ~47%), not in the centred page column, which
-   drifted toward the products on wide screens. Same composition at 1100, 1440, 1920 and 2560. */
+/* 5a. Desktop overlay (990+), laid out like the Black Friday hero (pm-s-bf-hero.css): at most 600px tall, copy in a
+   600px column of the centred page width, vertically centred, big headline. The picture is never cropped top or
+   bottom (star and bottle bases stay whole): it is always as tall as the frame and stands on the right edge.
+   Wider than the picture, the left side is the section background colour and the picture's left edge fades into it;
+   narrower, only the empty left part of the picture is cut. */
 @media (min-width: 990px) {
+  /* The fill is the background colour lifted a quarter toward white: the average of the picture's left edge
+     (light rays run from darker to lighter), so the 30% fade below shows no seam. */
+  .premium .pm-hero--overlay .pm-hero__frame {
+    min-height: min(var(--pm-hero-min, 480px), 600px);
+    background: color-mix(in srgb, var(--pm-hero-bg, #fff) 75%, #fff);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__media {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__img {
+    flex: none;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30%);
+  }
+
+  /* Copy column: from 1600 it starts where the page column starts (like the Black Friday hero); narrower, it moves
+     left so it ends 30px before the products (left edge of the product group = 47% of the picture, and the picture
+     is 1416px wide at 600px tall), never closer than the gutter to the screen edge. Text measure up to 600px. */
   .premium .pm-hero--overlay .pm-hero__inner {
     max-width: none;
   }
 
   .premium .pm-hero--overlay .pm-hero__content {
-    max-width: 48vw;
-    padding: 60px 0 60px clamp(32px, 5vw, 200px);
+    --pm-hero-x: max(var(--pm-gutter), min(50vw - 540px, 100vw - 1340px));
+    max-width: min(var(--pm-hero-x) + 600px, max(47vw, 100vw - 750px) - 30px);
+    padding: 56px 0 56px var(--pm-hero-x);
   }
 
   .premium .pm-hero--overlay .pm-hero__eyebrow {
-    font-size: clamp(12px, 0.72vw, 17px);
-    margin-bottom: clamp(12px, 0.9vw, 20px);
+    font-size: 13px;
+    margin-bottom: 16px;
+    white-space: nowrap;
   }
 
   .premium .pm-hero--overlay .pm-hero__title {
     max-width: none;
-    font-size: clamp(40px, 3.4vw, 88px);
+    font-size: clamp(44px, 4.4vw, 72px);
+    line-height: 1.05;
   }
 
   .premium .pm-hero--overlay .pm-hero__subtitle {
-    max-width: max(31vw, 400px);
-    margin-top: clamp(12px, 1vw, 24px);
-    font-size: clamp(16px, 1.05vw, 26px);
+    max-width: 520px;
+    margin-top: 16px;
+    font-size: clamp(17px, 1.5vw, 22px);
   }
 
   .premium .pm-hero--overlay .pm-hero__actions,
   .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
-    gap: clamp(16px, 0.9vw, 22px);
-    margin-top: clamp(28px, 2.1vw, 52px);
+    gap: 16px;
+    margin-top: 28px;
   }
 
   .premium .pm-hero--overlay .pm-hero__btn {
-    min-height: clamp(46px, 3vw, 72px);
-    padding: 0 clamp(24px, 1.7vw, 40px);
-    font-size: clamp(14px, 0.83vw, 20px);
-  }
-
-  /* The review line stays one line: above it the picture is empty background at every width. */
-  .premium .pm-hero--overlay .pm-hero__eyebrow {
-    white-space: nowrap;
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
   }
 }
 
-/* 990-1199: narrower buttons, so both end before the gift box at the left of the product group */
-@media (min-width: 990px) and (max-width: 1199px) {
+/* 990-1399: narrower buttons, so both fit one row in the shorter column before the gift box */
+@media (min-width: 990px) and (max-width: 1399px) {
   .premium .pm-hero--overlay .pm-hero__actions,
   .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
     gap: 12px;
