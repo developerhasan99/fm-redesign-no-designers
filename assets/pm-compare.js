@@ -187,7 +187,7 @@
     const perMlExact = variant ? toNumber(variant.price) / variant.ml || variant.unit : 0;
     const unit = variant && /kr/i.test(String(variant.price)) ? per100(perMlExact, text) : '';
     return (
-      `<li class="pm-cmp__row pm-cmp__row--ours">` +
+      `<li class="pm-cmp__row pm-cmp__row--ours" data-pm-cmp-href="${escapeHtml(href)}">` +
       `<span class="pm-cmp__media">` +
       (entry.img ? `<img src="${escapeHtml(entry.img)}" alt="" width="104" height="104" loading="lazy" decoding="async">` : ICON_BOTTLE) +
       `</span>` +
@@ -216,7 +216,7 @@
     const image = /^(https:)?\/\//.test(String(fb.image || '')) ? fb.image : '';
     const number = scentNumber(fb.title);
     return (
-      `<li class="pm-cmp__row pm-cmp__row--ours">` +
+      `<li class="pm-cmp__row pm-cmp__row--ours"${href ? ` data-pm-cmp-href="${escapeHtml(href)}"` : ''}>` +
       `<span class="pm-cmp__media${image ? '' : ' pm-cmp__media--empty'}">` +
       (image ? `<img src="${escapeHtml(image)}" alt="" width="104" height="104" loading="lazy" decoding="async">` : ICON_BOTTLE) +
       `</span>` +
@@ -420,7 +420,13 @@
     bound.add(el);
     el.addEventListener('click', (event) => {
       const target = event.target && event.target.closest ? event.target.closest('[data-pm-cmp-back],[data-pm-cmp-sort],[data-pm-cmp-view],[data-pm-cmp-add]') : null;
-      if (!target || !el.contains(target)) return;
+      // Our own row: a tap anywhere on it (picture, name, price) opens the product page, like "Se produkten".
+      if (!target) {
+        const row = event.target && event.target.closest ? event.target.closest('li[data-pm-cmp-href]') : null;
+        if (row && el.contains(row) && !event.target.closest('a,button')) window.location.href = row.getAttribute('data-pm-cmp-href');
+        return;
+      }
+      if (!el.contains(target)) return;
       const state = states.get(el);
       if (target.hasAttribute('data-pm-cmp-back')) {
         event.preventDefault();

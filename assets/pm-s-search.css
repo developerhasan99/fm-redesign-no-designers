@@ -969,6 +969,11 @@
   margin-top: 4px;
 }
 
+/* The whole row opens the product page (pm-compare.js) */
+.premium .pm-cmp__row[data-pm-cmp-href] {
+  cursor: pointer;
+}
+
 .premium .pm-cmp__row--ours .pm-cmp__date {
   margin-top: 7px;
 }
