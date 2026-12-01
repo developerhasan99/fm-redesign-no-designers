@@ -75,6 +75,7 @@
     },
     "black_friday_hero": {
       "type": "black-friday-hero",
+      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",
@@ -102,11 +103,12 @@
             "label": "VARJE BESTÄLLNING",
             "value": "30%",
             "badge": "",
-            "highlight": false
+            "highlight": true
           }
         },
         "tier_4": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Köp 5+",
             "value": "40%",
@@ -122,36 +124,37 @@
         "tier_4"
       ],
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
         "min_height": 600,
-        "accent_color": "#ff3b3b",
-        "background_color": "#070707",
+        "accent_color": "#e0323c",
+        "background_color": "#0b1e18",
         "display_font": "anton_n4",
-        "eyebrow": "Endast denna vecka",
-        "title": "Black Friday",
-        "subtitle": "FÅ 40 % RABATT OCH TVÅ GÅVOR GRATIS",
+        "eyebrow": "Bara under julen",
+        "title": "Julrea",
+        "subtitle": "30 % RABATT PÅ HELA VARUKORGEN",
         "note": "<p><strong>Få två mysteriedofter GRATIS vid beställningar på 600 och 710 kr</strong></p>",
-        "button_text": "Handla Black Friday",
+        "button_text": "Handla julrean",
         "button_link": "shopify://collections/all",
         "shipping_text": "Fri frakt över 650 kr"
       }
     },
     "homepage_hero_GDeBtq": {
       "type": "homepage-hero",
-      "disabled": true,
       "name": "Homepage Hero",
       "settings": {
         "layout": "overlay",
-        "text_tone": "light",
+        "text_tone": "dark",
         "mobile_buttons": "bottom",
-        "color_scheme": "scheme-4",
-        "background_color": "#faf9f6",
-        "background_image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_background_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "color_scheme": "scheme-1",
+        "background_color": "#e6dbd9",
+        "background_image": "shopify://shop_images/Magyx_Christmas_PC_hero.jpg",
+        "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
         "image_position": "right",
-        "mobile_height_vw": 0,
-        "mobile_image_position": "top",
+        "mobile_height_vw": 120,
+        "mobile_height_add": 250,
+        "mobile_image_position": "bottom",
+        "mobile_fit_screen": true,
         "overlay_style": "solid",
         "overlay_opacity": 0,
         "mobile_overlay_opacity": 0,
@@ -160,9 +163,11 @@
         "eyebrow": "",
         "review_text": "Över 10 000 kunder har redan tagit reda på svaret.",
         "title": "Dina favoritdofter för mindre",
-        "title_color": "#ffffff",
+        "title_color": "#121212",
         "subtitle": "Handla dina favoritdofter till ännu bättre priser! Och spara ännu mer med paketdeals!",
-        "subtitle_color": "#ebebeb",
+        "subtitle_color": "#3a3a3a",
+        "star_color": "#d4a72c",
+        "button_color": "#14502f",
         "button_text": "Hitta din favoritparfym",
         "button_link": "https://tryscent.co/#quiz",
         "secondary_button_text": "Bästsäljare",
@@ -170,8 +175,7 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0,
-        "custom_css": "@media (max-width: 767px) {\n .hero__buttons {\n padding-top: 250px;\n}\n}"
+        "mobile_padding_bottom": 0
       }
     },
     "home_hero_banner_qmaB3G": {
@@ -787,7 +791,7 @@
         "makes_diferent_title": "Vad gör TryScent annorlunda?",
         "makes-different-image": "shopify://shop_images/Magyx_Website_05.webp",
         "makes-different-btn-text": "Se våra paket",
-        "makes-different-btn-link": "shopify://collections/bundle",
+        "makes-different-btn-link": "shopify://pages/presentguide",
         "padding_top": 72,
         "padding_bottom": 72
       }
@@ -1302,6 +1306,8 @@
         "review_text": "Över 10 000 verifierade doftälskare",
         "verified_text": "Verifierad köpare",
         "initial_count": 26,
+        "initial_count_mobile": 6,
+        "star_color": "#d4a72c",
         "columns_desktop": "3",
         "columns_mobile": "1",
         "button_text": "Visa fler recensioner",

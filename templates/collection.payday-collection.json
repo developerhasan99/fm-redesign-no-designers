@@ -94,6 +94,7 @@
         },
         "step_HhNQEy": {
           "type": "step",
+          "disabled": true,
           "settings": {
             "step_title": "Spara ännu mer med paket!",
             "step_description": "Köp 3 – spara 40%. Köp 6 – spara 48%."

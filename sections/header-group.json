@@ -122,11 +122,11 @@
         "color_scheme": "scheme-4",
         "enable_timer": true,
         "enable_badges": false,
-        "primary_color": "#000000",
+        "primary_color": "#b3121f",
         "secondary_color": "#ffffff",
-        "timer_box_color": "#0b0b0b",
+        "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Sista timmarna av Black Friday",
+        "top_banner_text": "Julrean är här",
         "prepend_text": "30% RABATT PÅ HELA VARUKORGEN",
         "countdown_date": "",
         "append_text": "",
@@ -135,7 +135,11 @@
         "fuel04_sub": "",
         "goal_line_enable": true,
         "goal_line_markets": "",
-        "goal_steps": "5:40",
+        "goal_source": "kite",
+        "goal_kite_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goal_kite_ship": "Bara [x] kvar till gratis frakt!",
+        "goal_kite_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goal_steps": "",
         "goal_bs_handle": "bundle-and-save",
         "goal_text_empty": "Lägg till [n] och få [pct] RABATT",
         "goal_text_step": "Lägg till [n] till och få [pct] RABATT",
@@ -148,8 +152,8 @@
         "goal_texts_fi": "Lisää [n] ja saat [pct] ALENNUSTA\nLisää vielä [n] ja saat [pct] ALENNUSTA\n[rewards] avattu\nSaat [pct] ALENNUKSEN\n[pct] ALENNUS\npullo\npulloa",
         "goal_texts_no": "Legg til [n] og få [pct] RABATT\nLegg til [n] til og få [pct] RABATT\n[rewards] låst opp\nDu får [pct] RABATT\n[pct] RABATT\nflaske\nflasker",
         "bs_primary_color": "#ffffff",
-        "bs_secondary_color": "#000000",
-        "bs_top_banner_text": "BLACK MONTH",
+        "bs_secondary_color": "#b3121f",
+        "bs_top_banner_text": "JULREA",
         "bs_prepend_text": "UPP TILL [max]% RABATT",
         "bs_append_text": "BARA IDAG"
       }
@@ -157,6 +161,113 @@
     "header": {
       "type": "header",
       "blocks": {
+        "nav_category_gifts": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Presentguide",
+            "url": "/pages/presentguide",
+            "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
+          }
+        },
+        "nav_category_man": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Till Honom",
+            "collection": "man",
+            "image": "shopify://shop_images/Magyx_Website_01.webp"
+          }
+        },
+        "nav_category_woman": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Till Henne",
+            "collection": "woman",
+            "image": "shopify://shop_images/Magyx_Website_02.webp"
+          }
+        },
+        "nav_category_unisex": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Unisex",
+            "collection": "unisex",
+            "image": "shopify://shop_images/Magyx_Website_03.webp"
+          }
+        },
+        "nav_family_woody": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🪵",
+            "label": "Träig",
+            "url": "/collections/all/scent-woody"
+          }
+        },
+        "nav_family_floral": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌸",
+            "label": "Blommig",
+            "url": "/collections/all/scent-floral"
+          }
+        },
+        "nav_family_fresh": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌊",
+            "label": "Fräsch",
+            "url": "/collections/all/scent-fresh"
+          }
+        },
+        "nav_family_oriental": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌙",
+            "label": "Orientalisk",
+            "url": "/collections/all/scent-oriental"
+          }
+        },
+        "nav_family_fruity": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🍑",
+            "label": "Fruktig",
+            "url": "/collections/all/scent-fruity"
+          }
+        },
+        "nav_family_spicy": {
+          "type": "nav_family",
+          "settings": {
+            "emoji": "🌶️",
+            "label": "Kryddig",
+            "url": "/collections/all/scent-spicy"
+          }
+        },
+        "nav_deal_3x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "3-x-50ml-parfym-startpaket-380",
+            "title": "3 × 50 ml Startpaket",
+            "badge": "",
+            "image": ""
+          }
+        },
+        "nav_deal_5x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "5-x-50ml-doftgarderob-629",
+            "title": "5 × 50 ml Doftgarderob",
+            "badge": "",
+            "image": ""
+          }
+        },
+        "nav_deal_8x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "8-x-50ml-doftgarderob-999",
+            "title": "8 × 50 ml Doftgarderob",
+            "badge": "Bäst värde",
+            "image": ""
+          }
+        },
         "menu_item_Presenter": {
           "type": "menu_item",
           "settings": {
@@ -166,15 +277,17 @@
         },
         "sub_menu_items_epQULd": {
           "type": "sub_menu_items",
+          "disabled": true,
           "settings": {
-            "label": "Till Honom",
+            "label": "Herrdofter efter tillfälle",
             "link_list": "herr-menu"
           }
         },
         "sub_menu_items_6Yj9eC": {
           "type": "sub_menu_items",
+          "disabled": true,
           "settings": {
-            "label": "Till Henne",
+            "label": "Damdofter efter tillfälle",
             "link_list": "dam-menu"
           }
         },
@@ -207,6 +320,7 @@
         },
         "menu_item_6QUbXP": {
           "type": "menu_item",
+          "disabled": true,
           "settings": {
             "label": "Unisex",
             "url": "shopify://collections/unisex"
@@ -251,6 +365,19 @@
         }
       },
       "block_order": [
+        "nav_category_gifts",
+        "nav_category_man",
+        "nav_category_woman",
+        "nav_category_unisex",
+        "nav_family_woody",
+        "nav_family_floral",
+        "nav_family_fresh",
+        "nav_family_oriental",
+        "nav_family_fruity",
+        "nav_family_spicy",
+        "nav_deal_3x50",
+        "nav_deal_5x50",
+        "nav_deal_8x50",
         "menu_item_Presenter",
         "sub_menu_items_epQULd",
         "sub_menu_items_6Yj9eC",
@@ -269,12 +396,12 @@
         "mobile_logo_position": "center",
         "menu": "main-menu-3-1",
         "search_style": "icon",
-        "show_category_row": true,
+        "show_category_row": false,
         "category_menu": "main-menu-3-1",
-        "menu_type_desktop": "mega",
+        "menu_type_desktop": "drawer",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": false,
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-xmas",
         "pm_logo_on_header": "shopify://shop_images/TryScent_Wide_Logo_white.svg",
         "menu_color_scheme": "scheme-1",
         "enable_country_selector": true,
@@ -418,8 +545,8 @@
           "disabled": true,
           "settings": {
             "product": "bundle-and-save",
-            "subtitle": "Begränsat Black Friday-erbjudande",
-            "badge": "-40%"
+            "subtitle": "Begränsat julerbjudande",
+            "badge": ""
           }
         }
       },
@@ -448,7 +575,6 @@
         "heading_categories": "Kategorier",
         "heading_terms": "Doftfamiljer",
         "heading_products": "Populära paket",
-        "hint": "",
         "inspired_label": "Inspirerad av",
         "from_label": "från",
         "view_all_label": "Visa alla [count] resultat för ”[query]”",

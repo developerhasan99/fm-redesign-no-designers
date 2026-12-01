@@ -23,9 +23,9 @@
         "mobile_focus": "bottom",
         "eyebrow": "Presentguiden 2026",
         "heading": "Doftpresenter som faktiskt används",
-        "text": "Presentset till alla på din lista, från det säkra kortet till personen som redan har allt.",
+        "text": "Svårt att hitta present till någon du älskar? Vi fixar det!\nVåra färdiga paket tar bort gissandet och ger dig våra bästsäljande dofter.\nDe är dessutom 33% billigare än ordinarie pris, vilket betyder att du får en doft gratis!\nOch vill du ha mer kan du skapa ditt eget paket och spara 30%!",
         "button_1_label": "Se presentseten",
-        "button_2_label": "Skapa ditt set och spara 40%",
+        "button_2_label": "Skapa ditt set, spara 30%",
         "rating_text": "[rating]/5 baserat på [count] recensioner"
       }
     },
@@ -387,6 +387,7 @@
       "settings": {
         "anchor": "skapa-eget",
         "discount_steps": "2:30,5:40",
+        "flat_text": "30% rabatt på hela varukorgen",
         "discount_collections": "lagerforsaljning,black-utique",
         "image": "shopify://shop_images/gg-julset-3x50ml-v2.jpg",
         "image_product": "3-x-50ml-doftgarderob-429",
@@ -396,7 +397,7 @@
         "pool_extra": "black-utique:100ml",
         "eyebrow": "Skapa eget",
         "heading": "Skapa ditt eget set",
-        "text": "Lägg så många 50 ml-dofter i varukorgen som du vill. Från 2 dofter sparar du 30% och från 5 dofter 40%.",
+        "text": "Lägg så många 50 ml-dofter i varukorgen som du vill. Julrea: 30% rabatt på hela varukorgen.",
         "bottle_label": "Flaska",
         "inspired_word": "Inspirerad av",
         "presets_label": "Lägg till ett färdigt presentset",
@@ -508,13 +509,13 @@
       "settings": {
         "eyebrow": "Inte bestämt dig än?",
         "heading": "Inte redo än? Få erbjudandena först.",
-        "text": "Våra julerbjudanden kommer snart. Skriv upp dig så får du veta först när de är ute.",
+        "text": "Julerbjudandet är igång nu. Skriv upp dig så får du nästa erbjudande först.",
         "chips_label": "Du letar till",
         "chip_labels": "Henne,Honom,Båda,Mig själv",
         "placeholder": "Din e-postadress",
         "button_label": "Meddela mig",
         "fine_print": "<p>Ingen spam. Avsluta när du vill.</p>",
-        "success_text": "Tack, nu är du med. Vi hör av oss när erbjudandena är ute."
+        "success_text": "Tack, nu är du med. Du får nästa erbjudande först."
       }
     },
     "good_to_know": {

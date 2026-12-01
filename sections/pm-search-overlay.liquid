@@ -1,29 +1,49 @@
 {%- comment -%}
-  Search overlay, ported from magicperfume.co (mgx-search, after qcollectionparfums.nl) in the FM look.
-  docs/SEARCH-PLAN.md has the whole picture. One instance lives in the header group, so it is on every
-  page. Hidden until a trigger (any [data-pm-search-open], e.g. the header field .pm-hsearch) opens it;
-  assets/pm-search.js runs it, matching comes from assets/pm-search-core.js and the scents from
-  /collections/all?view=pm-search-index (snippets/pm-search-index.liquid), fetched on first intent.
+  Search = price comparator (Divain style) in the FM look. One instance lives in the header group, so it
+  is on every page. Hidden until a trigger (any [data-pm-search-open], e.g. the header field .pm-hsearch)
+  opens it as a centred modal on desktop (>= 990px, page behind dimmed) or a full-screen panel on phones.
+  assets/pm-search.js runs step A, assets/pm-compare.js step B; matching comes from
+  assets/pm-search-core.js and the scents from /collections/all?view=pm-search-index
+  (snippets/pm-search-index.liquid), fetched on first intent.
 
-  Before typing: category pills (links), scent family pills (type their word into the field), set cards
-  and a hint. While typing: up to 20 scent rows plus a link to the full results page (/search?q=...),
-  which Enter opens as well unless a row was picked with the arrow keys. The set cards come back on top of
-  the results when the query asks for a bundle (paket, flaskor, 50 ml ...). A designer perfume search shows our
-  scent on top, more scents of its family as rows and a retailer price list under them (PRICE-COMPARE.md).
+  Flow: step A, type a perfume, house or scent number; a dropdown lists designer perfumes (name, house,
+  gender pill; only where the price list is shown today) and our own scents. Picking a perfume opens
+  step B: our scent first (add to cart), then shop prices for that perfume and its olfactory
+  alternatives, sortable, list or grid. Enter without a pick opens the full results page (/search?q=...).
+  Before typing: three step cards; the category / scent family / set pills only with the setting
+  "show_start_pills". The scent family blocks also feed the "explore alternatives by note" pills in step B.
 
-  Every text the script shows sits in this file (the [data-pm-search-text] divs), so Weglot translates it
-  with the page. The rows themselves carry only the scent number, the inspiration name and the price.
+  Every text the scripts show sits in this file (the [data-pm-search-text] divs), so Weglot translates it
+  with the page. Colours / dim come in as --pm-s-dim on #PmSearch.
   The input has no name attribute, so search apps that bind to name="q" (Searchanise) leave it alone.
 {%- endcomment -%}
 {{ 'pm-s-search.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'pm-search-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'pm-compare.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'pm-search.js' | asset_url }}" defer="defer"></script>
+<script>
+  /* A tap on a search field before pm-search.js has loaded stays on the page; pm-search.js opens it when ready. */
+  document.addEventListener('click', function (e) {
+    if (window.pmSearch || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var t = e.target && e.target.closest && e.target.closest('[data-pm-search-open]');
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.pmSearchPending = t;
+  }, true);
+</script>
 
 {%- liquid
   assign sid = section.id
   assign category_blocks = section.blocks | where: 'type', 'category'
   assign term_blocks = section.blocks | where: 'type', 'term'
   assign product_blocks = section.blocks | where: 'type', 'product'
+
+  assign pm_style = ''
+  if section.settings.dim_opacity != blank
+    assign dim_alpha = section.settings.dim_opacity | divided_by: 100.0
+    assign pm_style = pm_style | append: '--pm-s-dim: rgba(0, 0, 0, ' | append: dim_alpha | append: ');'
+  endif
 -%}
 
 {%- capture pm_set_cards -%}
@@ -88,44 +108,85 @@
   data-pm-search
   data-index-url="{{ routes.all_products_collection_url }}?view=pm-search-index"
   data-search-url="{{ routes.search_url }}"
+  {% if pm_style != '' %}
+    style="{{ pm_style }}"
+  {% endif %}
 >
-  <h2 class="visually-hidden" id="PmSearchLabel-{{ sid }}">{{ section.settings.dialog_label | escape }}</h2>
-  <div class="pm-search__head">
-    <div class="pm-search__bar">
-      <div class="pm-search__field">
-        {%- render 'pm-icon', icon: 'search', size: 18, stroke: 1.5, class: 'pm-search__glass' -%}
-        <input
-          id="PmSearchInput-{{ sid }}"
-          class="pm-search__input"
-          type="search"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded="false"
-          aria-controls="PmSearchList-{{ sid }}"
-          aria-label="{{ section.settings.placeholder | escape }}"
-          placeholder="{{ section.settings.placeholder | escape }}"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          enterkeyhint="search"
-        >
-        <button type="button" class="pm-search__clear" data-pm-search-clear aria-label="{{ section.settings.clear_label | escape }}" hidden>
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
+  <div class="pm-search__backdrop" data-pm-search-close></div>
+  <div class="pm-search__modal" tabindex="-1">
+    <div class="pm-search__top">
+      <span class="pm-search__eyebrow">{{ section.settings.eyebrow | escape }}</span>
       <button type="button" class="pm-search__close" data-pm-search-close aria-label="{{ section.settings.close_label | escape }}">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
-  </div>
 
-  <div class="pm-search__body">
-    <div class="pm-search__start" data-pm-search-start>
+    <div class="pm-search__scroll" data-pm-search-scroll>
+      <section class="pm-search__find" data-pm-search-find>
+        <h2 class="pm-search__title" id="PmSearchLabel-{{ sid }}">{{ section.settings.title | escape }}</h2>
+        <p class="pm-search__sub">{{ section.settings.subtitle | escape }}</p>
+
+        <div class="pm-search__field">
+          {%- render 'pm-icon', icon: 'search', size: 20, stroke: 1.5, class: 'pm-search__glass' -%}
+          <input
+            id="PmSearchInput-{{ sid }}"
+            class="pm-search__input"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="PmSearchList-{{ sid }}"
+            aria-label="{{ section.settings.placeholder | escape }}"
+            placeholder="{{ section.settings.placeholder | escape }}"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button type="button" class="pm-search__clear" data-pm-search-clear aria-label="{{ section.settings.clear_label | escape }}" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pm-search__suggest" data-pm-search-results hidden>
+          <p class="pm-search__msg" data-pm-search-msg hidden></p>
+          <ul
+            id="PmSearchList-{{ sid }}"
+            class="pm-search__list"
+            role="listbox"
+            aria-label="{{ section.settings.placeholder | escape }}"
+            data-pm-search-list
+          ></ul>
+          <a class="pm-search__all" href="{{ routes.search_url }}" data-pm-search-all hidden></a>
+        </div>
+
+        <div class="pm-search__start" data-pm-search-start>
+          <ol class="pm-search__steps">
+            <li class="pm-search__step">
+              <span class="pm-search__step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pm-search__step-text"><b>{{ section.settings.step1_title | escape }}</b><span>{{ section.settings.step1_text | escape }}</span></span>
+            </li>
+            <li class="pm-search__step">
+              <span class="pm-search__step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 3.5v3M17.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pm-search__step-text"><b>{{ section.settings.step2_title | escape }}</b><span>{{ section.settings.step2_text | escape }}</span></span>
+            </li>
+            <li class="pm-search__step">
+              <span class="pm-search__step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M5.5 8.5h13l-1 11h-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="pm-search__step-text"><b>{{ section.settings.step3_title | escape }}</b><span>{{ section.settings.step3_text | escape }}</span></span>
+            </li>
+          </ol>
+      {%- if section.settings.show_start_pills -%}
       {%- if category_blocks.size > 0 -%}
         <h3 class="pm-search__label">{{ section.settings.heading_categories | escape }}</h3>
         <div class="pm-search__pills">
@@ -183,48 +244,56 @@
         <div class="pm-search__cards">{{ pm_set_cards }}</div>
       {%- endif -%}
 
-      {%- if section.settings.hint != blank -%}
-        <p class="pm-search__hint">{{ section.settings.hint | escape }}</p>
       {%- endif -%}
-    </div>
-
-    <div class="pm-search__results" data-pm-search-results hidden>
-      {%- if product_blocks.size > 0 -%}
-        <div class="pm-search__sets" data-pm-search-sets hidden>
-          <div class="pm-search__cards">{{ pm_set_cards }}</div>
         </div>
-      {%- endif -%}
-      <p class="pm-search__msg" data-pm-search-msg hidden></p>
-      {%- comment -%}
-        Search comparator (assets/pm-frag.js, PRICE-COMPARE.md), filled by pm-search.js: the hero (our scent made
-        after the searched designer perfume) above the rows, the retailer price list after them.
-      {%- endcomment -%}
-      <div class="pm-search__frag" data-pm-search-frag hidden></div>
-      <ul
-        id="PmSearchList-{{ sid }}"
-        class="pm-search__list"
-        role="listbox"
-        aria-label="{{ section.settings.placeholder | escape }}"
-        data-pm-search-list
-      ></ul>
-      <div class="pm-search__price" data-pm-search-price hidden></div>
-      <a class="pm-search__all" href="{{ routes.search_url }}" data-pm-search-all hidden></a>
-      {%- if category_blocks.size > 0 -%}
-        <div class="pm-search__pills pm-search__pills--empty" data-pm-search-empty hidden>
-          {%- for block in category_blocks -%}
-            {%- if block.settings.link != blank -%}
-              <a class="pm-search__cat" href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-    </div>
+      </section>
 
-    <p class="pm-search__status visually-hidden" role="status" aria-live="polite" data-pm-search-status></p>
+      <section class="pm-search__compare" data-pm-search-compare hidden></section>
+
+      <p class="pm-search__status visually-hidden" role="status" aria-live="polite" data-pm-search-status></p>
+    </div>
   </div>
 
-  {%- comment -%} Texts for the script, one element each so Weglot translates them one by one. {%- endcomment -%}
+  {%- comment -%} Scent family terms, cloned by assets/pm-compare.js into the "explore alternatives by note" pills. {%- endcomment -%}
+  <div class="pm-search__note-terms" data-pm-search-note-terms hidden>
+    {%- for block in term_blocks -%}
+      {%- liquid
+        assign term_query = block.settings.query | strip
+        if term_query == blank
+          assign term_query = block.settings.label | strip
+        endif
+      -%}
+      <button type="button" class="pm-cmp__note" data-pm-search-term="{{ term_query | escape }}">
+        {%- if block.settings.emoji != blank -%}
+          <span aria-hidden="true">{{ block.settings.emoji | escape }}</span>{{ ' ' }}
+        {%- endif -%}
+        <span>{{ block.settings.label | escape }}</span>
+      </button>
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} Texts for the scripts, one element each so Weglot translates them one by one. {%- endcomment -%}
   <div class="pm-search__texts" hidden>
+    <div data-pm-search-text="shop">{{ shop.name | escape }}</div>
+    <div data-pm-search-text="group">{{ section.settings.group_scents | escape }}</div>
+    <div data-pm-search-text="cmpTitle">{{ section.settings.cmp_title | escape }}</div>
+    <div data-pm-search-text="cmpBack">{{ section.settings.cmp_back | escape }}</div>
+    <div data-pm-search-text="cmpNotes">{{ section.settings.cmp_notes | escape }}</div>
+    <div data-pm-search-text="cmpReco">{{ section.settings.cmp_reco | escape }}</div>
+    <div data-pm-search-text="sortLabel">{{ section.settings.sort_label | escape }}</div>
+    <div data-pm-search-text="sortCheap">{{ section.settings.sort_cheap | escape }}</div>
+    <div data-pm-search-text="sortDear">{{ section.settings.sort_dear | escape }}</div>
+    <div data-pm-search-text="sortMl">{{ section.settings.sort_ml | escape }}</div>
+    <div data-pm-search-text="viewList">{{ section.settings.view_list | escape }}</div>
+    <div data-pm-search-text="viewGrid">{{ section.settings.view_grid | escape }}</div>
+    <div data-pm-search-text="ours">{{ section.settings.ours_label | escape }}</div>
+    <div data-pm-search-text="oursName">{{ section.settings.ours_name | escape }}</div>
+    <div data-pm-search-text="per100">{{ section.settings.per_100ml | escape }}</div>
+    <div data-pm-search-text="viewProduct">{{ section.settings.view_product | escape }}</div>
+    <div data-pm-search-text="go">{{ section.settings.go_label | escape }}</div>
+    <div data-pm-search-text="lastPrice">{{ section.settings.last_price | escape }}</div>
+    <div data-pm-search-text="fine">{{ section.settings.fine_print | escape }}</div>
+    <div data-pm-search-text="notesLabel">{{ section.settings.notes_label | escape }}</div>
     <div data-pm-search-text="inspired">{{ section.settings.inspired_label | escape }}</div>
     <div data-pm-search-text="from">{{ section.settings.from_label | escape }}</div>
     <div data-pm-search-text="soldOut">{{ 'products.product.sold_out' | t }}</div>
@@ -237,6 +306,11 @@
     <div data-pm-search-text="notice">{{ settings.pm_masked_notice | escape }}</div>
     <div data-pm-search-text="viewAllPlain">{{ section.settings.view_all_plain_label | escape }}</div>
     <div data-pm-search-text="viewOnePlain">{{ section.settings.view_one_plain_label | escape }}</div>
+    <div data-pm-search-text="man">{{ section.settings.label_man | escape }}</div>
+    <div data-pm-search-text="woman">{{ section.settings.label_woman | escape }}</div>
+    <div data-pm-search-text="unisex">{{ section.settings.label_unisex | escape }}</div>
+    <div data-pm-search-text="add">{{ section.settings.add_label | escape }}</div>
+    <div data-pm-search-text="added">{{ section.settings.added_label | escape }}</div>
   </div>
 </div>
 
@@ -253,7 +327,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Full-screen search, opened by the search field in the header and the field on the search page. Results come from every single scent (title with No.); typing needs no page load."
+      "content": "Price comparator opened by the search field in the header and the field on the search page. Centred modal on desktop (page behind dimmed), full-screen on phones. Step 1: type a perfume, house or scent number and pick a row. Step 2: price comparison, our scent first, then shop prices for that perfume and its alternatives (price list only where it is shown today). Typing needs no page load."
     },
     {
       "type": "text",
@@ -281,7 +355,68 @@
     },
     {
       "type": "header",
-      "content": "Before typing"
+      "content": "Step 1, find"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label in the top bar",
+      "default": "Prisjämförelse"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Sök & jämför"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Jämför priset på din doft direkt"
+    },
+    {
+      "type": "text",
+      "id": "step1_title",
+      "label": "Info card 1, title",
+      "default": "Sök"
+    },
+    {
+      "type": "text",
+      "id": "step1_text",
+      "label": "Info card 1, text",
+      "default": "Vilken doft letar du efter?"
+    },
+    {
+      "type": "text",
+      "id": "step2_title",
+      "label": "Info card 2, title",
+      "default": "Upptäck"
+    },
+    {
+      "type": "text",
+      "id": "step2_text",
+      "label": "Info card 2, text",
+      "default": "Jämför priser mellan butiker direkt"
+    },
+    {
+      "type": "text",
+      "id": "step3_title",
+      "label": "Info card 3, title",
+      "default": "Njut"
+    },
+    {
+      "type": "text",
+      "id": "step3_text",
+      "label": "Info card 3, text",
+      "default": "Lägg i varukorgen och hitta din nya favoritdoft"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_start_pills",
+      "label": "Show category and scent family pills before typing",
+      "info": "Uses the Category, Scent family pill and Set card blocks below.",
+      "default": false
     },
     {
       "type": "text",
@@ -302,14 +437,14 @@
       "default": "Populära paket"
     },
     {
-      "type": "text",
-      "id": "hint",
-      "label": "Hint line",
-      "default": "Skriv en doft, ett märke eller ett nummer."
-    },
-    {
       "type": "header",
       "content": "While typing"
+    },
+    {
+      "type": "text",
+      "id": "group_scents",
+      "label": "Group label above our own scents",
+      "default": "Våra dofter"
     },
     {
       "type": "text",
@@ -368,6 +503,168 @@
       "label": "Result count (screen readers)",
       "info": "[count] = the number of matches.",
       "default": "[count] träffar"
+    },
+    {
+      "type": "header",
+      "content": "Gender pills"
+    },
+    {
+      "type": "text",
+      "id": "label_man",
+      "label": "Gender line, men",
+      "default": "Herr"
+    },
+    {
+      "type": "text",
+      "id": "label_woman",
+      "label": "Gender line, women",
+      "default": "Dam"
+    },
+    {
+      "type": "text",
+      "id": "label_unisex",
+      "label": "Gender line, unisex",
+      "default": "Unisex"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Quick add button (screen readers)",
+      "default": "Lägg i varukorgen"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Quick add button, after adding (screen readers)",
+      "default": "Tillagd i varukorgen"
+    },
+    {
+      "type": "header",
+      "content": "Step 2, price comparison"
+    },
+    {
+      "type": "text",
+      "id": "cmp_title",
+      "label": "Title",
+      "default": "Prisjämförelse"
+    },
+    {
+      "type": "text",
+      "id": "cmp_back",
+      "label": "Back button",
+      "default": "Sök igen"
+    },
+    {
+      "type": "text",
+      "id": "cmp_notes",
+      "label": "Notes line",
+      "default": "Din sökning har översatts till doftnoter:"
+    },
+    {
+      "type": "text",
+      "id": "cmp_reco",
+      "label": "Recommendation line",
+      "default": "Vi rekommenderar prisalternativ inom samma doftuniversum."
+    },
+    {
+      "type": "text",
+      "id": "sort_label",
+      "label": "Sort label",
+      "default": "Sortera:"
+    },
+    {
+      "type": "text",
+      "id": "sort_cheap",
+      "label": "Sort, cheapest",
+      "default": "Billigast"
+    },
+    {
+      "type": "text",
+      "id": "sort_dear",
+      "label": "Sort, most expensive",
+      "default": "Dyrast"
+    },
+    {
+      "type": "text",
+      "id": "sort_ml",
+      "label": "Sort, price per ml",
+      "default": "kr/ml"
+    },
+    {
+      "type": "text",
+      "id": "view_list",
+      "label": "List view (screen readers)",
+      "default": "Lista"
+    },
+    {
+      "type": "text",
+      "id": "view_grid",
+      "label": "Grid view (screen readers)",
+      "default": "Rutnät"
+    },
+    {
+      "type": "text",
+      "id": "ours_label",
+      "label": "Tag on our own row",
+      "default": "Sponsrad länk"
+    },
+    {
+      "type": "text",
+      "id": "ours_name",
+      "label": "Name on our own row",
+      "info": "{number} = the number in our title (No. 288 = 288). Titles without a number show the title.",
+      "default": "MagyX {number}"
+    },
+    {
+      "type": "text",
+      "id": "per_100ml",
+      "label": "Unit after the price per 100 ml",
+      "default": "kr/100ml"
+    },
+    {
+      "type": "text",
+      "id": "view_product",
+      "label": "Link to our product",
+      "default": "Se produkten"
+    },
+    {
+      "type": "text",
+      "id": "go_label",
+      "label": "Shop button",
+      "info": "{shop} = the shop name.",
+      "default": "Se hos {shop}"
+    },
+    {
+      "type": "text",
+      "id": "last_price",
+      "label": "Price date line",
+      "info": "{date} = the date.",
+      "default": "Senaste pris: {date}"
+    },
+    {
+      "type": "textarea",
+      "id": "fine_print",
+      "label": "Fine print",
+      "default": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper."
+    },
+    {
+      "type": "text",
+      "id": "notes_label",
+      "label": "Label above the note pills",
+      "default": "Utforska alternativ efter doftnot"
+    },
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "range",
+      "id": "dim_opacity",
+      "label": "Page dim behind the modal (%)",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 50
     }
   ],
   "blocks": [

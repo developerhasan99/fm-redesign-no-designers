@@ -122,16 +122,18 @@
     text-align: center;
   }
 
+  /* As on federicomahora.co: the 12px stars run inline in front of the claim (one line there; a longer claim
+     wraps under the stars like text, not in a column beside them). */
   .premium .pm-hero--overlay .pm-hero__eyebrow {
-    flex-direction: column;
-    gap: 8px;
-    max-width: 300px;
+    display: block;
+    max-width: 340px;
     text-wrap: balance;
   }
 
-  .premium .pm-hero--overlay .pm-hero__stars svg {
-    width: 16px;
-    height: 16px;
+  .premium .pm-hero--overlay .pm-hero__stars {
+    display: inline-flex;
+    margin-right: 8px;
+    vertical-align: -1px;
   }
 
   .premium .pm-hero--overlay .pm-hero__title,
@@ -311,7 +313,70 @@
     object-position: 50% 50%;
   }
 
-  .premium .pm-hero--mpos-bottom .pm-hero__img {
-    object-position: 50% 100%;
+  /* Bottom: the image always spans the full width and sits on the bottom edge (never scaled to the frame height,
+     which cut the sides and moved the picture). Frame = extra height + % of width, so the space between copy and
+     picture stays the same on every phone. Where the frame is taller than the picture, the background colour
+     (section setting) fills the top and the picture's top edge fades into it. */
+  .premium .pm-hero--mpos-bottom .pm-hero__frame {
+    background: var(--pm-hero-bg, transparent);
   }
+
+  .premium .pm-hero--mpos-bottom .pm-hero__media {
+    top: auto;
+  }
+
+  /* Same headline height on every phone (two lines), so the fixed copy room above the picture fits at every width. */
+  .premium .pm-hero--mpos-bottom .pm-hero__title {
+    max-width: 320px;
+  }
+
+  .premium .pm-hero--mpos-bottom .pm-hero__img {
+    height: auto;
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+  }
+
+  /* Setting "Phones: fit hero in the first screen" (.pm-hero--fit, set by the section's script, which also sets
+     --pm-hero-top = where the frame starts on the page and --pm-hero-room = copy height + 20px). The picture width is
+     what makes the frame end at the bottom of the first screen (100svh), between 62% and 100% of the phone width;
+     the frame is the copy room plus the picture's % height. Narrower than the phone, the picture sits centred and
+     its side edges fade into the background colour as well. */
+  /* --pm-hero-lift (script): the picture stands on the top of the buttons instead of running under them. */
+  .premium .pm-hero--fit .pm-hero__frame {
+    --pm-hero-fit-w: clamp(62vw, calc((100vh - var(--pm-hero-top) - var(--pm-hero-room) - var(--pm-hero-lift, 0px)) / var(--pm-hero-ratio)), 100vw);
+    min-height: calc(var(--pm-hero-room) + var(--pm-hero-fit-w) * var(--pm-hero-ratio) + var(--pm-hero-lift, 0px));
+  }
+
+  @supports (height: 100svh) {
+    .premium .pm-hero--fit .pm-hero__frame {
+      --pm-hero-fit-w: clamp(62vw, calc((100svh - var(--pm-hero-top) - var(--pm-hero-room) - var(--pm-hero-lift, 0px)) / var(--pm-hero-ratio)), 100vw);
+    }
+  }
+
+  .premium .pm-hero--fit .pm-hero__media {
+    bottom: var(--pm-hero-lift, 0px);
+  }
+
+  .premium .pm-hero--fit .pm-hero__img {
+    width: var(--pm-hero-fit-w);
+    margin-inline: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* Section settings "Star colour" / "Button colour": empty = stars in the text colour and the theme's buttons. */
+.premium .pm-hero .pm-hero__stars {
+  color: var(--pm-hero-star, currentColor);
+}
+
+.premium .pm-hero--btn-custom .pm-hero__btn {
+  background: var(--pm-hero-btn);
+  border-color: var(--pm-hero-btn);
+  color: var(--pm-white, #fff);
 }

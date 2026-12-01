@@ -109,17 +109,35 @@
     --gg-hero-dark: #0b1e18;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto 1fr auto auto;
     background: var(--gg-hero-dark);
     color: var(--gg-white);
   }
 
+  /* The picture starts at the copy row (4): the headline sits on the plain dark green above it and the copy on the
+     picture's empty top part, above the bottles. Its top edge fades in (::before). */
   .gg-hero__media {
     grid-column: 1;
-    grid-row: 1 / 6;
+    grid-row: 5 / 6;
+    /* Pull the picture up under the copy: its empty top (~60% of the width) sits behind the text, so the ribbon
+       always starts 12px below the last line, however many lines the copy has. */
+    margin-top: calc(-60.5% + 12px);
     height: auto;
     aspect-ratio: 375 / 610;
     background: var(--gg-hero-dark);
+    isolation: isolate;
+  }
+
+  .gg-hero__media::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 18%;
+    background: linear-gradient(to top, rgba(11, 30, 24, 0), var(--gg-hero-dark));
+    pointer-events: none;
   }
 
   .gg-hero__media::after {
@@ -174,16 +192,17 @@
     color: var(--gg-white);
   }
 
+  /* Right under the headline (row 4). */
   .gg-hero .gg-hero__text {
     grid-row: 4;
     align-self: start;
-    margin: 10px auto 0;
+    margin: 12px auto 0;
     max-width: 34ch;
     color: rgba(255, 255, 255, 0.8);
   }
 
   .gg-hero__actions {
-    grid-row: 6;
+    grid-row: 7;
     padding-bottom: 32px;
   }
 

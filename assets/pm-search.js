@@ -1,40 +1,37 @@
 /**
- * Search overlay (sections/pm-search-overlay.liquid), ported from magicperfume.co (mgx-search.js).
+ * Search = price comparator, Divain style (sections/pm-search-overlay.liquid, contract scratchpad srch/CONTRACT2.md).
  *
- * - Opens from any [data-pm-search-open] (the header field .pm-hsearch, the field on the search page):
- *   one capture-phase click listener on the document. Triggers are <a href="/search">, so without JS (or
- *   with a modifier key) they still lead to the search page. A trigger with data-pm-search-query opens
- *   with that text in the field.
- * - Scents come from /collections/all?view=pm-search-index (snippets/pm-search-index.liquid), fetched
- *   once on first intent (pointer, touch or focus on a trigger, or the open itself) and kept in
- *   sessionStorage for 30 minutes. Typing then needs no network: every input event scores all scents
- *   with window.pmSearchCore (assets/pm-search-core.js).
- * - Enter opens the results page (/search?q=...), unless a row was picked with the arrow keys; then that
- *   scent. The set cards show on top of the results when the query asks for a bundle.
- * - The phone's back button closes it (history entry), Esc and the X too; the query is kept for the next
- *   open. Fires pm:search:open / pm:search:close on document and sets html.pm-search-open while open.
- * - Every text comes from the [data-pm-search-text] elements in the section (translated by Weglot with
- *   the page); rows carry only the scent number, the brand-free designer name (d) and the price.
- * - Search comparator (assets/pm-frag.js, contract PRICE-COMPARE.md): a query naming a designer perfume
- *   ("sauvage") shows our scent made after it as the hero card above the rows ([data-pm-search-frag]), the rows
- *   are the engine's related list under "Fler i samma doftfamilj" (other close matches, then our scents of the
- *   same scent family; the hero is not repeated), and the retailer price list follows the rows
- *   ([data-pm-search-price]). A house alone ("creed") lists our scents of that house under "Relaterade dofter".
- *   No badge, no percentage; rows print only the brand-free name (d); designer names appear only inside pmFrag's
- *   price list. A size added from the hero (pm:frag:added) closes the panel so the cart drawer shows. Any other
- *   query, and a page without window.pmFrag, works as before.
+ * - Opens from any [data-pm-search-open] (header field .pm-hsearch, the search page field): one capture-phase click
+ *   listener on the document. Triggers are <a href="/search">, so without JS (or with a modifier key) they still lead
+ *   to the search page; data-pm-search-query opens with that text. Desktop: centred modal, phones: full screen (CSS).
+ *   Esc, the X and the backdrop ([data-pm-search-close]) close it, so does the phone's back button (history entry;
+ *   step B has a second one, so back from step B returns to step A); focus returns to the opener and the query is kept
+ *   for the next open.
+ * - Step A ([data-pm-search-find]): scents come from /collections/all?view=pm-search-index (snippets/pm-search-index.liquid),
+ *   fetched once on first intent and kept in sessionStorage for 30 minutes; typing scores them with window.pmSearchCore
+ *   (assets/pm-search-core.js), no network. The dropdown lists designer perfumes (name, house, gender pill) only where
+ *   pmFrag shows its price list today (Swedish page + SEK), then "Våra dofter": our scents matched by title, number or
+ *   family. Off that gate: only our scents with the full scoring, nothing designer printed. Last line: "view all"
+ *   (/search?q=). Up / Down + Enter pick a row; Enter without a pick opens /search?q=.
+ * - A perfume row opens step B: window.pmCompare.show(compareEl, { ourIds, priceIds, gender, name, house })
+ *   (assets/pm-compare.js) renders into [data-pm-search-compare]; its "Sök igen" fires pm:compare:back, which returns
+ *   to step A with the query kept. A scent row opens the product page. Closing always resets to step A.
+ * - An add to cart from step B (pm:frag:added) closes the overlay so the cart drawer shows.
+ * - Fires pm:search:open / pm:search:close on document and sets html.pm-search-open while open. Every text comes from
+ *   the [data-pm-search-text] elements in the section (Weglot translates them with the page).
  *
- * window.pmSearch = { open(opener?, query?), close(), loadIndex() }
+ * window.pmSearch = { open(opener?, query?), close(), loadIndex(), rank(list, query, keepAll?) }
  */
 (() => {
   if (window.pmSearch) return;
 
-  const INDEX_KEY = 'pmSearchIndex:v6';
+  // v8: comparator build (perfume rows from inspiration / brand / g); older cached copies are dropped.
+  const INDEX_KEY = 'pmSearchIndex:v8';
   const QUERY_KEY = 'pmSearchQuery:v1';
   const INDEX_TTL = 30 * 60 * 1000;
-  const MAX_ROWS = 20;
-  // Queries that ask for a bundle: the set cards come back on top of the results.
-  const SET_WORDS = /^(paket|bundle|set|flask|flaskor|ml|presentask|present|gave|lahja)/;
+  const PERFUME_LIMIT = 8;
+  const SCENT_LIMIT = 5; // with perfume rows above; alone (off the gate) PERFUME_LIMIT
+  const GENDERS = /^(man|woman|unisex)$/;
 
   const designMode = () => !!(window.Shopify && window.Shopify.designMode);
   const getRoot = () => document.querySelector('[data-pm-search]');
@@ -53,10 +50,6 @@
     }
   };
 
-  // What a comparator container (hero / price list) was last asked to show: key = product id or id list,
-  // seq = render generation, ok = null pending, true shown, false nothing to show.
-  const newSlot = () => ({ key: '', seq: 0, ok: null });
-
   const state = {
     open: false,
     pushed: false, // our history entry is (or should be) on top
@@ -65,9 +58,12 @@
     opener: null,
     prevOverflow: '',
     query: '',
-    hits: [],
-    total: 0,
+    hits: [], // dropdown rows: { kind: 'perfume', name, house, g, ids } | { kind: 'scent', item }
     active: -1,
+    step: 'find', // 'find' (step A) | 'compare' (step B)
+    cmpPushed: false, // step B's own history entry ({ pmSearch, cmp }) is on top, above ours
+    cmpPerfume: null, // the perfume step B shows (or last showed), for a forward step back onto its entry
+    cmpSeq: 0,
   };
 
   // ---------- elements ----------
@@ -84,21 +80,18 @@
       root,
       input: root.querySelector('.pm-search__input'),
       clear: root.querySelector('[data-pm-search-clear]'),
-      start: root.querySelector('[data-pm-search-start]'),
+      scroll: root.querySelector('[data-pm-search-scroll]'),
+      find: root.querySelector('[data-pm-search-find]'),
+      compare: root.querySelector('[data-pm-search-compare]'),
       results: root.querySelector('[data-pm-search-results]'),
-      sets: root.querySelector('[data-pm-search-sets]'),
       msg: root.querySelector('[data-pm-search-msg]'),
-      frag: root.querySelector('[data-pm-search-frag]'),
-      price: root.querySelector('[data-pm-search-price]'),
-      heroSlot: newSlot(),
-      priceSlot: newSlot(),
       list: root.querySelector('[data-pm-search-list]'),
+      modal: root.querySelector('.pm-search__modal'),
       all: root.querySelector('[data-pm-search-all]'),
-      emptyCats: root.querySelector('[data-pm-search-empty]'),
       status: root.querySelector('[data-pm-search-status]'),
       text,
     };
-    if (!ui.input || !ui.list || !ui.results || !ui.start) {
+    if (!ui.input || !ui.list || !ui.results || !ui.msg || !ui.all) {
       ui = null;
       return null;
     }
@@ -122,7 +115,9 @@
   const readCache = (key) => {
     try {
       const data = JSON.parse(store('get', INDEX_KEY) || 'null');
-      if (data && data.k === key && Array.isArray(data.items) && Date.now() - data.t < INDEX_TTL) return data.items;
+      if (data && data.k === key && Array.isArray(data.items) && Date.now() - data.t < INDEX_TTL && (!data.items.length || 'g' in data.items[0])) {
+        return data.items;
+      }
     } catch (e) {}
     return null;
   };
@@ -153,8 +148,10 @@
       .then((body) => {
         const data = JSON.parse(body);
         if (!data || !Array.isArray(data.items)) throw new Error('pm-search: unexpected index');
-        // Cached before any scoring, so the memoised haystacks (item._hay) never go into storage.
-        store('set', INDEX_KEY, JSON.stringify({ t: Date.now(), k: key, items: data.items }));
+        // Cached before any scoring, so the memoised haystacks (item._hay) never go into storage. An index without the
+        // gender field is an older render still served right after a theme update: use it, but don't keep it 30 min.
+        const current = !data.items.length || 'g' in data.items[0];
+        if (current) store('set', INDEX_KEY, JSON.stringify({ t: Date.now(), k: key, items: data.items }));
         items = data.items;
         loading = null;
         onIndexSettled();
@@ -174,94 +171,6 @@
     loadIndex().catch(() => {});
   };
 
-  // ---------- highlighting ----------
-  // Folds one character the way pm-search-core folds text (ä/ö to ae/oe or plain, accents off,
-  // apostrophes dropped, anything else non-alphanumeric to a space), so the bold parts can be mapped back
-  // onto the original name.
-  const UMLAUTS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
-  const foldChar = (ch, umlauts) => {
-    let text = ch.toLowerCase();
-    if (/['’`]/.test(text)) return '';
-    if (umlauts) text = text.replace(/[äöüß]/g, (letter) => UMLAUTS[letter]);
-    try {
-      text = text.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    } catch (e) {}
-    return text
-      .replace(/ß/g, 'ss')
-      .replace(/æ/g, 'ae')
-      .replace(/œ/g, 'oe')
-      .replace(/ø/g, 'o')
-      .replace(/[^a-z0-9]/g, ' ');
-  };
-
-  const foldMap = (text, umlauts) => {
-    let folded = '';
-    const starts = [];
-    const ends = [];
-    for (let i = 0; i < text.length; ) {
-      const ch = String.fromCodePoint(text.codePointAt(i));
-      const out = foldChar(ch, umlauts);
-      for (let k = 0; k < out.length; k += 1) {
-        folded += out[k];
-        starts.push(i);
-        ends.push(i + ch.length);
-      }
-      i += ch.length;
-    }
-    return { folded, starts, ends };
-  };
-
-  // Same rules as the matcher: numbers as whole numbers (leading zeros ignored), terms up to 3 letters at
-  // a word start, longer terms anywhere.
-  const hitsIn = (folded, term) => {
-    const found = [];
-    if (/^\d+$/.test(term)) {
-      const digits = /\d+/g;
-      let match = digits.exec(folded);
-      while (match) {
-        if (match[0].replace(/^0+(?=\d)/, '') === term) found.push([match.index, match.index + match[0].length]);
-        match = digits.exec(folded);
-      }
-      return found;
-    }
-    let at = folded.indexOf(term);
-    while (at > -1) {
-      if (term.length > 3 || at === 0 || folded[at - 1] === ' ') found.push([at, at + term.length]);
-      at = folded.indexOf(term, at + 1);
-    }
-    return found;
-  };
-
-  const highlight = (value, terms) => {
-    let text = String(value == null ? '' : value);
-    try {
-      text = text.normalize('NFC');
-    } catch (e) {}
-    if (!text || !terms.length) return escapeHtml(text);
-    const ranges = [];
-    [true, false].forEach((umlauts) => {
-      const { folded, starts, ends } = foldMap(text, umlauts);
-      terms.forEach((term) => {
-        if (term) hitsIn(folded, term).forEach(([from, to]) => ranges.push([starts[from], ends[to - 1]]));
-      });
-    });
-    if (!ranges.length) return escapeHtml(text);
-    ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
-    const merged = [];
-    ranges.forEach(([from, to]) => {
-      const last = merged[merged.length - 1];
-      if (last && from <= last[1]) last[1] = Math.max(last[1], to);
-      else merged.push([from, to]);
-    });
-    let html = '';
-    let pos = 0;
-    merged.forEach(([from, to]) => {
-      html += `${escapeHtml(text.slice(pos, from))}<mark>${escapeHtml(text.slice(from, to))}</mark>`;
-      pos = to;
-    });
-    return html + escapeHtml(text.slice(pos));
-  };
-
   // ---------- rendering ----------
   const viewAllUrl = (shown) => {
     const base = (ui && ui.root.dataset.searchUrl) || '/search';
@@ -274,9 +183,7 @@
 
   const setActive = (index, scroll) => {
     if (!ui) return;
-    // Rows only: a comparator search puts a heading item above the related rows (the hero and the price list sit
-    // outside the list).
-    const rows = ui.list.querySelectorAll('.pm-search__row');
+    const rows = ui.list.querySelectorAll('.pm-search__opt');
     const previous = rows[state.active];
     if (previous) {
       previous.classList.remove('is-active');
@@ -294,34 +201,56 @@
     }
   };
 
-  // One row = the FM row card (.pm-card--row): thumb, "No. 248", "Inspirerad av Versace Eros", price.
-  // Without an inspiration (data still being filled in) the product title stands in.
-  // Same meta line in every mode, comparator rows included (Adrian 15.11: only the L'Oréal / Coty houses lose the
-  // "Inspirerad av" line; every other scent keeps it).
-  const rowHtml = (item, index, terms) => {
-    const id = `${ui.list.id}-opt-${index}`;
-    const image = item.image
-      ? `<img src="${escapeHtml(item.image)}" alt="" width="56" height="56" decoding="async"${
-          index > 7 ? ' loading="lazy"' : ''
-        }>`
-      : '';
-    // tryscent.co copy theme: the row title is the product title as it stands in the store (own scent names,
-    // "<Name> - No. 234"), read from the index at render time; the inspiration line only when there is one.
-    // Designer not named in search (m): no line at all, no match percentage either (Adrian 15.11); k / kb are never
-    // printed. d is the brand-free name (NO-DESIGNERS.md), the only designer field a row prints, in every mode.
-    const title = highlight(item.title, terms);
-    const meta = !item.m && item.d ? `${escapeHtml(ui.text.inspired || '')} <b>${highlight(item.d, terms)}</b>` : '';
-    const price = `${item.varies && ui.text.from ? `${escapeHtml(ui.text.from)} ` : ''}${escapeHtml(item.price)}`;
-    const was = item.compare ? ` <s class="pm-card__compare">${escapeHtml(item.compare)}</s>` : '';
-    const soldOut = item.available === false && ui.text.soldOut ? `<span class="pm-search__sold">${escapeHtml(ui.text.soldOut)}</span>` : '';
+  const firstFamily = (family) => {
+    const value = Array.isArray(family) ? family[0] : String(family == null ? '' : family).split(',')[0];
+    return String(value == null ? '' : value).trim();
+  };
+
+  // pmFrag's lang() check: the scent family is Swedish store data that Weglot does not translate when inserted by
+  // script, so the DA / FI / NO pages print the scent row without it, as pmFrag's hero does.
+  const swedishPage = () => {
+    if (window.pmFrag && typeof window.pmFrag.lang === 'function') return window.pmFrag.lang() === 'sv';
+    let code = '';
+    try {
+      if (window.Weglot && typeof window.Weglot.getCurrentLang === 'function') code = window.Weglot.getCurrentLang() || '';
+    } catch (e) {}
+    if (!code) code = document.documentElement.getAttribute('lang') || 'sv';
+    return String(code).toLowerCase().startsWith('sv');
+  };
+
+  // The comparator gate = where pmFrag shows its price list today (pmFrag.priceAllowed: SEK + Swedish page), checked
+  // against the shop currency so it is known before the price feed loads. No pmFrag on the page: no comparator.
+  const comparatorOn = () => {
+    const frag = window.pmFrag;
+    if (!frag || typeof frag.priceAllowed !== 'function') return false;
+    const shop = window.Shopify || {};
+    return frag.priceAllowed({ cur: (shop.currency && shop.currency.active) || '' });
+  };
+
+  const genderHtml = (g) => {
+    const label = GENDERS.test(g || '') ? ui.text[g] : '';
+    return label ? `<span class="pm-search__gender pm-search__gender--${g}">${escapeHtml(label)}</span>` : '';
+  };
+
+  // One dropdown row (contract "Suggestion rows"). Perfume: designer name + house (gate only). Scent: our title +
+  // "Inspirerad av <d>" (d = the brand-free name, never shown for masked houses: item.m) or its scent family.
+  const optionHtml = (row, index) => {
+    let name = '';
+    let sub = '';
+    let g = '';
+    if (row.kind === 'perfume') {
+      ({ name, house: sub, g } = row);
+    } else {
+      const { item } = row;
+      name = item.title;
+      g = item.g;
+      sub = !item.m && item.d ? `${ui.text.inspired || ''} ${item.d}`.trim() : swedishPage() ? firstFamily(item.family) : '';
+    }
     return (
-      `<li class="pm-search__row" id="${id}" role="option" aria-selected="false" data-index="${index}">` +
-      `<a class="pm-card pm-card--row pm-search__link" href="${escapeHtml(item.url)}" tabindex="-1">` +
-      `<span class="pm-card__media">${image}</span>` +
-      `<span class="pm-card__body"><span class="pm-card__title">${title}</span>` +
-      (meta ? `<span class="pm-card__meta pm-search__meta">${meta}</span>` : '') +
-      `<span class="pm-card__price"><span>${price}</span>${was}${soldOut}</span></span>` +
-      '</a></li>'
+      `<li class="pm-search__opt" id="${ui.list.id}-opt-${index}" role="option" aria-selected="false" data-index="${index}" data-kind="${row.kind}">` +
+      `<span class="pm-search__opt-text"><span class="pm-search__opt-name">${escapeHtml(name)}</span>` +
+      (sub ? `<span class="pm-search__opt-sub">${escapeHtml(sub)}</span>` : '') +
+      `</span>${genderHtml(g)}</li>`
     );
   };
 
@@ -329,89 +258,11 @@
     ui.list.innerHTML = html;
     state.active = -1;
     ui.input.setAttribute('aria-expanded', html ? 'true' : 'false');
-    if (!html) ui.input.removeAttribute('aria-activedescendant');
+    ui.input.removeAttribute('aria-activedescendant');
   };
 
-  // ---------- comparator containers (assets/pm-frag.js, PRICE-COMPARE.md) ----------
-  // pmFrag fills the hero and the price list asynchronously (the price feed loads on the first designer perfume
-  // search). The same hero / id list is not rendered again on the next key, so the hero picture does not reload
-  // and the price list keeps its chosen size, sort and open groups. Always reset through pmFrag.clear, which also
-  // cancels a render still loading.
-  const clearSlot = (el, slot) => {
-    if (!el || !slot) return;
-    if (!slot.key && el.hidden) return; // nothing shown, nothing loading
-    slot.key = '';
-    slot.seq += 1;
-    slot.ok = null;
-    if (window.pmFrag && typeof window.pmFrag.clear === 'function') {
-      window.pmFrag.clear(el);
-    } else {
-      el.innerHTML = '';
-      el.hidden = true;
-    }
-  };
-
-  // run() starts the render now (pmFrag stamps the container on the call) and returns pmFrag's Promise<bool>.
-  // onFail runs when this render (still the latest) ended with nothing shown.
-  const fillSlot = (el, slot, key, run, onFail) => {
-    if (!el || !slot) return;
-    if (!key || !window.pmFrag) {
-      clearSlot(el, slot);
-      return;
-    }
-    if (slot.key === key) return;
-    slot.key = key;
-    slot.seq += 1;
-    slot.ok = null;
-    const seq = slot.seq;
-    let pending;
-    try {
-      pending = run();
-    } catch (error) {
-      pending = Promise.reject(error);
-    }
-    Promise.resolve(pending).then(
-      (shown) => {
-        if (slot.seq !== seq) return;
-        slot.ok = !!shown;
-        if (!shown && onFail) onFail();
-      },
-      () => {
-        if (slot.seq !== seq) return;
-        window.pmFrag.clear(el);
-        slot.ok = false;
-        if (onFail) onFail();
-      }
-    );
-  };
-
-  const clearFrag = () => {
-    if (!ui) return;
-    clearSlot(ui.frag, ui.heroSlot);
-    clearSlot(ui.price, ui.priceSlot);
-  };
-
-  // The hero card: our scent made after the searched perfume. When it cannot be shown (no feed, product not in
-  // it), render() lists that scent as the first row instead, so the searched scent is never missing.
-  const showHero = (heroId) => {
-    const el = ui.frag;
-    fillSlot(el, ui.heroSlot, heroId, () => window.pmFrag.renderHero(el, heroId), () => {
-      if (state.open) render();
-    });
-  };
-
-  // The retailer price list after the rows (pmFrag shows it only on the Swedish page in SEK). mode = detect()'s:
-  // 'perfume' (searched perfume first, then its family) or 'brand' (up to 5 of the house's originals).
-  const showPrices = (priceIds, mode) => {
-    const el = ui.price;
-    const ids = Array.isArray(priceIds) ? priceIds.map(String) : [];
-    fillSlot(el, ui.priceSlot, ids.length ? `${mode}:${ids.join(',')}` : '', () => window.pmFrag.renderPrices(el, ids, mode));
-  };
-
-  // window.pmFrag.detect over the whole index (not only the hits). Designer words come from inspiration / brand,
-  // or from the match-only k / kb of a masked scent; none of them is printed. family = custom.fragrance_family,
-  // scents = only the scent tags (same family = same family key, most shared scent tags first). null = mode ''
-  // (panel as before), also when pm-frag.js is missing (old cached page).
+  // window.pmFrag.detect fields. Designer words come from inspiration / brand, or from the match-only k / kb of a
+  // masked scent. family = custom.fragrance_family, scents = only the scent tags.
   const fragFields = (item) => ({
     id: item.id,
     title: item.title,
@@ -420,42 +271,116 @@
     family: item.family,
     scents: (Array.isArray(item.tags) ? item.tags : []).filter((tag) => /^scent:/i.test(String(tag))),
   });
-  const fragDetect = (raw) => {
-    const frag = window.pmFrag;
-    if (!frag || typeof frag.detect !== 'function' || !Array.isArray(items)) return null;
-    try {
-      const result = frag.detect(items, raw, fragFields);
-      return result && (result.mode === 'perfume' || result.mode === 'brand') ? result : null;
-    } catch (e) {
-      return null;
-    }
-  };
-
   let collator = null;
   try {
     collator = new Intl.Collator('sv');
   } catch (e) {}
-  const byName = (a, b) => {
-    const x = String((a && (a.d || a.title)) || '');
-    const y = String((b && (b.d || b.title)) || '');
-    return collator ? collator.compare(x, y) : x < y ? -1 : x > y ? 1 : 0;
-  };
+  const compareText = (x, y) => (collator ? collator.compare(x, y) : x < y ? -1 : x > y ? 1 : 0);
+  const byName = (a, b) => compareText(String((a && (a.d || a.title)) || ''), String((b && (b.d || b.title)) || ''));
 
-  // Scores every scent; shared with the results page (assets/pm-search-results.js). keepAll: scents that do not
-  // match stay in, last (the house list of the comparator's 'brand' mode is already chosen, only the order is ours).
-  const rank = (list, query, keepAll) => {
-    const core = window.pmSearchCore;
-    if (!core || !Array.isArray(list)) return [];
+  // Sorts scents by scoreOf(item) (0 = no match, dropped unless keepAll), then by name.
+  const sortScored = (list, scoreOf, keepAll) => {
+    if (!Array.isArray(list)) return [];
     const scored = [];
     list.forEach((item, order) => {
-      const points = core.score(item, query);
+      const points = scoreOf(item);
       if (points > 0 || keepAll) scored.push([points, order, item]);
     });
     scored.sort((a, b) => b[0] - a[0] || byName(a[2], b[2]) || a[1] - b[1]);
     return scored.map((entry) => entry[2]);
   };
 
-  const asksForSets = (terms) => terms.some((term) => SET_WORDS.test(term) || /^\d+(x\d*|ml)$/.test(term));
+  // The full scoring (designer words included); shared with the results page via window.pmSearch.rank. keepAll:
+  // scents that do not match stay in, last.
+  const rank = (list, query, keepAll) => {
+    const core = window.pmSearchCore;
+    return core ? sortScored(list, (item) => core.score(item, query), keepAll) : [];
+  };
+
+  const wordStarts = (folded, terms) => terms.every((term) => ` ${folded}`.includes(` ${term}`));
+
+  // Our scents by their own words only (title, scent number, scent family), for the "Våra dofter" rows under the
+  // perfume rows: designer words are what the perfume rows are for. Same points as pmSearchCore.score.
+  const ownScore = (item, query) => {
+    const core = window.pmSearchCore;
+    const number = String(item.number == null ? '' : item.number).replace(/^0+(?=\d)/, '');
+    let points;
+    if (query.terms.length === 1 && /^\d+$/.test(query.terms[0]) && number && query.terms[0] === number) {
+      points = 1000;
+    } else {
+      if (!item._own) item._own = core.buildHay(item.title, item.family, '', item.family);
+      if (!core.matches(item._own, query)) return 0;
+      points = wordStarts(core.fold(item.title), query.terms) ? 500 : 100;
+    }
+    if (item.bestseller) points += 20;
+    if (item.available === false) points -= 50;
+    return Math.max(points, 1);
+  };
+
+  // Designer perfumes in the index: one per name (inspiration, or k of a scent whose designer search masks), with
+  // the ids of every scent of ours made after it (available ones first). Built once per index.
+  let perfumes = null;
+  const perfumeList = () => {
+    if (perfumes && perfumes.src === items) return perfumes.list;
+    const core = window.pmSearchCore;
+    const byKey = new Map();
+    items.forEach((item) => {
+      const name = String(item.inspiration || item.k || '').trim();
+      if (!name || item.id == null) return;
+      const key = core.fold(name);
+      let entry = byKey.get(key);
+      if (!entry) {
+        const house = String(item.brand || item.kb || '').trim();
+        entry = {
+          kind: 'perfume',
+          name,
+          house,
+          g: item.g || '',
+          ids: [],
+          soldOut: [],
+          folded: key,
+          hay: core.buildHay(name, house, '', ''),
+          houseHay: core.buildHay(house, '', '', ''),
+        };
+        byKey.set(key, entry);
+      }
+      const id = String(item.id);
+      if (!entry.ids.includes(id) && !entry.soldOut.includes(id)) (item.available === false ? entry.soldOut : entry.ids).push(id);
+    });
+    const list = [...byKey.values()];
+    list.forEach((entry) => {
+      entry.ids = entry.ids.concat(entry.soldOut);
+      delete entry.soldOut;
+    });
+    perfumes = { src: items, list };
+    return list;
+  };
+
+  // Perfume rows (contract Behaviour 2): name + house through the matcher (folding, word starts, synonyms, so "creed"
+  // lists the whole house). Name starts with the query > a word of the name does > house match > the rest; then A-Z.
+  const findPerfumes = (query) => {
+    const core = window.pmSearchCore;
+    const joined = query.terms.join(' ');
+    const scored = [];
+    perfumeList().forEach((entry) => {
+      if (!core.matches(entry.hay, query)) return;
+      let tier = 3;
+      if (entry.folded.startsWith(joined)) tier = 0;
+      else if (wordStarts(entry.folded, query.terms)) tier = 1;
+      else if (core.matches(entry.houseHay, query)) tier = 2;
+      scored.push([tier, entry]);
+    });
+    scored.sort((a, b) => a[0] - b[0] || compareText(a[1].name, b[1].name));
+    return scored.slice(0, PERFUME_LIMIT).map((entry) => entry[1]);
+  };
+
+  const viewAllText = (shown, total, plain) => {
+    const one = total === 1;
+    const template = plain
+      ? (one && ui.text.viewOnePlain) || ui.text.viewAllPlain || ui.text.viewAll
+      : (one && ui.text.viewOne) || ui.text.viewAll;
+    return fill(template, { query: plain ? '' : shown, count: total }).replace(/\s{2,}/g, ' ').trim();
+  };
 
   function render() {
     if (!getUi()) return;
@@ -467,28 +392,20 @@
     const core = window.pmSearchCore;
     const query = core ? core.parseQuery(raw) : { terms: shown ? [shown] : [], compact: '' };
     state.hits = [];
-    state.total = 0;
 
     if (!query.terms.length) {
-      ui.start.hidden = false;
       ui.results.hidden = true;
       showRows('');
-      clearFrag();
       setStatus('');
       return;
     }
 
-    ui.start.hidden = true;
     ui.results.hidden = false;
     ui.all.href = viewAllUrl(shown);
-    if (ui.emptyCats) ui.emptyCats.hidden = true;
-    const sets = asksForSets(query.terms);
-    if (ui.sets) ui.sets.hidden = !sets;
 
     // The index failed (or the matcher is missing): only the way to the full results page.
     if (!core || (!items && failed)) {
       showRows('');
-      clearFrag();
       ui.msg.hidden = true;
       ui.all.textContent = fill(ui.text.viewAll, { query: shown, count: '' }).replace(/\s{2,}/g, ' ');
       ui.all.hidden = false;
@@ -499,7 +416,6 @@
     if (!items) {
       // The results page works without the index, so its link is there while the scents load.
       showRows('');
-      clearFrag();
       ui.msg.textContent = ui.text.loading || '';
       ui.msg.hidden = false;
       ui.all.textContent = fill(ui.text.viewAll, { query: shown, count: '' }).replace(/\s{2,}/g, ' ');
@@ -509,93 +425,208 @@
       return;
     }
 
-    // Comparator modes (PRICE-COMPARE.md): 'perfume' = hero card above the rows, the rows are the engine's
-    // related list in its order (other close matches, then our scents of the same family; hero not repeated),
-    // price list after the rows; 'brand' = every scent of that house in our ranking order; null = the hits as before.
-    const frag = fragDetect(raw);
-    const perfume = !!frag && frag.mode === 'perfume';
-    const heroId = perfume && frag.hero && frag.heroId ? String(frag.heroId) : '';
-    // The hero card could not be shown (no feed, product not in it): keep its slot, list the scent as a row.
-    const heroFailed = !!heroId && ui.heroSlot.key === heroId && ui.heroSlot.ok === false;
-    const heroCard = !!heroId && !heroFailed;
-    const heroAsRow = perfume && !!frag.hero && !heroCard;
-    const rows = frag
-      ? perfume
-        ? (heroAsRow ? [frag.hero] : []).concat(frag.related || [])
-        : rank(frag.related, query, true)
-      : rank(items, query);
-    // The hero counts as one result, as the card on top or as the first row.
-    state.total = rows.length + (heroCard ? 1 : 0);
-    state.hits = rows.slice(0, MAX_ROWS);
+    // On the gate: designer perfumes first, then "Våra dofter" (our own words only). Off it: our scents with the
+    // full scoring (designer words still find them through the hidden index fields), nothing designer printed.
+    const gate = comparatorOn();
+    const perfumeRows = gate ? findPerfumes(query) : [];
+    const all = rank(items, query); // what /search?q= shows: the view-all count
+    const scents = gate ? sortScored(items, (item) => ownScore(item, query)) : all;
+    const scentRows = scents.slice(0, perfumeRows.length ? SCENT_LIMIT : PERFUME_LIMIT).map((item) => ({ kind: 'scent', item }));
+    state.hits = perfumeRows.concat(scentRows);
 
-    if (!state.hits.length && !heroCard) {
+    if (!state.hits.length) {
       showRows('');
-      clearFrag();
       ui.all.hidden = true;
-      if (sets) {
-        // A bundle query with no scent in it ("paket"): the set cards are the answer.
-        ui.msg.hidden = true;
-        setStatus('');
-        return;
-      }
       const line = fill(ui.text.empty, { query: shown });
       ui.msg.textContent = line;
       ui.msg.hidden = false;
-      if (ui.emptyCats) ui.emptyCats.hidden = false;
       setStatus(line);
       return;
     }
 
-    if (frag) {
-      // The headings replace the notice line; the button never repeats the query (it may be a designer name).
-      ui.msg.hidden = true;
-      if (perfume) {
-        // A failed hero keeps its slot key (already empty and hidden), so it is not tried again on every key.
-        if (heroCard) showHero(heroId);
-        else if (!heroFailed) clearSlot(ui.frag, ui.heroSlot);
-        showPrices(frag.priceIds, 'perfume');
-      } else {
-        // House search: no hero card; the house's originals in the price list.
-        clearSlot(ui.frag, ui.heroSlot);
-        showPrices(frag.priceIds, 'brand');
-      }
-      const plainText = state.total === 1 && ui.text.viewOnePlain ? ui.text.viewOnePlain : ui.text.viewAllPlain || ui.text.viewAll;
-      ui.all.textContent = fill(plainText, { query: '', count: state.total }).replace(/\s{2,}/g, ' ').trim();
-      ui.all.hidden = false;
-      // "Fler i samma doftfamilj" (perfume) / "Relaterade dofter" (brand) over the related rows, only when there
-      // are any; a hero shown as a row stays above it. Rows only in state.hits, so the arrow keys skip the heading.
-      const lead = heroAsRow ? 1 : 0;
-      const heading = state.hits.length > lead ? window.pmFrag.headingHtml(frag.mode) : '';
-      showRows(
-        state.hits
-          .map((item, index) => {
-            const head = index === lead && heading ? `<li class="pm-search__subhead" aria-hidden="true">${heading}</li>` : '';
-            return head + rowHtml(item, index, query.terms);
-          })
-          .join('')
-      );
-      setStatus(fill(ui.text.count, { count: state.total }));
+    // Off the gate, a query that reached a scent only through its hidden designer words: say these are the most
+    // accurate matches and keep the query out of the link, so the panel never prints that name back.
+    const designer = !gate && !!core.designerHit && scentRows.some((row) => core.designerHit(row.item, query));
+    ui.msg.textContent = designer ? ui.text.notice || '' : '';
+    ui.msg.hidden = !ui.msg.textContent;
+    ui.all.textContent = viewAllText(shown, all.length, designer);
+    ui.all.hidden = !all.length;
+
+    const group =
+      perfumeRows.length && scentRows.length && ui.text.group
+        ? `<li class="pm-search__group" role="presentation">${escapeHtml(ui.text.group)}</li>`
+        : '';
+    showRows(
+      perfumeRows.map(optionHtml).join('') + group + scentRows.map((row, i) => optionHtml(row, perfumeRows.length + i)).join('')
+    );
+    setStatus(fill(ui.text.count, { count: state.hits.length }));
+  }
+
+  // ---------- steps ----------
+  // Step B (contract Behaviour 3). ourIds = our scents made after the perfume; priceIds = pmFrag.detect's 'perfume'
+  // list for its name (the searched perfume first, then its family), with our first scent in front when detect
+  // picked a different hero; [ourIds[0]] when detect finds nothing. The alternatives after the first id keep to the
+  // perfume's gender (unisex, or no gender, on either side fits), so a men's perfume lists no women's scents.
+  const itemById = (id) => items.find((item) => String(item.id) === id);
+  const genderFits = (a, b) => !a || a === 'unisex' || !b || b === 'unisex' || a === b;
+  const priceIdsFor = (perfume) => {
+    const ourIds = perfume.ids;
+    const frag = window.pmFrag;
+    let ids = [];
+    try {
+      const result = frag && typeof frag.detect === 'function' ? frag.detect(items, perfume.name, fragFields) : null;
+      if (result && result.mode === 'perfume' && Array.isArray(result.priceIds)) ids = result.priceIds.map(String);
+    } catch (e) {}
+    const list = !ids.length
+      ? [ourIds[0]]
+      : ourIds.includes(ids[0])
+        ? ids
+        : [ourIds[0]].concat(ids.filter((id) => id !== ourIds[0]));
+    const kept = list.filter((id, i) => {
+      if (i === 0) return true;
+      const item = itemById(id);
+      return genderFits(perfume.g, item && item.g);
+    });
+    return topUp(kept, perfume.g);
+  };
+
+  // The gender filter can leave few alternatives (Divain lists ~8-9): fill up to PRICE_LIMIT with other scents that
+  // fit the gender and have a designer name (the price feed's scope), same scent family first, each group ordered by
+  // most shared scent: tags with the searched scent, then available first. detect's own picks keep their order.
+  const PRICE_LIMIT = 10;
+  const scentTags = (item) =>
+    new Set((Array.isArray(item && item.tags) ? item.tags : []).filter((tag) => /^scent:/i.test(String(tag))).map((tag) => String(tag).toLowerCase()));
+  const topUp = (kept, gender) => {
+    if (kept.length >= PRICE_LIMIT) return kept.slice(0, PRICE_LIMIT);
+    const hero = itemById(kept[0]);
+    if (!hero) return kept;
+    const frag = window.pmFrag;
+    const familyKey = frag && typeof frag.familyKey === 'function' ? frag.familyKey : () => '';
+    const heroFamily = familyKey(hero.family);
+    const heroTags = scentTags(hero);
+    const taken = new Set(kept);
+    const pool = items
+      .filter((item) => {
+        const id = String(item.id);
+        return !taken.has(id) && genderFits(gender, item.g) && String(item.inspiration || item.k || '').trim();
+      })
+      .map((item, order) => {
+        let shared = 0;
+        scentTags(item).forEach((tag) => {
+          if (heroTags.has(tag)) shared += 1;
+        });
+        return { id: String(item.id), same: !!heroFamily && familyKey(item.family) === heroFamily, shared, soldOut: item.available === false, order };
+      })
+      .sort((a, b) => b.same - a.same || b.shared - a.shared || a.soldOut - b.soldOut || a.order - b.order);
+    return kept.concat(pool.slice(0, PRICE_LIMIT - kept.length).map((entry) => entry.id));
+  };
+
+  const warn = (error) => {
+    if (window.console) console.warn('pm-search compare', error);
+  };
+
+  // fromHistory: a forward step onto step B's own entry, which is already there (no new entry).
+  const showCompare = (perfume, fromHistory) => {
+    const compare = window.pmCompare;
+    if (!ui.compare || !compare || typeof compare.show !== 'function') {
+      // No step B on this page (pm-compare.js missing): the page of our scent made after it.
+      const first = itemById(perfume.ids[0]);
+      go(first && first.url);
       return;
     }
-    clearFrag();
-
-    // A designer search (the query reached a scent through its hidden designer words): say these are the most
-    // accurate matches and keep the query out of the button, so the panel never prints that name back.
-    const designer = !!core.designerHit && state.hits.some((item) => core.designerHit(item, query));
-    if (designer && ui.text.notice) {
-      ui.msg.textContent = ui.text.notice;
-      ui.msg.hidden = false;
-    } else {
-      ui.msg.hidden = true;
+    const ourIds = perfume.ids.slice();
+    const options = {
+      ourIds,
+      priceIds: priceIdsFor(perfume),
+      gender: perfume.g,
+      name: perfume.name,
+      house: perfume.house,
+      // Our rows when the price feed fails or lacks a scent ("Se produkten" only), from the index.
+      fallbacks: ourIds.map((id) => {
+        const item = itemById(id) || {};
+        return { id, title: item.title, url: item.url, image: item.image, price: item.price, available: item.available };
+      }),
+    };
+    state.step = 'compare';
+    state.cmpPerfume = perfume;
+    if (ui.find) ui.find.hidden = true;
+    ui.compare.hidden = false;
+    if (ui.scroll) ui.scroll.scrollTop = 0;
+    // Step B gets its own history entry, so the phone's back button returns to step A instead of closing.
+    if (!fromHistory && state.pushed && !state.cmpPushed && !designMode()) {
+      try {
+        window.history.pushState({ pmSearch: true, cmp: true }, '');
+        state.cmpPushed = true;
+      } catch (e) {}
     }
-    const allText = designer
-      ? state.total === 1 && ui.text.viewOnePlain ? ui.text.viewOnePlain : ui.text.viewAllPlain || ui.text.viewAll
-      : state.total === 1 && ui.text.viewOne ? ui.text.viewOne : ui.text.viewAll;
-    ui.all.textContent = fill(allText, { query: shown, count: state.total });
-    ui.all.hidden = false;
-    showRows(state.hits.map((item, index) => rowHtml(item, index, query.terms)).join(''));
-    setStatus(fill(ui.text.count, { count: state.total }));
-  }
+    state.cmpSeq += 1;
+    const seq = state.cmpSeq;
+    let done;
+    try {
+      done = Promise.resolve(compare.show(ui.compare, options));
+    } catch (error) {
+      warn(error);
+      done = Promise.resolve(false);
+    }
+    // The input is hidden now; focus goes to the comparison, so Tab and Esc keep working inside the dialog. After
+    // show(), which fills it at once: Dawn hides an empty section (section:empty), and a hidden one takes no focus.
+    if (!ui.compare.hasAttribute('tabindex')) ui.compare.setAttribute('tabindex', '-1');
+    ui.compare.focus({ preventScroll: true });
+    // Once rendered: on "Sök igen", not a focus ring around the whole comparison (unless the shopper moved on).
+    done.catch(warn).then(() => {
+      if (!state.open || !ui || state.step !== 'compare' || seq !== state.cmpSeq) return;
+      const active = document.activeElement;
+      if (active !== ui.compare && active !== ui.modal && ui.root.contains(active)) return;
+      const back = ui.compare.querySelector('[data-pm-cmp-back]');
+      if (back) back.focus({ preventScroll: true });
+    });
+  };
+
+  // Leaving step B inside the overlay ("Sök igen", a note pill): step off its history entry without closing.
+  const popCompareEntry = () => {
+    if (!state.cmpPushed) return;
+    state.cmpPushed = false;
+    const entry = window.history.state;
+    if (entry && entry.cmp) {
+      state.skipPop += 1;
+      window.history.back();
+    }
+  };
+
+  const focusInput = () => {
+    ui.input.focus({ preventScroll: true });
+    try {
+      const end = ui.input.value.length;
+      ui.input.setSelectionRange(end, end);
+    } catch (e) {}
+  };
+
+  // Back to step A (query untouched). focus: put the caret in the field.
+  const showFind = (focus) => {
+    if (!ui) return;
+    if (state.step === 'compare') {
+      state.step = 'find';
+      const compare = window.pmCompare;
+      if (ui.compare) {
+        if (compare && typeof compare.clear === 'function') {
+          try {
+            compare.clear(ui.compare);
+          } catch (e) {}
+        }
+        ui.compare.hidden = true;
+      }
+      if (ui.find) ui.find.hidden = false;
+      if (ui.scroll) ui.scroll.scrollTop = 0;
+    }
+    if (focus) focusInput();
+  };
+
+  const pick = (index) => {
+    const row = state.hits[index];
+    if (!row) return;
+    if (row.kind === 'perfume') showCompare(row);
+    else go(row.item.url);
+  };
 
   const go = (url) => {
     if (url) window.location.assign(url);
@@ -642,15 +673,10 @@
     state.prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.documentElement.classList.add('pm-search-open');
+    showFind(false);
     if (!ui.input.value && state.query) ui.input.value = state.query;
     // Focus in the same tap, so the phone keyboard comes up (iOS ignores focus() after a delay).
-    if (options.focus !== false) {
-      ui.input.focus({ preventScroll: true });
-      try {
-        const end = ui.input.value.length;
-        ui.input.setSelectionRange(end, end);
-      } catch (e) {}
-    }
+    if (options.focus !== false) focusInput();
     // A failed index is tried again on every open; reset first, so a kept query shows the loading line
     // instead of the failure state while it loads.
     if (failed) failed = false;
@@ -669,6 +695,9 @@
     window.requestAnimationFrame(() => {
       if (state.open && ui) ui.root.classList.add('is-visible');
     });
+    // On the document, not the overlay: Esc and the Tab trap also work when focus fell onto the page (a click on
+    // plain text in the modal leaves it on <body>).
+    document.addEventListener('keydown', onDocKeydown, true);
     document.dispatchEvent(new CustomEvent('pm:search:open'));
     return true;
   };
@@ -676,27 +705,34 @@
   const close = (options = {}) => {
     if (!state.open) return;
     state.open = false;
+    document.removeEventListener('keydown', onDocKeydown, true);
     if (ui) {
       ui.root.classList.remove('is-visible');
       ui.root.hidden = true;
+      showFind(false);
     }
     document.body.style.overflow = state.prevOverflow;
     document.documentElement.classList.remove('pm-search-open');
 
-    const onOurEntry = !!(window.history.state && window.history.state.pmSearch);
+    const entry = window.history.state;
+    const onOurEntry = !!(entry && entry.pmSearch);
     if (!options.fromHistory && state.pushed && onOurEntry) {
       if (state.restored) {
         // The page was reloaded on our entry, so the entry below belongs to an older document and going
         // back would reload the page: mark this entry as "closed" instead.
+        // shortcut: closing from step B after such a reload leaves our base entry under it (one extra back
+        // press reopens the search); fine while reloads inside the overlay are rare.
         try {
           window.history.replaceState(null, '');
         } catch (e) {}
       } else {
+        // From step B: off its entry and ours in one traversal (one popstate to skip).
         state.skipPop += 1;
-        window.history.back();
+        window.history.go(state.cmpPushed && entry.cmp ? -2 : -1);
       }
     }
     state.pushed = false;
+    state.cmpPushed = false;
     state.restored = false;
 
     if (!options.keepFocus) {
@@ -730,14 +766,16 @@
       setActive(next, true);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const hit = state.hits[state.active];
-      if (hit) go(hit.url);
+      if (state.hits[state.active]) pick(state.active);
       else if (ui.input.value.trim()) go(viewAllUrl(ui.input.value.trim()));
     }
   };
 
-  const onRootKeydown = (event) => {
+  // Capture phase on the document while the overlay is open (added in open(), removed in close()).
+  function onDocKeydown(event) {
+    if (!state.open || !ui) return;
     if (event.key === 'Escape' || event.key === 'Esc') {
+      if (event.isComposing) return;
       // Also stops type="search" from clearing the field: the query is kept for the next open.
       event.preventDefault();
       event.stopPropagation();
@@ -748,16 +786,20 @@
       const first = list[0];
       const last = list[list.length - 1];
       const current = document.activeElement;
-      if (event.shiftKey && (current === first || !ui.root.contains(current))) {
+      // The modal itself (tabindex -1, focused by a click on its blank space) has nothing before it in the dialog.
+      const outside = !ui.root.contains(current);
+      if (event.shiftKey && (current === first || outside || current === ui.modal)) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (current === last || !ui.root.contains(current))) {
+      } else if (!event.shiftKey && (current === last || outside)) {
         event.preventDefault();
         first.focus();
       }
     }
-  };
+  }
 
+  // A press that started in the modal and ended on the backdrop clicks on their common ancestor, not the backdrop,
+  // so only a real backdrop click closes.
   const onRootClick = (event) => {
     const target = event.target;
     if (!target || !target.closest) return;
@@ -773,29 +815,25 @@
       ui.input.focus({ preventScroll: true });
       return;
     }
+    // A scent family / note pill, also the "explore by note" pills in step B: back to step A with that word typed.
     const term = target.closest('[data-pm-search-term]');
     if (term) {
       event.preventDefault();
+      if (state.step === 'compare') popCompareEntry();
+      showFind(false);
       ui.input.value = term.dataset.pmSearchTerm || term.textContent.trim();
       render();
-      ui.input.focus({ preventScroll: true });
-      try {
-        const end = ui.input.value.length;
-        ui.input.setSelectionRange(end, end);
-      } catch (e) {}
+      focusInput();
       return;
     }
-    // A click on the grey field around the input puts the caret in it.
+    const option = target.closest('.pm-search__opt');
+    if (option && ui.list.contains(option)) {
+      event.preventDefault();
+      pick(Number(option.dataset.index));
+      return;
+    }
+    // A click on the field around the input puts the caret in it.
     if (target.closest('.pm-search__field') && target !== ui.input) ui.input.focus({ preventScroll: true });
-  };
-
-  // The mouse only highlights; Enter still opens the results page unless the arrow keys picked a row.
-  const onRootMousemove = (event) => {
-    const row = event.target && event.target.closest && event.target.closest('.pm-search__row');
-    ui.list.querySelectorAll('.is-hover').forEach((el) => {
-      if (el !== row) el.classList.remove('is-hover');
-    });
-    if (row) row.classList.add('is-hover');
   };
 
   function bind(refs) {
@@ -803,9 +841,15 @@
     refs.root.dataset.pmSearchReady = '1';
     refs.input.addEventListener('input', render);
     refs.input.addEventListener('keydown', onInputKeydown);
-    refs.root.addEventListener('keydown', onRootKeydown);
     refs.root.addEventListener('click', onRootClick);
-    refs.root.addEventListener('mousemove', onRootMousemove);
+    // pm-compare.js "Sök igen": back to step A (and off step B's history entry), query kept, caret in the field.
+    refs.root.addEventListener('pm:compare:back', () => {
+      popCompareEntry();
+      showFind(true);
+      render();
+    });
+    // A press on a row keeps the focus (and the phone keyboard) in the field.
+    refs.list.addEventListener('mousedown', (event) => event.preventDefault());
   }
 
   // ---------- page-level listeners ----------
@@ -827,6 +871,24 @@
     true
   );
 
+  // A field that only opens the search (the FUEL_06 finder band, readonly): Enter, Space or a typed character opens
+  // it from the keyboard too, and the character becomes the start of the query.
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      const target = event.target;
+      if (!target || target.tagName !== 'INPUT' || !target.hasAttribute('data-pm-search-open')) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+      const typed = event.key && event.key.length === 1 && event.key !== ' ' ? event.key : '';
+      if (!typed && event.key !== 'Enter' && event.key !== ' ') return;
+      if (!getUi()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      open(target, typed ? { query: typed } : {});
+    },
+    true
+  );
+
   // Start loading the index as soon as a shopper is about to open the search.
   const onIntent = (event) => {
     if (items || loading) return;
@@ -837,10 +899,13 @@
   document.addEventListener('touchstart', onIntent, { capture: true, passive: true });
   document.addEventListener('focusin', onIntent, true);
 
-  // Focus that lands outside the open overlay comes back to the field.
+  // Focus that lands outside the open overlay comes back: to the field in step A, to the comparison in step B
+  // (the field is hidden there).
   document.addEventListener('focusin', (event) => {
     if (!state.open || !ui || designMode()) return;
-    if (event.target instanceof Node && !ui.root.contains(event.target)) ui.input.focus({ preventScroll: true });
+    if (!(event.target instanceof Node) || ui.root.contains(event.target)) return;
+    const target = state.step === 'compare' && ui.compare ? ui.compare : ui.input;
+    target.focus({ preventScroll: true });
   });
 
   // Steps onto or off our own entry only open or close the overlay; other popstate listeners (Dawn's
@@ -854,6 +919,18 @@
     const entry = event.state;
     if (entry && entry.pmSearch) {
       if (!state.open) open(null, { fromHistory: true, focus: false });
+      if (state.open && entry.cmp) {
+        // Forward onto step B's entry: show that perfume again.
+        state.cmpPushed = true;
+        if (state.step !== 'compare' && state.cmpPerfume && items) showCompare(state.cmpPerfume, true);
+      } else if (state.open) {
+        // Back from step B onto our base entry: step A, the overlay stays open.
+        state.cmpPushed = false;
+        if (state.step === 'compare') {
+          showFind(true);
+          render();
+        }
+      }
       event.stopImmediatePropagation();
     } else if (state.open) {
       close({ fromHistory: true });
@@ -869,18 +946,17 @@
     if (state.open && ui && ui.input.value.trim()) render();
   });
 
-  // A size was added from the hero card (pmFrag): the cart drawer opens under the panel, so the panel closes.
-  // The hero is emptied too, so the next open renders it fresh (no "added" state left on it).
-  // Focus stays in the drawer; when the drawer closes it goes back to what opened the panel (the hero button that
-  // gg-core recorded is hidden by then), as the finder does.
-  document.addEventListener('pm:frag:added', () => {
+  // Something was added to the cart from the overlay (step B, pm-compare.js, or pmFrag): the cart drawer opens under
+  // it, so the overlay closes (back to step A). Focus stays in the drawer; when the drawer closes it goes back to
+  // what opened the overlay (the add button gg-core recorded is hidden by then).
+  const closeForCart = () => {
     if (!state.open) return;
     const opener = state.opener;
     const drawer = document.querySelector('cart-drawer');
     close({ keepFocus: true });
     if (drawer && opener && opener.isConnected && typeof drawer.setActiveElement === 'function') drawer.setActiveElement(opener);
-    if (ui) clearSlot(ui.frag, ui.heroSlot);
-  });
+  };
+  document.addEventListener('pm:frag:added', closeForCart);
 
   // ---------- theme editor ----------
   const holdsOverlay = (node) => !!(node && node.querySelector && node.querySelector('[data-pm-search]'));
@@ -933,6 +1009,12 @@
     // with the last query, so the next back press closes it as expected.
     const entry = window.history.state;
     if (entry && entry.pmSearch && !designMode() && !state.open) {
+      // Reloaded on step B's entry: the page shows step A, so the entry becomes our base entry.
+      if (entry.cmp) {
+        try {
+          window.history.replaceState({ pmSearch: true }, '');
+        } catch (e) {}
+      }
       state.query = store('get', QUERY_KEY) || '';
       if (open(null, { fromHistory: true, focus: false })) state.restored = true;
     }
@@ -946,4 +1028,11 @@
     loadIndex,
     rank,
   };
+
+  // A field tapped before this script loaded (caught by the inline script in sections/pm-search-overlay.liquid).
+  const pending = window.pmSearchPending;
+  if (pending) {
+    window.pmSearchPending = null;
+    open(pending.isConnected ? pending : null, {});
+  }
 })();

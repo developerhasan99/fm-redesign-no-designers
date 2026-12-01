@@ -56,9 +56,45 @@
     return count;
   }
 
+  // Goal source "Kite goals": Kite's progress bar goals (cart value) for this market, read from window.gfg.settings
+  // like assets/ts-cart-goals.js. Kite empties #kite-app-data after reading it, so the settings object is the source.
+  function readKiteGoals(market) {
+    var data = window.gfg && window.gfg.settings && window.gfg.settings.consolidatedCombinedDiscount ? window.gfg.settings : null;
+    if (!data) {
+      var el = document.getElementById('kite-app-data');
+      try { data = el && el.textContent ? JSON.parse(el.textContent) : null; } catch (e) { data = null; }
+    }
+    if (!data) return [];
+    var rate = parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
+    var out = [];
+    (data.consolidatedCombinedDiscount || []).forEach(function (c) {
+      if (!c || c.isEnabled === false || !/^CONSOLIDATED_/.test(c.discountFunctionType || '')) return;
+      ((c.segmentsData && c.segmentsData.segmentsList) || []).forEach(function (s) {
+        var r = ((s.buyXRulesData && s.buyXRulesData.rulesList) || [])[0];
+        if (!r || !/subtotal/i.test(r.ruleType || '')) return;
+        var rv = r.ruleValue || {};
+        var amount = parseFloat(rv.qualifierValue) * rate;
+        (rv.marketValues || []).forEach(function (m) {
+          if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
+        });
+        if (!(amount > 0)) return;
+        out.push({ amount: Math.round(amount * 100), ship: s.goalType !== 'FREE_GIFT' });
+      });
+    });
+    return out.sort(function (a, b) { return a.amount - b.amount; });
+  }
+
+  function cartValue(cart) {
+    var wrap = typeof window.giftWrapCents === 'function' ? window.giftWrapCents(cart) : 0;
+    return Math.max(0, ((cart && cart.total_price) || 0) - (wrap || 0));
+  }
+
   function init(root) {
     if (root.dataset.started) return;
     root.dataset.started = '1';
+
+    var kite = root.dataset.source === 'kite';
+    if (kite) return initKite(root);
 
     var text = root.querySelector('[data-tg-text]');
     var fill = root.querySelector('[data-tg-fill]');
@@ -277,6 +313,137 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) refreshCart(false); });
 
     if (!root.hasAttribute('data-tg-sticky')) makeStrip(root);
+  }
+
+  // Goal source "Kite goals": markers = Kite's goals for this market (evenly spaced, like the bottle steps), fill =
+  // cart value between them, sentence = the next goal's line from the page (gift / free shipping) with the amount
+  // still needed, or the "done" line. Waits up to ~12 s for Kite's settings; a market without goals gets no line.
+  function initKite(root) {
+    var fill = root.querySelector('[data-tg-fill]');
+    var marksEl = root.querySelector('[data-tg-marks]');
+    var lines = root.querySelectorAll('[data-kline]');
+    var market = root.dataset.market || '';
+    var goals = [];
+    var marks = [];
+    var total = 0;
+    var painted = false;
+
+    // Whole currency units in the shop's own format (the server renders "0 kr" / "€0" for this market)
+    function money(cents) {
+      var whole = Math.ceil((Number(cents) || 0) / 100);
+      return (root.dataset.money || '0').replace(/\d+(?:[.,]\d+)?/, String(whole));
+    }
+
+    function build() {
+      marksEl.textContent = '';
+      marks = goals.map(function (g, i) {
+        var el = document.createElement('span');
+        el.className = 'tb-goal__mark';
+        el.style.setProperty('--p', String((i + 1) / goals.length));
+        marksEl.appendChild(el);
+        return { goal: g, el: el };
+      });
+    }
+
+    function fillPercent() {
+      if (!goals.length || total <= 0) return 0;
+      var prev = 0;
+      for (var i = 0; i < goals.length; i++) {
+        var at = goals[i].amount;
+        if (total < at) return ((i + (total - prev) / (at - prev)) / goals.length) * 100;
+        prev = at;
+      }
+      return 100;
+    }
+
+    function render(animate) {
+      var to = fillPercent();
+      var width = to >= 100 ? '100%' : to <= 0 ? '0px' : 'calc(' + to / 100 + ' * (100% - 12px) + 6px)';
+      if (!painted && !reduceMotion && to > 0) {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = width; }); });
+      } else {
+        fill.style.width = width;
+      }
+      painted = true;
+
+      var next = null;
+      for (var i = 0; i < goals.length; i++) if (goals[i].amount > total) { next = goals[i]; break; }
+      root.classList.toggle('is-done', !next);
+
+      marks.forEach(function (m) {
+        var on = total >= m.goal.amount;
+        var was = m.el.classList.contains('is-reached');
+        m.el.classList.toggle('is-reached', on);
+        m.el.classList.toggle('is-next', m.goal === next);
+        if (animate && on && !was && !reduceMotion) {
+          m.el.classList.remove('is-pop');
+          void m.el.offsetWidth;
+          m.el.classList.add('is-pop');
+          setTimeout(function () { m.el.classList.remove('is-pop'); }, 800);
+        }
+      });
+
+      var show = next ? (next.ship ? 'ship' : 'gift') : 'done';
+      lines.forEach(function (line) { line.hidden = line.dataset.kline !== show; });
+      if (next) {
+        var left = money(Math.ceil((next.amount - total) / 100) * 100);
+        root.querySelectorAll('[data-left]').forEach(function (el) { el.textContent = left; });
+      }
+    }
+
+    function applyCart(cart, animate) {
+      if (!cart || typeof cart.total_price !== 'number') return;
+      total = cartValue(cart);
+      render(animate);
+    }
+
+    function refreshCart(animate) {
+      var base = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      return fetch(base + 'cart.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (c) { applyCart(c, animate); })
+        .catch(function () {});
+    }
+
+    function openCart(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      var d = document.querySelector('cart-drawer');
+      if (d && typeof d.open === 'function' && !/\/cart\/?$/.test(location.pathname)) d.open(root);
+      else window.location.href = root.dataset.cartUrl || '/cart';
+    }
+
+    function start(tries) {
+      if (!root.isConnected) return;
+      goals = readKiteGoals(market);
+      if (!goals.length) {
+        if (tries < 24) setTimeout(function () { start(tries + 1); }, 500);
+        else root.remove();
+        return;
+      }
+      build();
+      render(false);
+      refreshCart(false).then(function () { root.classList.add('is-ready'); });
+
+      root.addEventListener('click', openCart);
+      root.addEventListener('auxclick', function (event) { event.preventDefault(); event.stopPropagation(); });
+      root.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') openCart(event);
+      });
+      if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+        subscribe(PUB_SUB_EVENTS.cartUpdate, function (e) {
+          if (!root.isConnected) return;
+          // The drawer publishes the whole cart; an add publishes only the added line, so fetch the cart then.
+          if (e && e.cartData && typeof e.cartData.total_price === 'number' && e.cartData.items) applyCart(e.cartData, true);
+          else refreshCart(true);
+        });
+      }
+      window.addEventListener('pageshow', function (e) { if (e.persisted) refreshCart(false); });
+
+      if (!root.hasAttribute('data-tg-sticky')) makeStrip(root);
+    }
+
+    start(0);
   }
 
   // Scrolling back up brings the header back, while the top bar stays scrolled away. A copy of the line hangs

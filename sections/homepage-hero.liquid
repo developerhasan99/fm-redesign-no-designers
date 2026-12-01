@@ -25,11 +25,21 @@
     padding-top: {{ section.settings.mobile_padding_top }}px;
     padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
     {%- if section.settings.mobile_height_vw > 0 %}
-    --pm-hero-min: {{ section.settings.mobile_height_vw }}vw;
+    --pm-hero-min: calc({{ section.settings.mobile_height_add | default: 0 }}px + {{ section.settings.mobile_height_vw }}vw);
+    --pm-hero-ratio: {{ section.settings.mobile_height_vw | divided_by: 100.0 }};
     {%- else %}
     --pm-hero-min: {{ section.settings.mobile_min_height }}px;
     {%- endif %}
     --pm-hero-overlay: {{ hero_overlay_mobile }};
+    {%- if section.settings.background_color != blank %}
+    --pm-hero-bg: {{ section.settings.background_color }};
+    {%- endif %}
+    {%- if section.settings.star_color != blank %}
+    --pm-hero-star: {{ section.settings.star_color }};
+    {%- endif %}
+    {%- if section.settings.button_color != blank %}
+    --pm-hero-btn: {{ section.settings.button_color }};
+    {%- endif %}
     {%- if hero_layout == 'split' and section.settings.mobile_background_image != blank %}
     background-image: url("{{ section.settings.mobile_background_image | image_url: width: 1920 }}");
     background-size: cover;
@@ -41,7 +51,13 @@
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+      {%- if hero_layout == 'overlay' and section.settings.background_image != blank %}
+      {%- comment -%} At least as tall as the picture at full width, so nothing at its bottom (bottles, gifts) is cut. {%- endcomment -%}
+      {%- assign hero_img_vw = 100.0 | divided_by: section.settings.background_image.aspect_ratio | round: 2 %}
+      --pm-hero-min: max({{ section.settings.min_height }}px, {{ hero_img_vw }}vw);
+      {%- else %}
       --pm-hero-min: {{ section.settings.min_height }}px;
+      {%- endif %}
       --pm-hero-overlay: {{ hero_overlay }};
       {%- if hero_layout == 'split' and section.settings.background_image != blank %}
       background-image: url("{{ section.settings.background_image | image_url: width: 1920 }}");
@@ -58,7 +74,7 @@
   {% endif %}
 {%- endstyle -%}
 
-<div id="{{ section.id }}" class="pm-hero pm-hero--{{ hero_layout }} pm-hero--overlay-{{ section.settings.overlay_style | default: 'solid' }} pm-hero--mpos-{{ section.settings.mobile_image_position | default: 'top' }} pm-hero--dpos-{{ section.settings.image_position | default: 'right' }} pm-hero--{{ hero_tone }} pm-hero--m-{{ hero_mobile_buttons }} color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding">
+<div id="{{ section.id }}" class="pm-hero pm-hero--{{ hero_layout }} pm-hero--overlay-{{ section.settings.overlay_style | default: 'solid' }} pm-hero--mpos-{{ section.settings.mobile_image_position | default: 'top' }} pm-hero--dpos-{{ section.settings.image_position | default: 'right' }} pm-hero--{{ hero_tone }} pm-hero--m-{{ hero_mobile_buttons }}{% if section.settings.button_color != blank %} pm-hero--btn-custom{% endif %} color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding">
   {%- capture hero_copy -%}
     {%- if hero_eyebrow != blank -%}
       <p class="pm-hero__eyebrow pm-eyebrow">
@@ -120,6 +136,46 @@
     </div>
   {%- endif -%}
 </div>
+{%- if hero_layout == 'overlay' and section.settings.mobile_fit_screen and section.settings.mobile_height_vw > 0 and section.settings.mobile_image_position == 'bottom' -%}
+  {%- comment -%}
+    Phones: the hero ends at the bottom of the first screen. The script only measures where the frame starts on the
+    page (below the bars and header) and where the copy ends; pm-s-homepage-hero.css (.pm-hero--fit) sizes the
+    picture from the screen height, so scrolling (browser bars) never resizes it.
+  {%- endcomment -%}
+  <script>
+    (function () {
+      var root = document.getElementById({{ section.id | json }});
+      var frame = root && root.querySelector('.pm-hero__frame');
+      var copy = root && (root.querySelector('.pm-hero__subtitle') || root.querySelector('.pm-hero__title'));
+      if (!frame || !copy) return;
+      var phone = window.matchMedia('(max-width: 749px)');
+      var lastWidth = window.innerWidth;
+      function fit() {
+        if (!root.isConnected) return;
+        if (!phone.matches) {
+          root.classList.remove('pm-hero--fit');
+          return;
+        }
+        var box = frame.getBoundingClientRect();
+        // Lift: the picture ends 20px below the top of the buttons, so they cover only its bottom edge.
+        var btn = root.querySelector('.pm-hero__actions .pm-hero__btn');
+        var lift = btn ? Math.max(0, Math.round(box.bottom - btn.getBoundingClientRect().top - 20)) : 0;
+        frame.style.setProperty('--pm-hero-top', Math.round(box.top + window.scrollY) + 'px');
+        frame.style.setProperty('--pm-hero-room', Math.round(copy.getBoundingClientRect().bottom - box.top + 20) + 'px');
+        frame.style.setProperty('--pm-hero-lift', lift + 'px');
+        root.classList.add('pm-hero--fit');
+      }
+      fit();
+      document.addEventListener('DOMContentLoaded', fit);
+      window.addEventListener('load', fit);
+      window.addEventListener('resize', function () {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        fit();
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
   {
@@ -224,6 +280,24 @@
         "default": "top"
       },
       {
+        "type": "range",
+        "id": "mobile_height_add",
+        "min": 0,
+        "max": 400,
+        "step": 10,
+        "unit": "px",
+        "label": "Extra phone height",
+        "info": "Added to the % height above: fixed room for the copy. With Image position Bottom the gap between copy and image stays the same on every phone width.",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_fit_screen",
+        "label": "Phones: fit hero in the first screen",
+        "info": "With Image position Bottom and a % height: the picture shrinks (down to 62% of the width) so the hero ends at the bottom of the first screen.",
+        "default": false
+      },
+      {
         "type": "select",
         "id": "overlay_style",
         "label": "Overlay style (overlay layout)",
@@ -307,6 +381,18 @@
         "type": "color",
         "id": "subtitle_color",
         "label": "Subtitle Color"
+      },
+      {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star colour",
+        "info": "Empty = same colour as the text."
+      },
+      {
+        "type": "color",
+        "id": "button_color",
+        "label": "Button colour",
+        "info": "Fill and border of both buttons, white text. Empty = theme buttons."
       },
       {
         "type": "text",

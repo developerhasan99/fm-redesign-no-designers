@@ -554,8 +554,8 @@
     "price_per_bottle": "Hinta on vain {{ price }}/pullo",
     "tsr_offer_save": "Säästä {{ percent }}%",
     "tsr_offer_heading": "Paras tarjouksemme: Kokoa oma pakettisi!",
-    "tsr_offer_promo": "Black Friday: 40 % alennus + 2 pulloa kaupan päälle!",
-    "tsr_offer_badge": "Black Friday −40 %",
+    "tsr_offer_promo": "Jouluale: 30 % alennus koko ostoskorista!",
+    "tsr_offer_badge": "Jouluale −30 %",
     "tsr_offer_price_prefix": "Vain",
     "tsr_offer_price_suffix": "per pullo"
   },

@@ -1730,6 +1730,13 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "fuel06_use_pm_search",
+        "label": "Open the site search instead of the finder dialog",
+        "info": "On: the homepage band's field and button and the product page link open the same price comparison search as the header search bar. Off: the finder's own dialog.",
+        "default": true
+      },
+      {
         "type": "text",
         "id": "fuel06_pdp_lead",
         "label": "Product page link: lead-in",

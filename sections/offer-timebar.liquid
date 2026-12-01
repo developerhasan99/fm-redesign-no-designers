@@ -650,6 +650,37 @@
         "info": "Market handles, comma separated. Empty = every market."
       },
       {
+        "type": "select",
+        "id": "goal_source",
+        "label": "Goal source",
+        "info": "Kite goals = the gift app's progress bar goals for the shopper's market (free gifts, free shipping), filled with the cart value. The line stays hidden on markets where Kite has no goals.",
+        "options": [
+          { "value": "steps", "label": "Discount steps (bottles)" },
+          { "value": "kite", "label": "Kite goals (cart value)" }
+        ],
+        "default": "steps"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_gift",
+        "label": "Kite text, next goal is a gift",
+        "info": "[x] = amount still needed",
+        "default": "Bara [x] kvar till en gratis 50 ml Mystery-doft!"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_ship",
+        "label": "Kite text, next goal is free shipping",
+        "info": "[x] = amount still needed",
+        "default": "Bara [x] kvar till gratis frakt!"
+      },
+      {
+        "type": "text",
+        "id": "goal_kite_done",
+        "label": "Kite text, every goal reached",
+        "default": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉"
+      },
+      {
         "type": "text",
         "id": "goal_steps",
         "label": "Discount steps",

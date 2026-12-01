@@ -50,11 +50,12 @@
             "label": "VARJE BESTÄLLNING",
             "value": "30%",
             "badge": "",
-            "highlight": false
+            "highlight": true
           }
         },
         "tier_4Bnpp7": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "label": "Köp 5+",
             "value": "40%",
@@ -70,15 +71,15 @@
         "tier_4Bnpp7"
       ],
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
+        "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
         "min_height": 600,
-        "accent_color": "#ff3b3b",
-        "background_color": "#070707",
+        "accent_color": "#e0323c",
+        "background_color": "#0b1e18",
         "display_font": "anton_n4",
-        "eyebrow": "Endast denna vecka",
-        "title": "Black Friday",
-        "subtitle": "FÅ 40 % RABATT OCH TVÅ GÅVOR GRATIS",
+        "eyebrow": "Bara under julen",
+        "title": "Julrea",
+        "subtitle": "30 % RABATT PÅ HELA VARUKORGEN",
         "note": "<p><strong>Få två mysteriedofter GRATIS vid beställningar på 600 och 710 kr</strong></p>",
         "button_text": "",
         "button_link": "",

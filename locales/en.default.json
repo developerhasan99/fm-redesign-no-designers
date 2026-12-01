@@ -585,6 +585,8 @@
     "redirecting_to_checkout": "Redirecting To Checkout...",
     "inspired_by": "Inspired by:",
     "price_per_bottle": "Works out at just {{ price }}/bottle",
+    "tsr_offer_promo": "Christmas Sale: 30% off your entire cart!",
+    "tsr_offer_badge": "Christmas Sale −30%",
     "tsr_offer_save": "Save {{ percent }}%",
     "tsr_offer_heading": "Our best deal: Build your own bundle!",
     "tsr_offer_price_prefix": "Only",

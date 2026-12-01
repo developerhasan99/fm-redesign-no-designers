@@ -4,7 +4,7 @@
   assets/pm-search.js) and inline on the search page (sections/pm-search-results.liquid).
 
   {"v":1,"items":[{"id","url","title","number","inspiration","brand","d","m","k","kb","fu","family","image","price","varies",
-  "compare","bestseller","available","tags"}, ...]}
+  "compare","bestseller","available","g","tags"}, ...]}
   - Single scents only: products whose title has a scent number ("No. 248"). Bundles and offers come
     from the set cards in the overlay instead (most bundles are price-test copies of each other).
     Products tagged hidden or giftbox_ghost_product are left out.
@@ -20,6 +20,7 @@
   - price / compare: as on the product card (first available variant and its compare-at; compare ""
     unless higher), so search and cards never disagree. varies: always false for now (the overlay would
     put its translated "från" label in front).
+  - g: "man" | "woman" | "unisex" | "" from the gender tags Man/Herr, Woman/Dam, Unisex (both man and woman = unisex).
   - tags: every tag except the internal ones listed below (case and _/- ignored).
   Every string goes through | json.
 {%- endcomment -%}
@@ -104,6 +105,23 @@
         assign bestseller = true
       endif
 
+      assign g = ''
+      assign g_man = false
+      assign g_woman = false
+      if tags_dc contains ',man,' or tags_dc contains ',herr,'
+        assign g_man = true
+      endif
+      if tags_dc contains ',woman,' or tags_dc contains ',dam,'
+        assign g_woman = true
+      endif
+      if tags_dc contains ',unisex,' or g_man and g_woman
+        assign g = 'unisex'
+      elsif g_man
+        assign g = 'man'
+      elsif g_woman
+        assign g = 'woman'
+      endif
+
       assign image = ''
       assign pm_fm = product.metafields.custom.fm_images.value | first
       if pm_fm != blank
@@ -143,7 +161,7 @@
       endif
     -%}
     {{- item_sep -}}
-    {"id":{{ product.id }},"url":{{ product.url | json }},"title":{{ product.title | json }},"number":{{ number | json }},"inspiration":{{ inspiration | json }},"brand":{{ brand | json }},"d":{{ pm_display | json }},"m":{{ masked }},"k":{{ k | json }},"kb":{{ kb | json }},"fu":{{ fu | json }},"family":{{ family | json }},"image":{{ image | json }},"price":{{ price | json }},"varies":false,"compare":{{ compare | json }},"bestseller":{{ bestseller }},"available":{{ product.available }},"tags":[
+    {"id":{{ product.id }},"url":{{ product.url | json }},"title":{{ product.title | json }},"number":{{ number | json }},"inspiration":{{ inspiration | json }},"brand":{{ brand | json }},"d":{{ pm_display | json }},"m":{{ masked }},"k":{{ k | json }},"kb":{{ kb | json }},"fu":{{ fu | json }},"family":{{ family | json }},"image":{{ image | json }},"price":{{ price | json }},"varies":false,"compare":{{ compare | json }},"bestseller":{{ bestseller }},"available":{{ product.available }},"g":{{ g | json }},"tags":[
     {%- assign tag_sep = '' -%}
     {%- for t in product.tags -%}
       {%- assign tn = t | downcase | replace: '_', '-' | strip | prepend: ',' | append: ',' -%}

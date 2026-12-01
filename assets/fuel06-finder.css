@@ -187,6 +187,11 @@
   opacity: 0.4;
 }
 
+/* fuel06_use_pm_search: the field only opens the site search */
+.fuel06-finder__band-input[readonly] {
+  cursor: pointer;
+}
+
 .fuel06-finder__cta {
   align-items: center;
   background: var(--f06-green);

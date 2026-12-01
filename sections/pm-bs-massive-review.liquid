@@ -14,6 +14,13 @@
     padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
   }
+  {%- if section.settings.star_color != blank %}
+
+  .premium .pm-reviews--{{ section.id }} .pm-review__stars,
+  .premium .pm-reviews--{{ section.id }} .pm-reviews__rating .pm-stars {
+    color: {{ section.settings.star_color }};
+  }
+  {%- endif %}
 
   @media screen and (min-width: 990px) {
     .premium .pm-reviews--{{ section.id }} {
@@ -147,7 +154,11 @@
 
   let currentlyShowing = 0;
   const totalReviews = {{ section.blocks.size }};
-  const initialLoad = {{ initial_count }};
+  // Phones (below 750) can start with fewer reviews and add the same number per click ("Reviews shown on phones").
+  const mobileCount = {{ section.settings.initial_count_mobile | default: 0 }};
+  const onPhone = mobileCount > 0 && window.innerWidth < 750;
+  const initialLoad = onPhone ? mobileCount : {{ initial_count }};
+  const step = onPhone ? mobileCount : 10;
   const desktopCols = parseInt(container.getAttribute('data-pm-cols-desktop'), 10) || 3;
   const mobileCols = parseInt(container.getAttribute('data-pm-cols-mobile'), 10) || 2;
 
@@ -256,7 +267,7 @@
       spinner.classList.remove('hidden');
 
       setTimeout(function() {
-        addReviews(10);
+        addReviews(step);
 
         spinner.classList.add('hidden');
 
@@ -315,6 +326,22 @@
         "max": 40,
         "step": 1,
         "default": 20
+      },
+      {
+        "type": "range",
+        "id": "initial_count_mobile",
+        "label": "Reviews shown on phones",
+        "info": "Below 750px: reviews shown first and added per Load more click. 0 = same as above.",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star colour",
+        "info": "Header and review stars. Empty = text colour."
       },
       {
         "type": "select",

@@ -131,6 +131,7 @@
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
   class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  style="--pm-nav-accent: {{ section.settings.nav_accent | default: '#d4a72c' }}; --pm-nav-accent-text: {{ section.settings.nav_accent_text | default: '#121212' }}; --pm-nav-card-bg: {{ section.settings.nav_card_bg | default: '#0f3d27' }};"
 >
   {%- liquid
     assign social_links = false
@@ -146,7 +147,8 @@
   -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}{% if section.settings.search_style == 'icon' %} pm-header--icon-search{% endif %}">
     {%- liquid
-      if section.settings.menu != blank
+      # The drawer is built from the header blocks now; the old "menu" link list no longer feeds it.
+      if section.settings.menu != blank or section.blocks.size > 0
         render 'header-drawer'
       endif
 
@@ -193,12 +195,14 @@
 
     {%- if section.settings.search_style == 'icon' -%}
       {%- comment -%}
-        Field-look search trigger (row 2 on phones, centred from 990). Opens the search overlay
+        Search pill (row 2 on phones, between logo and icons from 750). Opens the price comparison search
         (sections/pm-search-overlay.liquid in the header group); without JS it is a plain link to /search.
       {%- endcomment -%}
-      <a href="{{ routes.search_url }}" class="pm-hsearch" role="button" aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open>
-        <span class="pm-hsearch__text">Hitta din parfym</span>
-        {%- render 'pm-icon', icon: 'search', size: 18, stroke: 1.5, class: 'pm-hsearch__icon' -%}
+      <a href="{{ routes.search_url }}" class="pm-hsearch" aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open>
+        <span class="pm-hsearch__text">{{ section.settings.nav_search_placeholder | default: 'Hitta din parfym' | escape }}</span>
+        <span class="pm-hsearch__btn" aria-hidden="true">
+          {%- render 'pm-icon', icon: 'search', size: 16, stroke: 2, class: 'pm-hsearch__icon' -%}
+        </span>
       </a>
     {%- endif -%}
 
@@ -345,8 +349,7 @@
         (the modal's input was the one Searchanise took over).
       {%- endcomment -%}
 
-      {% comment %} {%- if shop.customer_accounts_enabled -%} {% endcomment %}
-      {%- if false -%}
+      {%- if shop.customer_accounts_enabled -%}
         <a
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
           class="header__icon header__icon--account link focus-inset"
@@ -853,11 +856,129 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Menu drawer"
+    },
+    {
+      "type": "color",
+      "id": "nav_accent",
+      "label": "Accent (menu button, search button, price pills)",
+      "default": "#d4a72c"
+    },
+    {
+      "type": "color",
+      "id": "nav_accent_text",
+      "label": "Text on accent",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "nav_card_bg",
+      "label": "Price comparison card background",
+      "default": "#0f3d27"
+    },
+    {
+      "type": "text",
+      "id": "nav_search_placeholder",
+      "label": "Search bar text",
+      "default": "Sök parfym eller märke"
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_show_card",
+      "label": "Show price comparison card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_card_eyebrow",
+      "label": "Card eyebrow",
+      "default": "Prisjämförelse"
+    },
+    {
+      "type": "text",
+      "id": "nav_card_title",
+      "label": "Card heading",
+      "default": "Sök & jämför"
+    },
+    {
+      "type": "text",
+      "id": "nav_card_text",
+      "label": "Card text",
+      "default": "Jämför priset på din doft direkt"
+    },
+    {
+      "type": "text",
+      "id": "nav_card_button",
+      "label": "Card button",
+      "default": "Sök"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_categories",
+      "label": "Heading above categories",
+      "default": "Handla per kategori"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_families",
+      "label": "Heading above scent families",
+      "default": "Doftfamiljer"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_deals",
+      "label": "Heading above bundles",
+      "default": "Parfympaket"
+    },
+    {
+      "type": "text",
+      "id": "nav_deal_sub",
+      "label": "Bundle row text",
+      "info": "[percent] = saving against the compare-at price.",
+      "default": "Paketpris · spara [percent]%"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_more",
+      "label": "Heading above other links",
+      "default": "Mer"
     }
   ],
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "nav_category",
+      "name": "Menu: category row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Till Honom" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "url", "label": "Link", "info": "Optional, e.g. a page. Used instead of the collection link." },
+        { "type": "image_picker", "id": "image", "label": "Thumbnail", "info": "Empty = the collection image." }
+      ]
+    },
+    {
+      "type": "nav_family",
+      "name": "Menu: scent family",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Träig" },
+        { "type": "url", "id": "url", "label": "Link", "info": "e.g. /collections/all/scent-woody (products tagged scent:Woody)" }
+      ]
+    },
+    {
+      "type": "nav_deal",
+      "name": "Menu: bundle row",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Bundle product" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Empty = product title." },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. Bäst värde" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty = product image." }
+      ]
     },
     {
       "type": "mega_menu_item",

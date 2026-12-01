@@ -34,9 +34,18 @@
   or in the settings below carries a price, a discount or a saving.
 {% endcomment %}
 
+{%- comment -%}
+  settings.fuel06_use_pm_search (default on): the band's field and button open the site search
+  (sections/pm-search-overlay.liquid, the same panel as the header search bar) instead of this
+  file's dialog. The dialog and fuel06-finder.js are then left out; the stylesheet stays, it
+  styles the band and the product page link.
+{%- endcomment -%}
+{%- assign f06_pm = settings.fuel06_use_pm_search -%}
 {%- if mode == 'assets' -%}
   {{ 'fuel06-finder.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'fuel06-finder.js' | asset_url }}" defer="defer"></script>
+  {%- unless f06_pm -%}
+    <script src="{{ 'fuel06-finder.js' | asset_url }}" defer="defer"></script>
+  {%- endunless -%}
 
 {%- elsif mode == 'home' or mode == 'dialog' -%}
   {%- liquid
@@ -147,11 +156,11 @@
               type="search"
               autocomplete="off"
               placeholder="{{ s.fuel06_placeholder | escape }}"
-              data-f06-entry-input
-              data-f06-open>
+              {% if f06_pm %}readonly aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open{% else %}data-f06-entry-input
+              data-f06-open{% endif %}>
           </label>
 
-          <button type="button" class="fuel06-finder__cta" data-f06-open>
+          <button type="button" class="fuel06-finder__cta" {% if f06_pm %}aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open{% else %}data-f06-open{% endif %}>
             {{ icon_sparks }}
             <span>{{ s.fuel06_cta | escape }}</span>
           </button>
@@ -166,7 +175,9 @@
       which is how both are drawn. The cross rides along on mobile too: the
       sheet needs one control that a keyboard and a screen reader can reach,
       and the design does not draw one.
+      Left out when the site search takes over (settings.fuel06_use_pm_search).
     {%- endcomment -%}
+    {%- unless f06_pm -%}
     <div class="fuel06-finder fuel06-finder--modal" data-f06-modal aria-hidden="true">
       <div class="fuel06-finder__scrim" data-f06-close></div>
 
@@ -470,5 +481,6 @@
         </div>
       </div>
     </div>
+    {%- endunless -%}
   </fuel06-finder>
 {%- endif -%}

@@ -857,6 +857,7 @@
 
     nextText(s) {
       var t = this.t;
+      if (!this.steps.length) return t.start || ''; /* flat offer: one fixed line */
       if (!s.next) return s.cur ? t.top || '' : '';
       var left = s.next.min - s.n;
       var key = s.cur ? (left === 1 ? 'toNext' : 'toNextMany') : (left === 1 ? 'toFirst' : 'toFirstMany');

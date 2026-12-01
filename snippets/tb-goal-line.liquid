@@ -27,8 +27,14 @@
       assign tg_on = true
     endif
   endif
-  if st.goal_steps == blank or st.goal_text_empty == blank
-    assign tg_on = false
+  assign tg_kite = false
+  if st.goal_source == 'kite'
+    assign tg_kite = true
+  endif
+  if tg_kite == false
+    if st.goal_steps == blank or st.goal_text_empty == blank
+      assign tg_on = false
+    endif
   endif
 
   # Background behind the line: the countdown box, or the offer colour when the line has its own slot.
@@ -77,6 +83,7 @@
     data-tb-goal
     data-money="{{ 0 | money_without_trailing_zeros | escape }}"
     data-steps="{{ st.goal_steps | escape }}"
+    {% if tg_kite %}data-source="kite" data-market="{{ localization.market.handle | escape }}"{% endif %}
     data-cart-url="{{ routes.cart_url }}"
     style="--tg-fg: {{ st.secondary_color }}; --tg-bg: {{ tg_bg }}; --tg-rule: {{ st.secondary_color | color_modify: 'alpha', 0.15 }}; --tg-track: {{ st.secondary_color | color_modify: 'alpha', 0.2 }}; --tg-edge: {{ st.secondary_color | color_modify: 'alpha', 0.55 }};"
     role="button"
@@ -104,7 +111,38 @@
       </svg>
     </span>
     <span class="tb-goal__body">
-      <span class="tb-goal__text" data-tg-text aria-live="polite"></span>
+      {%- if tg_kite -%}
+        {%- comment -%}
+          Kite goals: every sentence is page HTML so Weglot translates it; each text part is its own block (Weglot
+          joins neighbouring inline tags into one untranslated sentence), the amount is its own element. The script
+          shows one line and writes the amount.
+        {%- endcomment -%}
+        <div class="tb-goal__text tb-goal__kite" data-tg-kite aria-live="polite">
+          {%- assign tg_kinds = 'gift|ship' | split: '|' -%}
+          {%- for kind in tg_kinds -%}
+            {%- liquid
+              if kind == 'gift'
+                assign tg_ktext = st.goal_kite_gift | default: ''
+              else
+                assign tg_ktext = st.goal_kite_ship | default: ''
+              endif
+              assign tg_kparts = tg_ktext | replace: '[x]', '|~x|' | split: '|'
+            -%}
+            <div class="tb-goal__kline" data-kline="{{ kind }}" hidden>
+              {%- for part in tg_kparts -%}
+                {%- if part == '~x' -%}
+                  <div class="tb-goal__t tb-goal__hot" data-left></div>
+                {%- elsif part != '' -%}
+                  <div class="tb-goal__t">{{ part | escape }}</div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+          <div class="tb-goal__kline" data-kline="done" hidden><div class="tb-goal__t">{{ st.goal_kite_done | escape }}</div></div>
+        </div>
+      {%- else -%}
+        <span class="tb-goal__text" data-tg-text aria-live="polite"></span>
+      {%- endif -%}
       <span class="tb-goal__rail" aria-hidden="true">
         <span class="tb-goal__track"><span class="tb-goal__fill" data-tg-fill></span></span>
         <span class="tb-goal__marks" data-tg-marks></span>

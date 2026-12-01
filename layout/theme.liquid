@@ -630,7 +630,10 @@ body {
   {%- endcomment -%}
   {%- if request.page_type == 'product' and settings.fuel06_pdp_enabled -%}
     {%- render 'fuel06-finder', mode: 'assets' -%}
-    {%- render 'fuel06-finder', mode: 'dialog' -%}
+    {%- comment -%} With fuel06_use_pm_search on, the link opens the site search: no dialog. {%- endcomment -%}
+    {%- unless settings.fuel06_use_pm_search -%}
+      {%- render 'fuel06-finder', mode: 'dialog' -%}
+    {%- endunless -%}
   {%- endif -%}
 
   {%- if settings.enable_scent_quiz -%}
