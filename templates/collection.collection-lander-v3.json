@@ -35,7 +35,7 @@
         "mobile_bg_position": "center top",
         "mobile_bg_zoom": 100,
         "mobile_background": "",
-        "custom_css": ""
+        "custom_css": "@media (min-width:466px) and (max-width:700px){background-position:0 0,center bottom,0 0;.ts-hero-inner{padding-bottom:calc(77vw + 20px)} }"
       }
     },
     "custom_liquid_YdYRGB": {
