@@ -2,6 +2,7 @@
   Optional params (block "Quantity breaker" with the switch off, sections/fmx-main-product.liquid):
   - default_size: size preselected, matched against the variant title, e.g. '50' (default: 100 ml)
   - size_order: ml values left to right, e.g. '100,50,30' (default: admin variant order); sizes not listed follow
+  - hide_sizes: ml values never shown or preselected, e.g. '30' (default: none)
 {% endcomment %}
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
@@ -26,6 +27,37 @@
         break
       endif
     endfor
+  endif
+
+  # Hidden sizes: never preselected (also covers ?variant= links), never rendered below.
+  assign fmx_vs_hide = hide_sizes | default: '' | remove: ' ' | split: ','
+  if fmx_vs_hide.size > 0
+    assign fmx_vs_sel_key = '0'
+    if selected_variant.title contains '100'
+      assign fmx_vs_sel_key = '100'
+    elsif selected_variant.title contains '50'
+      assign fmx_vs_sel_key = '50'
+    elsif selected_variant.title contains '30'
+      assign fmx_vs_sel_key = '30'
+    endif
+    if fmx_vs_hide contains fmx_vs_sel_key
+      for variant in product.variants
+        assign fmx_vs_v_key = '0'
+        if variant.title contains '100'
+          assign fmx_vs_v_key = '100'
+        elsif variant.title contains '50'
+          assign fmx_vs_v_key = '50'
+        elsif variant.title contains '30'
+          assign fmx_vs_v_key = '30'
+        endif
+        unless fmx_vs_hide contains fmx_vs_v_key
+          assign selected_variant = variant
+          if variant.available
+            break
+          endif
+        endunless
+      endfor
+    endif
   endif
 
   # One pass per listed size, then a 'rest' pass for anything not listed (all sizes when size_order is blank).
@@ -85,6 +117,9 @@
               endunless
             elsif option_pass == value_ml_key
               assign value_show = true
+            endif
+            if option_kind == 'size' and fmx_vs_hide contains value_ml_key
+              assign value_show = false
             endif
 
             assign value_available = false
@@ -153,6 +188,9 @@
           endunless
         elsif fmx_vs_pass == fmx_vs_ml_key
           assign fmx_vs_show = true
+        endif
+        if fmx_vs_hide contains fmx_vs_ml_key
+          assign fmx_vs_show = false
         endif
       %}
       {%- if fmx_vs_show -%}

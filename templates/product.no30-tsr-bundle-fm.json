@@ -291,8 +291,9 @@
           "type": "quantity_breaker",
           "settings": {
             "show_quantity_breaker": false,
-            "size_order": "100,50,30",
-            "default_size": "50"
+            "size_order": "100,50",
+            "default_size": "50",
+            "hide_sizes": "30"
           }
         },
         "fuel03_pair_1": {

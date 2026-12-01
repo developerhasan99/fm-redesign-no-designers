@@ -342,7 +342,8 @@
                       product: product,
                       section: section,
                       size_order: block.settings.size_order,
-                      default_size: block.settings.default_size
+                      default_size: block.settings.default_size,
+                      hide_sizes: block.settings.hide_sizes
                     %}
                   </div>
                 {%- endif -%}
@@ -2320,6 +2321,12 @@
           "label": "Preselected size (ml)",
           "info": "Used with the switch on and off.",
           "default": "50"
+        },
+        {
+          "type": "text",
+          "id": "hide_sizes",
+          "label": "Hidden sizes (ml)",
+          "info": "Comma-separated, e.g. 30. Not shown in the standard size picker (switch off)."
         }
       ]
     },
