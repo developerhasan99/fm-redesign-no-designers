@@ -269,6 +269,66 @@
   }
 }
 
+/* 5a. Desktop overlay (990+): the frame grows with the width (full picture), so the copy grows with it too and sits
+   in the free left part of the picture (products on the right from ~47%), not in the centred page column, which
+   drifted toward the products on wide screens. Same composition at 1100, 1440, 1920 and 2560. */
+@media (min-width: 990px) {
+  .premium .pm-hero--overlay .pm-hero__inner {
+    max-width: none;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__content {
+    max-width: 48vw;
+    padding: 60px 0 60px clamp(32px, 5vw, 200px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__eyebrow {
+    font-size: clamp(12px, 0.72vw, 17px);
+    margin-bottom: clamp(12px, 0.9vw, 20px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__title {
+    max-width: none;
+    font-size: clamp(40px, 3.4vw, 88px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__subtitle {
+    max-width: max(31vw, 400px);
+    margin-top: clamp(12px, 1vw, 24px);
+    font-size: clamp(16px, 1.05vw, 26px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    gap: clamp(16px, 0.9vw, 22px);
+    margin-top: clamp(28px, 2.1vw, 52px);
+  }
+
+  .premium .pm-hero--overlay .pm-hero__btn {
+    min-height: clamp(46px, 3vw, 72px);
+    padding: 0 clamp(24px, 1.7vw, 40px);
+    font-size: clamp(14px, 0.83vw, 20px);
+  }
+
+  /* The review line stays one line: above it the picture is empty background at every width. */
+  .premium .pm-hero--overlay .pm-hero__eyebrow {
+    white-space: nowrap;
+  }
+}
+
+/* 990-1199: narrower buttons, so both end before the gift box at the left of the product group */
+@media (min-width: 990px) and (max-width: 1199px) {
+  .premium .pm-hero--overlay .pm-hero__actions,
+  .premium .pm-hero--overlay.pm-hero--m-bottom .pm-hero__actions {
+    gap: 12px;
+  }
+
+  .premium .pm-hero--overlay .pm-hero__btn {
+    min-width: 0;
+    padding: 0 18px;
+  }
+}
+
 /* 6. overlay_style = fade: a wash behind the copy only, in the opposite colour of the text tone
    (white under dark copy, black under light copy). --pm-hero-overlay sets its strength.
    Phones: the wash rises from the bottom and the copy sits there; desktop: it runs in from the left. */
