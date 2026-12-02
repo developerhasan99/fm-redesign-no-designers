@@ -771,7 +771,7 @@ if (window.location.href.includes('apps/subscribfy-api')) {
   });
 })();
 
-const EXM_CTA_ERROR_TEXT = 'Något gick fel. Försök igen.';
+const EXM_CTA_ERROR_TEXT = window.EXM_CTA_ERROR_LABEL || 'Något gick fel. Försök igen.';
 
 function exm_cta_checkout_url() {
   const root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';

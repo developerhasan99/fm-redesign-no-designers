@@ -4751,7 +4751,25 @@
       "then_price": "derefter [price]/md.",
       "try_for": "Prøv for",
       "up_to_30": "Op til 30% rabat",
-      "up_to_30_perk": "Op til 30 % rabat"
+      "up_to_30_perk": "Op til 30 % rabat",
+      "error": "Noget gik galt. Prøv igen.",
+      "info_buy_from": "Køb [from]+ varer",
+      "info_buy_one": "Køb [from] vare",
+      "info_buy_range_html": "Køb [from]&ndash;[to] varer",
+      "info_close": "Luk",
+      "info_continue": "Fortsæt med at handle",
+      "info_credit": "[price] i månedlig butikskredit",
+      "info_early": "Tidlig adgang til nye lanceringer",
+      "info_heading": "Køb mere, spar mere",
+      "info_join_html": "Vælg &rsquo;Bliv VIP-medlem&rsquo; i kurven for at blive medlem for kun [first]. Du kan sætte på pause eller opsige når som helst.",
+      "info_link": "Læs mere om Tryscent+-medlemskabet",
+      "info_more": "Læs mere om [shop]+-medlemskabet",
+      "info_off": "RABAT",
+      "info_price_html": "Kun <b>[first]</b> for den første måned, derefter <b>[price]</b> pr. måned, som bliver til butikskredit.",
+      "info_spend": "Køb for",
+      "info_subtitle": "VIP-medlemskab",
+      "info_support": "VIP-support",
+      "info_tiers_html": "Køb 1&ndash;2 varer|Køb 3&ndash;5 varer|Køb 6+ varer"
     }
   }
 }

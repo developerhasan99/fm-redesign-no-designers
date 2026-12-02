@@ -3726,7 +3726,25 @@
       "then_price": "sitten [price]/kk.",
       "try_for": "Kokeile hintaan",
       "up_to_30": "Jopa 30 % alennus",
-      "up_to_30_perk": "Jopa 30 % alennus"
+      "up_to_30_perk": "Jopa 30 % alennus",
+      "error": "Jokin meni pieleen. Yritä uudelleen.",
+      "info_buy_from": "Osta [from]+ tuotetta",
+      "info_buy_one": "Osta [from] tuote",
+      "info_buy_range_html": "Osta [from]&ndash;[to] tuotetta",
+      "info_close": "Sulje",
+      "info_continue": "Jatka ostoksia",
+      "info_credit": "[price] hyvityssaldoa kuukaudessa",
+      "info_early": "Uutuudet ennen muita",
+      "info_heading": "Osta enemmän, säästä enemmän",
+      "info_join_html": "Valitse ostoskorissa &rsquo;Liity VIP-jäseneksi&rsquo; ja liity jäseneksi vain hintaan [first]. Voit keskeyttää tai lopettaa jäsenyyden milloin tahansa.",
+      "info_link": "Lue lisää Tryscent+-jäsenyydestä",
+      "info_more": "Lue lisää [shop]+-jäsenyydestä",
+      "info_off": "ALENNUS",
+      "info_price_html": "Vain <b>[first]</b> ensimmäiseltä kuukaudelta, sen jälkeen <b>[price]</b> kuukaudessa, ja summa muuttuu hyvityssaldoksi.",
+      "info_spend": "Osta summalla",
+      "info_subtitle": "VIP-jäsenyys",
+      "info_support": "VIP-tuki",
+      "info_tiers_html": "Osta 1&ndash;2 tuotetta|Osta 3&ndash;5 tuotetta|Osta 6+ tuotetta"
     }
   }
 }

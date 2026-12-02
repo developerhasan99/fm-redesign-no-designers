@@ -87,7 +87,7 @@ class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-b
                 </div>
               </div>
               <div class="pm-review__rating">
-                <span class="pm-review__stars" role="img" aria-label="{{ 'Betyg ' | append: rating | append: ' av 5' }}">
+                <span class="pm-review__stars" role="img" aria-label="{{ 'tryscent.a11y.rating' | t | replace: '[rating]', rating }}">
                   {%- for i in (1..5) -%}
                     <svg{% if i > rating %} class="is-empty"{% endif %} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#pm-star-{{ section.id }}"/></svg>
                   {%- endfor -%}

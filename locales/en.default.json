@@ -1276,7 +1276,25 @@
       "then_price": "sedan [price]/mån.",
       "try_for": "Testa för",
       "up_to_30": "Upp till 30% rabatt",
-      "up_to_30_perk": "Upp till 30 % rabatt"
+      "up_to_30_perk": "Upp till 30 % rabatt",
+      "error": "Något gick fel. Försök igen.",
+      "info_buy_from": "Köp [from]+ varor",
+      "info_buy_one": "Köp [from] vara",
+      "info_buy_range_html": "Köp [from]&ndash;[to] varor",
+      "info_close": "Stäng",
+      "info_continue": "Fortsätt handla",
+      "info_credit": "[price] i månatlig butikskredit",
+      "info_early": "Tidig tillgång till nya släpp",
+      "info_heading": "Köp mer, spara mer",
+      "info_join_html": "Välj &rsquo;Gå med i VIP&rsquo; i varukorgen för att bli medlem för endast [first]. Du kan pausa eller avsluta när som helst.",
+      "info_link": "Läs mer om Tryscent+-medlemskapet",
+      "info_more": "Läs mer om [shop]+-medlemskapet",
+      "info_off": "RABATT",
+      "info_price_html": "Endast <b>[first]</b> för första månaden, sedan <b>[price]</b> per månad som blir till butikskredit.",
+      "info_spend": "Handla för",
+      "info_subtitle": "VIP-medlemskap",
+      "info_support": "VIP-support",
+      "info_tiers_html": "Köp 1&ndash;2 varor|Köp 3&ndash;5 varor|Köp 6+ varor"
     }
   }
 }
