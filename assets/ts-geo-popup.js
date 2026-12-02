@@ -33,7 +33,7 @@
     },
     da: {
       from: 'Vi kan se, at du besøger os fra Danmark',
-      line: 'Shop i din lokale valuta DKK kr. og på dit eget sprog',
+      line: 'Shop i danske kroner (DKK) og på dit eget sprog',
       go: 'Fortsæt til Danmark',
       stay: 'Bliv på denne side',
       langHeading: 'Siden findes også på dansk',
@@ -49,10 +49,10 @@
     },
     fi: {
       from: 'Huomasimme, että selaat sivustoa Suomesta',
-      line: 'Osta omassa valuutassasi EUR € ja omalla kielelläsi',
+      line: 'Tee ostokset euroissa (EUR €) ja omalla kielelläsi',
       go: 'Jatka Suomen kauppaan',
       stay: 'Pysy tällä sivustolla',
-      langHeading: 'Sivu on saatavilla myös suomeksi',
+      langHeading: 'Sivusto on saatavilla myös suomeksi',
       langLine: 'Selaat nyt ruotsinkielistä versiota',
       langGo: 'Jatka suomeksi',
       langStay: 'Jatka ruotsiksi',

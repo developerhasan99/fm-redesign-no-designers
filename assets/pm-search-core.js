@@ -95,15 +95,23 @@
   // in FAMILY_SYNONYMS order) join the groups. Their titles say "Nr." / "Nro": a shopper who types "No." as on the
   // bottle still finds the scent. Swedish pages add nothing.
   const LOCAL_FAMILY_WORDS = {
-    da: ['gourmandduft', 'vanilje', 'blomstret blomstrede blomsteragtig', 'frugtig frugtige frugtagtig frugtagtige', 'frisk friske',
-      'træagtig træagtige træet', 'sød søde sødt', 'krydret krydrede', 'orientalsk orientalske'],
-    fi: ['herkullinen herkulliset herkuttelija', 'vanilja vaniljainen', 'kukkainen kukkaiset kukallinen kukalliset', 'hedelmäinen hedelmäiset',
+    da: ['gourmandduft', 'vanilje', 'blomstret blomstrede blomsteragtig blomstrende', 'frugtig frugtige frugtagtig frugtagtige', 'frisk friske',
+      'træagtig træagtige træet', 'sød søde sødt', 'krydret krydrede krydderi', 'orientalsk orientalske'],
+    fi: ['gourmandtuoksu herkullinen herkulliset', 'vanilja vaniljainen vaniljaiset vaniljatuoksu', 'kukkainen kukkaiset kukallinen kukalliset kukkaistuoksu', 'hedelmäinen hedelmäiset',
       'raikas raikkaat', 'puinen puiset puumainen puumaiset', 'makea makeat', 'mausteinen mausteiset', 'itämainen itämaiset orientaalinen orientaaliset'],
   };
   const localWords = LOCAL_FAMILY_WORDS[String(document.documentElement.getAttribute('lang') || 'sv').slice(0, 2).toLowerCase()];
   if (localWords) {
     FAMILY_SYNONYMS.forEach((group, i) => localWords[i].split(' ').forEach((word) => group.push(...new Set([fold(word), foldPlain(word)]))));
     SYNONYMS.push(['no', 'nr', 'nro']);
+    // Product tags stay Swedish: gender and season words of the page language join them.
+    if (localWords === LOCAL_FAMILY_WORDS.da) {
+      SYNONYMS.push(['man', 'mand', 'maend', 'herre', 'herreduft', 'herreparfume', 'til ham'], ['woman', 'kvinde', 'kvinder', 'dame', 'dameduft', 'dameparfume', 'til hende']);
+      SYNONYMS.push(['sommar', 'sommer'], ['host', 'efteraar', 'efterar'], ['var', 'forar', 'foraar']);
+    } else {
+      SYNONYMS.push(['man', 'mies', 'miehet', 'miesten', 'miehille'], ['woman', 'nainen', 'naiset', 'naisten', 'naisille']);
+      SYNONYMS.push(['sommar', 'kesa'], ['host', 'syksy'], ['var', 'kevat'], ['vinter', 'talvi']);
+    }
   }
 
   const tagWords = (raw) =>

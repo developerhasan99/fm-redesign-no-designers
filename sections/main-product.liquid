@@ -118,7 +118,7 @@
               {% when 'scent_intensity' %}
                 {% if product.metafields.custom.scent_intensity != blank %}
                   <div class="flex items-center gap-[5px]">
-                    {{ 'tryscent.pdp.intensity_scale' | t }}: <span class="text-highlight leading-4">{{ 'tryscent.pdp.intensity_claim' | t }}</span>
+                    {{ 'tryscent.pdp.intensity_scale' | t }}: {% if request.locale.iso_code == 'sv' %}<span class="text-highlight leading-4">{{ 'tryscent.pdp.intensity_claim' | t }}</span>{% endif %}
                     {% assign intensity = product.metafields.custom.scent_intensity.value | times: 1 %}
                     <div class="flex gap-[5px] items-center justify-center ml-1">
                         {% for i in (1..3) %}

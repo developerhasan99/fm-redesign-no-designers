@@ -51,6 +51,9 @@
       assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
     when 'FI'
       assign badge_delivery = badge_delivery_head | append: badge_within
+      if request.locale.iso_code == 'fi'
+        assign badge_delivery = 'Toimitus <span class="shipping_location">Suomeen</span> 5 arkipäivän kuluessa.'
+      endif
       assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
   endcase
 
