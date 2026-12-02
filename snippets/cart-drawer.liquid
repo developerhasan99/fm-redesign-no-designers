@@ -7,8 +7,9 @@
 
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'gift-wrap.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'gift-wrap.js' | asset_url }}" defer="defer"></script>
+{%- comment -%} Gift wrap disabled 2026-12-02: uncomment these, the render below and the presentinslagning skip to re-enable{%- endcomment -%}
+{%- comment -%}{{ 'gift-wrap.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gift-wrap.js' | asset_url }}" defer="defer"></script>{%- endcomment -%}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
@@ -80,7 +81,7 @@
                   <table class="cart-items" role="table">
                     <tbody role="rowgroup">
                       {%- for item in cart.items -%}
-                        {%- if item.product.handle == 'presentinslagning' -%}{%- continue -%}{%- endif -%}
+                        {%- comment -%}{%- if item.product.handle == 'presentinslagning' -%}{%- continue -%}{%- endif -%}{%- endcomment -%}
                         <tr
                           id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                           class="cart-item"
@@ -485,7 +486,7 @@
             </div>
           </div>
 
-          {% render 'gift-wrap' %}
+          {%- comment -%}{% render 'gift-wrap' %}{%- endcomment -%}
 
           <!-- CTAs -->
           <div class="nvd-mini"></div>
