@@ -109,9 +109,9 @@
 
             <div class="exm_dialog-description">
               {%- if exm_popup_first_month != blank -%}
-                {{ 'tryscent.vip.info_price_html' | t | replace: '[first]', exm_popup_first_month | replace: '[price]', exm_popup_price }}
+                {{ 'tryscent.vip.info_price_html' | t | replace: '[first]', exm_popup_first_month | replace: '[price]', exm_popup_price -}}
               {%- else -%}
-                {{ 'tryscent.vip.info_price_html' | t | replace: '[first]', exm_popup_trial_fallback | replace: '[price]', exm_popup_price }}
+                {{ 'tryscent.vip.info_price_html' | t | replace: '[first]', exm_popup_trial_fallback | replace: '[price]', exm_popup_price -}}
               {%- endif -%}
             </div>
 
@@ -123,13 +123,13 @@
                   {%- capture exm_tier_label -%}
                     {%- if exm_plan_settings.ds_info.discount_rule_type == 'items' -%}
                       {%- if forloop.last -%}
-                        {{ 'tryscent.vip.info_buy_from' | t | replace: '[from]', exm_tier_from }}
+                        {{ 'tryscent.vip.info_buy_from' | t | replace: '[from]', exm_tier_from -}}
                       {%- else -%}
                         {%- assign exm_tier_to = exm_plan_settings.ds_info.rules[exm_tier_next_index].ds_cart_amount | round | minus: 1 -%}
                         {%- if exm_tier_to > exm_tier_from -%}
-                          {{ 'tryscent.vip.info_buy_range_html' | t | replace: '[from]', exm_tier_from | replace: '[to]', exm_tier_to }}
+                          {{ 'tryscent.vip.info_buy_range_html' | t | replace: '[from]', exm_tier_from | replace: '[to]', exm_tier_to -}}
                         {%- else -%}
-                          {{ 'tryscent.vip.info_buy_one' | t | replace: '[from]', exm_tier_from }}
+                          {{ 'tryscent.vip.info_buy_one' | t | replace: '[from]', exm_tier_from -}}
                         {%- endif -%}
                       {%- endif -%}
                     {%- else -%}
@@ -176,9 +176,9 @@
 
             <div class="exm-select-mem">
               {%- if exm_popup_first_month != blank -%}
-                {{ 'tryscent.vip.info_join_html' | t | replace: '[first]', exm_popup_first_month }}
+                {{ 'tryscent.vip.info_join_html' | t | replace: '[first]', exm_popup_first_month -}}
               {%- else -%}
-                {{ 'tryscent.vip.info_join_html' | t | replace: '[first]', exm_popup_trial_fallback }}
+                {{ 'tryscent.vip.info_join_html' | t | replace: '[first]', exm_popup_trial_fallback -}}
               {%- endif -%}
             </div>
 
