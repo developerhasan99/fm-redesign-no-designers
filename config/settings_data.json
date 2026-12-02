@@ -136,6 +136,8 @@
     "cart_drawer_collection": "cart-upsell",
     "cart_color_scheme": "scheme-1",
     "product_card_promo_text": "Julrea: 30 % rabatt på hela varukorgen!",
+    "product_card_promo_text_da": "Julesalg: 30 % rabat på hele kurven!",
+    "product_card_promo_text_fi": "Jouluale: 30 % alennus koko ostoskorista!",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

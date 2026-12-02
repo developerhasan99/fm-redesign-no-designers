@@ -268,7 +268,7 @@
             assign p_insp = pm_bs_short
           elsif p_insp != blank
             capture p_insp
-              render 'pm-brand-wipe', text: p_insp
+              render 'pm-brand-wipe', text: p_insp, name: true
             endcapture
             assign p_insp = p_insp | strip
           endif
@@ -363,16 +363,16 @@
               x-show="qty({{ v.id }}) === 0"
               :disabled="atMax"
               @click="add({{ v.id }})"
-              aria-label="Lägg till {{ p_title_raw | escape }}"
+              aria-label="{{ 'tryscent.bundles.add_scent_label' | t }} {{ p_title_raw | escape }}"
             >
               {{ st.add_label | escape }}
             </button>
             <div class="pm-bs-step" x-show="qty({{ v.id }}) > 0" x-cloak>
-              <button type="button" class="pm-bs-step__btn" @click="remove({{ v.id }})" aria-label="Ta bort {{ p_title_raw | escape }}">
+              <button type="button" class="pm-bs-step__btn" @click="remove({{ v.id }})" aria-label="{{ 'tryscent.bundles.remove_scent_label' | t }} {{ p_title_raw | escape }}">
                 {%- render 'pm-icon', icon: 'minus', size: 14, stroke: 2 -%}
               </button>
               <span class="pm-bs-step__qty" x-text="qty({{ v.id }})">0</span>
-              <button type="button" class="pm-bs-step__btn" @click="add({{ v.id }})" :disabled="atMax" aria-label="Lägg till {{ p_title_raw | escape }}">
+              <button type="button" class="pm-bs-step__btn" @click="add({{ v.id }})" :disabled="atMax" aria-label="{{ 'tryscent.bundles.add_scent_label' | t }} {{ p_title_raw | escape }}">
                 {%- render 'pm-icon', icon: 'plus', size: 14, stroke: 2 -%}
               </button>
             </div>
@@ -498,10 +498,10 @@
             {%- endif -%}
           </div>
           {%- if pm_media_count > 1 -%}
-            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--prev" @click="goTo(media - 1)" :disabled="media === 0" aria-label="Föregående">
+            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--prev" @click="goTo(media - 1)" :disabled="media === 0" aria-label="{{ 'tryscent.bundles.previous' | t }}">
               {%- render 'pm-icon', icon: 'chevron-right', size: 16 -%}
             </button>
-            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--next" @click="goTo(media + 1)" :disabled="media === {{ pm_media_count | minus: 1 }}" aria-label="Nästa">
+            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--next" @click="goTo(media + 1)" :disabled="media === {{ pm_media_count | minus: 1 }}" aria-label="{{ 'tryscent.bundles.next_item' | t }}">
               {%- render 'pm-icon', icon: 'chevron-right', size: 16 -%}
             </button>
           {%- endif -%}

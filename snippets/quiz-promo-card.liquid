@@ -6,7 +6,7 @@
   style="--animation-order: {{ product_position }};"
   {% endif %}>
   <a
-    href="{{ block.settings.url }}"
+    href="{% render 'ts-url', url: block.settings.url %}"
     class="group relative flex h-full w-full overflow-hidden rounded-lg text-white no-underline shadow-lg shadow-black/10 transition-shadow duration-300 hover:shadow-xl hover:shadow-black/25"
     {{ block.shopify_attributes }}>
     {% if block.settings.image != blank %}

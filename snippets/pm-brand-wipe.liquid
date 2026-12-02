@@ -6,6 +6,10 @@
   ("Terre d'Hermès" -> "Terre").
   {% render 'pm-brand-wipe', text: t %}
   {% render 'pm-brand-wipe', text: t, keep: k %}  k (a short name) is never cut, even when it contains a brand word.
+  {% render 'pm-brand-wipe', text: t, name: true %}  t is a perfume name, not page text: same result in every language.
+  Languages: the clean-up after a cut is Swedish and eats normal Danish words ("de" = they, "by" = town), so it runs
+  on Swedish pages and on perfume names only. Danish and Finnish page text gets its own short clean-up, and brands in
+  the genitive ("Diors", "Diorin") go there too.
 {%- endcomment -%}
 {%- liquid
   assign pbw_out = text | append: ''
@@ -14,6 +18,21 @@
     assign pbw_list2 = settings.pm_brand_words | newline_to_br | append: '<br />'
     assign pbw_list3 = settings.pm_hidden_names | newline_to_br
     assign pbw_terms = pbw_list | append: pbw_list2 | append: pbw_list3 | split: '<br />'
+    assign pbw_lang = request.locale.iso_code
+    if name == true
+      assign pbw_lang = 'sv'
+    endif
+    assign pbw_cases = ''
+    assign pbw_phrases = ''
+    if pbw_lang == 'da'
+      assign pbw_cases = 's '
+      assign pbw_phrases = 'Inspireret af|inspireret af'
+    elsif pbw_lang == 'fi'
+      assign pbw_cases = 'n |in |:n '
+      assign pbw_phrases = 'Inspiraationa|inspiraationa|Inspiroitunut|inspiroitunut'
+    endif
+    assign pbw_cases = pbw_cases | split: '|'
+    assign pbw_phrases = pbw_phrases | split: '|'
     assign pbw_keep = keep | append: '' | strip
     if pbw_keep != ''
       assign pbw_out = pbw_out | replace: pbw_keep, '~PBWK~'
@@ -27,6 +46,14 @@
         assign pbw_forms = pbw_tc | append: '|' | append: pbw_amp | split: '|' | uniq
         for pbw_f in pbw_forms
           if pbw_out contains pbw_f
+            for pbw_e in pbw_cases
+              assign pbw_fe = pbw_f | append: pbw_e
+              assign pbw_out = pbw_out | replace: pbw_fe, ''
+            endfor
+            if pbw_lang == 'da'
+              assign pbw_from = ' fra ' | append: pbw_f
+              assign pbw_out = pbw_out | replace: pbw_from, ''
+            endif
             assign pbw_from = ' från ' | append: pbw_f
             assign pbw_out = pbw_out | replace: pbw_from, ''
             assign pbw_comma = pbw_f | append: ', '
@@ -44,18 +71,36 @@
       endif
     endfor
     assign pbw_out = pbw_out | replace: '~PBWK~', pbw_keep | replace: '  ', ' ' | replace: '  ', ' ' | replace: ' .', '.' | replace: ' ,', ',' | strip
-    comment
-      A hidden perfume name (Aventus) leaves "Inspirerad av" with nothing after it: that phrase goes too.
-    endcomment
-    assign pbw_out = pbw_out | replace: ' de och ', ' och ' | replace: ' de, ', ', ' | replace: ' de.', '.' | replace: ' di och ', ' och ' | replace: ' di, ', ', ' | replace: ' di.', '.' | replace: ', och ', ' och ' | replace: 'som, ', 'som '
-    assign pbw_out = pbw_out | replace: 'Parfym inspirerad av. ', '' | replace: 'Parfym inspirerad av.', '' | replace: 'Inspirerad av | ', '' | replace: 'inspirerad av | ', '' | replace: 'Inspirerad av: | ', '' | strip
-    if pbw_out == 'Inspirerad av' or pbw_out == 'Inspirerad av:' or pbw_out == 'inspirerad av'
-      assign pbw_out = ''
-    endif
-    assign pbw_tail = pbw_out | split: ' ' | last
-    if pbw_tail == 'de' or pbw_tail == 'di' or pbw_tail == 'by' or pbw_tail == "d'" or pbw_tail == 'd’'
-      assign pbw_cut = ' ' | append: pbw_tail
-      assign pbw_out = pbw_out | remove_last: pbw_cut | strip
+    if pbw_lang == 'sv'
+      comment
+        A hidden perfume name (Aventus) leaves "Inspirerad av" with nothing after it: that phrase goes too.
+      endcomment
+      assign pbw_out = pbw_out | replace: ' de och ', ' och ' | replace: ' de, ', ', ' | replace: ' de.', '.' | replace: ' di och ', ' och ' | replace: ' di, ', ', ' | replace: ' di.', '.' | replace: ', och ', ' och ' | replace: 'som, ', 'som '
+      assign pbw_out = pbw_out | replace: 'Parfym inspirerad av. ', '' | replace: 'Parfym inspirerad av.', '' | replace: 'Inspirerad av | ', '' | replace: 'inspirerad av | ', '' | replace: 'Inspirerad av: | ', '' | strip
+      if pbw_out == 'Inspirerad av' or pbw_out == 'Inspirerad av:' or pbw_out == 'inspirerad av'
+        assign pbw_out = ''
+      endif
+      assign pbw_tail = pbw_out | split: ' ' | last
+      if pbw_tail == 'de' or pbw_tail == 'di' or pbw_tail == 'by' or pbw_tail == "d'" or pbw_tail == 'd’'
+        assign pbw_cut = ' ' | append: pbw_tail
+        assign pbw_out = pbw_out | remove_last: pbw_cut | strip
+      endif
+    else
+      assign pbw_out = pbw_out | replace: 'Parfume inspireret af. ', '' | replace: 'Parfume inspireret af.', '' | strip
+      for pbw_p in pbw_phrases
+        assign pbw_p1 = pbw_p | append: ' | '
+        assign pbw_p2 = pbw_p | append: ': | '
+        assign pbw_p3 = pbw_p | append: ':'
+        assign pbw_out = pbw_out | replace: pbw_p1, '' | replace: pbw_p2, ''
+        if pbw_out == pbw_p or pbw_out == pbw_p3
+          assign pbw_out = ''
+        endif
+      endfor
+      assign pbw_tail = pbw_out | split: ' ' | last
+      if pbw_tail == "d'" or pbw_tail == 'd’'
+        assign pbw_cut = ' ' | append: pbw_tail
+        assign pbw_out = pbw_out | remove_last: pbw_cut | strip
+      endif
     endif
   endif
   echo pbw_out

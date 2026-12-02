@@ -48,7 +48,7 @@
       </div>
 
       <div class="pm-bsug__stage">
-        <button type="button" class="fuel05-ugc__arrow fuel05-ugc__arrow--prev pm-bsug__arrow pm-bsug__arrow--prev" aria-label="Föregående video">
+        <button type="button" class="fuel05-ugc__arrow fuel05-ugc__arrow--prev pm-bsug__arrow pm-bsug__arrow--prev" aria-label="{{ 'tryscent.bundles.previous_video' | t }}">
           {% render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5 %}
         </button>
         <div class="fuel05-ugc__slider swiper">
@@ -64,7 +64,7 @@
             {%- endfor -%}
           </div>
         </div>
-        <button type="button" class="fuel05-ugc__arrow fuel05-ugc__arrow--next pm-bsug__arrow pm-bsug__arrow--next" aria-label="Nästa video">
+        <button type="button" class="fuel05-ugc__arrow fuel05-ugc__arrow--next pm-bsug__arrow pm-bsug__arrow--next" aria-label="{{ 'tryscent.bundles.next_video' | t }}">
           {% render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5 %}
         </button>
       </div>

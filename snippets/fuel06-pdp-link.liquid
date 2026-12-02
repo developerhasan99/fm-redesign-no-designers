@@ -23,11 +23,13 @@
   endif
 -%}
 {%- if f06_show -%}
+{%- capture f06_lead -%}{%- render 'ts-set', id: 'fuel06_pdp_lead', value: settings.fuel06_pdp_lead -%}{%- endcapture -%}
+{%- capture f06_link -%}{%- render 'ts-set', id: 'fuel06_pdp_link', value: settings.fuel06_pdp_link -%}{%- endcapture -%}
 <button type="button" class="fuel06-pdp-link" {% if settings.fuel06_use_pm_search %}aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open{% else %}data-f06-open-external hidden{% endif %}>
   <span class="fuel06-pdp-link__icon" aria-hidden="true">
     <svg viewBox="0 0 20 20" fill="currentColor" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" focusable="false"><path transform="translate(1.668 1.672)" d="M5 10.833C9.063 10.833 10.833 9.124 10.833 5C10.833 9.124 12.592 10.833 16.667 10.833C12.592 10.833 10.833 12.592 10.833 16.667C10.833 12.592 9.063 10.833 5 10.833ZM0 3.75C2.612 3.75 3.75 2.652 3.75 0C3.75 2.652 4.881 3.75 7.5 3.75C4.881 3.75 3.75 4.881 3.75 7.5C3.75 4.881 2.612 3.75 0 3.75Z"/></svg>
   </span>
   {%- comment -%} The arrow sits inside the text, glued to the last word, so it follows it when the line wraps on phones. {%- endcomment -%}
-  <span class="fuel06-pdp-link__text">{{ settings.fuel06_pdp_lead | escape }} <em>{{ settings.fuel06_pdp_link | escape }}</em>&nbsp;<span class="fuel06-pdp-link__arrow" aria-hidden="true">&rarr;</span></span>
+  <span class="fuel06-pdp-link__text">{{ f06_lead | escape }} <em>{{ f06_link | escape }}</em>&nbsp;<span class="fuel06-pdp-link__arrow" aria-hidden="true">&rarr;</span></span>
 </button>
 {%- endif -%}

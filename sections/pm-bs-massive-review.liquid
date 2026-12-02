@@ -85,7 +85,7 @@
                 </div>
               </div>
               <div class="pm-review__rating">
-                <span class="pm-review__stars" role="img" aria-label="Betyg {{ rating }} av 5">
+                <span class="pm-review__stars" role="img" aria-label="{% capture ts_arg1 %}{{ rating }}{% endcapture %}{{ 'tryscent.review.rating_label' | t | replace: '[rating]', ts_arg1 }}">
                   {%- for i in (1..5) -%}
                     <svg{% if i > rating %} class="is-empty"{% endif %} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#pm-star-{{ section.id }}"/></svg>
                   {%- endfor -%}
@@ -115,7 +115,7 @@
                   {%- assign pm_bsmr_show = false -%}
                   {%- if pm_bsmr_short != blank -%}{%- assign pm_bsmr_show = true -%}{%- endif -%}
                   {%- if pm_bsmr_show -%}
-                    <p class="pm-review__product-meta">Inspirerad av {{ pm_bsmr_short }}</p>
+                    <p class="pm-review__product-meta">{{ 'tryscent.review.inspired_by' | t }} {{ pm_bsmr_short }}</p>
                   {%- endif -%}
                 </div>
               </a>

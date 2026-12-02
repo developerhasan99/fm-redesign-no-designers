@@ -5,7 +5,7 @@
     height="24"
     width="24">
   <div class="font-semibold text-black text-sm md:text-base tracking-normal">
-    95% doftlikhet. Upp till 12 timmars hållbarhet.
+    {{ 'tryscent.pdp.likeness_claim' | t }}
   </div>
 </div>
 {% if product.metafields.custom.scent_description != blank %}
@@ -17,11 +17,11 @@
   <a
     href="#expanded-notes"
     data-scroll-to-foldable="1"
-    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">Fullständig beskrivning</a>
+    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">{{ 'tryscent.pdp.full_description' | t }}</a>
   <a
     href="#shopify-section-template--21026615722054__image_and_text_RDUKE4"
     data-scroll-to-anchor="clean-label-section"
-    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">Rent märke</a>
+    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">{{ 'tryscent.pdp.clean_label' | t }}</a>
 </div>
 <div class="scent-attributes flex gap-6 md:gap-12 font-['Figtree']">
   {% if product.metafields.custom.fragrance_family != blank %}

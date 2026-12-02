@@ -1,0 +1,15 @@
+{%- comment -%}
+  ts-scent-title: product title for PARSING the scent number only. Never print it: the page shows product.title.
+  Danish titles say "Nr. 466" and Finnish ones "Nro 466"; both become "No. 466", the form the parsers split on.
+  - product: the product
+  Swedish pages: product.title untouched.
+  Usage: {%- capture ts_title -%}{%- render 'ts-scent-title', product: product -%}{%- endcapture -%}
+  then parse ts_title where product.title was parsed.
+{%- endcomment -%}
+{%- liquid
+  if request.locale.iso_code == 'sv'
+    echo product.title
+  else
+    echo product.title | replace: 'Nro ', 'No. ' | replace: 'Nr. ', 'No. '
+  endif
+-%}

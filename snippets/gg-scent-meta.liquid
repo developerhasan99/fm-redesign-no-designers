@@ -26,12 +26,15 @@
   assign gg_word = inspired_word | default: 'Inspiriert von'
 
   assign gg_num = ''
-  if gg_p.title contains 'Nr. '
-    assign gg_num = gg_p.title | split: 'Nr. ' | last | strip
-  elsif gg_p.title contains 'No. '
-    assign gg_num = gg_p.title | split: 'No. ' | last | strip
-  elsif gg_p.title contains 'Nr.'
-    assign gg_num = gg_p.title | split: 'Nr.' | last | strip
+  capture gg_title
+    render 'ts-scent-title', product: gg_p
+  endcapture
+  if gg_title contains 'Nr. '
+    assign gg_num = gg_title | split: 'Nr. ' | last | strip
+  elsif gg_title contains 'No. '
+    assign gg_num = gg_title | split: 'No. ' | last | strip
+  elsif gg_title contains 'Nr.'
+    assign gg_num = gg_title | split: 'Nr.' | last | strip
   endif
   if gg_num == blank and gg_v.sku != blank
     assign gg_num = gg_v.sku | slice: 0, 3
@@ -56,7 +59,7 @@
     assign gg_insp = gg_short
   elsif gg_insp != blank
     capture gg_insp
-      render 'pm-brand-wipe', text: gg_insp
+      render 'pm-brand-wipe', text: gg_insp, name: true
     endcapture
     assign gg_insp = gg_insp | strip
   endif
@@ -70,6 +73,9 @@
       endif
       assign gg_name = note.name | strip
       if gg_name != blank
+        capture gg_name
+          render 'ts-note-name', name: gg_name
+        endcapture
         if gg_n > 0
           assign gg_notes = gg_notes | append: ' · '
         endif
@@ -85,6 +91,9 @@
       endif
       assign gg_name = note.heading | strip
       if gg_name != blank
+        capture gg_name
+          render 'ts-note-name', name: gg_name
+        endcapture
         if gg_n > 0
           assign gg_notes = gg_notes | append: ' · '
         endif

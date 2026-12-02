@@ -4,14 +4,14 @@
 {%- endcomment -%}
     <div class="scent-notes-panel font-['Figtree'] text-gray-800">
         <div class="mb-5">
-            <p class="text-xs text-gray-500 mb-3 m-0">Huvudnoter:</p>
+            <p class="text-xs text-gray-500 mb-3 m-0">{{ 'tryscent.pdp.main_notes_label' | t }}</p>
             <div class="flex flex-wrap gap-6">
                 {% for note in product.metafields.custom.main_notes.value %}
                     <figure class="m-0 flex flex-col items-center text-center">
                         <div class="h-16 mb-2 flex items-end justify-center">
-                        <img class="!border-0 [filter:grayscale(100%)]" src="{{ note.icon |  image_url: width: 64 }}" alt="{{ note.name }}" width="34" height="34">
+                        <img class="!border-0 [filter:grayscale(100%)]" src="{{ note.icon |  image_url: width: 64 }}" alt="{% render 'ts-note-name', name: note.name %}" width="34" height="34">
                         </div>
-                        <figcaption class="text-sm m-0">{{ note.name }}</figcaption>
+                        <figcaption class="text-sm m-0">{% render 'ts-note-name', name: note.name %}</figcaption>
                     </figure>
                 {% endfor %}
             </div>
@@ -27,7 +27,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Toppnoter:</strong> {{ product.metafields.custom.top_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'tryscent.pdp.top_notes' | t }}:</strong> {% render 'ts-note-name', name: product.metafields.custom.top_notes.value.heading %}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.top_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -40,7 +40,7 @@
                 <rect x="4" y="14" width="12" height="11" rx="2" fill="currentColor" fill-opacity="0.2"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Mellannoter:</strong> {{ product.metafields.custom.middle_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'tryscent.pdp.middle_notes' | t }}:</strong> {% render 'ts-note-name', name: product.metafields.custom.middle_notes.value.heading %}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.middle_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -53,7 +53,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2" fill="currentColor" fill-opacity="0.35"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Basnoter:</strong> {{ product.metafields.custom.base_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'tryscent.pdp.base_notes' | t }}:</strong> {% render 'ts-note-name', name: product.metafields.custom.base_notes.value.heading %}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.base_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -62,11 +62,11 @@
         <hr class="border-0 border-b border-solid border-gray-200 my-4">
 
         <p class="text-xs leading-relaxed text-gray-700 mb-4 m-0">
-            <strong class="font-bold">Ingredienser:</strong>
+            <strong class="font-bold">{{ 'tryscent.pdp.ingredients_label' | t }}</strong>
             {% if product.metafields.custom.ingredients.value != blank %}
             {{ product.metafields.custom.ingredients.value | metafield_text }}
             {% else %}
-                Denaturerad alkohol, parfym (doft), vatten, limonen, linalool, citronellol, geraniol, citral, bensylsalicylat, kumarin, alfa-isometyljonon, hexylcinnamal, bensylbensoat.
+                {{ 'tryscent.pdp.ingredients_default' | t }}
             {% endif %}
         </p>
         
@@ -75,10 +75,10 @@
             <svg class="w-3.5 h-3.5 mr-1.5 text-green-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path d="M10 2 C7 5 4 8 4 12 C4 16 7 18 10 18 C13 18 16 16 16 12 C16 8 13 5 10 2 Z"></path>
             </svg>
-            Vegansk
+            {{ 'tryscent.pdp.tag_vegan' | t }}
             </span>
             <span class="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-solid border-gray-200 text-xs text-gray-800">
-            Djurförsöksfri
+            {{ 'tryscent.pdp.tag_cruelty_free' | t }}
             <svg class="w-4 h-4 ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                 <circle cx="12" cy="13" r="5"></circle>
                 <ellipse cx="8" cy="7" rx="1.6" ry="2.4"></ellipse>
@@ -91,7 +91,7 @@
             <svg class="w-3.5 h-3.5 mr-1.5 text-green-700" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M5 10 l3 3 l7-7"></path>
             </svg>
-            Rena ingredienser
+            {{ 'tryscent.pdp.tag_clean' | t }}
             </span>
         </div>
     </div>

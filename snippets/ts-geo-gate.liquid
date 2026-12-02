@@ -1,0 +1,112 @@
+{%- comment -%}
+  Location popup, part 1: decides whether assets/ts-geo-popup.js is needed at all. Rendered before </body> in
+  layout/theme.liquid. A visitor in Sweden on the Swedish store stops here: no request, no element, nothing stored.
+
+  Store of the page = the folder in the address bar (/sv-se, /da-dk, /fi-fi ...), not Liquid: pages are cached, and a
+  translation proxy can show another folder than Liquid knows. Country of the visitor = the country Shopify's edge
+  writes into this page's Server-Timing header. Without it: nothing on the Swedish store, elsewhere the popup script
+  asks Shopify.
+
+  Asks when a visitor from SE / DK / FI is on another country's store, when a visitor from DK / FI is on the Swedish
+  text of their own store (/sv-dk, /sv-fi), and when the visitor's country has no store. Never moves anybody by itself.
+
+  Memory: localStorage ts_geo = {s, c, t}, written on a click only, about visitor country c.
+    go      Continue: asks again only when they land from outside on a wrong store
+    stay    "Stay on current site": the days from Theme settings > Location popup
+    close   X, Esc, outside: at most 7 days
+    manual  a country picked in the list or in the header selector (assets/localization-form.js): 365 days, any country
+
+  Setting off: nothing is printed on the live theme. Other themes print it so ?geo_test=DK works on a preview; without
+  a test country it stops at once. Address switches, kept for the tab: ?geo_test=XX (any country; off ends it),
+  ?geo=reset (forget the answers), ?geo=off / on.
+{%- endcomment -%}
+{%- liquid
+  assign geo_print = false
+  if settings.ts_geo_enabled or theme.role != 'main'
+    assign geo_print = true
+  endif
+  if request.design_mode or request.visual_preview_mode or request.page_type contains 'customers/'
+    assign geo_print = false
+  endif
+  case request.page_type
+    when 'password', 'gift_card', '404', 'captcha'
+      assign geo_print = false
+  endcase
+-%}
+{%- if geo_print %}
+<script>
+  (function () {
+    var area = function (name) {
+      return {
+        get: function (key) { try { return window[name].getItem(key); } catch (e) { return null; } },
+        set: function (key, value) { try { value === null ? window[name].removeItem(key) : window[name].setItem(key, value); } catch (e) {} }
+      };
+    };
+    var local = area('localStorage');
+    var tab = area('sessionStorage');
+
+    var query = new URLSearchParams(location.search);
+    var geo = query.get('geo');
+    if (geo === 'reset') { local.set('ts_geo', null); tab.set('ts_geo_off', null); tab.set('ts_geo_test', null); }
+    if (geo === 'off') tab.set('ts_geo_off', '1');
+    if (geo === 'on') tab.set('ts_geo_off', null);
+    if (query.has('geo_test')) {
+      var forced = query.get('geo_test').toUpperCase();
+      tab.set('ts_geo_test', /^[A-Z]{2}$/.test(forced) ? forced : null);
+    }
+    var test = tab.get('ts_geo_test');
+
+    if (!{{ settings.ts_geo_enabled | default: false | json }} && !test) return;
+    if (tab.get('ts_geo_off') || window.self !== window.top) return;
+    if (/^(\/[a-z]{2}(-[a-z]{2})?)?\/(apps|a|community|tools)\//i.test(location.pathname)) return;
+    if (!test && (navigator.webdriver || /bot|crawl|spider|slurp|mediapartners|google-inspectiontool|googleother|facebookexternalhit|meta-external|preview|lighthouse|pagespeed|gtmetrix|headless|phantomjs|prerender/i.test(navigator.userAgent.replace(/cubot/i, '')))) return;
+
+    var folder = /^\/(sv|da|fi)-(se|dk|fi|ke)(?=\/|$)/i.exec(location.pathname);
+    var page = folder
+      ? { lang: folder[1].toLowerCase(), country: folder[2].toUpperCase() }
+      : { lang: (document.documentElement.lang || 'sv').slice(0, 2), country: (window.Shopify && Shopify.country) || 'SE' };
+
+    var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var timing = Array.prototype.filter.call(nav.serverTiming || [], function (entry) { return entry.name === 'country'; })[0];
+    var seen = test || (timing ? String(timing.description).toUpperCase() : '');
+    if (!/^[A-Z]{2}$/.test(seen) || seen === 'XX') seen = '';
+    if ((seen || 'SE') === 'SE' && page.country === 'SE') return;
+
+    var days = {{ settings.ts_geo_stay_days | default: 30 | json }};
+    var inside = false;
+    try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    var landing = nav.type === 'navigate' && !inside;
+
+    var tsGeo = {
+      test: test,
+      page: page,
+      delay: {{ settings.ts_geo_delay | default: 1500 | json }},
+      css: {{ 'ts-geo-popup.css' | asset_url | json }},
+      // 'store' = other country's store, 'lang' = own store in Swedish, 'list' = no store in that country, '' = nothing to ask
+      ask: function (country) {
+        if (country === 'KE' && page.country === 'KE') return '';
+        if (['SE', 'DK', 'FI'].indexOf(country) < 0) return 'list';
+        if (country !== page.country) return 'store';
+        return country !== 'SE' && page.lang === 'sv' ? 'lang' : '';
+      },
+      answered: function (country) {
+        var state = null;
+        try { state = JSON.parse(local.get('ts_geo')); } catch (e) {}
+        var keep = state && { manual: 365, go: 365, stay: days, close: Math.min(7, days) }[state.s];
+        if (!keep || !(Date.now() - state.t < keep * 864e5)) return false;
+        if (state.s === 'manual') return true;
+        return state.c === country && (state.s !== 'go' || !landing);
+      },
+      save: function (status, country) { local.set('ts_geo', JSON.stringify({ s: status, c: country, t: Date.now() })); }
+    };
+    if ((seen && !tsGeo.ask(seen)) || tsGeo.answered(seen)) return;
+
+    tsGeo.seen = seen;
+    window.tsGeo = tsGeo;
+    var script = document.createElement('script');
+    script.src = {{ 'ts-geo-popup.js' | asset_url | json }};
+    script.async = true;
+    document.head.appendChild(script);
+  })();
+</script>
+{%- endif -%}

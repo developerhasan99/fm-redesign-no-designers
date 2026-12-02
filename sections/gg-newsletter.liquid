@@ -44,11 +44,11 @@
             </fieldset>
           {%- endif -%}
           <div class="gg-nl__hp gg-vh" aria-hidden="true">
-            <label for="gg-hp-{{ section.id }}">Bitte leer lassen</label>
+            <label for="gg-hp-{{ section.id }}">{{ 'tryscent.gift.honeypot_label' | t }}</label>
             <input id="gg-hp-{{ section.id }}" type="text" name="gg_hp" tabindex="-1" autocomplete="new-password" data-gg-hp>
           </div>
           <div class="gg-nl__field">
-            <label class="gg-vh" for="gg-email-{{ section.id }}">E-Mail</label>
+            <label class="gg-vh" for="gg-email-{{ section.id }}">{{ 'tryscent.gift.email_label' | t }}</label>
             <input
               id="gg-email-{{ section.id }}"
               class="gg-nl__input"

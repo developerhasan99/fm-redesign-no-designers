@@ -303,7 +303,8 @@
     <div data-pm-search-text="loading">{{ section.settings.loading_text | escape }}</div>
     <div data-pm-search-text="count">{{ section.settings.count_text | escape }}</div>
     {%- comment -%} Designer not named in search: theme settings > Designer names in search. {%- endcomment -%}
-    <div data-pm-search-text="notice">{{ settings.pm_masked_notice | escape }}</div>
+    {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_masked_notice', value: settings.pm_masked_notice -%}{%- endcapture -%}
+    <div data-pm-search-text="notice">{{ ts_v | escape }}</div>
     <div data-pm-search-text="viewAllPlain">{{ section.settings.view_all_plain_label | escape }}</div>
     <div data-pm-search-text="viewOnePlain">{{ section.settings.view_one_plain_label | escape }}</div>
     <div data-pm-search-text="man">{{ section.settings.label_man | escape }}</div>

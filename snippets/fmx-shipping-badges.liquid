@@ -31,26 +31,27 @@
   # already has this one for every market. Change a word here and DK/NO/FI fall back to Swedish
   # until the new sentence is translated in Weglot.
   assign badge_country = localization.country.name
-  assign badge_delivery_head = 'Levereras till <span class="shipping_location">' | append: badge_country | append: '</span>'
-  assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-  assign badge_carrier = 'Snabb leverans med PostNord'
-  assign badge_guarantee = '60 dagars pengarna-tillbaka-garanti'
+  assign badge_delivery_head = 'tryscent.pdp.delivers_to' | t | append: ' <span class="shipping_location">' | append: badge_country | append: '</span>'
+  assign badge_within = 'tryscent.pdp.within_5_days' | t | prepend: ' '
+  assign badge_delivery = badge_delivery_head | append: badge_within
+  assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
+  assign badge_guarantee = 'tryscent.pdp.guarantee_60' | t
 
   # Per market; change a branch to give one market its own text. Norway, outside the EU, also gets
   # "Inga tullavgifter.", the customs line the bundle pages showed (same sentence as there).
   case localization.country.iso_code
     when 'SE'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = badge_delivery_head | append: badge_within
+      assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
     when 'DK'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = badge_delivery_head | append: badge_within
+      assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
     when 'NO'
       assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar. Inga tullavgifter.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
     when 'FI'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = badge_delivery_head | append: badge_within
+      assign badge_carrier = 'tryscent.pdp.postnord_fast' | t
   endcase
 
   if delivery_text != blank

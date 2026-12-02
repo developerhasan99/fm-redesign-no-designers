@@ -152,7 +152,9 @@
       "settings": {
         "show_collection_description": false,
         "show_collection_image": false,
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "description_more_label": "Läs mer",
+        "description_less_label": "Läs mindre"
       }
     },
     "popular_products_F6w4h9": {
@@ -210,7 +212,37 @@
         "filter_type": "horizontal",
         "enable_sorting": true,
         "padding_top": 36,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "filters_clear_label": "Ta bort alla",
+        "filters_apply_label": "Visa",
+        "search_placeholder": "Sök märke, doft eller nr",
+        "search_results_text": "[count] träffar för ”[query]”",
+        "search_result_text": "1 träff för ”[query]”",
+        "search_empty_text": "Ingen träff för ”[query]”. Prova med märket eller originalets namn.",
+        "search_loading_text": "Söker bland alla dofter…",
+        "search_clear_label": "Rensa sökningen",
+        "combo_msg_bottles": "Lägg till [count] till för [reward]",
+        "combo_msg_gift": "Handla för [amount] till för en gratis gåva",
+        "combo_msg_ship": "Handla för [amount] till för gratis frakt",
+        "combo_msg_done": "Grattis! Du har låst upp alla belöningar",
+        "combo_label_pct": "[pct] rabatt",
+        "combo_label_gift": "Gratis gåva",
+        "combo_label_ship": "Gratis frakt",
+        "combo_word_one": "flaska",
+        "combo_word_many": "flaskor",
+        "combo_texts_da": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker",
+        "combo_texts_fi": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa",
+        "goals_msg_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goals_msg_ship": "Bara [x] kvar till gratis frakt!",
+        "goals_msg_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goals_gift_label": "Gratis 50 ml Mystery-doft",
+        "goals_ship_label": "Gratis frakt",
+        "fuel04_card_heading": "Köp fler, spara mer!",
+        "fuel04_card_tier_1_count": "Köp 3",
+        "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
+        "fuel04_card_tier_2_count": "KÖP 5",
+        "fuel04_card_tier_2_text": "Få en 100 ml Mystery Scent GRATIS",
+        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR"
       }
     },
     "rich_text_fnCgkL": {

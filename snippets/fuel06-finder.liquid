@@ -55,6 +55,12 @@
     assign steps = s.fuel06_steps | strip | newline_to_br | split: '<br />'
     assign title_id = 'fuel06-title-' | append: mode
   -%}
+  {%- comment -%} Band texts in the page language (snippets/ts-set.liquid). The dialog texts below are still the Swedish settings: it is not rendered while fuel06_use_pm_search is on. {%- endcomment -%}
+  {%- capture f06_heading -%}{%- render 'ts-set', id: 'fuel06_heading', value: s.fuel06_heading -%}{%- endcapture -%}
+  {%- capture f06_accent -%}{%- render 'ts-set', id: 'fuel06_heading_accent', value: s.fuel06_heading_accent -%}{%- endcapture -%}
+  {%- capture f06_search_label -%}{%- render 'ts-set', id: 'fuel06_search_label', value: s.fuel06_search_label -%}{%- endcapture -%}
+  {%- capture f06_placeholder -%}{%- render 'ts-set', id: 'fuel06_placeholder', value: s.fuel06_placeholder -%}{%- endcapture -%}
+  {%- capture f06_cta -%}{%- render 'ts-set', id: 'fuel06_cta', value: s.fuel06_cta -%}{%- endcapture -%}
 
   {%- comment -%}
     Icons are captured once and reused, so the markup below stays readable and
@@ -88,17 +94,17 @@
     the heading flat. Only the first occurrence is wrapped.
   {%- endcomment -%}
   {%- capture band_heading -%}
-    {%- assign accent = s.fuel06_heading_accent | strip -%}
-    {%- if accent != blank and s.fuel06_heading contains accent -%}
-      {%- assign head_parts = s.fuel06_heading | split: accent -%}
+    {%- assign accent = f06_accent | strip -%}
+    {%- if accent != blank and f06_heading contains accent -%}
+      {%- assign head_parts = f06_heading | split: accent -%}
       {%- assign head_before = head_parts[0] -%}
       {%- capture head_cut -%}{{ head_before }}{{ accent }}{%- endcapture -%}
-      {%- assign head_after = s.fuel06_heading | remove_first: head_cut -%}
+      {%- assign head_after = f06_heading | remove_first: head_cut -%}
       {{- head_before | escape -}}
       <em class="fuel06-finder__accent">{{- accent | escape -}}</em>
       {{- head_after | escape -}}
     {%- else -%}
-      {{- s.fuel06_heading | escape -}}
+      {{- f06_heading | escape -}}
     {%- endif -%}
   {%- endcapture -%}
 
@@ -149,20 +155,20 @@
           <h2 class="fuel06-finder__band-heading">{{ band_heading }}</h2>
 
           <label class="fuel06-finder__band-field">
-            <span class="visually-hidden">{{ s.fuel06_search_label | escape }}</span>
+            <span class="visually-hidden">{{ f06_search_label | escape }}</span>
             {{ icon_search }}
             <input
               class="fuel06-finder__band-input"
               type="search"
               autocomplete="off"
-              placeholder="{{ s.fuel06_placeholder | escape }}"
+              placeholder="{{ f06_placeholder | escape }}"
               {% if f06_pm %}readonly aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open{% else %}data-f06-entry-input
               data-f06-open{% endif %}>
           </label>
 
           <button type="button" class="fuel06-finder__cta" {% if f06_pm %}aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open{% else %}data-f06-open{% endif %}>
             {{ icon_sparks }}
-            <span>{{ s.fuel06_cta | escape }}</span>
+            <span>{{ f06_cta | escape }}</span>
           </button>
         </div>
       </div>
@@ -210,7 +216,7 @@
 
             <div class="fuel06-finder__search">
               <span class="fuel06-finder__label fuel06-finder__label--field" id="{{ title_id }}-label">
-                {{- s.fuel06_search_label | escape -}}
+                {{- f06_search_label | escape -}}
               </span>
               <div class="fuel06-finder__field">
                 {{ icon_search }}
@@ -219,7 +225,7 @@
                   type="search"
                   autocomplete="off"
                   aria-labelledby="{{ title_id }}-label"
-                  placeholder="{{ s.fuel06_placeholder | escape }}"
+                  placeholder="{{ f06_placeholder | escape }}"
                   data-f06-input>
                 <button
                   type="button"

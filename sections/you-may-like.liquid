@@ -58,7 +58,7 @@
               {%- capture yml_item_masked -%}{%- render 'pm-designer-masked', product: product -%}{%- endcapture -%}
               {%- capture yml_item_short -%}{%- render 'pm-designer-short', product: product -%}{%- endcapture -%}
               {%- if yml_item_short != blank -%}
-                <p class="text-xs text-gray-500 m-0 mb-1 line-clamp-1">Inspirerad av {{ yml_item_short }}</p>
+                <p class="text-xs text-gray-500 m-0 mb-1 line-clamp-1">{{ 'tryscent.pdp.inspired_by' | t }} {{ yml_item_short }}</p>
               {%- endif -%}
               <div class="font-bold tracking-normal my-2 {% if collection.template_suffix == 'action-modal' %}text-sm{% else %}text-base{% endif %} flex items-center flex-wrap gap-1">
                 <span class="ab-current-price">{{ product.price | money }}</span>

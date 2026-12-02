@@ -36,6 +36,7 @@
     {%- comment -%} A stored description naming a masked house gets the house removed (none of its own: the home text), see NO-DESIGNERS.md. {%- endcomment -%}
     {%- assign nd_description = page_description -%}
     {%- assign nd_seo_description = nil -%}
+    {%- capture nd_home_description -%}{%- render 'ts-set', id: 'pm_home_description', value: settings.pm_home_description -%}{%- endcapture -%}
     {%- if settings.pm_home_description != blank -%}
       {%- assign nd_terms = settings.pm_masked_brands | newline_to_br | split: '<br />' -%}
       {%- assign nd_desc_hay = page_description | default: shop.description | downcase -%}
@@ -43,7 +44,7 @@
         {%- assign nd_tc = nd_t | strip | downcase -%}
         {%- if nd_tc != blank and nd_desc_hay contains nd_tc -%}
           {%- if page_description == blank -%}
-            {%- assign nd_description = settings.pm_home_description | strip -%}
+            {%- assign nd_description = nd_home_description | strip -%}
           {%- else -%}
             {%- capture nd_description -%}{%- render 'pm-designer-short', text: page_description -%}{%- endcapture -%}
           {%- endif -%}

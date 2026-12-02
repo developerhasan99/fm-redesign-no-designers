@@ -3,6 +3,12 @@
   assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
   assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
   assign no_marketing_images = shop.metaobjects['marketing_images']['norwegian'].images.value
+  # Native da / fi pages: that set takes the Swedish place here and in the script below
+  if request.locale.iso_code == 'da' and da_marketing_images != blank
+    assign sv_marketing_images = da_marketing_images
+  elsif request.locale.iso_code == 'fi' and fi_marketing_images != blank
+    assign sv_marketing_images = fi_marketing_images
+  endif
 
   assign breakdown_image = blank
   for item in sv_marketing_images limit: 1
@@ -46,7 +52,7 @@
       </div>
       <div>
         <div class="bg-[#f0f2ec] px-4 py-6 rounded-lg !mb-4">
-          <h2 class="m-0 mb-3 text-2xl tracking-normal font-semibold text-center">Doftanalys</h2>
+          <h2 class="m-0 mb-3 text-2xl tracking-normal font-semibold text-center">{{ 'tryscent.pdp.scent_analysis' | t }}</h2>
           <div class="[&_p]:last:mb-0 [&_p]:leading-snug [&_p]:tracking-normal text-center">
             {{ product.metafields.custom.scent_breakdown | metafield_tag }}
           </div>
@@ -54,33 +60,33 @@
         <div class="bg-white p-4 rounded-lg grid grid-cols-3 gap-4 !mb-3">
           <div>
             <h3 class="m-0 tracking-normal font-semibold">
-              Toppnoter
+              {{ 'tryscent.pdp.top_notes' | t }}
             </h3>
           </div>
           <div class="col-span-2">
-            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{{ product.metafields.custom.top_notes.value.heading }}</h4>
+            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{% render 'ts-note-name', name: product.metafields.custom.top_notes.value.heading %}</h4>
             <p class="mb-0 mt-2 tracking-normal text-[#888888] leading-snug text-sm">{{ product.metafields.custom.top_notes.value.description | metafield_text }}</p>
           </div>
         </div>
         <div class="bg-white p-4 rounded-lg grid grid-cols-3 gap-4 !mb-3">
           <div>
             <h3 class="m-0 tracking-normal font-semibold">
-              Mellannoter
+              {{ 'tryscent.pdp.middle_notes' | t }}
             </h3>
           </div>
           <div class="col-span-2">
-            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{{ product.metafields.custom.middle_notes.value.heading }}</h4>
+            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{% render 'ts-note-name', name: product.metafields.custom.middle_notes.value.heading %}</h4>
             <p class="mb-0 mt-2 tracking-normal text-[#888888] leading-snug text-sm">{{ product.metafields.custom.middle_notes.value.description | metafield_text }}</p>
           </div>
         </div>
         <div class="bg-white p-4 rounded-lg grid grid-cols-3 gap-4 !mb-0">
           <div>
             <h3 class="m-0 tracking-normal font-semibold">
-              Basnoter
+              {{ 'tryscent.pdp.base_notes' | t }}
             </h3>
           </div>
           <div class="col-span-2">
-            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{{ product.metafields.custom.base_notes.value.heading }}</h4>
+            <h4 class="m-0 pb-2 border-0 border-b border-solid border-gray-300">{% render 'ts-note-name', name: product.metafields.custom.base_notes.value.heading %}</h4>
             <p class="mb-0 mt-2 tracking-normal text-[#888888] leading-snug text-sm">{{ product.metafields.custom.base_notes.value.description | metafield_text }}</p>
           </div>
         </div>

@@ -91,7 +91,7 @@
     {%- if section.settings.button_text != blank or section.settings.secondary_button_text != blank -%}
       <div class="pm-hero__actions">
         {%- if section.settings.button_text != blank -%}
-          <a href="{{ section.settings.button_link }}" class="{{ hero_btn_class }}">{{ section.settings.button_text | escape }}</a>
+          <a href="{% render 'ts-url', url: section.settings.button_link %}" class="{{ hero_btn_class }}">{{ section.settings.button_text | escape }}</a>
         {%- endif -%}
         {%- if section.settings.secondary_button_text != blank -%}
           <a href="{{ section.settings.secondary_button_link }}" class="{{ hero_btn_class }}">{{ section.settings.secondary_button_text | escape }}</a>

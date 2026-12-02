@@ -118,11 +118,11 @@
                     <div class="flex items-center gap-1 text-xs text-[#297af4] font-medium">
                       <img
                         src="{{ 'verified-badge.svg' | asset_url }}"
-                        alt="Verifierad köpare"
+                        alt="{{ 'tryscent.review.verified_buyer' | t }}"
                         width="16"
                         height="16"
                         loading="lazy">
-                      Verifierad köpare
+                      {{ 'tryscent.review.verified_buyer' | t }}
                     </div>
                   {% endif %}
                 </div>
@@ -163,7 +163,7 @@
                     {%- assign mr_short = mr_short | strip -%}
                     {%- comment -%} Brand-free designer name; no line without one (NO-DESIGNERS.md). {%- endcomment -%}
                     {%- if mr_short != blank -%}
-                    <div class="text-xs [display:none] md:block">Inspirerad av {{ mr_short }}</div>
+                    <div class="text-xs [display:none] md:block">{{ 'tryscent.review.inspired_by' | t }} {{ mr_short }}</div>
                     {%- endif -%}
                   </div>
                 </a>
@@ -178,11 +178,11 @@
 
     <div id="load-more-container-{{ section.id }}" class="mt-12 text-center {% if section.blocks.size <= 20 %}hidden{% endif %}">
       <button id="load-more-btn-{{ section.id }}" class="px-5 py-2 border border-solid border-gray-400 rounded-lg text-slate-900 font-bold text-sm uppercase tracking-wide bg-white hover:bg-slate-900 hover:text-white transition-colors cursor-pointer">
-        Visa fler recensioner
+        {{ 'tryscent.review.show_more' | t }}
       </button>
       <div id="loading-spinner-{{ section.id }}" class="hidden flex items-center justify-center gap-2 mt-4">
         <div class="loading-spinner"></div>
-        <span class="text-sm text-slate-600">Laddar recensioner...</span>
+        <span class="text-sm text-slate-600">{{ 'tryscent.review.loading' | t }}</span>
       </div>
     </div>
   </div>

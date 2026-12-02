@@ -14,7 +14,7 @@
         "@type": "ImageObject",
         "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
       },
-      "description": "TryScent säljer MAGYX eau de parfum: parfym dupes inspirerade av kända designerdofter, upp till 90 % billigare än designerpriset.",
+      "description": {{ 'tryscent.schema.organization_description' | t | json }},
       "brand": { "@id": "{{ request.origin }}/#brand" },
       "contactPoint": {
         "@type": "ContactPoint",
@@ -36,7 +36,7 @@
       "@type": "Brand",
       "@id": "{{ request.origin }}/#brand",
       "name": "MAGYX",
-      "description": "MAGYX eau de parfum med 19–21 % parfymolja, säljs av TryScent."
+      "description": {{ 'tryscent.schema.brand_description' | t | json }}
     },
     {
       "@type": "WebSite",

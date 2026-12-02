@@ -17,18 +17,18 @@
   class="section-{{ section.id }}-padding"
   style="background-color: {{ section.settings.background_color }}">
   <div class="page-width">
-    <p class="text-center text-[#137c44] font-bold tracking-wider">Oss vs. original</p>
+    <p class="text-center text-[#137c44] font-bold tracking-wider">{{ 'tryscent.pdp.us_vs_original' | t }}</p>
     <h2 class="text-center text-2xl md:text-4xl font-bold max-w-2xl mx-auto mt-0">{{ section.settings.title }}</h2>
     <div class="grid gap-0 w-full max-w-3xl grid-cols-4 mx-auto">
       <div class="col-span-2 !flex items-end border-0 border-b border-[#12121233] border-solid px-4 py-4 text-sm font-black md:text-base"></div>
       <div class="text-center rounded-t-xl border-0 border-solid border-b border-[#12121233] bg-[#137c44] px-2 md:px-4 py-4">
         <div class="text-sm font-black text-white md:text-base">
-          Våra dofter
+          {{ 'tryscent.pdp.our_scents' | t }}
         </div>
-        <span class="[display:none] md:inline-block text-xs font-bold text-[#8dffcf] py-1 px-2 rounded-full bg-[#ffffff1a]">19-21% koncentration</span>
+        <span class="[display:none] md:inline-block text-xs font-bold text-[#8dffcf] py-1 px-2 rounded-full bg-[#ffffff1a]">{{ 'tryscent.pdp.concentration' | t }}</span>
       </div>
       <div class="flex items-center justify-center rounded-t-xl border-0 border-solid border-b border-[#12121233] px-2 md:px-4 py-4 text-center text-sm font-black md:text-base [overflow-wrap:anywhere]">
-        Designermärken
+        {{ 'tryscent.pdp.designer_brands' | t }}
       </div>
       {% for block in section.blocks %}
         {% if block.type == "stack" %}
@@ -62,7 +62,7 @@
     </div>
     <div class="max-w-[400px] mx-auto mt-8 flex flex-col gap-6 items-center">
       <a
-        href="{{ section.settings.btn_url }}"
+        href="{% render 'ts-url', url: section.settings.btn_url %}"
         class="no-underline text-white tracking-normal font-medium px-8 py-3 bg-[#137c44] hover:bg-[#02491c] rounded-full text-lg text-center transition-colors w-full block tabs-cta-ripple-animation"
         aria-label="View All">
         {{ section.settings.btn_text }}
@@ -74,7 +74,7 @@
             height="16"
             width="auto"
             alt="Icon">
-          <span class="leading-none">Håller i 12+ timmar</span>
+          <span class="leading-none">{{ 'tryscent.pdp.lasts_12h' | t }}</span>
         </li>
 
         <li class="flex items-center gap-1.5">
@@ -83,7 +83,7 @@
             height="16"
             width="auto"
             alt="Icon">
-          <span class="leading-none">älskad av 10 000+</span>
+          <span class="leading-none">{{ 'tryscent.pdp.loved_by' | t }}</span>
         </li>
 
         <li class="flex items-center gap-1.5">
@@ -92,7 +92,7 @@
             height="16"
             width="auto"
             alt="Icon">
-          <span class="leading-none">60 dagars nöjdhetsgaranti</span>
+          <span class="leading-none">{{ 'tryscent.pdp.satisfaction_60' | t }}</span>
         </li>
 
       </ul>

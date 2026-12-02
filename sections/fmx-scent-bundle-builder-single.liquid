@@ -49,6 +49,9 @@
   assign b_paid = b_total | minus: b_discount_qty
   assign b_percent = st.discount_percent | plus: 0
   assign b_ribbon = 'Köp ' | append: b_paid | append: ', få ' | append: b_discount_qty | append: ' till med ' | append: b_percent | append: '% rabatt'
+  if request.locale.iso_code != 'sv'
+    assign b_ribbon = 'tryscent.pdp.payday_ribbon' | t | replace: '[paid]', b_paid | replace: '[extra]', b_discount_qty | replace: '[percent]', b_percent
+  endif
 
   assign parent_variant = product.selected_or_first_available_variant
   assign parent_price = parent_variant.price | default: 0
@@ -135,7 +138,7 @@
                       type="button"
                       class="sbb-slot__x"
                       @click.stop="removeAt(i)"
-                      aria-label="Ta bort">&times;</button>
+                      aria-label="{{ 'tryscent.pdp.remove' | t }}">&times;</button>
                   </span>
                 </template>
                 <template x-if="!slot(i)">
@@ -259,7 +262,12 @@
     <svg class="fmx-fc__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
   {%- endcapture -%}
   {%- capture fmx_fc_sort -%}
-    {%- assign fmx_sorts = '|Bästsäljare;title-ascending|Alfabetiskt, A-Ö;title-descending|Alfabetiskt, Ö-A;price-ascending|Pris, lågt till högt;price-descending|Pris, högt till lågt' | split: ';' -%}
+    {%- assign ts_lab_sorts_1 = 'tryscent.pdp.bestseller' | t -%}
+    {%- assign ts_lab_sorts_2 = 'tryscent.pdp.sort_az' | t -%}
+    {%- assign ts_lab_sorts_3 = 'tryscent.pdp.sort_za' | t -%}
+    {%- assign ts_lab_sorts_4 = 'tryscent.pdp.sort_low_high' | t -%}
+    {%- assign ts_lab_sorts_5 = 'tryscent.pdp.sort_high_low' | t -%}
+    {%- assign fmx_sorts = '|' | append: ts_lab_sorts_1 | append: ';title-ascending|' | append: ts_lab_sorts_2 | append: ';title-descending|' | append: ts_lab_sorts_3 | append: ';price-ascending|' | append: ts_lab_sorts_4 | append: ';price-descending|' | append: ts_lab_sorts_5 | split: ';' -%}
     {%- for s in fmx_sorts -%}
       {%- assign s_parts = s | split: '|' -%}
       {%- assign s_value = s_parts[0] | default: '' -%}
@@ -280,7 +288,10 @@
     </template>
   {%- endcapture -%}
   {%- capture fmx_fc_gender -%}
-    {%- assign fmx_genders = 'men|För män;women|För kvinnor;unisex|Unisex' | split: ';' -%}
+    {%- assign ts_lab_genders_1 = 'tryscent.pdp.for_men' | t -%}
+    {%- assign ts_lab_genders_2 = 'tryscent.pdp.for_women' | t -%}
+    {%- assign ts_lab_genders_3 = 'Unisex' -%}
+    {%- assign fmx_genders = 'men|' | append: ts_lab_genders_1 | append: ';women|' | append: ts_lab_genders_2 | append: ';unisex|' | append: ts_lab_genders_3 | split: ';' -%}
     {%- for g in fmx_genders -%}
       {%- assign g_parts = g | split: '|' -%}
       <label class="fmx-fc__opt" x-show="genderOptions.indexOf('{{ g_parts[0] }}') > -1" :class="{ 'is-off': fcIsOff('gender', '{{ g_parts[0] }}') }">
@@ -290,7 +301,10 @@
       </label>
     {%- endfor -%}
   {%- endcapture -%}
-  {%- assign fmx_fc_groups = 'sort|Sortera;occasion|Tillfälle;gender|Kön' | split: ';' -%}
+  {%- assign ts_lab_groups_1 = 'tryscent.pdp.sort' | t -%}
+  {%- assign ts_lab_groups_2 = 'tryscent.pdp.occasion' | t -%}
+  {%- assign ts_lab_groups_3 = 'tryscent.pdp.gender' | t -%}
+  {%- assign fmx_fc_groups = 'sort|' | append: ts_lab_groups_1 | append: ';occasion|' | append: ts_lab_groups_2 | append: ';gender|' | append: ts_lab_groups_3 | split: ';' -%}
 
   <div
     class="sbb-controls fmx-fc"
@@ -323,25 +337,25 @@
       {%- endfor -%}
       <button type="button" class="fmx-fc__pill fmx-fc__reset" :disabled="!fcActive" @click="clearAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        <span>Rensa alla</span>
+        <span>{{ 'tryscent.pdp.clear_all' | t }}</span>
       </button>
     </div>
 
     <div class="fmx-fc__mbar">
       <button type="button" class="fmx-fc__trigger" @click="fcDrawer = true">
-        <span>Filtrera och sortera</span>
+        <span>{{ 'tryscent.pdp.filter_and_sort' | t }}</span>
         <span x-show="fcActiveCount" x-cloak x-text="'(' + fcActiveCount + ')'"></span>
       </button>
       <button type="button" class="fmx-fc__mreset" x-show="fcActive" x-cloak @click="clearAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        <span>Rensa alla</span>
+        <span>{{ 'tryscent.pdp.clear_all' | t }}</span>
       </button>
     </div>
 
-    <div class="fmx-fc__drawer" role="dialog" aria-modal="true" aria-label="Filtrera och sortera" x-show="fcDrawer" x-cloak>
+    <div class="fmx-fc__drawer" role="dialog" aria-modal="true" aria-label="{{ 'tryscent.pdp.filter_and_sort' | t }}" x-show="fcDrawer" x-cloak>
       <div class="fmx-fc__head">
-        <span class="fmx-fc__title">Filtrera och sortera</span>
-        <button type="button" class="fmx-fc__x" aria-label="Stäng" @click="fcDrawer = false">
+        <span class="fmx-fc__title">{{ 'tryscent.pdp.filter_and_sort' | t }}</span>
+        <button type="button" class="fmx-fc__x" aria-label="{{ 'tryscent.pdp.close' | t }}" @click="fcDrawer = false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
@@ -367,10 +381,10 @@
       </div>
       <div class="fmx-fc__foot">
         <button type="button" class="fmx-fc__apply" @click="fcDrawer = false">
-          <span>Visa</span>
+          <span>{{ 'tryscent.pdp.show' | t }}</span>
           <span x-text="'(' + filtered.length + ')'"></span>
         </button>
-        <button type="button" class="fmx-fc__clearlink" x-show="fcActive" x-cloak @click="clearAll()">Rensa alla</button>
+        <button type="button" class="fmx-fc__clearlink" x-show="fcActive" x-cloak @click="clearAll()">{{ 'tryscent.pdp.clear_all' | t }}</button>
       </div>
     </div>
 
@@ -391,7 +405,7 @@
           x-model="q"
           x-ref="searchInput"
           @keydown.enter.prevent>
-        <button type="button" class="fmx-fc__xsearch" aria-label="Rensa sökningen" x-show="q" x-cloak @click="q = ''; $refs.searchInput.focus()">&times;</button>
+        <button type="button" class="fmx-fc__xsearch" aria-label="{{ 'tryscent.pdp.clear_search' | t }}" x-show="q" x-cloak @click="q = ''; $refs.searchInput.focus()">&times;</button>
       </div>
       <p class="fmx-fc__status" x-show="q.trim() && filtered.length" x-cloak x-text="searchStatus"></p>
     </div>
@@ -433,7 +447,7 @@
                 loading="lazy">
             </template>
             <div class="sbb-card__insp-text">
-              <p class="sbb-card__insp-label">Inspirerad av:</p>
+              <p class="sbb-card__insp-label">{{ 'tryscent.pdp.inspired_by' | t }}:</p>
               <p class="sbb-card__insp-name" x-text="p.short"></p>
             </div>
           </div>
@@ -451,7 +465,7 @@
           :class="{ 'is-active': isPicked(p.id) }"
           :disabled="!canToggle(p.id)"
           @click="toggle(p.id)">
-          <span x-text="isPicked(p.id) ? 'Tillagd' : {{ st.cta_label | json | escape }}"></span>
+          <span x-text="isPicked(p.id) ? '{{ 'tryscent.pdp.added' | t }}' : {{ st.cta_label | json | escape }}"></span>
         </button>
       </div>
     </template>
@@ -658,15 +672,15 @@
         genderBucket(raw) {
           var g = (raw || '').trim().toLowerCase();
           if (!g) return '';
-          var men = ['voor mannen', 'pour homme', 'für männer', 'fur manner', 'herren', 'för män', 'herr', 'herrar', 'homme', 'men', 'for men'];
-          var women = ['voor vrouwen', 'pour femme', 'für frauen', 'fur frauen', 'damen', 'för kvinnor', 'dam', 'damer', 'femme', 'women', 'for women'];
+          var men = ['voor mannen', 'pour homme', 'für männer', 'fur manner', 'herren', 'för män', 'herr', 'herrar', 'homme', 'men', 'for men'{% if request.locale.iso_code != 'sv' %}, 'herre', 'herrer', 'mand', 'mænd', 'til mænd', 'til ham', 'mies', 'miehet', 'miehille'{% endif %}];
+          var women = ['voor vrouwen', 'pour femme', 'für frauen', 'fur frauen', 'damen', 'för kvinnor', 'dam', 'damer', 'femme', 'women', 'for women'{% if request.locale.iso_code != 'sv' %}, 'dame', 'kvinde', 'kvinder', 'til kvinder', 'til hende', 'nainen', 'naiset', 'naisille'{% endif %}];
           if (men.indexOf(g) > -1) return 'men';
           if (women.indexOf(g) > -1) return 'women';
           if (g === 'unisex') return 'unisex';
           return '';
         },
         genderLabel(key) {
-          return key === 'men' ? 'För män' : key === 'women' ? 'För kvinnor' : key === 'unisex' ? 'Unisex' : '';
+          return key === 'men' ? '{{ 'tryscent.pdp.for_men' | t }}' : key === 'women' ? '{{ 'tryscent.pdp.for_women' | t }}' : key === 'unisex' ? 'Unisex' : '';
         },
         get genderOptions() {
           var self = this;
@@ -760,7 +774,7 @@
         get searchStatus() {
           var n = this.filtered.length;
           var q = this.q.trim();
-          return n + (n === 1 ? ' träff' : ' träffar') + ' för ”' + q + '”';
+          return n + (n === 1 ? ' {{ 'tryscent.pdp.hit_single' | t }}' : ' {{ 'tryscent.pdp.hit_plural' | t }}') + ' {{ 'tryscent.pdp.hits_for' | t }}' + q + '”';
         },
         get visible() {
           var list = this.filtered;

@@ -9,7 +9,7 @@
 
     {% for loop in (1..product.metafields.custom.bundle_size) %}
       <div class="dropdown-header {% unless forloop.first %}disabled{% endunless %}">
-        <h3 class="selectedPerfume">{% render 'perfume-icon' %} Choose your perfume</h3>
+        <h3 class="selectedPerfume">{% render 'perfume-icon' %} {{ 'tryscent.bundles.mix_choose' | t }}</h3>
         <div class="caret">{% render 'arrow-down' %}</div>
       </div>
     {% endfor %}
@@ -22,7 +22,7 @@
     <input
       id="searchInput"
       type="text"
-      placeholder="Find your perfume">
+      placeholder="{{ 'tryscent.bundles.mix_search' | t }}">
     <span class="search-icon">{{- 'icon-search.svg' | inline_asset_content -}}</span>
   </div>
 
@@ -30,15 +30,15 @@
     <button
       type="button"
       class="tab active"
-      data-category="all">Top sellers</button>
+      data-category="all">{{ 'tryscent.bundles.mix_top' | t }}</button>
     <button
       type="button"
       class="tab"
-      data-category="man">Top Sellers Men</button>
+      data-category="man">{{ 'tryscent.bundles.mix_top_men' | t }}</button>
     <button
       type="button"
       class="tab"
-      data-category="woman">Top Sellers Women</button>
+      data-category="woman">{{ 'tryscent.bundles.mix_top_women' | t }}</button>
   </div>
   {% assign productml = product.metafields.custom.select_bundle_dropdown_ml %}
   <div class="perfume-lists">
@@ -83,7 +83,7 @@
             <img src="{{ product.featured_image | img_url: '96x96' }}" alt="{{ product.title }}">
             <div class="title-wraps">
               <div class="name-title">{{ product.title }}{%- capture mix_short -%}{%- render 'pm-designer-short', product: product -%}{%- endcapture -%}{%- assign mix_short = mix_short | strip -%}{%- if mix_short != blank %} Inspired by {{ mix_short }}{%- else %} Inspired by {% render 'pm-brand-wipe', text: product.metafields.custom.nuta %}{% endif %} - {{ sel_var }}</div>
-              <div class="meta">Men</div>
+              <div class="meta">{{ 'tryscent.bundles.mix_men' | t }}</div>
             </div>
           </div>
         {% endif %}
@@ -107,7 +107,7 @@
             <img src="{{ product.featured_image | img_url: '96x96' }}" alt="{{ product.title }}">
             <div class="title-wraps">
               <div class="name-title">{{ product.title }}{%- capture mix_short -%}{%- render 'pm-designer-short', product: product -%}{%- endcapture -%}{%- assign mix_short = mix_short | strip -%}{%- if mix_short != blank %} Inspired by {{ mix_short }}{%- else %} Inspired by {% render 'pm-brand-wipe', text: product.metafields.custom.nuta %}{% endif %} - {{ sel_var }}</div>
-              <div class="meta">Women</div>
+              <div class="meta">{{ 'tryscent.bundles.mix_women' | t }}</div>
             </div>
           </div>
         {% endif %}
@@ -131,7 +131,7 @@
             <img src="{{ product.featured_image | img_url: '96x96' }}" alt="{{ product.title }}">
             <div class="title-wraps">
               <div class="name-title">{{ product.title }}{%- capture mix_short -%}{%- render 'pm-designer-short', product: product -%}{%- endcapture -%}{%- assign mix_short = mix_short | strip -%}{%- if mix_short != blank %} Inspired by {{ mix_short }}{%- else %} Inspired by {% render 'pm-brand-wipe', text: product.metafields.custom.nuta %}{% endif %} - {{ sel_var }}</div>
-              <div class="meta">Unisex</div>
+              <div class="meta">{{ 'tryscent.bundles.mix_unisex' | t }}</div>
             </div>
           </div>
         {% endif %}
@@ -144,7 +144,7 @@
 <div id="bundle-properties"></div>
 
 <div class="bundle-atc-wrapper">
-  <p class="atc-warning" style="display:none;">Please select all fragrances before adding to cart.</p>
+  <p class="atc-warning" style="display:none;">{{ 'tryscent.bundles.mix_warning' | t }}</p>
 </div>
 
 

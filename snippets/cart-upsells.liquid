@@ -1,7 +1,7 @@
 {% assign upsell_collection = collections[settings.cart_drawer_collection] %}
 
 {% if upsell_collection and upsell_collection.all_products.size > 0 %}
-  <h3 class="text-center text-lg tracking-wider mb-2 mt-8">Du kommer att älska dessa</h3>
+  <h3 class="text-center text-lg tracking-wider mb-2 mt-8">{{ 'tryscent.cart.upsell_heading' | t }}</h3>
   <div class="flex flex-col gap-3 mb-3">
     {% assign shown = 0 %}
     {% for product in upsell_collection.all_products %}
@@ -44,7 +44,7 @@
                 {%- assign upsell_short = upsell_short | strip -%}
                 <a href="{{ product.url }}" class="my-0 font-semibold leading-snug block text-black no-underline hover:underline{% if upsell_short == blank %} mb-2{% endif %}">{{ product.title }}</a>
                 {%- if upsell_short != blank -%}
-                  <p class="text-xs my-0 mb-2">Inspirerad av <b>{{ upsell_short }}</b></p>
+                  <p class="text-xs my-0 mb-2">{{ 'tryscent.cart.inspired_by' | t }} <b>{{ upsell_short }}</b></p>
                   <input type="hidden" name="properties[Inspired By]" value="{{ upsell_short | escape }}">
                 {%- endif -%}
                 {% if product.has_only_default_variant %}
@@ -58,7 +58,7 @@
                     <select
                       class="flex-grow pl-1 pr-3 h-8 border border-gray-200 rounded border-solid max-w-[142px]"
                       name="id"
-                      aria-label="Select variant">
+                      aria-label="{{ 'tryscent.cart.select_variant' | t }}">
                       {% for variant in product.variants %}
                         {% assign variant_image = variant.image | default: product.featured_image %}
                         <option
@@ -69,7 +69,7 @@
                           disabled{% elsif variant.id == product.selected_or_first_available_variant.id %}
                           selected{% endif %}>
                           {{ variant.title }} - {{ variant.price | money }}{% if variant.available == false %}
-                            - Slutsåld{% endif %}
+                            - {{ 'tryscent.cart.sold_out' | t }}{% endif %}
                         </option>
                       {% endfor %}
                     </select>
@@ -78,7 +78,7 @@
                       name="add"
                       class="product-form__submit button bg-[#226139] hover:bg-[#296e42] tracking-wider text-xs leading-snug px-2 py-2 rounded-full w-full">
                       <span>
-                        Lägg till
+                        {{ 'tryscent.cart.add' | t }}
                       </span>
                       {%- render 'loading-spinner' -%}
                     </button>

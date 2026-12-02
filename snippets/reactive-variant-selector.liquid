@@ -45,16 +45,16 @@
         assign option_index = forloop.index0
         assign option_name_down = option.name | downcase
         assign option_kind = 'other'
-        assign option_heading = 'Välj ' | append: option_name_down
-        if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym'
+        assign option_heading = 'tryscent.pdp.choose' | t | append: ' ' | append: option_name_down
+        if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym' or option_name_down contains 'størrelse' or option_name_down contains 'koko'
           assign option_kind = 'size'
-          assign option_heading = 'Välj storlek'
+          assign option_heading = 'tryscent.pdp.choose_size' | t
         endif
       %}
       <div class="flex justify-between items-center mb-3 {% if forloop.first %}!mt-6{% else %}!mt-4{% endif %}">
         <h2 class="m-0 text-base font-semibold">{{ option_heading }}:</h2>
         {% if option_kind == 'size' %}
-          <div class="text-sm italic text-gray-500">100 ml - vald av 8 av 10 kunder</div>
+          <div class="text-sm italic text-gray-500">{{ 'tryscent.pdp.hint_100ml' | t }}</div>
         {% endif %}
       </div>
 
@@ -82,10 +82,10 @@
             {% unless value_available %}aria-disabled="true" title="{{ sold_out_label | escape }}"{% endunless %}>
             <div class="text-sm font-semibold">{{ value }}</div>
             {% if option_kind == 'size' and value contains '50' %}
-              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">Mest Populär</span>
+              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.most_popular' | t }}</span>
             {% endif %}
             {% if option_kind == 'size' and value contains '100' %}
-              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+              <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.best_value' | t }}</span>
             {% endif %}
           </button>
         {% endfor %}
@@ -95,8 +95,8 @@
 {% elsif product.variants.size > 1 and product.available %}
   {% comment %} Variant Selector {% endcomment %}
   <div class="flex justify-between items-center mb-3 !mt-6">
-    <h2 class="m-0 text-base font-semibold">Välj storlek:</h2>
-    <div class="text-sm italic text-gray-500">100 ml - vald av 8 av 10 kunder</div>
+    <h2 class="m-0 text-base font-semibold">{{ 'tryscent.pdp.choose_size' | t }}:</h2>
+    <div class="text-sm italic text-gray-500">{{ 'tryscent.pdp.hint_100ml' | t }}</div>
   </div>
 
   <div class="grid grid-cols-3 gap-3" id="variant-selector">
@@ -126,10 +126,10 @@
         data-compare-price="{{ variant.compare_at_price | money }}">
         <div class="text-sm font-semibold">{{ variant.title }}</div>
         {% if variant.title contains '50' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">Mest Populär</span>
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.most_popular' | t }}</span>
         {% endif %}
         {% if variant.title contains '100' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.best_value' | t }}</span>
         {% endif %}
         {% if variant_ml > 0 %}
           <div class="text-xs text-gray-500 price-per-ml">{{ price_per_ml | money }} / ml</div>
@@ -238,9 +238,9 @@
 {% unless product.template_suffix == 'cro-deck' %}
   <div class="!my-6">
     <p class="my-0 text-center font-semibold tracking-normal">
-      Levereras till
+      {{ 'tryscent.pdp.delivers_to' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
-      inom 5 arbetsdagar.
+      {{ 'tryscent.pdp.within_5_days' | t }}
     </p>
   </div>
 {% endunless %}

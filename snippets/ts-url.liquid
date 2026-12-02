@@ -1,0 +1,51 @@
+{%- comment -%}
+  ts-url: keeps a hand-typed link inside the visitor's language folder (/da-dk, /fi-fi).
+  - url: a link from a setting, or a literal path
+  Swedish pages: url is printed untouched. Other languages:
+    /pages/x, https://tryscent.co/pages/x  -> /da-dk/pages/x (query and anchor kept)
+    /, /#quiz                              -> /da-dk, /da-dk#quiz
+    #faq, external links, mailto:, /cdn/ files and links that already have a language folder (/da-dk/.., /sv-se/..,
+    /da/..) stay as they are, so a link Shopify already localised is never prefixed twice.
+  Output is not escaped. Usage in markup: href="{% render 'ts-url', url: block.settings.link %}"
+  As a value: {%- capture ts_href -%}{%- render 'ts-url', url: block.settings.link -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  if request.locale.iso_code == 'sv' or url == blank
+    echo url
+  else
+    assign ts_out = url | append: ''
+    assign ts_path = ts_out | strip
+    assign ts_host = ts_path | slice: 0, 19
+    if ts_host == 'https://tryscent.co'
+      assign ts_path = ts_path | remove_first: 'https://tryscent.co'
+      assign ts_first = ts_path | slice: 0, 1
+      if ts_path == '' or ts_first == '?' or ts_first == '#'
+        assign ts_path = ts_path | prepend: '/'
+      endif
+    endif
+
+    assign ts_first = ts_path | slice: 0, 1
+    assign ts_two = ts_path | slice: 0, 2
+    if ts_first == '/' and ts_two != '//'
+      assign ts_folder = ts_path | split: '?' | first | split: '#' | first | remove_first: '/' | split: '/' | first | append: ''
+      assign ts_dash = ts_folder | slice: 2, 1
+      assign ts_plain = true
+      if ts_folder == 'cdn' or ts_folder.size == 2
+        assign ts_plain = false
+      elsif ts_folder.size == 5 and ts_dash == '-'
+        assign ts_plain = false
+      endif
+      if ts_plain
+        assign ts_root = routes.root_url
+        if ts_root == '/'
+          assign ts_out = ts_path
+        elsif ts_folder == ''
+          assign ts_out = ts_path | remove_first: '/' | prepend: ts_root
+        else
+          assign ts_out = ts_path | prepend: ts_root
+        endif
+      endif
+    endif
+    echo ts_out
+  endif
+-%}

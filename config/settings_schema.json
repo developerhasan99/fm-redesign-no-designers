@@ -1713,6 +1713,55 @@
         "id": "product_card_promo_text",
         "label": "Product Card promo text",
         "info": "One message per line. Leave empty to hide this text on product cards."
+      },
+      {
+        "type": "textarea",
+        "id": "product_card_promo_text_da",
+        "label": "Product Card promo text, Danish pages",
+        "info": "Change it together with the Swedish text above. Empty = no text on Danish product cards."
+      },
+      {
+        "type": "textarea",
+        "id": "product_card_promo_text_fi",
+        "label": "Product Card promo text, Finnish pages",
+        "info": "Change it together with the Swedish text above. Empty = no text on Finnish product cards."
+      }
+    ]
+  },
+  {
+    "name": "Location popup",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Asks visitors who are on the store of another country if they want to switch. Visitors in Sweden on the Swedish store never see it. Nobody is ever moved automatically. Texts (Swedish, Danish, Finnish, English) are in assets/ts-geo-popup.js."
+      },
+      {
+        "type": "checkbox",
+        "id": "ts_geo_enabled",
+        "label": "Show the location popup",
+        "info": "Off: nothing is loaded on the live theme. On an unpublished theme you can still test it with ?geo_test=DK (FI, SE, NO, US ...) in the address; ?geo_test=off ends the test, ?geo=reset forgets the answers.",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "ts_geo_delay",
+        "label": "Delay after page load",
+        "min": 500,
+        "max": 6000,
+        "step": 250,
+        "unit": "ms",
+        "default": 1500
+      },
+      {
+        "type": "range",
+        "id": "ts_geo_stay_days",
+        "label": "Days until asking again after \"Stay on current site\"",
+        "info": "Closing with the X, Esc or a tap outside counts for at most 7 days.",
+        "min": 1,
+        "max": 90,
+        "step": 1,
+        "unit": "day",
+        "default": 30
       }
     ]
   },

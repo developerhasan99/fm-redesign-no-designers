@@ -45,6 +45,7 @@
         {%- assign nd_seo_description = nd_description -%}
       {%- endif -%}
     {%- endif -%}
+    {%- capture nd_home_description -%}{%- render 'ts-set', id: 'pm_home_description', value: settings.pm_home_description -%}{%- endcapture -%}
     {%- if settings.pm_home_description != blank -%}
       {%- comment -%} Home uses the setting; another page whose description names a masked house gets it removed (no description of its own: the home text, as og falls back to it). {%- endcomment -%}
       {%- assign nd_use_home = false -%}
@@ -65,7 +66,7 @@
       {%- endif -%}
       {%- if nd_use_home -%}
         {%- if request.page_type == 'index' or page_description == blank -%}
-          {%- assign nd_description = settings.pm_home_description | strip -%}
+          {%- assign nd_description = nd_home_description | strip -%}
         {%- else -%}
           {%- capture nd_description -%}{%- render 'pm-designer-short', text: page_description -%}{%- endcapture -%}
         {%- endif -%}
@@ -653,5 +654,6 @@ body {
     {% render 'pm-frag-texts' %}
     {%- comment -%} script-subscribify.js is loaded by the Subscribfy app embed; a second copy here ran it twice. {%- endcomment -%}
     {% render 'bundle-cart-guard' %}
+    {%- render 'ts-geo-gate' %}
   </body>
 </html>

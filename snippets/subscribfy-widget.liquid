@@ -49,17 +49,17 @@
                   Tryscent <span class="exm_widget_plus">+</span>
                 </div>
                 <div class="exm_widget_title_member">
-                  Medlem
+                  {{ 'tryscent.vip.member' | t }}
                 </div>
               </div>
               <div class="exm-widget-manage-mem">
-                <a class="exm-widget-mm-link" href="/apps/subscribfy-api/store/pages/portal">Hantera medlemskap</a>
+                <a class="exm-widget-mm-link" href="/apps/subscribfy-api/store/pages/portal">{{ 'tryscent.vip.manage' | t }}</a>
               </div>
             </div>
             <div class="exison-widget__description">
               <div id="exisonDesc" class="">
-               <div class="exison-widget_info">Medlemsrabatt: <div class="exison-widget_value">Upp till 30% rabatt</div></div>
-               <div class="exison-widget_info">Tillgänglig butikskredit: <div class="exison-widget_value">{% render 'subscribfy-credit-converted', amount: customer.metafields.exison.exison_st %}</div> </div>
+               <div class="exison-widget_info">{{ 'tryscent.vip.member_discount' | t }} <div class="exison-widget_value">{{ 'tryscent.vip.up_to_30' | t }}</div></div>
+               <div class="exison-widget_info">{{ 'tryscent.vip.store_credit' | t }} <div class="exison-widget_value">{% render 'subscribfy-credit-converted', amount: customer.metafields.exison.exison_st %}</div> </div>
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@
         >
           <span class="exm-cta__label">
             {%- if exm_show_choice -%}
-              Gästkassa
+              {{ 'tryscent.vip.guest_checkout' | t }}
             {%- else -%}
               {{ 'sections.cart.checkout' | t }}
             {%- endif -%}
@@ -192,13 +192,13 @@
         </a>
 
         {%- if exm_show_choice -%}
-          <div class="exm-cta__or"><span>eller</span></div>
+          <div class="exm-cta__or"><span>{{ 'tryscent.vip.or_divider' | t }}</span></div>
 
           <div class="exm-cta__vip">
-            <span class="exm-cta__badge">{{ shop.name }}+ &middot; {{ exm_tier }} % rabatt idag</span>
+            <span class="exm-cta__badge">{{ shop.name }}+ &middot; {{ exm_tier }} {{ 'tryscent.vip.discount_today' | t }}</span>
 
             <button type="button" class="exm-cta__btn exm-cta__btn--vip" data-exm-cta="vip">
-              Gå med i VIP
+              {{ 'tryscent.vip.join' | t }}
             </button>
           </div>
 
@@ -211,7 +211,7 @@
                   <path d="M7.69662 6.78777C8.29709 6.78777 8.78386 6.30099 8.78386 5.70053C8.78386 5.10006 8.29709 4.61328 7.69662 4.61328C7.09615 4.61328 6.60938 5.10006 6.60938 5.70053C6.60938 6.30099 7.09615 6.78777 7.69662 6.78777Z" fill="currentColor"/>
                 </svg>
               </span>
-              Upp till 30 % rabatt
+              {{ 'tryscent.vip.up_to_30_perk' | t }}
             </li>
             <li>
               <span class="exm-cta__perk-icon">
@@ -220,7 +220,7 @@
                   <path d="M18 6.00391C17.2044 6.00391 16.4413 5.68784 15.8787 5.12523C15.3161 4.56262 15 3.79956 15 3.00391M18 8.00391C17.2044 8.00391 16.4413 8.31998 15.8787 8.88259C15.3161 9.44519 15 10.2083 15 11.0039M6 6.00391C6.79565 6.00391 7.55871 5.68784 8.12132 5.12523C8.68393 4.56262 9 3.79956 9 3.00391M6 8.00391C6.79565 8.00391 7.55871 8.31998 8.12132 8.88259C8.68393 9.44519 9 10.2083 9 11.0039M4 21.3919H6.26C7.27 21.3919 8.293 21.4979 9.276 21.6999C11.0311 22.0594 12.8367 22.0993 14.606 21.8179M13.676 18.5209C13.796 18.5069 13.911 18.4912 14.021 18.4739C14.932 18.3289 15.697 17.8409 16.397 17.3119L18.205 15.9469C18.5277 15.7127 18.9163 15.5866 19.315 15.5866C19.7137 15.5866 20.1023 15.7127 20.425 15.9469C20.998 16.3799 21.174 17.0929 20.811 17.6749C20.388 18.3529 19.792 19.2199 19.22 19.7499M13.676 18.5209L13.566 18.5329M13.676 18.5209C13.836 18.4775 13.9828 18.3951 14.103 18.2809C14.2539 18.1507 14.3772 17.9915 14.4655 17.8128C14.5538 17.6341 14.6054 17.4395 14.6171 17.2405C14.6289 17.0416 14.6006 16.8422 14.5339 16.6544C14.4672 16.4665 14.3636 16.294 14.229 16.1469C14.0987 16.0022 13.9469 15.8785 13.779 15.7799C10.982 14.1109 6.629 15.3819 4 17.2469M13.676 18.5209C13.6399 18.529 13.603 18.533 13.566 18.5329M13.566 18.5329C12.9629 18.5933 12.3554 18.5947 11.752 18.5369" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/>
                 </svg>
               </span>
-              {{ exm_monthly_price }} kredit/mån
+              {% capture ts_arg1 %}{{ exm_monthly_price }}{% endcapture %}{{ 'tryscent.vip.credit_month' | t | replace: '[price]', ts_arg1 }}
             </li>
             <li>
               <span class="exm-cta__perk-icon">
@@ -228,20 +228,20 @@
                   <path d="M17 20.9961C16.1667 20.9961 15.4583 20.7044 14.875 20.1211C14.2917 19.5378 14 18.8294 14 17.9961C14 17.1628 14.2917 16.4544 14.875 15.8711C15.4583 15.2878 16.1667 14.9961 17 14.9961C17.8333 14.9961 18.5417 15.2878 19.125 15.8711C19.7083 16.4544 20 17.1628 20 17.9961C20 18.8294 19.7083 19.5378 19.125 20.1211C18.5417 20.7044 17.8333 20.9961 17 20.9961ZM16.25 13.9961V11.9961H17.75V13.9961H16.25ZM16.25 23.9961V21.9961H17.75V23.9961H16.25ZM20.375 15.6711L19.3 14.6211L20.725 13.1961L21.775 14.2711L20.375 15.6711ZM13.275 22.7711L12.225 21.7211L13.65 20.2961L14.7 21.3461L13.275 22.7711ZM21 18.7461V17.2461H23V18.7461H21ZM11 18.7461V17.2461H13V18.7461H11ZM20.725 22.7711L19.325 21.3461L20.375 20.2961L21.8 21.6961L20.725 22.7711ZM13.625 15.6961L12.225 14.2711L13.275 13.2211L14.7 14.6211L13.625 15.6961ZM5 21.9961C4.45 21.9961 3.97933 21.8004 3.588 21.4091C3.19667 21.0178 3.00067 20.5468 3 19.9961V5.99609C3 5.44609 3.196 4.97543 3.588 4.58409C3.98 4.19276 4.45067 3.99676 5 3.99609H6V1.99609H8V3.99609H16V1.99609H18V3.99609H19C19.55 3.99609 20.021 4.19209 20.413 4.58409C20.805 4.97609 21.0007 5.44676 21 5.99609V9.99609H5V19.9961H9V21.9961H5ZM5 7.99609H19V5.99609H5V7.99609Z" fill="currentColor"/>
                 </svg>
               </span>
-              Tidig tillgång
+              {{ 'tryscent.vip.early_access' | t }}
             </li>
           </ul>
 
           <p class="exm-cta__terms">
             {%- if exm_trial_price != blank -%}
-              Testa för {{ exm_trial_price }} &middot; sedan {{ exm_monthly_price }}/mån.
+              {{ 'tryscent.vip.try_for' | t }} {{ exm_trial_price }} &middot; {% capture ts_arg1 %}{{ exm_monthly_price }}{% endcapture %}{{ 'tryscent.vip.then_price' | t | replace: '[price]', ts_arg1 }}
             {%- else -%}
-              Testa för {{ exm_trial_fallback }} &middot; sedan {{ exm_monthly_price }}/mån.
+              {{ 'tryscent.vip.try_for' | t }} {{ exm_trial_fallback }} &middot; {% capture ts_arg1 %}{{ exm_monthly_price }}{% endcapture %}{{ 'tryscent.vip.then_price' | t | replace: '[price]', ts_arg1 }}
             {%- endif %}
-            <a href="{{ pages['membership'].url | default: '/pages/membership' }}">Villkor gäller.</a>
+            <a href="{{ pages['membership'].url | default: '/pages/membership' }}">{{ 'tryscent.vip.terms' | t }}</a>
           </p>
 
-          <p class="exm-cta__methods">Endast kort, Apple Pay eller Google Pay</p>
+          <p class="exm-cta__methods">{{ 'tryscent.vip.methods' | t }}</p>
         {%- endif -%}
 
         <button

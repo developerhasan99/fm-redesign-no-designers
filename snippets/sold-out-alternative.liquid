@@ -21,11 +21,11 @@
   endfor
 -%}
 <div class="!mt-6 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-100 text-gray-500 !py-3 !px-3 text-center cursor-not-allowed select-none" aria-disabled="true">
-  <span class="text-[16px] leading-snug md:text-[19px] font-semibold">{{ 'products.product.sold_out' | t }} – tillfälligt slut i lager</span>
+  <span class="text-[16px] leading-snug md:text-[19px] font-semibold">{{ 'products.product.sold_out' | t }} – {{ 'tryscent.pdp.temp_out_of_stock' | t }}</span>
   {%- if alt -%}
-    <span class="text-sm leading-snug">Den här doften kan inte beställas just nu. Prova vårt alternativ nedan.</span>
+    <span class="text-sm leading-snug">{{ 'tryscent.pdp.sold_out_try_alt' | t }}</span>
   {%- else -%}
-    <span class="text-sm leading-snug">Den här doften kan inte beställas just nu.</span>
+    <span class="text-sm leading-snug">{{ 'tryscent.pdp.sold_out_notice' | t }}</span>
   {%- endif -%}
 </div>
 {%- if alt -%}
@@ -43,7 +43,7 @@
   {%- capture soa_alt_masked -%}{%- render 'pm-designer-masked', product: alt -%}{%- endcapture -%}
   {%- capture soa_alt_short -%}{%- render 'pm-designer-short', product: alt -%}{%- endcapture -%}
   <div class="mt-4 rounded-xl border-2 border-solid border-gray-200 overflow-hidden bg-white" data-sold-out-alternative>
-    <div class="bg-[#22613a] text-white font-semibold px-4 py-2">✓ Rekommenderat alternativ</div>
+    <div class="bg-[#22613a] text-white font-semibold px-4 py-2">✓ {{ 'tryscent.pdp.recommended_alt' | t }}</div>
     <div class="p-4">
       <a href="{{ alt.url }}" class="flex items-center gap-4 no-underline text-black">
         {%- if alt.featured_image -%}
@@ -58,10 +58,10 @@
         <div>
           <h2 class="my-0 font-semibold text-lg tracking-tight">{{ alt.title }}</h2>
           {%- if soa_alt_short != blank -%}
-            <h4 class="text-base tracking-normal my-0 text-gray-700 leading-snug">Inspirerad av {{ soa_alt_short }}</h4>
+            <h4 class="text-base tracking-normal my-0 text-gray-700 leading-snug">{{ 'tryscent.pdp.inspired_by' | t }} {{ soa_alt_short }}</h4>
           {%- endif -%}
           <p class="mt-1 mb-0 text-sm text-green-700 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>I lager</p>
+            <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>{{ 'tryscent.pdp.in_stock' | t }}</p>
         </div>
       </a>
       <product-form
@@ -75,12 +75,12 @@
           , data-type: 'add-to-cart-form' -%}
           {%- if alt.variants.size > 1 -%}
             <div class="flex justify-between items-center mb-3 !mt-6">
-              <h2 class="m-0 text-base font-semibold">Välj storlek:</h2>
+              <h2 class="m-0 text-base font-semibold">{{ 'tryscent.pdp.choose_size' | t }}:</h2>
             </div>
             <div
               class="grid grid-cols-3 gap-3 mb-3"
               role="radiogroup"
-              aria-label="Välj storlek">
+              aria-label="{{ 'tryscent.pdp.choose_size' | t }}">
               {%- for v in alt.variants -%}
                 {%- if v.available -%}
                   {%- liquid
@@ -103,10 +103,10 @@
                       checked{% endif %}>
                     <div class="text-sm font-semibold">{{ v.title }}</div>
                     {% if v.title contains '50' %}
-                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">Mest Populär</span>
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.most_popular' | t }}</span>
                     {% endif %}
                     {% if v.title contains '100' %}
-                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{{ 'tryscent.pdp.best_value' | t }}</span>
                     {% endif %}
                     {% if v_ml > 0 %}
                       <div class="text-xs text-gray-500">{{ v.price | times: 1.0 | divided_by: v_ml | money }} / ml</div>

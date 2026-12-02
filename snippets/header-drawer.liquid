@@ -32,7 +32,9 @@
           endif
         endif
         if block.settings.url != blank
-          assign c_url = block.settings.url
+          capture c_url
+            render 'ts-url', url: block.settings.url
+          endcapture
         endif
         capture row
           echo '<li class="pm-nav__item" ' | append: block.shopify_attributes | append: '>'
@@ -50,6 +52,9 @@
 
       when 'nav_family'
         assign f_url = block.settings.url | default: routes.all_products_collection_url
+        capture f_url
+          render 'ts-url', url: f_url
+        endcapture
         assign lbl = block.settings.label | escape
         assign emo = ''
         if block.settings.emoji != blank
@@ -103,7 +108,9 @@
       when 'menu_item'
         capture row
           echo '<li class="pm-nav__item" ' | append: block.shopify_attributes | append: '>'
-          echo '<a class="pm-nav__row pm-nav__row--plain" href="' | append: block.settings.url | append: '">'
+          echo '<a class="pm-nav__row pm-nav__row--plain" href="'
+          render 'ts-url', url: block.settings.url
+          echo '">'
           assign lbl = block.settings.label | escape
           echo '<span class="pm-nav__label">' | append: lbl | append: '</span>'
           render 'pm-icon', icon: 'chevron-right', size: 18, stroke: 1.5, class: 'pm-nav__chev'
@@ -182,7 +189,7 @@
                 <span class="pm-nav__login-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
                 </span>
-                <span class="pm-nav__login-text">{%- if customer -%}Mitt konto{%- else -%}Logga in{%- endif -%}</span>
+                <span class="pm-nav__login-text">{%- if customer -%}{{ 'tryscent.header.my_account' | t }}{%- else -%}{{ 'tryscent.header.log_in' | t }}{%- endif -%}</span>
               </a>
             {%- endif -%}
             <button type="button" class="pm-drawer__close pm-nav__close" aria-label="{{ 'premium.general.close' | t }}">

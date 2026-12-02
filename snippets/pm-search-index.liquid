@@ -9,7 +9,7 @@
     from the set cards in the overlay instead (most bundles are price-test copies of each other).
     Products tagged hidden or giftbox_ghost_product are left out.
   - number: the digits after "No." in the title, leading zeros stripped ("No. 004" -> "4", "No. 270M"
-    -> "270").
+    -> "270"). Danish "Nr." and Finnish "Nro" titles count too (snippets/ts-scent-title.liquid).
   - inspiration: name of the custom.inspiration metaobject; brand: custom.brand; family:
     custom.fragrance_family (text or list), comma separated.
   - d: the DISPLAY name of the designer perfume, brand removed ("Tom Ford Oud Wood" -> "Oud Wood"; snippets/
@@ -37,12 +37,15 @@
       if tags_dc contains ',hidden,' or tags_dc contains ',giftbox-ghost-product,'
         continue
       endif
-      unless product.title contains 'No.'
+      capture scent_title
+        render 'ts-scent-title', product: product
+      endcapture
+      unless scent_title contains 'No.'
         continue
       endunless
 
       assign number = ''
-      assign after = product.title | split: 'No.' | last | strip
+      assign after = scent_title | split: 'No.' | last | strip
       assign after_chars = after | split: ''
       for c in after_chars
         if digits contains c

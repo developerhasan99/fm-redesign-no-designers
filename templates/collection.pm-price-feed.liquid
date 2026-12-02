@@ -27,7 +27,10 @@
       if insp == blank
         continue
       endif
-      unless product.title contains 'No.'
+      capture scent_title
+        render 'ts-scent-title', product: product
+      endcapture
+      unless scent_title contains 'No.'
         continue
       endunless
       assign tags_dc = product.tags | join: ',' | downcase | replace: '_', '-' | prepend: ',' | append: ','
@@ -104,7 +107,8 @@
       {%- assign n_key = n | downcase | prepend: '|' | append: '|' -%}
       {%- if note_seen contains n_key -%}{%- continue -%}{%- endif -%}
       {%- assign note_seen = note_seen | append: n_key -%}
-      {{- note_sep -}}{{- n | json -}}
+      {%- capture note_label -%}{%- render 'ts-note-name', name: n -%}{%- endcapture -%}
+      {{- note_sep -}}{{- note_label | json -}}
       {%- assign note_sep = ',' -%}
       {%- assign note_count = note_count | plus: 1 -%}
     {%- endfor -%}

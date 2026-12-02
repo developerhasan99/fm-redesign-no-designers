@@ -159,8 +159,20 @@
                                 {%- for property in item.properties -%}
                                   {%- assign property_first_char = property.first | slice: 0 -%}
                                   {%- if property.last != blank and property_first_char != '_' -%}
+                                    {%- liquid
+                                      # Bundle lines: the stored property name must stay as it is, only the shown word changes, never on sv.
+                                      assign ts_prop = property.first
+                                      if request.locale.iso_code != 'sv'
+                                        assign ts_bottle = 'tryscent.cart.bottle' | t
+                                        assign ts_word = ts_prop | split: ' ' | first
+                                        assign ts_words = 'Flaska,Flasche' | split: ','
+                                        if ts_words contains ts_word
+                                          assign ts_prop = ts_prop | replace_first: ts_word, ts_bottle
+                                        endif
+                                      endif
+                                    -%}
                                     <li class="product-option">
-                                      <dt>{% if property.first == 'Inspired By' %}Inspirerad av{% else %}{{ property.first }}{% endif %}:</dt>
+                                      <dt>{% if property.first == 'Inspired By' %}{{ 'tryscent.cart.inspired_by' | t }}{% else %}{{ ts_prop }}{% endif %}:</dt>
                                       <dd>
                                         {%- if property.last contains '/uploads/' -%}
                                           <a
@@ -480,14 +492,14 @@
 
           {% if cart.total_price != cart.original_total_price %}
             <div class="totals flex-wrap gap-4 !mb-2" role="status">
-              <h2 class="original_text">Delsumma:</h2>
+              <h2 class="original_text">{{ 'tryscent.cart.subtotal' | t }}</h2>
               <p class="original__total-value text-sm font-semibold">
                 {{ cart.original_total_price | money_with_currency }}
               </p>
             </div>
 
             <div class="totals flex-wrap gap-4 !mb-2" role="status">
-              <h2 class="discount_text">Rabatt:</h2>
+              <h2 class="discount_text">{{ 'tryscent.cart.discount' | t }}</h2>
               <p class="discount_value">
                 <span class="text-green-700 text-sm font-semibold">-{{ cart.original_total_price | minus: cart.total_price | money_with_currency }}</span>
               </p>
@@ -495,7 +507,7 @@
           {% endif %}
 
           <div class="totals flex-wrap gap-4 !mb-3" role="status">
-            <h2 class="totals__total">Totalt:</h2>
+            <h2 class="totals__total">{{ 'tryscent.cart.total' | t }}</h2>
             <p class="totals__total-value">
               <span>{{ cart.total_price | money_with_currency }}</span>
             </p>
@@ -519,7 +531,7 @@
             src="{{ 'payment-badge.png' | asset_img_url: '800x' }}"
     srcset="{{ 'payment-badge.png' | asset_img_url: '800x' }} 800w, {{ 'payment-badge.png' | asset_img_url: '1200x' }} 1200w"
     sizes="(min-width: 750px) 400px, 100vw"
-            alt="Payment methods"
+            alt="{{ 'tryscent.cart.payment_methods' | t }}"
             width="100%"
             height="auto"
             loading="lazy">

@@ -73,7 +73,7 @@
     </div>
     <div class="pm-compare__footer">
       {%- if section.settings.btn_text != blank -%}
-        <a href="{{ section.settings.btn_url }}" class="pm-btn pm-btn--primary pm-compare__cta">{{ section.settings.btn_text }}</a>
+        <a href="{% render 'ts-url', url: section.settings.btn_url %}" class="pm-btn pm-btn--primary pm-compare__cta">{{ section.settings.btn_text }}</a>
       {%- endif -%}
       {%- if section.settings.proof_1 != blank or section.settings.proof_2 != blank -%}
         <ul class="pm-compare__proof" role="list">

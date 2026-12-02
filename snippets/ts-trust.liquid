@@ -1,0 +1,209 @@
+{%- comment -%}
+  ts-trust: the four trust points. Used by the custom liquid sections on the home page and the collection-lander-v1 page,
+  and with variant: 'best-sellers' on the collection-lander-v3 page (own texts, own colour).
+  Texts: locale keys tryscent.trust.*, in every locale file.
+{%- endcomment -%}
+{%- if variant == 'best-sellers' -%}
+<style>
+#ts-trust-custom{
+  padding:40px 0;
+  background:#fff;
+  border-bottom:1px solid rgba(199,201,203,.5);
+}
+#ts-trust-custom .ts-container{
+  width:min(1180px,calc(100% - 36px));
+  margin-inline:auto;
+}
+#ts-trust-custom .ts-trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+#ts-trust-custom .ts-trust-item{
+  text-align:center;
+  padding:16px 24px;
+  border-right:1px solid rgba(199,201,203,.5);
+}
+#ts-trust-custom .ts-trust-item:last-child{
+  border-right:none;
+}
+#ts-trust-custom .ts-icon{
+  height:44px;
+  margin:0 auto 14px;
+  color:#146b32;
+}
+#ts-trust-custom .ts-icon svg{
+  width:36px;
+  height:36px;
+}
+#ts-trust-custom h3{
+  margin:0 0 6px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.3px;
+  color:#100F0D;
+  line-height:1.3;
+}
+#ts-trust-custom p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.6;
+  color:rgba(0,0,0,.55);
+}
+@media(max-width:700px){
+  #ts-trust-custom{padding:24px 0}
+  #ts-trust-custom .ts-trust-grid{
+    grid-template-columns:1fr 1fr;
+    gap:0;
+  }
+  #ts-trust-custom .ts-trust-item{
+    padding:16px 12px;
+    border-right:1px solid rgba(199,201,203,.5);
+    border-bottom:1px solid rgba(199,201,203,.5);
+  }
+  #ts-trust-custom .ts-trust-item:nth-child(2n){border-right:none}
+  #ts-trust-custom .ts-trust-item:nth-last-child(-n+2){border-bottom:none}
+  #ts-trust-custom h3{font-size:13px}
+  #ts-trust-custom p{font-size:12.5px}
+}
+</style>
+
+<section id="ts-trust-custom">
+  <div class="ts-container">
+    <div class="ts-trust-grid">
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7.5" width="16" height="12.5" rx="1"/><path d="M4 7.5 6.5 4h11L20 7.5"/><path d="M12 4v3.5"/><path d="M9.5 12h5"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.europe_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.bs_europe_text' | t }}</p>
+      </div>
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.4 4.3 5.8 7.4 5.8 10.2a5.8 5.8 0 1 1-11.6 0C6.2 10.9 8.6 7.8 12 3.5z"/><path d="M9.6 14.2a2.6 2.6 0 0 0 2.3 2.5"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.bs_concentration_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.bs_concentration_text' | t }}</p>
+      </div>
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6z"/><path d="m9 11.9 2.2 2.2 3.8-4.2"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.bs_guarantee_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.bs_guarantee_text' | t }}</p>
+      </div>
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.bs_lasting_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.bs_lasting_text' | t }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{%- else -%}
+<style>
+#ts-trust{
+  padding:40px 0;
+  background:#fff;
+  border-bottom:1px solid rgba(199,201,203,.5);
+}
+#ts-trust .ts-container{
+  width:min(1180px,calc(100% - 36px));
+  margin-inline:auto;
+}
+#ts-trust .ts-trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+#ts-trust .ts-trust-item{
+  text-align:center;
+  padding:16px 24px;
+  border-right:1px solid rgba(199,201,203,.5);
+}
+#ts-trust .ts-trust-item:last-child{
+  border-right:none;
+}
+#ts-trust .ts-icon{
+  height:44px;
+  margin:0 auto 14px;
+  color:#184031;
+}
+#ts-trust .ts-icon svg{
+  width:36px;
+  height:36px;
+}
+#ts-trust h3{
+  margin:0 0 6px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.3px;
+  color:#100F0D;
+  line-height:1.3;
+}
+#ts-trust p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.6;
+  color:rgba(0,0,0,.55);
+}
+@media(max-width:700px){
+  #ts-trust{padding:24px 0}
+  #ts-trust .ts-trust-grid{
+    grid-template-columns:1fr 1fr;
+    gap:0;
+  }
+  #ts-trust .ts-trust-item{
+    padding:16px 12px;
+    border-right:1px solid rgba(199,201,203,.5);
+    border-bottom:1px solid rgba(199,201,203,.5);
+  }
+  #ts-trust .ts-trust-item:nth-child(2n){border-right:none}
+  #ts-trust .ts-trust-item:nth-last-child(-n+2){border-bottom:none}
+  #ts-trust h3{font-size:13px}
+  #ts-trust p{font-size:12.5px}
+}
+</style>
+
+<section id="ts-trust">
+  <div class="ts-container">
+    <div class="ts-trust-grid">
+
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7.5" width="16" height="12.5" rx="1"/><path d="M4 7.5 6.5 4h11L20 7.5"/><path d="M12 4v3.5"/><path d="M9.5 12h5"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.europe_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.europe_text' | t }}</p>
+      </div>
+
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.4 4.3 5.8 7.4 5.8 10.2a5.8 5.8 0 1 1-11.6 0C6.2 10.9 8.6 7.8 12 3.5z"/><path d="M9.6 14.2a2.6 2.6 0 0 0 2.3 2.5"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.concentration_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.concentration_text' | t }}</p>
+      </div>
+
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="9.5" width="11" height="10.5" rx="1.5"/><path d="M10.5 9.5V7h3v2.5"/><rect x="9.5" y="3.8" width="5" height="3.2" rx=".8"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.experts_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.experts_text' | t }}</p>
+      </div>
+
+      <div class="ts-trust-item">
+        <div class="ts-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6z"/><path d="m9 11.9 2.2 2.2 3.8-4.2"/></svg>
+        </div>
+        <h3>{{ 'tryscent.trust.try_days_title' | t }}</h3>
+        <p>{{ 'tryscent.trust.try_days_text' | t }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+{%- endif -%}

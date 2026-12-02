@@ -39,11 +39,11 @@
                     <div class="flex items-center gap-1 text-xs text-[#297af4] font-medium">
                       <img
                         src="{{ 'verified-badge.svg' | asset_url }}"
-                        alt="Verifierad köpare"
+                        alt="{{ 'tryscent.review.verified_buyer' | t }}"
                         width="16"
                         height="16"
                         loading="lazy">
-                      Verifierad köpare
+                      {{ 'tryscent.review.verified_buyer' | t }}
                     </div>
                   </div>
                 </div>
@@ -55,7 +55,7 @@
                     <span class="text-[#ffc109]">★</span>
                     <span class="text-[#ffc109]">★</span>
                   </div>
-                  <div class="text-xs text-gray-400">för {{ days_ago }} dagar sedan</div>
+                  <div class="text-xs text-gray-400">{% capture ts_arg1 %}{{ days_ago }}{% endcapture %}{{ 'tryscent.review.days_ago' | t | replace: '[days]', ts_arg1 }}</div>
                 </div>
               </div>
               <div class="text-slate-600 text-sm leading-relaxed">

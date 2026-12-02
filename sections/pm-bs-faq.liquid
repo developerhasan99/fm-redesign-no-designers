@@ -85,7 +85,14 @@
     </div>
 
     {%- if section.settings.closing_text != blank -%}
-      <div class="pm-bs-faq__closing">{{ section.settings.closing_text }}</div>
+      {%- liquid
+        assign ts_closing = section.settings.closing_text
+        if request.locale.iso_code != 'sv' and routes.root_url != '/'
+          assign ts_href = 'href="' | append: routes.root_url | append: '/policies/'
+          assign ts_closing = ts_closing | replace: 'href="/policies/', ts_href
+        endif
+      -%}
+      <div class="pm-bs-faq__closing">{{ ts_closing }}</div>
     {%- endif -%}
   </div>
 </div>

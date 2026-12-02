@@ -146,7 +146,7 @@
     src="{{ 'payment-badge.png' | asset_img_url: '800x' }}"
     srcset="{{ 'payment-badge.png' | asset_img_url: '800x' }} 800w, {{ 'payment-badge.png' | asset_img_url: '1200x' }} 1200w"
     sizes="(min-width: 750px) 400px, 100vw"
-    alt="Payment methods"
+    alt="{{ 'tryscent.bundles.payment_alt' | t }}"
     width="100%"
     height="auto"
     loading="lazy">
@@ -155,9 +155,9 @@
 {% unless product.template_suffix == 'cro-deck' %}
   <div class="!my-6">
     <p class="my-0 text-center font-semibold tracking-normal">
-      Levereras till
+      {{ 'tryscent.bundles.delivers_to' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
-      inom 5 arbetsdagar.
+      {{ 'tryscent.bundles.delivers_within' | t }}
     </p>
   </div>
 {% endunless %}
@@ -181,6 +181,15 @@
             assign filter_label = ''
             if entry contains ':'
               assign filter_label = entry | remove_first: raw_handle | remove_first: ':' | strip
+            endif
+            if filter_label != blank and request.locale.iso_code != 'sv'
+              # The typed labels are Swedish
+              assign filter_label = ''
+              if entry_handle contains 'women'
+                assign filter_label = 'bundle.filter_women' | t
+              elsif entry_handle contains 'men'
+                assign filter_label = 'bundle.filter_men' | t
+              endif
             endif
             assign filter_label = filter_label | default: bundle_collection.metafields.custom.filter_label.value | default: bundle_collection.title
           -%}

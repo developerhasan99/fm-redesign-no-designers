@@ -43,12 +43,12 @@
                     {%- assign discount_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
                   {%- endif -%}
                   <span class="inline-block bg-red-600 text-white text-sm font-bold px-3 py-1">
-                    {{ discount_percent }}% Off
+                    {% capture ts_arg1 %}{{ discount_percent }}{% endcapture %}{{ 'tryscent.pdp.percent_off_en' | t | replace: '[percent]', ts_arg1 }}
                   </span>
                 {% endif %}
                 {% if product.tags contains 'bestseller' %}
                   <span class="inline-block bg-[#22613A] text-white text-sm font-bold px-3 py-1">
-                    Best Seller
+                    {{ 'tryscent.pdp.best_seller_badge' | t }}
                   </span>
                 {% endif %}
                 {% if false %}
@@ -74,7 +74,7 @@
             {% if product.template_suffix == 'cro-deck' and qa_insp_name != blank %}
               <h1 class="font-[700] leading-tight !tracking-normal text-xl md:text-2xl my-0 {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
                 {% assign title_list = product.title | split: '-' %}
-                <span class="title-prefix">Inspirerad av</span> {{ qa_insp_name }} - {{ title_list[1] }}
+                <span class="title-prefix">{{ 'tryscent.pdp.inspired_by' | t }}</span> {{ qa_insp_name }} - {{ title_list[1] }}
               </h1>
             {% else %}
               <h1 class="font-[700] leading-tight !tracking-normal text-xl md:text-2xl my-0 {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
@@ -89,7 +89,7 @@
               height="16"
               width="80"
             >
-            <div class="leading-snug tracking-normal text-xs">4,9/5 baserat på över 10 000 recensioner</div>
+            <div class="leading-snug tracking-normal text-xs">{{ 'tryscent.pdp.rating_line' | t }}</div>
           </div>
 
           {%- if qa_pm_short != blank -%}
@@ -97,7 +97,7 @@
               {%- unless qa_pm_masked == '1' -%}
                 <img class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image | image_url }}" alt="{{ qa_insp_name | escape }}" width="24" height="24">
               {%- endunless -%}
-              <p class="text-sm my-0 whitespace-nowrap">Inspirerad av:</p>
+              <p class="text-sm my-0 whitespace-nowrap">{{ 'tryscent.pdp.inspired_by' | t }}:</p>
               <h4 class="font-semibold my-0 line-clamp-1 inspiration_heading">{{ qa_insp_name }}</h4>
             </div>
           {%- endif -%}
@@ -106,7 +106,7 @@
           {% render 'reactive-variant-selector-quick-add' %}
 
           <a
-            href="/products/6-x-50ml-parfymflasko"
+            href="{% render 'ts-url', url: '/products/6-x-50ml-parfymflasko' %}"
             class="mt-8 [display:grid] grid-cols-3 overflow-hidden rounded-lg border-2 border-[#cc303d] border-solid bg-white text-inherit no-underline shadow-[0_1px_0_rgba(17,24,39,0.03)] md:flex-row"
           >
             <div class="relative w-full overflow-hidden bg-[#f2ede7] md:max-w-[280px]">
@@ -121,16 +121,16 @@
             </div>
             <div class="col-span-2 p-4 md:p-[18px]">
               <div class="inline-block rounded-xl bg-green-100 text-green-600 px-2 py-1 text-xs font-semibold uppercase">
-                Spara 48%
+                {{ 'tryscent.pdp.save_48' | t }}
               </div>
               <h3 class="my-2 tracking-normal font-semibold text-base md:text-lg">
-                Vart bästa erbjudande: skapa ett paket!
+                {{ 'tryscent.pdp.best_offer_bundle' | t }}
               </h3>
-              <div class="m-0 tracking-normal text-black text-sm md:text-base">
-                Endast
+              {% if request.locale.iso_code == 'sv' %}<div class="m-0 tracking-normal text-black text-sm md:text-base">
+                {{ 'tryscent.pdp.only_price' | t }}
                 <strong>90,00 kr</strong>
-                per flaska
-              </div>
+                {{ 'tryscent.pdp.per_bottle_long' | t }}
+              </div>{% endif %}
             </div>
           </a>
 
@@ -138,19 +138,19 @@
             <div class="flex items-center gap-3 text-base">
               <img
                 src="https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431"
-                alt="Tumme upp märke"
+                alt="{{ 'tryscent.pdp.thumbs_up_alt' | t }}"
                 class="w-10 h-10 flex-shrink-0"
                 width="40"
                 height="40"
               >
               <div class="text-slate-900">
-                <strong class="font-semibold">Prova i 60 dagar, riskfritt.</strong>
-                <span class="block">Färre än 0,5 % av köparna använder vår pengarna-tillbaka-garanti.</span>
+                <strong class="font-semibold">{{ 'tryscent.pdp.try_60_days' | t }}</strong>
+                <span class="block">{{ 'tryscent.pdp.under_half_percent' | t }}</span>
               </div>
             </div>
           </div>
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
-            Visa fullständiga detaljer
+            {{ 'tryscent.pdp.view_details' | t }}
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-arrow" viewBox="0 0 14 10">
               <path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"></path>
             </svg>

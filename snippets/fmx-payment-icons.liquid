@@ -41,7 +41,7 @@
   .fmx-pay-icons > li { flex: 0 1 38px; min-width: 0; margin: 0; }
   .fmx-pay-icons__icon { display: block; width: 100%; height: auto; }
 </style>
-<ul class="fmx-pay-icons" role="list" aria-label="Betalningsmetoder">
+<ul class="fmx-pay-icons" role="list" aria-label="{{ 'tryscent.pdp.payment_methods' | t }}">
   {%- for type in fmx_pay_types -%}
     {%- capture fmx_pay_icon -%}{{ type | strip | payment_type_svg_tag: class: 'fmx-pay-icons__icon' }}{%- endcapture -%}
     {%- comment -%}

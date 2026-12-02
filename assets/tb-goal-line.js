@@ -49,7 +49,7 @@
         return;
       }
       var text = [it.variant_title, it.product_title, it.title].join(' ');
-      var box = /(\d+)\s*[x×]\s*\d+\s*ml/i.exec(text);
+      var box = /(\d+)\s*(?:[x×]|stk\.?|kpl)\s*\d+\s*ml/i.exec(text);
       if (box) count += parseInt(box[1], 10) * q;
       else if (/\d\s*ml\b/i.test(text)) count += q;
     });
@@ -99,10 +99,10 @@
     var text = root.querySelector('[data-tg-text]');
     var fill = root.querySelector('[data-tg-fill]');
     var marksEl = root.querySelector('[data-tg-marks]');
-    // Pages Weglot translated (da / fi / no): the texts come from the "Goal line, other languages" fields, one line
+    // Pages in another language (da / fi / no; Weglot's mark or the page language): the texts come from the "Goal line, other languages" fields, one line
     // each in the order below. Weglot does not translate what this script writes. Without all 7 lines: no line.
     var own = null;
-    var lang = (document.documentElement.getAttribute('data-wg-translated') || '').slice(0, 2).toLowerCase();
+    var lang = (document.documentElement.getAttribute('data-wg-translated') || document.documentElement.lang || '').slice(0, 2).toLowerCase();
     if (lang && lang !== 'sv') {
       var names = ['empty', 'step', 'unlocked', 'done', 'pct', 'one', 'many'];
       var all = {};

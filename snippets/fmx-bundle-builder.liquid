@@ -98,7 +98,7 @@
                 </template>
             </div>
             {% unless product.tags contains 'fixed_bundle' %}
-              <button type="button" aria-label="Ta bort" @click.stop.prevent="$store.bundleBuilder.removeProduct(index - 1)" class="fmx-slot__remove">
+              <button type="button" aria-label="{{ 'tryscent.bundles.remove_slot' | t }}" @click.stop.prevent="$store.bundleBuilder.removeProduct(index - 1)" class="fmx-slot__remove">
                 {% render 'icon-trash' %}
               </button>
             {% endunless %}
@@ -168,6 +168,15 @@
             assign filter_label = ''
             if entry contains ':'
               assign filter_label = entry | remove_first: raw_handle | remove_first: ':' | strip
+            endif
+            if filter_label != blank and request.locale.iso_code != 'sv'
+              # The typed labels are Swedish
+              assign filter_label = ''
+              if entry_handle contains 'women'
+                assign filter_label = 'bundle.filter_women' | t
+              elsif entry_handle contains 'men'
+                assign filter_label = 'bundle.filter_men' | t
+              endif
             endif
             assign filter_label = filter_label | default: bundle_collection.metafields.custom.filter_label.value | default: bundle_collection.title
           -%}

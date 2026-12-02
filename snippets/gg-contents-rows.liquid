@@ -43,7 +43,7 @@
         <li class="gg-rows__row">
           <div class="gg-rows__left">
             <a class="gg-rows__num" href="{{ v.product.url }}">
-              {%- if ggr_num != blank -%}Nr. {{ ggr_num | escape }}{%- else -%}{{ v.product.title | escape }}{%- endif -%}
+              {%- if ggr_num != blank -%}{{ 'tryscent.gift.number_short' | t }} {{ ggr_num | escape }}{%- else -%}{{ v.product.title | escape }}{%- endif -%}
             </a>
             {%- if ggr_insp != blank -%}
               <span class="gg-rows__muted">{{ ggr_word | escape }} {{ ggr_insp | escape }}</span>

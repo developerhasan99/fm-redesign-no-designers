@@ -173,6 +173,8 @@
     ['tom ford', 'tomford'],
     ['vanilla', 'vanille', 'wanilia', 'vanilj'],
   ];
+  // Danish / Finnish titles say "Nr." / "Nro": "No." as on the bottle finds them too. Swedish pages add nothing.
+  if (/^(da|fi)/i.test(document.documentElement.getAttribute('lang') || '')) SYNONYMS.push(['no', 'nr', 'nro']);
 
   const fold = (value) => {
     let text = String(value == null ? '' : value).toLowerCase();

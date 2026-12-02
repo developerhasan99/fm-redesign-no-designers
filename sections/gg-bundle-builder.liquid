@@ -83,24 +83,24 @@
   assign tx_add = st.add_label | default: 'Lägg till'
   assign tx_new = st.new_badge | default: 'Nyhet'
   assign tx_best = st.best_badge | default: 'Bästsäljare'
-  assign tx_in_cart = '[n] dofter i varukorgen'
-  assign tx_in_cart_one = '1 doft i varukorgen'
-  assign tx_start = 'Från [n] dofter sparar du [pct]%'
-  assign tx_to_one = 'Lägg till [n] doft till för [pct]% rabatt'
-  assign tx_to_many = 'Lägg till [n] dofter till för [pct]% rabatt'
-  assign tx_top = 'Högsta rabatten uppnådd'
+  assign tx_in_cart = 'tryscent.gift.in_cart' | t
+  assign tx_in_cart_one = 'tryscent.gift.in_cart_single' | t
+  assign tx_start = 'tryscent.gift.steps_start' | t
+  assign tx_to_one = 'tryscent.gift.steps_next_single' | t
+  assign tx_to_many = 'tryscent.gift.steps_next' | t
+  assign tx_top = 'tryscent.gift.steps_top' | t
   if bb_flat != blank
     assign tx_start = bb_flat
     assign tx_top = bb_flat
   endif
-  assign tx_save = 'Du sparar [amount]'
+  assign tx_save = 'tryscent.gift.saving' | t
   assign tx_added = st.added_label | default: 'Tillagd i varukorgen'
   assign tx_goal_gift = st.goal_gift_label | default: 'Mysteriedoft'
   assign tx_goal_ship = st.goal_ship_label | default: 'Fri frakt'
-  assign tx_to_gift = 'Ytterligare [amount] till en mysteriedoft'
-  assign tx_to_ship = 'Ytterligare [amount] till fri frakt'
-  assign tx_goals_done = 'Alla presenter upplåsta'
-  assign tx_remove = 'Ta bort'
+  assign tx_to_gift = 'tryscent.gift.goal_to_gift' | t
+  assign tx_to_ship = 'tryscent.gift.goal_to_shipping' | t
+  assign tx_goals_done = 'tryscent.gift.goals_done' | t
+  assign tx_remove = 'tryscent.gift.remove' | t
   assign tx_error = st.error | default: 'Det gick inte. Försök igen.'
   assign tx_none = st.no_results | default: 'Ingen doft hittades.'
   assign tx_more = st.show_more | default: 'Visa [n] dofter till'
@@ -145,7 +145,7 @@
             {%- endfor -%}
           ],
           "t": {
-            "number": "Nr. [n]",
+            "number": {{ 'tryscent.gift.number_n' | t | json }},
             "inspired": {{ bb_word | json }},
             "count": {{ tx_count | json }},
             "add": {{ tx_add | json }},
@@ -178,7 +178,7 @@
         elements (Weglot merges those into one untranslated sentence). gg-builder.js reads these over the config.
       {%- endcomment -%}
       <div hidden data-gg-texts>
-        <div data-k="number">Nr. [n]</div>
+        <div data-k="number">{{ 'tryscent.gift.number_n' | t }}</div>
         <div data-k="inspired">{{ bb_word | escape }}</div>
         <div data-k="count">{{ tx_count | escape }}</div>
         <div data-k="add">{{ tx_add | escape }}</div>
@@ -307,7 +307,7 @@
                   assign bb_t = p.title | split: ' - ' | first | strip
                   # Same designer-name wipe as gg-scent-meta (NO-DESIGNERS.md): no brand on the card
                   capture bb_t
-                    render 'pm-brand-wipe', text: bb_t
+                    render 'pm-brand-wipe', text: bb_t, name: true
                   endcapture
                   assign bb_t = bb_t | strip
                   assign bb_s = bb_pc.title
@@ -368,7 +368,7 @@
                 {%- if s_min < 1 or s_pct < 1 -%}{%- continue -%}{%- endif -%}
                 <li class="gg-bb__step-mark" data-step-min="{{ s_min }}">
                   <strong>-{{ s_pct }}%</strong>
-                  <span>{{ s_min }} dofter</span>
+                  <span>{% capture ts_arg1 %}{{ s_min }}{% endcapture %}{{ 'tryscent.gift.step_scents' | t | replace: '[n]', ts_arg1 }}</span>
                 </li>
               {%- endfor -%}
             </ol>
@@ -414,8 +414,8 @@
             <input class="gg-bb__wrap-input" type="checkbox" data-ins>
             <span class="gg-bb__wrap-switch" aria-hidden="true"></span>
             <span class="gg-bb__wrap-txt">
-              <span class="gg-bb__wrap-title gg-bb__ins-title" data-ins-title>Fraktskydd</span>
-              <span class="gg-bb__wrap-sub" data-ins-sub>Skyddar beställningen mot förlust och skador.</span>
+              <span class="gg-bb__wrap-title gg-bb__ins-title" data-ins-title>{{ 'tryscent.gift.insurance_title' | t }}</span>
+              <span class="gg-bb__wrap-sub" data-ins-sub>{{ 'tryscent.gift.insurance_text' | t }}</span>
             </span>
             <span class="gg-bb__wrap-price" data-ins-price></span>
           </label>
@@ -423,15 +423,15 @@
           {%- comment -%} Totals as the cart drawer shows them (snippets/cart-drawer.liquid): Delsumma / Rabatt / Totalt {%- endcomment -%}
           <div class="gg-bb__totals" data-totals hidden>
             <div class="gg-bb__tot" data-tot-sub-row>
-              <span>Delsumma:</span>
+              <span>{{ 'tryscent.gift.subtotal' | t }}</span>
               <span data-tot-sub></span>
             </div>
             <div class="gg-bb__tot" data-tot-off-row>
-              <span>Rabatt:</span>
+              <span>{{ 'tryscent.gift.discount' | t }}</span>
               <span class="text-green-700" data-tot-off></span>
             </div>
             <div class="gg-bb__tot gg-bb__tot--total">
-              <span>Totalt:</span>
+              <span>{{ 'tryscent.gift.total' | t }}</span>
               <span data-tot-total></span>
             </div>
           </div>

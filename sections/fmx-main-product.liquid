@@ -157,7 +157,7 @@
                   {%- capture fmx_insp_designer -%}
                     {%- if fmx_insp_show_price -%}
                       <span class="pm-inspired__designer">
-                        <span class="pm-inspired__designer-label">Designerpris</span>
+                        <span class="pm-inspired__designer-label">{{ 'tryscent.pdp.designer_price' | t }}</span>
                         <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
                       </span>
                     {%- endif -%}
@@ -170,14 +170,14 @@
                         {{ fmx_insp.image | image_url: width: 160 | image_tag: width: 80, height: 80, loading: 'eager', alt: fmx_insp_name, class: 'pm-inspired__img' }}
                       </span>
                       <span class="pm-inspired__text">
-                        <span class="pm-inspired__label">Inspirerad av</span>
+                        <span class="pm-inspired__label">{{ 'tryscent.pdp.inspired_by' | t }}</span>
                         <span class="pm-inspired__name inspiration_heading">{{ fmx_insp_name }}</span>
                         {{- fmx_insp_designer -}}
                       </span>
                     </div>
                   {%- else -%}
                     {%- if fmx_pm_short != blank -%}
-                      <p class="pm-subtitle" {{ block.shopify_attributes }}>Inspirerad av <span class="inspiration_heading">{{ fmx_insp_name }}</span></p>
+                      <p class="pm-subtitle" {{ block.shopify_attributes }}>{{ 'tryscent.pdp.inspired_by' | t }} <span class="inspiration_heading">{{ fmx_insp_name }}</span></p>
                     {%- endif -%}
                     {%- if fmx_insp_show_price -%}<p class="pm-inspired__solo">{{ fmx_insp_designer }}</p>{%- endif -%}
                   {%- endif -%}
@@ -185,7 +185,7 @@
               {% when 'scent_intensity' %}
                 {% if product.metafields.custom.scent_intensity != blank %}
                   <div class="flex items-center gap-[5px]">
-                    Doftintensitetsskala: <span class="text-highlight leading-4">Påstående</span>
+                    {{ 'tryscent.pdp.intensity_scale' | t }}: <span class="text-highlight leading-4">{{ 'tryscent.pdp.intensity_claim' | t }}</span>
                     {% assign intensity = product.metafields.custom.scent_intensity.value | times: 1 %}
                     <div class="flex gap-[5px] items-center justify-center ml-1">
                         {% for i in (1..3) %}
@@ -197,7 +197,7 @@
               {% when 'made_in_the_eu' %}
                 <div {{ block.shopify_attributes }}>
                   <div class="fmx-eu">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="🇪🇺" height="20" width="20" class="fmx-eu__flag"> <span>Made in the EU</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="🇪🇺" height="20" width="20" class="fmx-eu__flag"> <span>{{ 'tryscent.pdp.made_in_eu' | t }}</span>
                   </div>
                 </div>
               {%- when 'social_proof_review' -%}
@@ -222,7 +222,7 @@
                 {%- comment -%} FM editorial designer price line; same value and money format as live. {%- endcomment -%}
                 {% if product.metafields.custom.original_retail_price != blank %}
                   <p class="pm-designer-line" {{ block.shopify_attributes }}>
-                    <span class="pm-designer-line__label">Designerpris</span>
+                    <span class="pm-designer-line__label">{{ 'tryscent.pdp.designer_price' | t }}</span>
                     <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
                   </p>
                 {% endif %}
@@ -267,7 +267,7 @@
                 {% if product.metafields.custom.bundle_product_content != blank %}
                   <div class="fmx-bdesc" {{ block.shopify_attributes }}>
                     <p class="pm-sdesc fmx-bdesc__text cheaper_than_text">{{ product.metafields.custom.bundle_product_content }}</p>
-                    <button type="button" class="pm-quicknav__link fmx-readmore" data-fmx-readmore>Läs mer</button>
+                    <button type="button" class="pm-quicknav__link fmx-readmore" data-fmx-readmore>{{ 'tryscent.pdp.read_more' | t }}</button>
                   </div>
                   <script>
                     (function () {
@@ -308,7 +308,7 @@
                     <div class="fmx-bprice__per">
                       {{ 'bundle.price_per_bottle' | t: price: price_per_bottle }}
                     </div>
-                    <div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>Du sparar 670 kr idag</div>
+                    {% if request.locale.iso_code == 'sv' or product.compare_at_price > product.price %}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{% capture ts_arg1 %}{% if request.locale.iso_code == 'sv' %}670 kr{% else %}{{ product.compare_at_price | minus: product.price | money }}{% endif %}{% endcapture %}{{ 'tryscent.pdp.you_save_today' | t | replace: '[amount]', ts_arg1 }}</div>{% endif %}
                   </div>
                 {% endif %}
               {%- when 'mobile_gallery' -%}
@@ -429,7 +429,7 @@
                   <div class="fmx-guarantee__row">
                     <img
                       src="https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431"
-                      alt="Tumme upp märke"
+                      alt="{{ 'tryscent.pdp.thumbs_up_alt' | t }}"
                       class="fmx-guarantee__img"
                       width="40"
                       height="40" />
@@ -538,7 +538,7 @@
                 {% endif %}
               {%- when 'afterpay' -%}
                 <div id="afterpay" class="flex items-center gap-1.5 flex-wrap tracking-normal">
-                  <span class="text-black">4 räntefria delbetalningar på <span id="afterpay_price">{{ product.price |  divided_by: 4 |  money }}</span> med</span> <img src="{{ "Klarna_Payment_Badge.svg" |  asset_url }}" height="21" width="60" alt="AfterPay">
+                  <span class="text-black">{% capture ts_arg1 %}<span id="afterpay_price">{{ product.price |  divided_by: 4 |  money }}</span>{% endcapture %}{{ 'tryscent.pdp.instalments' | t | replace: '[price]', ts_arg1 }}</span> <img src="{{ "Klarna_Payment_Badge.svg" |  asset_url }}" height="21" width="60" alt="AfterPay">
                 </div>
               {%- when 'selling_fast' -%}
                 {% render 'selling-fast', block: block %}
@@ -579,16 +579,16 @@
                   if product.tags contains 'Unisex' or product.tags contains 'unisex'
                     assign fmx_eyebrow = 'Unisex'
                   elsif product.tags contains 'Men' or product.tags contains 'men' or product.tags contains 'Man' or product.tags contains 'man' or product.tags contains 'Herr' or product.tags contains 'herr'
-                    assign fmx_eyebrow = 'För honom'
+                    assign fmx_eyebrow = 'tryscent.pdp.for_him' | t
                   elsif product.tags contains 'Women' or product.tags contains 'women' or product.tags contains 'Woman' or product.tags contains 'woman' or product.tags contains 'Kvinna' or product.tags contains 'kvinna' or product.tags contains 'Dam' or product.tags contains 'dam' or product.tags contains 'fuer-frauen'
-                    assign fmx_eyebrow = 'För henne'
+                    assign fmx_eyebrow = 'tryscent.pdp.for_her' | t
                   elsif fmx_gender != blank
                     if fmx_gender contains 'Unisex' or fmx_gender contains 'unisex'
                       assign fmx_eyebrow = 'Unisex'
-                    elsif fmx_gender contains 'Kvinna' or fmx_gender contains 'kvinna' or fmx_gender contains 'Woman' or fmx_gender contains 'Women'
-                      assign fmx_eyebrow = 'För henne'
-                    elsif fmx_gender contains 'Man' or fmx_gender contains 'man' or fmx_gender contains 'Men'
-                      assign fmx_eyebrow = 'För honom'
+                    elsif fmx_gender contains 'Kvinna' or fmx_gender contains 'kvinna' or fmx_gender contains 'Woman' or fmx_gender contains 'Women' or fmx_gender contains 'Kvinde' or fmx_gender contains 'kvinde' or fmx_gender contains 'Nai' or fmx_gender contains 'nai'
+                      assign fmx_eyebrow = 'tryscent.pdp.for_her' | t
+                    elsif fmx_gender contains 'Man' or fmx_gender contains 'man' or fmx_gender contains 'Men' or fmx_gender contains 'Mænd' or fmx_gender contains 'mænd' or fmx_gender contains 'Mie' or fmx_gender contains 'mie'
+                      assign fmx_eyebrow = 'tryscent.pdp.for_him' | t
                     endif
                   endif
                   # Bundles hold scents for him and her: no gender eyebrow
@@ -603,7 +603,7 @@
                   <span class="pm-rating__score">
                     {%- render 'fmx-stars', rating: block.settings.rating, size: 14 -%}
                     {%- if block.settings.rating != blank -%}
-                      <span class="pm-rating__label">Utmärkt {{ block.settings.rating }}</span>
+                      <span class="pm-rating__label">{{ 'tryscent.pdp.excellent' | t }} {{ block.settings.rating }}</span>
                       <span class="pm-rating__sep" aria-hidden="true">|</span>
                     {%- endif -%}
                     <a class="pm-rating__link" href="#reviews">{{ block.settings.text }}</a>
@@ -619,10 +619,10 @@
                         {%- if product.compare_at_price > product.price -%}
                           {%- assign discount_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
                         {%- endif -%}
-                        <span class="pm-badge pm-badge--ink">{% if discount_percent > 0 %}-{{ discount_percent }}%{% else %}Rea{% endif %}</span>
+                        <span class="pm-badge pm-badge--ink">{% if discount_percent > 0 %}-{{ discount_percent }}%{% else %}{{ 'tryscent.pdp.sale' | t }}{% endif %}</span>
                       {%- endif -%}
                       {%- if product.tags contains 'bestseller' -%}
-                        <span class="pm-badge pm-badge--outline">Bästsäljare</span>
+                        <span class="pm-badge pm-badge--outline">{{ 'tryscent.pdp.bestseller' | t }}</span>
                       {%- endif -%}
                     </div>
                   {%- endif -%}
@@ -975,7 +975,7 @@
     section_id: section.id,
     show_pickup_availability: true
   -%}
-<a class="klaviyo-bis-trigger" href="#" style="display:none;">Meddela mig</a>
+<a class="klaviyo-bis-trigger" href="#" style="display:none;">{{ 'tryscent.pdp.notify_me' | t }}</a>
                 
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
@@ -1169,7 +1169,7 @@
               {% when 'dialect_notes' %}
                 {% if product.metafields.custom.upper_notes.value != blank or product.metafields.custom.center_notes.value != blank or product.metafields.custom.deeper_notes.value != blank %}
                   <div class="space-y-4">
-                    <h3 class="font-semibold text-lg">Så Doftar Den:</h3>
+                    <h3 class="font-semibold text-lg">{{ 'tryscent.pdp.how_it_smells' | t }}:</h3>
                     {% if product.metafields.custom.upper_notes.value != blank %}
                       <div class="flex gap-3 flex-wrap">
                         <div class="flex gap-2 items-center">
@@ -1178,18 +1178,18 @@
                             alt="Top Notes"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">TOP</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'tryscent.pdp.notes_top' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.upper_notes.value %}
                             <div class="bg-white rounded-full flex items-center gap-3 px-3 py-1">
                               <img
                                 src="{{ note.icon | image_url: width: 64, height: 64 }}"
-                                alt="{{ note.name }}"
+                                alt="{% render 'ts-note-name', name: note.name %}"
                                 width="24"
                                 height="24"
                                 loading="lazy">
-                              <span>{{ note.name }}</span>
+                              <span>{% render 'ts-note-name', name: note.name %}</span>
                             </div>
                           {% endfor %}
                         </div>
@@ -1203,18 +1203,18 @@
                             alt="Middle Notes"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">MIDDLE</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'tryscent.pdp.notes_middle' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.center_notes.value %}
                             <div class="bg-white rounded-full flex items-center gap-3 px-3 py-1">
                               <img
                                 src="{{ note.icon | image_url: width: 64, height: 64 }}"
-                                alt="{{ note.name }}"
+                                alt="{% render 'ts-note-name', name: note.name %}"
                                 width="24"
                                 height="24"
                                 loading="lazy">
-                              <span>{{ note.name }}</span>
+                              <span>{% render 'ts-note-name', name: note.name %}</span>
                             </div>
                           {% endfor %}
                         </div>
@@ -1228,18 +1228,18 @@
                             alt="Base Notes"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">BASE</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'tryscent.pdp.notes_base' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.deeper_notes.value %}
                             <div class="bg-white rounded-full flex items-center gap-3 px-3 py-1">
                               <img
                                 src="{{ note.icon | image_url: width: 64, height: 64 }}"
-                                alt="{{ note.name }}"
+                                alt="{% render 'ts-note-name', name: note.name %}"
                                 width="24"
                                 height="24"
                                 loading="lazy">
-                              <span>{{ note.name }}</span>
+                              <span>{% render 'ts-note-name', name: note.name %}</span>
                             </div>
                           {% endfor %}
                         </div>

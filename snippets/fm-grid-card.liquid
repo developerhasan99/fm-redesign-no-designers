@@ -49,6 +49,7 @@
   endif
 
   assign pm_insp = product.metafields.custom.inspiration.value
+  assign ts_see_scent = 'tryscent.cards.see_scent' | t
 -%}
 {%- capture pm_masked -%}{%- render 'pm-designer-masked', product: product -%}{%- endcapture -%}
 {%- capture pm_short -%}{%- render 'pm-designer-short', product: product -%}{%- endcapture -%}
@@ -93,7 +94,7 @@
           <span class="pm-badge pm-badge--ink">{{ 'premium.card.new' | t }}</span>
         {%- endif -%}
         {%- if pm_is_best -%}
-          <span class="pm-badge pm-badge--ink">Bästsäljare</span>
+          <span class="pm-badge pm-badge--ink">{{ 'tryscent.cards.bestseller' | t }}</span>
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -118,7 +119,7 @@
             {{- pm_insp.image | image_url: width: 144 | image_tag: width: 48, height: 48, widths: '48, 96, 144', sizes: '48px', loading: 'lazy', alt: '', class: 'pm-dthumb__img' -}}
           </span>
         {%- endif -%}
-        <span class="pm-dmeta__text">Inspirerad av: <span class="inspiration_heading">{{ pm_short }}</span></span>
+        <span class="pm-dmeta__text">{{ 'tryscent.cards.inspired_by' | t }} <span class="inspiration_heading">{{ pm_short }}</span></span>
       </p>
     {%- endif -%}
     <div class="pm-card__price">
@@ -138,7 +139,7 @@
       {%- comment -%} Room for the chips and the button, which sit outside the link (product-card.liquid) {%- endcomment -%}
       <div class="ts-atc-spacer" aria-hidden="true"></div>
     {%- else -%}
-      <span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: 'Se doften' }}</span>
+      <span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: ts_see_scent }}</span>
     {%- endif -%}
   </div>
 </a>

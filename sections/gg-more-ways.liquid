@@ -38,7 +38,7 @@
             {%- endif -%}
             {%- assign gg_href = block.settings.link | default: gg_product.url -%}
             {%- if block.settings.button_label != blank and gg_href != blank -%}
-              <a class="gg-btn gg-btn--secondary gg-more__btn" href="{{ gg_href }}">{{ block.settings.button_label | escape }}</a>
+              <a class="gg-btn gg-btn--secondary gg-more__btn" href="{% render 'ts-url', url: gg_href %}">{{ block.settings.button_label | escape }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}

@@ -108,7 +108,7 @@
       "type": "custom-liquid",
       "name": "Badges (magicperfume.co design)",
       "settings": {
-        "custom_liquid": "<style>\n#ts-trust{\n  padding:40px 0;\n  background:#fff;\n  border-bottom:1px solid rgba(199,201,203,.5);\n}\n#ts-trust .ts-container{\n  width:min(1180px,calc(100% - 36px));\n  margin-inline:auto;\n}\n#ts-trust .ts-trust-grid{\n  display:grid;\n  grid-template-columns:repeat(4,1fr);\n  gap:0;\n}\n#ts-trust .ts-trust-item{\n  text-align:center;\n  padding:16px 24px;\n  border-right:1px solid rgba(199,201,203,.5);\n}\n#ts-trust .ts-trust-item:last-child{\n  border-right:none;\n}\n#ts-trust .ts-icon{\n  height:44px;\n  margin:0 auto 14px;\n  color:#184031;\n}\n#ts-trust .ts-icon svg{\n  width:36px;\n  height:36px;\n}\n#ts-trust h3{\n  margin:0 0 6px;\n  font-size:15px;\n  font-weight:800;\n  letter-spacing:.3px;\n  color:#100F0D;\n  line-height:1.3;\n}\n#ts-trust p{\n  margin:0;\n  font-size:13.5px;\n  line-height:1.6;\n  color:rgba(0,0,0,.55);\n}\n@media(max-width:700px){\n  #ts-trust{padding:24px 0}\n  #ts-trust .ts-trust-grid{\n    grid-template-columns:1fr 1fr;\n    gap:0;\n  }\n  #ts-trust .ts-trust-item{\n    padding:16px 12px;\n    border-right:1px solid rgba(199,201,203,.5);\n    border-bottom:1px solid rgba(199,201,203,.5);\n  }\n  #ts-trust .ts-trust-item:nth-child(2n){border-right:none}\n  #ts-trust .ts-trust-item:nth-last-child(-n+2){border-bottom:none}\n  #ts-trust h3{font-size:13px}\n  #ts-trust p{font-size:12.5px}\n}\n</style>\n\n<section id=\"ts-trust\">\n  <div class=\"ts-container\">\n    <div class=\"ts-trust-grid\">\n\n      <div class=\"ts-trust-item\">\n        <div class=\"ts-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"7.5\" width=\"16\" height=\"12.5\" rx=\"1\"/><path d=\"M4 7.5 6.5 4h11L20 7.5\"/><path d=\"M12 4v3.5\"/><path d=\"M9.5 12h5\"/></svg>\n        </div>\n        <h3>Tillverkad i Europa</h3>\n        <p>Utan ftalater och parabener. Inga hormonstörande ämnen.</p>\n      </div>\n\n      <div class=\"ts-trust-item\">\n        <div class=\"ts-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5c3.4 4.3 5.8 7.4 5.8 10.2a5.8 5.8 0 1 1-11.6 0C6.2 10.9 8.6 7.8 12 3.5z\"/><path d=\"M9.6 14.2a2.6 2.6 0 0 0 2.3 2.5\"/></svg>\n        </div>\n        <h3>Högkoncentrerad eau de parfum</h3>\n        <p>20% parfymolja från Grasse, Frankrike, i varje doft.</p>\n      </div>\n\n      <div class=\"ts-trust-item\">\n        <div class=\"ts-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6.5\" y=\"9.5\" width=\"11\" height=\"10.5\" rx=\"1.5\"/><path d=\"M10.5 9.5V7h3v2.5\"/><rect x=\"9.5\" y=\"3.8\" width=\"5\" height=\"3.2\" rx=\".8\"/></svg>\n        </div>\n        <h3>Utvecklad av parfymexperter</h3>\n        <p>Av personerna bakom kända varumärken. Över 90 dofter att välja mellan.</p>\n      </div>\n\n      <div class=\"ts-trust-item\">\n        <div class=\"ts-icon\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5 19 6v5.4c0 4.4-2.9 7.7-7 9.1-4.1-1.4-7-4.7-7-9.1V6z\"/><path d=\"m9 11.9 2.2 2.2 3.8-4.2\"/></svg>\n        </div>\n        <h3>Testa i 60 dagar</h3>\n        <p>Inte din doft? Returnera den inom 60 dagar.</p>\n      </div>\n\n    </div>\n  </div>\n</section>",
+        "custom_liquid": "{% render 'ts-trust' %}",
         "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0
@@ -518,7 +518,18 @@
         "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
         "fuel04_card_tier_2_count": "KÖP 5",
         "fuel04_card_tier_2_text": "Få en 100 ml Mystery Scent GRATIS",
-        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR"
+        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR",
+        "combo_msg_bottles": "Lägg till [count] till för [reward]",
+        "combo_msg_gift": "Handla för [amount] till för en gratis gåva",
+        "combo_msg_ship": "Handla för [amount] till för gratis frakt",
+        "combo_msg_done": "Grattis! Du har låst upp alla belöningar",
+        "combo_label_pct": "[pct] rabatt",
+        "combo_label_gift": "Gratis gåva",
+        "combo_label_ship": "Gratis frakt",
+        "combo_word_one": "flaska",
+        "combo_word_many": "flaskor",
+        "combo_texts_da": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker",
+        "combo_texts_fi": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa"
       }
     },
     "rich_text_fnCgkL": {

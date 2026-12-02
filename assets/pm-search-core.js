@@ -91,6 +91,21 @@
   const fold = (value) => foldText(value, true);
   const foldPlain = (value) => foldText(value, false);
 
+  // Danish / Finnish pages: the family field and the family pills are in that language, so its words (singular, plural,
+  // in FAMILY_SYNONYMS order) join the groups. Their titles say "Nr." / "Nro": a shopper who types "No." as on the
+  // bottle still finds the scent. Swedish pages add nothing.
+  const LOCAL_FAMILY_WORDS = {
+    da: ['gourmandduft', 'vanilje', 'blomstret blomstrede blomsteragtig', 'frugtig frugtige frugtagtig frugtagtige', 'frisk friske',
+      'træagtig træagtige træet', 'sød søde sødt', 'krydret krydrede', 'orientalsk orientalske'],
+    fi: ['herkullinen herkulliset herkuttelija', 'vanilja vaniljainen', 'kukkainen kukkaiset kukallinen kukalliset', 'hedelmäinen hedelmäiset',
+      'raikas raikkaat', 'puinen puiset puumainen puumaiset', 'makea makeat', 'mausteinen mausteiset', 'itämainen itämaiset orientaalinen orientaaliset'],
+  };
+  const localWords = LOCAL_FAMILY_WORDS[String(document.documentElement.getAttribute('lang') || 'sv').slice(0, 2).toLowerCase()];
+  if (localWords) {
+    FAMILY_SYNONYMS.forEach((group, i) => localWords[i].split(' ').forEach((word) => group.push(...new Set([fold(word), foldPlain(word)]))));
+    SYNONYMS.push(['no', 'nr', 'nro']);
+  }
+
   const tagWords = (raw) =>
     String(raw || '')
       .split('|')

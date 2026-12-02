@@ -28,7 +28,7 @@
     }).sort(function (a, b) { return a.n - b.n; });
   }
 
-  // Same counting as tb-goal-line.js bottlesIn.
+  // Same counting as tb-goal-line.js bottlesIn. Danish / Finnish box titles say "5 stk. 100 ml" / "5 kpl 100 ml".
   function bottlesIn(items) {
     var count = 0;
     (items || []).forEach(function (it) {
@@ -41,7 +41,7 @@
         return;
       }
       var text = [it.variant_title, it.product_title, it.title].join(' ');
-      var box = /(\d+)\s*[x×]\s*\d+\s*ml/i.exec(text);
+      var box = /(\d+)\s*(?:[x×]|stk\.?|kpl)\s*\d+\s*ml/i.exec(text);
       if (box) count += parseInt(box[1], 10) * q;
       else if (/\d\s*ml\b/i.test(text)) count += q;
     });
@@ -163,12 +163,12 @@
     if (root.dataset.started) return;
     root.dataset.started = '1';
 
-    // Texts: Swedish settings; Weglot pages (da / fi) use their textarea, one line each in NAMES order. Copied from
-    // tb-goal-line.js. Without all lines: no bar.
+    // Texts: Swedish settings; Danish and Finnish pages (Weglot's attribute, else <html lang>) use their textarea, one
+    // line each in NAMES order. Without all lines: no bar.
     var all = {};
     try { all = JSON.parse(root.querySelector('[data-gc-i18n]').textContent); } catch (e) { all = {}; }
     var lines = (all.sv || []).map(function (s) { return String(s || '').trim(); });
-    var lang = (document.documentElement.getAttribute('data-wg-translated') || '').slice(0, 2).toLowerCase();
+    var lang = (document.documentElement.getAttribute('data-wg-translated') || document.documentElement.lang || '').slice(0, 2).toLowerCase();
     if (lang && lang !== 'sv') {
       lines = String(all[lang] || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
       if (lines.length < NAMES.length) {

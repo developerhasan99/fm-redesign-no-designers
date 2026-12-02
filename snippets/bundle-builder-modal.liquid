@@ -44,8 +44,8 @@
             </span>
           </span>
         </h2>
-        <p class="my-0 text-center text-sm text-[#6b7280]">Bygg ditt
-          <span x-text="$store.bundleBuilder.bundleLength"></span>-flaskorspaket</p>
+        <p class="my-0 text-center text-sm text-[#6b7280]">{% capture ts_arg1 %}
+          <span x-text="$store.bundleBuilder.bundleLength"></span>{% endcapture %}{{ 'tryscent.bundles.modal_sub' | t | replace: '[n]', ts_arg1 }}</p>
       </div>
       <div x-show="$store.bundleBuilder.selectedProducts.length < $store.bundleBuilder.bundleLength" class="px-3 py-2">
         <div class="flex flex-wrap gap-1.5">
@@ -70,7 +70,7 @@
             </div>
             <input
             type="text"
-            placeholder="Söka..."
+            placeholder="{{ 'tryscent.bundles.modal_search' | t }}"
             x-model="$store.bundleBuilder.searchText"
             x-effect="$store.bundleBuilder.showModal && window.matchMedia('(hover: hover)').matches && $nextTick(() => $el.focus({ preventScroll: true }))"
             class="block w-full p-2 pl-8 rounded-xl border-2 border-solid cursor-pointer bg-white border-gray-200 focus:outline-none focus:border-[#22613A] focus:shadow-none focus:border-2">
@@ -136,19 +136,19 @@
                       type="button"
                       x-show="!$store.bundleBuilder.isProductSelected(product.id)"
                       @click.stop="$store.bundleBuilder.addProduct(product)"
-                      aria-label="Lägg till"
+                      aria-label="{{ 'tryscent.bundles.add_one' | t }}"
                       class="size-8 p-0 bg-white cursor-pointer rounded-full border-[1.5px] border-solid border-[#22613A] flex items-center justify-center text-xl text-[#22613A]">+</button>
                     <div x-show="$store.bundleBuilder.isProductSelected(product.id)" class="flex items-center gap-1.5">
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.decrementProduct(product)"
-                        aria-label="Ta bort en"
+                        aria-label="{{ 'tryscent.bundles.remove_single' | t }}"
                         class="size-8 p-0 bg-white cursor-pointer rounded-full border-[1.5px] border-solid border-[#22613A] flex items-center justify-center text-xl text-[#22613A]">−</button>
                       <span class="min-w-[1.25rem] font-bold text-base text-black" x-text="$store.bundleBuilder.productQty(product.id)"></span>
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.addProduct(product)"
-                        aria-label="Lägg till"
+                        aria-label="{{ 'tryscent.bundles.add_one' | t }}"
                         class="size-8 p-0 cursor-pointer rounded-full border-[1.5px] border-solid border-[#22613A] bg-[#22613A] flex items-center justify-center text-xl text-white">+</button>
                     </div>
                 </div>

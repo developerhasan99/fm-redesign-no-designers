@@ -164,12 +164,12 @@
           assign option_index = forloop.index0
           assign option_name_down = option.name | downcase
           assign option_kind = 'other'
-          assign option_heading = 'Välj ' | append: option_name_down
+          assign option_heading = 'tryscent.pdp.choose' | t | append: ' ' | append: option_name_down
           assign option_values = option.values
           assign option_passes = 'rest' | split: ','
-          if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym'
+          if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym' or option_name_down contains 'størrelse' or option_name_down contains 'koko'
             assign option_kind = 'size'
-            assign option_heading = 'Välj storlek'
+            assign option_heading = 'tryscent.pdp.choose_size' | t
             assign option_passes = qb_passes
             unless largest_first
               assign option_values = option.values | reverse
@@ -179,7 +179,7 @@
         <div class="flex justify-between items-center mb-3 {% if forloop.first %}!mt-6{% else %}!mt-4{% endif %}">
           <h2 class="m-0 text-sm md:text-base font-semibold">{{ option_heading }}:</h2>
           {% if option_kind == 'size' %}
-            <div class="text-xs md:text-sm italic text-gray-500">80 % av våra kunder köper 50 ml eller mer</div>
+            <div class="text-xs md:text-sm italic text-gray-500">{{ 'tryscent.pdp.hint_50ml' | t }}</div>
           {% endif %}
         </div>
 
@@ -225,12 +225,12 @@
               </div>
               {% if option_kind == 'size' and value_ml_key == '50' %}
                 <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
-                  Mest Populär
+                  {{ 'tryscent.pdp.most_popular' | t }}
                 </span>
               {% endif %}
               {% if option_kind == 'size' and value_ml_key == '100' %}
                 <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-                  Bäst värde
+                  {{ 'tryscent.pdp.best_value' | t }}
                 </span>
               {% endif %}
             </button>
@@ -243,10 +243,10 @@
   {% elsif product.variants.size > 1 %}
     <div class="flex justify-between items-center mb-3 !mt-6">
       <h2 class="m-0 text-sm md:text-base font-semibold">
-        Välj storlek:
+        {{ 'tryscent.pdp.choose_size' | t }}:
       </h2>
       <div class="text-xs md:text-sm italic text-gray-500">
-        80 % av våra kunder köper 50 ml eller mer
+        {{ 'tryscent.pdp.hint_50ml' | t }}
       </div>
     </div>
 
@@ -306,13 +306,13 @@
 
           {% if variant.title contains '50' %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
-              Mest Populär
+              {{ 'tryscent.pdp.most_popular' | t }}
             </span>
           {% endif %}
 
           {% if variant.title contains '100' %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-              Bäst värde
+              {{ 'tryscent.pdp.best_value' | t }}
             </span>
           {% endif %}
 
@@ -324,7 +324,7 @@
   {% endif %}
 
   <h2 class="m-0 text-sm md:text-base font-semibold !mt-4 mb-2">
-    Välj antal &amp; spara:
+    {{ 'tryscent.pdp.choose_qty_html' | t }}
   </h2>
 
   <div class="flex flex-col gap-3">
@@ -368,7 +368,7 @@
             <span
               class="block text-[11px] text-gray-500 mt-0.5 font-bold"
               x-show="tier.total > 1 || tier.note"
-              x-text="tier.total > 1 ? $store.qb.money($store.qb.perBottle(tier)) + ' / flaska' : tier.note">
+              x-text="tier.total > 1 ? $store.qb.money($store.qb.perBottle(tier)) + ' {{ 'tryscent.pdp.per_bottle' | t }}' : tier.note">
             </span>
           </span>
 
@@ -404,17 +404,17 @@
             class="m-0 text-[11px] font-semibold text-gray-500">
 
             <span x-text="tier.total"></span>
-            dofter i paketet —
+            {{ 'tryscent.pdp.scents_in_pack' | t }}
 
             <span
               x-show="$store.qb.remaining > 0"
-              x-text="'välj ' + $store.qb.remaining + ' till'">
+              x-text="'{{ 'tryscent.pdp.pick_before' | t }} ' + $store.qb.remaining + ' {{ 'tryscent.pdp.pick_after' | t }}'">
             </span>
 
             <span
               x-show="$store.qb.remaining === 0"
               class="mgx-text-accent">
-              klart ✓
+              {{ 'tryscent.pdp.done_check' | t }}
             </span>
           </p>
 
@@ -452,21 +452,21 @@
                     <template x-if="slot.inspiration_name">
                       <div
                         class="text-[11px] text-gray-500 line-clamp-1"
-                        x-text="'Inspirerad av ' + slot.inspiration_name">
+                        x-text="'{{ 'tryscent.pdp.inspired_by' | t }} ' + slot.inspiration_name">
                       </div>
                     </template>
 
                     <div
                       x-show="i === 0 && slot.id === $store.qb.mainProduct.id"
                       class="text-[11px] font-semibold mgx-text-accent">
-                      Förvald
+                      {{ 'tryscent.pdp.preselected' | t }}
                     </div>
                   </div>
                 </template>
 
                 <template x-if="!slot">
                   <div class="text-[13px] font-semibold text-gray-500">
-                    Välj doft
+                    {{ 'tryscent.pdp.choose_scent' | t }}
                   </div>
                 </template>
               </div>
@@ -476,7 +476,7 @@
                 @click="$store.qb.openModal(i)"
                 class="shrink-0 rounded-lg text-[11px] font-semibold px-3 py-1.5 cursor-pointer border border-solid transition-colors"
                 :class="slot ? 'bg-white text-black border-gray-300 hover:border-black' : 'bg-black text-white border-black hover:bg-gray-800'"
-                x-text="slot ? 'Ändra' : 'Välj'">
+                x-text="slot ? '{{ 'tryscent.pdp.change' | t }}' : '{{ 'tryscent.pdp.choose' | t }}'">
               </button>
 
             </div>
@@ -579,19 +579,19 @@
           <div class="p-3 pt-5 border-0 border-b border-solid border-gray-200">
             <h2 class="text-lg font-bold text-gray-900 my-0 text-center tracking-normal">
               <span x-show="$store.qb.remaining === 0">
-                Urvalet är klart!
+                {{ 'tryscent.pdp.selection_done' | t }}
               </span>
               <span x-show="$store.qb.remaining > 0">
-                Välj
+                {{ 'tryscent.pdp.choose' | t }}
                 <span x-text="$store.qb.remaining"></span>
-                <span x-show="$store.qb.remaining === 1">doft till</span>
-                <span x-show="$store.qb.remaining > 1">dofter till</span>
+                <span x-show="$store.qb.remaining === 1">{{ 'tryscent.pdp.scent_more' | t }}</span>
+                <span x-show="$store.qb.remaining > 1">{{ 'tryscent.pdp.scents_more' | t }}</span>
               </span>
             </h2>
 
             <p class="my-0 text-center text-sm text-[#6b7280]">
               <span x-text="$store.qb.selectedTier.total"></span>
-              dofter i paketet · storlek
+              {{ 'tryscent.pdp.scents_in_pack_size' | t }}
               <span x-text="$store.qb.selectedSizeLabel"></span>
             </p>
           </div>
@@ -602,21 +602,21 @@
                 @click="$store.qb.activeCategory = 'All'"
                 :class="$store.qb.activeCategory === 'All' ? 'mgx-pill-active' : 'mgx-pill'"
                 class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer mgx-hover-selected">
-                Bästsäljare
+                {{ 'tryscent.pdp.bestseller' | t }}
               </button>
 
               <button
                 @click="$store.qb.activeCategory = 'fuer-maenner'"
                 :class="$store.qb.activeCategory === 'fuer-maenner' ? 'mgx-pill-active' : 'mgx-pill'"
                 class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer mgx-hover-selected">
-                Herr
+                {{ 'tryscent.pdp.men' | t }}
               </button>
 
               <button
                 @click="$store.qb.activeCategory = 'fuer-frauen'"
                 :class="$store.qb.activeCategory === 'fuer-frauen' ? 'mgx-pill-active' : 'mgx-pill'"
                 class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer mgx-hover-selected">
-                Dam
+                {{ 'tryscent.pdp.women' | t }}
               </button>
             </div>
           </div>
@@ -632,7 +632,7 @@
 
               <input
                 type="text"
-                placeholder="Sök..."
+                placeholder="{{ 'tryscent.pdp.search_placeholder' | t }}"
                 x-model="$store.qb.searchText"
                 class="block w-full p-2 pl-8 rounded-xl border-2 border-solid cursor-pointer bg-white border-gray-200 focus:outline-none mgx-input focus:shadow-none focus:border-2">
             </div>
@@ -669,7 +669,7 @@
                       <span
                         x-show="product.tags.some(tag => tag.toLowerCase() === 'bestseller')"
                         class="shrink-0 px-2 py-0.5 rounded-full bg-[#22613a] text-white text-[10px] font-semibold leading-tight">
-                        Bästsäljare
+                        {{ 'tryscent.pdp.bestseller' | t }}
                       </span>
                     </div>
 
@@ -677,13 +677,13 @@
                       <span
                         x-show="product.tags.some(tag => tag === 'fuer-maenner')"
                         class="shrink-0 px-2 py-0.5 rounded-full bg-gray-100 text-[#6b7280] text-[10px] font-semibold leading-tight">
-                        Herr
+                        {{ 'tryscent.pdp.men' | t }}
                       </span>
 
                       <span
                         x-show="product.tags.some(tag => tag === 'fuer-frauen')"
                         class="shrink-0 px-2 py-0.5 rounded-full bg-gray-100 text-[#6b7280] text-[10px] font-semibold leading-tight">
-                        Dam
+                        {{ 'tryscent.pdp.women' | t }}
                       </span>
 
                       <span
@@ -704,7 +704,7 @@
                       x-show="!$store.qb.countOf(product.id)"
                       type="button"
                       @click.stop="$store.qb.pickProduct(product)"
-                      :aria-label="'Lägg till ' + product.name"
+                      :aria-label="'{{ 'tryscent.pdp.add' | t }} ' + product.name"
                       class="size-8 p-0 rounded-full border-[1.5px] border-solid mgx-border-black bg-white flex items-center justify-center text-xl leading-none mgx-text cursor-pointer">
                       +
                     </button>
@@ -716,7 +716,7 @@
                       <button
                         type="button"
                         @click.stop="$store.qb.unpickProduct(product)"
-                        :aria-label="'Ta bort ' + product.name"
+                        :aria-label="'{{ 'tryscent.pdp.remove' | t }} ' + product.name"
                         class="size-8 p-0 border-0 bg-white flex items-center justify-center text-xl leading-none mgx-text cursor-pointer hover:bg-gray-100">
                         −
                       </button>
@@ -730,7 +730,7 @@
                       <button
                         type="button"
                         @click.stop="$store.qb.pickProduct(product)"
-                        :aria-label="'Lägg till ' + product.name"
+                        :aria-label="'{{ 'tryscent.pdp.add' | t }} ' + product.name"
                         class="size-8 p-0 border-0 mgx-btn-primary flex items-center justify-center text-xl leading-none cursor-pointer">
                         +
                       </button>
@@ -747,7 +747,7 @@
           <button
             @click="$store.qb.showModal = false"
             class="w-full rounded-full mgx-btn-primary border-0 text-lg font-bold py-3 cursor-pointer transition-colors">
-            Klar
+            {{ 'tryscent.pdp.done' | t }}
           </button>
         </div>
 
@@ -783,28 +783,28 @@
       tiers: [
         {
           key: 't3',
-          label: '4 + 2 GRATIS',
+          label: '{{ 'tryscent.pdp.tier_4_2' | t }}',
           pay: 4,
           total: 6,
-          badge: 'Bästa pris 🔥',
+          badge: '{{ 'tryscent.pdp.tier_best_price' | t }}',
           badgeColor: '#22613a'
         },
         {
           key: 't2',
-          label: '2 + 1 GRATIS',
+          label: '{{ 'tryscent.pdp.tier_2_1' | t }}',
           pay: 2,
           total: 3,
-          badge: 'Populär',
+          badge: '{{ 'tryscent.pdp.tier_popular' | t }}',
           badgeColor: '#c8202f'
         },
         {
           key: 't1',
-          label: '1 flaska',
+          label: '{{ 'tryscent.pdp.tier_1' | t }}',
           pay: 1,
           total: 1,
           badge: '',
           badgeColor: '',
-          note: 'En flaska att testa med'
+          note: '{{ 'tryscent.pdp.tier_1_note' | t }}'
         }
       ],
 
@@ -1103,9 +1103,9 @@
 {% unless product.template_suffix == 'cro-deck' %}
   <div class="!my-6">
     <p class="my-0 text-center font-semibold tracking-normal">
-      Levereras till
+      {{ 'tryscent.pdp.delivers_to' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
-      inom 5 arbetsdagar.
+      {{ 'tryscent.pdp.within_5_days' | t }}
     </p>
   </div>
 {% endunless %}

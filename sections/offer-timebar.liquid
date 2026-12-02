@@ -29,6 +29,11 @@
   assign tb_prepend = section.settings.prepend_text
   assign tb_append = section.settings.append_text
   assign tb_link = section.settings.link
+  if request.locale.iso_code != 'sv'
+    capture tb_link
+      render 'ts-url', url: tb_link
+    endcapture
+  endif
   assign tb_date = section.settings.countdown_date
   assign tb_timer = section.settings.enable_timer
   assign tb_badges = false
@@ -363,7 +368,7 @@
 
       {%- if tb_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">Slutar om</span>
+          <span class="mgx-tb__ends">{{ 'tryscent.timebar.ends_in' | t }}</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
               <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>Dag</span></span>

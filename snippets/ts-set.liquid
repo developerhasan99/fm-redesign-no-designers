@@ -1,0 +1,25 @@
+{%- comment -%}
+  ts-set: prints a global theme setting in the page language.
+  - id: the setting id, also the locale key: tryscent.set.<id>
+  - value: the setting itself
+  Swedish pages, and any setting the shop left empty: value is printed untouched. Other languages: the locale key,
+  or value when the key is missing.
+  Output is the raw text, like {{ settings.x }}, in every language (the escaping the t filter adds is taken back), so
+  the caller keeps exactly the filters it has today:
+    {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_frag_cta', value: settings.pm_frag_cta -%}{%- endcapture -%}
+    {{ ts_v | escape }}
+  Texts only: never for config lists, colours, checkboxes or numbers.
+{%- endcomment -%}
+{%- liquid
+  if request.locale.iso_code == 'sv' or value == blank
+    echo value
+  else
+    assign ts_key = 'tryscent.set.' | append: id
+    assign ts_text = ts_key | t
+    if ts_text == blank or ts_text contains 'ranslation missing'
+      echo value
+    else
+      echo ts_text | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&'
+    endif
+  endif
+-%}

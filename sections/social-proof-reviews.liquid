@@ -224,7 +224,7 @@
         <div
           class="stars stars-lg"
           role="img"
-          aria-label="5 av 5 stjärnor">
+          aria-label="{{ 'tryscent.a11y.five_stars' | t }}">
           {%- for i in (1..5) -%}
             <svg aria-hidden="true"><use href="#ts-star-{{ section.id }}" /></svg>
           {%- endfor -%}
@@ -244,7 +244,7 @@
             <div
               class="stars review-stars"
               role="img"
-              aria-label="{{ block.settings.rating }} av 5 stjärnor">
+              aria-label="{% capture ts_arg1 %}{{ block.settings.rating }}{% endcapture %}{{ 'tryscent.a11y.stars_of_five' | t | replace: '[rating]', ts_arg1 }}">
               {%- for i in (1..5) -%}
                 <svg
                   {% if i > block.settings.rating %}
@@ -275,13 +275,13 @@
         type="button"
         class="arrow"
         data-ts-prev
-        aria-label="Föregående recension">‹</button>
+        aria-label="{{ 'tryscent.a11y.previous_review' | t }}">‹</button>
       <div class="dots" data-ts-dots></div>
       <button
         type="button"
         class="arrow"
         data-ts-next
-        aria-label="Nästa recension">›</button>
+        aria-label="{{ 'tryscent.a11y.next_review' | t }}">›</button>
     </div>
   </div>
 </section>

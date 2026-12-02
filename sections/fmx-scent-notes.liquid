@@ -65,6 +65,12 @@
         continue
       endif
 
+      # Shown in the page language; the photo was looked up by the Swedish name above
+      capture tile_shown
+        render 'ts-note-name', name: tile_name
+      endcapture
+      assign tile_shown = tile_shown | strip
+
       assign tile_image = nil
       if tile_file != blank
         assign tile_image = images[tile_file]
@@ -79,7 +85,7 @@
           assign tile_label = section.settings.label_base
       endcase
 
-      render 'fmx-scent-tile', label: tile_label, name: tile_name, image: tile_image, file: tile_file
+      render 'fmx-scent-tile', label: tile_label, name: tile_shown, image: tile_image, file: tile_file
     endfor
   endcapture
 

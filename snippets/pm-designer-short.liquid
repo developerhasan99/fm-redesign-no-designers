@@ -21,7 +21,10 @@
       assign pds_name = product.metafields.custom.inspiration.value.name | default: '' | strip
     endif
     assign pds_famous = product.metafields.custom.famous_fragrance | default: '' | strip
-    assign pds_num = product.title | split: 'No.' | last | strip | plus: 0
+    capture pds_title
+      render 'ts-scent-title', product: product
+    endcapture
+    assign pds_num = pds_title | split: 'No.' | last | strip | plus: 0
     if pds_num > 0
       assign pds_lines = settings.pm_short_names | newline_to_br | split: '<br />'
       for pds_line in pds_lines
@@ -40,7 +43,7 @@
     endif
     if pds_short == '' and pds_name != ''
       capture pds_short
-        render 'pm-brand-wipe', text: pds_name
+        render 'pm-brand-wipe', text: pds_name, name: true
       endcapture
       assign pds_short = pds_short | strip
     endif

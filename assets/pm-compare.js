@@ -148,9 +148,10 @@
     const live = pool.some((v) => v.available) ? pool.filter((v) => v.available) : pool;
     return live.reduce((best, v) => (v.ml < best.ml ? v : best), live[0]);
   };
-  // "Ananas Rök - No. 288" -> "288" (leading zeros dropped); '' when the title has no number.
+  // "Ananas Rök - No. 288" -> "288" (leading zeros dropped); '' when the title has no number. Danish titles say
+  // "Nr. 288", Finnish ones "Nro 288".
   const scentNumber = (title) => {
-    const match = String(title || '').match(/No\.?\s*0*(\d+)/i);
+    const match = String(title || '').match(/No\.?\s*0*(\d+)/i) || String(title || '').match(/\bNro?\.?\s*0*(\d+)/i);
     return match ? match[1] : '';
   };
   const productHref = (url, variantId) => `${url}${String(url).includes('?') ? '&' : '?'}variant=${variantId}`;

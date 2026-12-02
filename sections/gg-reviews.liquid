@@ -20,7 +20,7 @@
       <ul class="gg-row gg-rev__row" style="--gg-cols: 3">
         {%- for block in section.blocks -%}
           <li class="gg-rev__card" {{ block.shopify_attributes }}>
-            <div class="gg-rev__stars" role="img" aria-label="{{ block.settings.stars }} von 5 Sternen">
+            <div class="gg-rev__stars" role="img" aria-label="{% capture ts_arg1 %}{{ block.settings.stars }}{% endcapture %}{{ 'tryscent.gift.stars_label' | t | replace: '[stars]', ts_arg1 }}">
               {%- for i in (1..5) -%}
                 <svg class="gg-rev__star{% if i > block.settings.stars %} gg-rev__star--off{% endif %}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.7l7.1-.6z"/></svg>
               {%- endfor -%}

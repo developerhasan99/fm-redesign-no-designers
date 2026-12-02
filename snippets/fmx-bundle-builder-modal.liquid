@@ -47,8 +47,8 @@
             </span>
           </span>
         </h2>
-        <p class="fmx-bb-sub">Bygg ditt
-          <span x-text="$store.bundleBuilder.bundleLength"></span>-flaskorspaket</p>
+        <p class="fmx-bb-sub">{% capture ts_arg1 %}
+          <span x-text="$store.bundleBuilder.bundleLength"></span>{% endcapture %}{{ 'tryscent.bundles.modal_sub' | t | replace: '[n]', ts_arg1 }}</p>
       </div>
       <div x-show="$store.bundleBuilder.selectedProducts.length < $store.bundleBuilder.bundleLength" class="px-3 py-2">
         <div class="flex flex-wrap gap-1.5">
@@ -73,7 +73,7 @@
             </div>
             <input
             type="text"
-            placeholder="Söka..."
+            placeholder="{{ 'tryscent.bundles.modal_search' | t }}"
             x-model="$store.bundleBuilder.searchText"
             x-effect="$store.bundleBuilder.showModal && window.matchMedia('(hover: hover)').matches && $nextTick(() => $el.focus({ preventScroll: true }))"
             class="fmx-bb-search block w-full p-2 pl-8">
@@ -139,19 +139,19 @@
                       type="button"
                       x-show="!$store.bundleBuilder.isProductSelected(product.id)"
                       @click.stop="$store.bundleBuilder.addProduct(product)"
-                      aria-label="Lägg till"
+                      aria-label="{{ 'tryscent.bundles.add_one' | t }}"
                       class="fmx-bb-qty">+</button>
                     <div x-show="$store.bundleBuilder.isProductSelected(product.id)" class="flex items-center gap-1.5">
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.decrementProduct(product)"
-                        aria-label="Ta bort en"
+                        aria-label="{{ 'tryscent.bundles.remove_single' | t }}"
                         class="fmx-bb-qty">−</button>
                       <span class="fmx-bb-qty__n" x-text="$store.bundleBuilder.productQty(product.id)"></span>
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.addProduct(product)"
-                        aria-label="Lägg till"
+                        aria-label="{{ 'tryscent.bundles.add_one' | t }}"
                         class="fmx-bb-qty fmx-bb-qty--fill">+</button>
                     </div>
                 </div>

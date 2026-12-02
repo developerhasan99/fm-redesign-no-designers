@@ -1,7 +1,7 @@
 {%- comment -%}
   Breadcrumb schema (SEO update 2026-11-03: home crumb is "Hem" and points to the market root).
 {%- endcomment -%}
-{%- capture home_item -%}{"@type":"ListItem","position":1,"name":"Hem","item":{{ request.origin | append: routes.root_url | json }}}{%- endcapture -%}
+{%- capture home_item -%}{"@type":"ListItem","position":1,"name":"{{ 'tryscent.schema.home' | t }}","item":{{ request.origin | append: routes.root_url | json }}}{%- endcapture -%}
 {%- if template.name == 'product' -%}
   {%- assign pos = 2 -%}
   {%- capture citem -%}{%- endcapture -%}

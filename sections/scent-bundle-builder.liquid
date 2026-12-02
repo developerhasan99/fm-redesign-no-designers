@@ -6,7 +6,7 @@
   assign t1_total = st.tier_1_total | plus: 0
   assign t1_free = st.tier_1_free | plus: 0
   assign t1_paid = t1_total | minus: t1_free
-  assign t1_ribbon = 'Köp ' | append: t1_paid | append: ', få ' | append: t1_free | append: ' gratis'
+  assign t1_ribbon = 'tryscent.bundles.ribbon_free' | t | replace: '[paid]', t1_paid | replace: '[free]', t1_free
   assign t1_image_text = t1_ribbon
   if st.tier_1_image_text != blank
     assign t1_image_text = st.tier_1_image_text | replace: '[paid]', t1_paid | replace: '[free]', t1_free | replace: '[total]', t1_total
@@ -15,7 +15,7 @@
   assign t2_total = st.tier_2_total | plus: 0
   assign t2_free = st.tier_2_free | plus: 0
   assign t2_paid = t2_total | minus: t2_free
-  assign t2_ribbon = 'Köp ' | append: t2_paid | append: ', få ' | append: t2_free | append: ' gratis'
+  assign t2_ribbon = 'tryscent.bundles.ribbon_free' | t | replace: '[paid]', t2_paid | replace: '[free]', t2_free
   assign t2_image_text = t2_ribbon
   if st.tier_2_image_text != blank
     assign t2_image_text = st.tier_2_image_text | replace: '[paid]', t2_paid | replace: '[free]', t2_free | replace: '[total]', t2_total
@@ -107,7 +107,7 @@
                   type="button"
                   class="sbb-slot__x"
                   @click.stop="removeAt(i)"
-                  aria-label="Ta bort">&times;</button>
+                  aria-label="{{ 'tryscent.bundles.remove_slot' | t }}">&times;</button>
               </span>
             </template>
             <template x-if="!slot(i)">
@@ -177,7 +177,7 @@
         x-show="full"
         :disabled="adding"
         @click="addToCart()">
-        <span x-text="adding ? 'Lägger till…' : {{ st.cta_button_label | json | escape }}"></span>
+        <span x-text="adding ? '{{ 'tryscent.bundles.adding' | t }}' : {{ st.cta_button_label | json | escape }}"></span>
       </button>
     </aside>
   </div>
@@ -192,15 +192,15 @@
     </form>
     <div class="sbb-controls__row">
       <select x-model="gender" x-show="genderOptions.length">
-        <option value="">Kön</option>
+        <option value="">{{ 'tryscent.bundles.filter_gender' | t }}</option>
         <template x-for="o in genderOptions" :key="o">
           <option :value="o" x-text="o"></option>
         </template>
       </select>
       <select x-model="sort">
-        <option value="featured">Utvald</option>
-        <option value="price-asc">Pris: lågt till högt</option>
-        <option value="price-desc">Pris: högt till lågt</option>
+        <option value="featured">{{ 'tryscent.bundles.sort_featured' | t }}</option>
+        <option value="price-asc">{{ 'tryscent.bundles.sort_price_asc' | t }}</option>
+        <option value="price-desc">{{ 'tryscent.bundles.sort_price_desc' | t }}</option>
       </select>
     </div>
   </div>
@@ -242,7 +242,7 @@
           :class="{ 'is-active': isPicked(p.id) }"
           :disabled="!canToggle(p.id)"
           @click="toggle(p.id)">
-          <span x-text="isPicked(p.id) ? 'Tillagd' : {{ st.cta_label | json | escape }}"></span>
+          <span x-text="isPicked(p.id) ? '{{ 'tryscent.bundles.added' | t }}' : {{ st.cta_label | json | escape }}"></span>
         </button>
       </div>
     </template>
@@ -296,7 +296,7 @@
             type="button"
             :disabled="!full || adding"
             @click="addToCart()">
-            <span x-text="adding ? 'Lägger till…' : {{ st.cta_button_label | json | escape }}"></span>
+            <span x-text="adding ? '{{ 'tryscent.bundles.adding' | t }}' : {{ st.cta_button_label | json | escape }}"></span>
           </button>
         </div>
       </div>

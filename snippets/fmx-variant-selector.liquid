@@ -82,11 +82,11 @@
         assign option_index = forloop.index0
         assign option_name_down = option.name | downcase
         assign option_kind = 'other'
-        assign option_heading = 'Välj ' | append: option_name_down
+        assign option_heading = 'tryscent.pdp.choose' | t | append: ' ' | append: option_name_down
         assign option_passes = 'rest' | split: ','
-        if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym'
+        if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym' or option_name_down contains 'størrelse' or option_name_down contains 'koko'
           assign option_kind = 'size'
-          assign option_heading = 'Välj storlek'
+          assign option_heading = 'tryscent.pdp.choose_size' | t
           assign option_passes = fmx_vs_passes
         endif
         assign option_label_id = 'fmx-size-label-' | append: section.id | append: '-' | append: option_index
@@ -94,7 +94,7 @@
       <div class="pm-size-head">
         <h2 class="pm-eyebrow pm-size-head__label" id="{{ option_label_id }}">{{ option_heading }}</h2>
         {% if option_kind == 'size' %}
-          <span class="pm-size-head__hint">100 ml - vald av 8 av 10 kunder</span>
+          <span class="pm-size-head__hint">{{ 'tryscent.pdp.hint_100ml' | t }}</span>
         {% endif %}
       </div>
 
@@ -144,10 +144,10 @@
             {% unless value_available %}aria-disabled="true" title="{{ sold_out_label | escape }}"{% endunless %}>
             <span class="pm-size__title">{{ value }}</span>
             {% if option_kind == 'size' and value_ml_key == '50' %}
-              <span class="pm-size__flag pm-size__flag--popular">Mest Populär</span>
+              <span class="pm-size__flag pm-size__flag--popular">{{ 'tryscent.pdp.most_popular' | t }}</span>
             {% endif %}
             {% if option_kind == 'size' and value_ml_key == '100' %}
-              <span class="pm-size__flag pm-size__flag--value">Bäst värde</span>
+              <span class="pm-size__flag pm-size__flag--value">{{ 'tryscent.pdp.best_value' | t }}</span>
             {% endif %}
           </button>
           {%- endif -%}
@@ -159,8 +159,8 @@
 {% elsif product.variants.size > 1 and product.available %}
   {% comment %} Variant Selector {% endcomment %}
   <div class="pm-size-head">
-    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">Välj storlek</h2>
-    <span class="pm-size-head__hint">100 ml - vald av 8 av 10 kunder</span>
+    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'tryscent.pdp.choose_size' | t }}</h2>
+    <span class="pm-size-head__hint">{{ 'tryscent.pdp.hint_100ml' | t }}</span>
   </div>
 
   <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
@@ -206,10 +206,10 @@
         data-compare-price="{{ variant.compare_at_price | money }}">
         <span class="pm-size__title">{{ variant.title }}</span>
         {% if variant.title contains '50' %}
-          <span class="pm-size__flag pm-size__flag--popular">Mest Populär</span>
+          <span class="pm-size__flag pm-size__flag--popular">{{ 'tryscent.pdp.most_popular' | t }}</span>
         {% endif %}
         {% if variant.title contains '100' %}
-          <span class="pm-size__flag pm-size__flag--value">Bäst värde</span>
+          <span class="pm-size__flag pm-size__flag--value">{{ 'tryscent.pdp.best_value' | t }}</span>
         {% endif %}
         {% if variant_ml > 0 %}
           <span class="pm-size__meta price-per-ml">{{ price_per_ml | money }} / ml</span>
@@ -261,7 +261,7 @@
         {%- endif -%}
       {% endif %}
       <div class="pm-subtotal">
-        <span>Delsumma</span>
+        <span>{{ 'tryscent.pdp.subtotal' | t }}</span>
         <span
           class="fmx-subtotal__price"
           id="product-price"

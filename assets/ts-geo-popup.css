@@ -1,0 +1,210 @@
+/* ts-geo-popup.css: location popup (assets/ts-geo-popup.js), loaded only when it is about to open. Centred on every
+   screen size. Appended to <body>, outside .premium, so it brings its own button styles on the --pm-* tokens. px, not
+   rem: the theme's root font size is 62.5%. */
+.ts-geo {
+  box-sizing: border-box;
+  width: min(100% - 32px, 440px);
+  max-width: none;
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--pm-white, #fff);
+  color: var(--pm-ink, #232323);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  font-family: var(--font-body-family);
+  letter-spacing: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+.ts-geo.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.ts-geo:focus,
+.ts-geo:focus-visible {
+  outline: none;
+}
+/* Literal colours: ::backdrop does not inherit custom properties in older browsers. */
+.ts-geo::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 0.2s ease-out;
+}
+.ts-geo.is-visible::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ts-geo__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 40px 24px 28px;
+  text-align: center;
+}
+.ts-geo__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pm-ink, #232323);
+  cursor: pointer;
+}
+.ts-geo__flag {
+  display: block;
+  width: 48px;
+  height: 32px;
+  margin: 0 0 18px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+}
+.ts-geo__heading {
+  max-width: 320px;
+  margin: 0 0 10px;
+  font-family: var(--font-heading-family);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+.ts-geo__heading:focus,
+.ts-geo__heading:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.ts-geo__line {
+  max-width: 320px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--pm-muted, #707070);
+  text-wrap: balance;
+}
+.ts-geo__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 24px 0 0;
+}
+.ts-geo__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--pm-black, #000);
+  border-radius: var(--pm-radius-sm, 4px);
+  background: var(--pm-white, #fff);
+  color: var(--pm-black, #000);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ts-geo__btn--go {
+  background: var(--pm-black, #000);
+  color: var(--pm-white, #fff);
+}
+.ts-geo__link {
+  min-height: 44px;
+  margin: 8px 0 -12px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* Store list */
+.ts-geo__store {
+  justify-content: flex-start;
+  gap: 14px;
+  border-color: var(--pm-line, #e7e7e7);
+  text-align: left;
+}
+.ts-geo__store .ts-geo__flag {
+  flex: none;
+  width: 30px;
+  height: 20px;
+  margin: 0;
+}
+.ts-geo__cur {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--pm-muted, #707070);
+}
+.ts-geo__btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ts-geo__btn:focus-visible,
+.ts-geo__link:focus-visible,
+.ts-geo__close:focus-visible {
+  outline: 2px solid var(--pm-black, #000);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .ts-geo__btn:hover {
+    background: var(--pm-surface, #f6f6f6);
+  }
+  .ts-geo__btn--go:hover {
+    background: var(--pm-charcoal, #232323);
+  }
+  .ts-geo__close:hover {
+    background: var(--pm-surface, #f6f6f6);
+  }
+}
+@media screen and (min-width: 750px) {
+  .ts-geo__panel {
+    padding: 44px 40px 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-geo,
+  .ts-geo.is-visible,
+  .ts-geo::backdrop {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* One overlay at a time: the Wiz newsletter popup and Shopify's cookie banner wait behind it. */
+html.ts-geo-open #myModal,
+html.ts-geo-cooldown #myModal,
+html.ts-geo-open #shopify-pc__banner,
+html.ts-geo-open #shopify-pc__prefs,
+html.ts-geo-open #shopify-pc__prefs__overlay {
+  visibility: hidden;
+}

@@ -145,12 +145,12 @@
               {%- if card_layout -%}
                 {%- if block.settings.button_text != blank and block.settings.button_url != blank -%}
                   <div class="pm-split__cta" {{ block.shopify_attributes }}>
-                    <a href="{{ block.settings.button_url }}" class="pm-btn pm-btn--primary pm-split__btn">{{ block.settings.button_text }}</a>
+                    <a href="{% render 'ts-url', url: block.settings.button_url %}" class="pm-btn pm-btn--primary pm-split__btn">{{ block.settings.button_text }}</a>
                   </div>
                 {%- endif -%}
               {%- elsif block.settings.button_text != blank -%}
                 <div class="pm-split__cta" {{ block.shopify_attributes }}>
-                  <a href="{{ block.settings.button_url }}" class="pm-btn pm-btn--link">{{ block.settings.button_text }}</a>
+                  <a href="{% render 'ts-url', url: block.settings.button_url %}" class="pm-btn pm-btn--link">{{ block.settings.button_text }}</a>
                 </div>
               {%- endif -%}
             {%- when 'point' -%}
@@ -181,12 +181,12 @@
         {%- if card_layout -%}
           {%- if section.settings.button_text != blank and section.settings.button_url != blank -%}
             <div class="pm-split__cta">
-              <a href="{{ section.settings.button_url }}" class="pm-btn pm-btn--primary pm-split__btn">{{ section.settings.button_text }}</a>
+              <a href="{% render 'ts-url', url: section.settings.button_url %}" class="pm-btn pm-btn--primary pm-split__btn">{{ section.settings.button_text }}</a>
             </div>
           {%- endif -%}
         {%- elsif section.settings.button_text != blank -%}
           <div class="pm-split__cta">
-            <a href="{{ section.settings.button_url }}" class="pm-btn pm-btn--link">{{ section.settings.button_text }}</a>
+            <a href="{% render 'ts-url', url: section.settings.button_url %}" class="pm-btn pm-btn--link">{{ section.settings.button_text }}</a>
           </div>
         {%- endif -%}
       </div>

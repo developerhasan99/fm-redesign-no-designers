@@ -252,17 +252,20 @@
           {%- endcomment -%}
           <div class="pm-search-hero" data-pm-search-hero data-product-id="{{ pm_frag_hero_id }}" hidden></div>
           <p class="pm-frag__heading" data-pm-search-family-heading{% if pm_frag_list_ids == ',' %} hidden{% endif %}>
-            {{- settings.pm_family_heading | escape -}}
+            {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_family_heading', value: settings.pm_family_heading -%}{%- endcapture -%}
+            {{- ts_v | escape -}}
           </p>
           <div hidden data-pm-frag-related data-pm-frag-query="{{ search.terms | escape }}"></div>
           <script src="{{ 'pm-frag-search-related.js' | asset_url }}" defer="defer"></script>
         {%- elsif pm_frag_mode == 'brand' -%}
-          <p class="pm-frag__heading">{{ settings.pm_related_heading | escape }}</p>
+          {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_related_heading', value: settings.pm_related_heading -%}{%- endcapture -%}
+          <p class="pm-frag__heading">{{ ts_v | escape }}</p>
           {%- comment -%} House search: the same script fills only the price list (up to 5 of the house's originals). {%- endcomment -%}
           <div hidden data-pm-frag-related data-pm-frag-mode="brand" data-pm-frag-query="{{ search.terms | escape }}"></div>
           <script src="{{ 'pm-frag-search-related.js' | asset_url }}" defer="defer"></script>
         {%- elsif pm_show_notice -%}
-          <p class="pm-masked-notice center">{{ settings.pm_masked_notice | escape }}</p>
+          {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_masked_notice', value: settings.pm_masked_notice -%}{%- endcapture -%}
+          <p class="pm-masked-notice center">{{ ts_v | escape }}</p>
         {%- endif -%}
       {%- endif -%}
     </div>

@@ -1,0 +1,45 @@
+{%- comment -%}
+  ts-note-name: shows a Swedish perfume note (or a whole note heading) in the page language. Display only.
+  Photos keep the Swedish name: call fmx-note-photo with the original note, never with this output.
+  - name: one note ("Mynta") or a heading ("Mynta · Grönt äpple, Citron"); notes are split on · , and /
+  Swedish pages: name is printed untouched. Other languages: locale key tryscent.note.<name>, where <name> is the
+  lower-case Swedish note with å ä -> a, ö -> o, é -> e, no brackets, spaces and hyphens -> _.
+  A note that is not in ts_notes (the names in fmx-note-photo plus the live note names), or has no key, stays Swedish.
+  New note: add it to ts_notes and add its key to every locale file.
+  Output is plain text, not escaped. Usage in markup: {% render 'ts-note-name', name: note.name %}
+  As a value: {%- capture note_label -%}{%- render 'ts-note-name', name: note_name -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  if request.locale.iso_code == 'sv' or name == blank
+    echo name
+  else
+    assign ts_notes = '|agarträ|agarträ (oud)|agarwood|akigalawood|akvatiska noter|aldehyder|amalficitron|amber|ambergris|amberträ|amberwood|ambra|ambroxan|ananas|apelsin|apelsinblomma|australiskt sandelträ|bensoe|bensoin|benzoin|bergamott|bittermandel|björk|blodapelsin|bourbonvanilj|bulgarisk ros|bärnsten|cashmeran|cassis|cedar|ceder|cederträ|ceylonkanel|choklad|citron|citronskal|citrusfrukter|clementin|cognac|damaskros|damastros|enbär|fikon|fikonblad|fikonlöv|freesia|gardenia|geranium|granharts|grapefruit|grapefrukt|grasse ros|grön mandarin|haitisk vetiver|hallon|havsanteckningar|havsvatten|heliotrop|honung|indisk jasmin|indisk patchouli|indonesisk patchouli|ingefära|iris|irisrot|italiensk mandarin|jasmin|jasmin sambac|kakao|kalabrisk bergamott|kanel|kardemumma|kashmeran|kokos|lavendel|lemon|liljekonvalj|läder|madagaskarvanilj|madagaskisk vanilj|mandarin|mandarin apelsin|mandarinapelsin|marina noter|marockansk jasmin|mint|muskatellsalvia|muskot|muskotnöt|mynta|mysk|mörk choklad|neroli|nigeriansk ingefära|olibanum|orkidé|orris|orrisrot|oud|patchouli|pelargon|pelargonium|peppar|persika|pink pepper|pion|plommon|pralin|praliné|päron|ros|rosa peppar|rosapeppar|rosépeppar|röd apelsin|röd mandarin|röda bär|röda vinbär|rökelse|saffran|salt|salvia|sambacjasmin|sandelträ|siambensoin|siciliansk apelsin|siciliansk citron|storbladig jasmin|svart vanilj|svart vinbär|svarta vinbär|svarta vinbar|svartpeppar|svartvinbär|tobak|tobaksblad|toffee|tonka|tonkaböna|tonkabönor|träiga noter|träiga toner|tränoter|tuberosa|tuberose|tunisisk apelsinblomma|tunisisk neroli|turkisk ros|vanilj|vanilj absolut|vetiver|virginia ceder|virginiaceder|vit mysk|vit ros|äpple|ekmossa|jasmine|litchi|ylang-ylang|tuberos|viol|mossa|kaffe|kashmirträ|woody notes|mandel|kummin|violblad|kryddnejlika|labdanum|socker|aldehydes|lakrits|rosmarin|koriander|davana|osmanthus|amalfi-citron|violet leaf|magnolia|nejlika|coconut|melon|karamell|spanskt labdanum|röd peppar|hedion|virginian cedar|ek|guajakträ|mocka|kaktusblomma|calone|rök|elemi|aprikos|apricot|lime|ekmos|marine notes|artemisia|kryddiga toner|tobacco leaf|kamomill|brasilianskt rosenträ|fruktiga noter|calabrian bergamot|mittermandel|pepper|papyrus|ivy|styrax|blood orange|heliotrope|mahogny|olivträd|päronblomma|blåklocka|jordgubbe|passionsfrukt|sand|kastanj|bärnstensträ|cypriol|svart mysk|vit oud|hallonpulver|vanilla|white musk|körsbär|petitgrain|verbena|grönt äpple|citruses|angelika|majros|civet|jordgubb|strawberry|jasminte|kaschmirträ|rosa fresia|frisk ros|kulfi-accord|gröna noter|sea water|jordnära noter|red currant|bergamottblad|blood mandarin|ambrette (myskmalva)|mineralnoter|mineral notes|flinta|aprikosblomma|syren|cyklamen|hyacint|lagerblad|guaiac-trä|bay leaf|mimosa|opoponax|coriander|fresia|iso e super|violett|juniper|violet|tobaksblomma|torkad frukt|dried fruits|spicy notes|muskotnötsblomma|hagtorn|kaprifol|nutmeg flower|sichuanpeppar|brazilian rosewood|sichuan pepper|hasselnöt|sicilian orange|cashmera|vita träslag|cinnamon|tryffel|kryddor|lotus|truffle|fig leaf|aquatic notes|pomerans|grönt te|murgröna|basilika|bitter apelsin|green tea|orange blossom|klementin|rom|sandalwood|cardamom|kokosvatten|cashmere|italian mandarin|ris|anis|bourbonpeppar|mjölk|rice|anise|bourbon pepper|black cherry|ingefärsblomma|kashmir|green mandarin|ginger flower|water jasmine|afrikansk apelsinblomma|vit honung|patchouli och amber|rangoonranka|rangoon creeper|maninka|frangipani|brunt socker|bambu|tallbarr|vitt trä|kulfi|mastix|kinesiskt svart te|kanderad mandel|citrus|gröna toner|cistus|balsamiska toner|torrt trä|myrra|lövkoja|söt bärnsten|körsbärslikör|surkörsbär|peruansk balsam|indian jasmine|apelsinblomma (orange blossom)|madagascar vanilla|oriental notes|woodsy notes|bivax|te|tea|cotton candy|'
+    assign ts_parts = name | append: '' | replace: '·', '|·|' | replace: ',', '|,|' | replace: '/', '|/|' | split: '|'
+    for ts_part in ts_parts
+      assign ts_note = ts_part | strip
+      assign ts_key = ts_note | downcase | replace: '  ', ' '
+      assign ts_find = ts_key | prepend: '|' | append: '|'
+      if ts_note == blank
+        echo ts_part
+        continue
+      endif
+      unless ts_notes contains ts_find
+        echo ts_part
+        continue
+      endunless
+      assign ts_key = ts_key | replace: 'å', 'a' | replace: 'ä', 'a' | replace: 'ö', 'o' | replace: 'é', 'e' | remove: '(' | remove: ')' | replace: '-', '_' | replace: ' ', '_' | prepend: 'tryscent.note.'
+      assign ts_text = ts_key | t
+      if ts_text == blank or ts_text contains 'ranslation missing'
+        echo ts_part
+        continue
+      endif
+      assign ts_first = ts_note | slice: 0, 1
+      assign ts_first_low = ts_first | downcase
+      if ts_first != ts_first_low
+        assign ts_rest = ts_text | slice: 1, 200
+        assign ts_text = ts_text | slice: 0, 1 | upcase | append: ts_rest
+      endif
+      echo ts_part | replace: ts_note, ts_text
+    endfor
+  endif
+-%}

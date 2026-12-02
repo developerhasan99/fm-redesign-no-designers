@@ -106,7 +106,50 @@ if (!customElements.get('localization-form')) {
         event.preventDefault();
         const form = this.querySelector('form');
         this.elements.input.value = event.currentTarget.dataset.value;
+        if (form && this.elements.input.name === 'country_code') this.prepareCountrySwitch(form, this.elements.input.value);
         if (form) form.submit();
+      }
+
+      prepareCountrySwitch(form, country) {
+        // A picked country is final for the location popup (snippets/ts-geo-gate.liquid).
+        try {
+          localStorage.setItem('ts_geo', JSON.stringify({ s: 'manual', c: country, t: Date.now() }));
+        } catch (e) {}
+
+        // Weglot has its own folders and serves them from the Swedish render: leave the form as it is while it is on.
+        if (window.Weglot || document.documentElement.dataset.wgTranslated) return;
+
+        // Without the language Shopify keeps Swedish (/sv-dk) instead of opening the country's own pages (/da-dk).
+        const language = { SE: 'sv', DK: 'da', FI: 'fi', KE: 'sv' }[country];
+        if (language) {
+          let input = form.querySelector('input[name="language_code"]');
+          if (!input) {
+            input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'language_code';
+            form.appendChild(input);
+          }
+          input.value = language;
+        }
+
+        // The rendered return_to is page-cached with another visitor's query string: use this address bar, minus
+        // ?country= (it would override the pick), the popup's test switches and price filters in the old currency.
+        const returnTo = form.querySelector('input[name="return_to"]');
+        if (!returnTo) return;
+        const query = window.location.search
+          .replace(/^\?/, '')
+          .split('&')
+          .filter((part) => part && !/^(country|geo|geo_test|filter\.v\.price\.[a-z]+)=/i.test(part))
+          .join('&');
+        // With an empty query Shopify takes the query from the Referer (this address bar), so clean that too; with no
+        // Referer, a return_to without '?' is a 404, so the '?' stays.
+        const search = query ? `?${query}` : '';
+        if (search !== window.location.search) {
+          try {
+            history.replaceState(history.state, '', window.location.pathname + search + window.location.hash);
+          } catch (e) {}
+        }
+        returnTo.value = `${window.location.pathname}?${query}`;
       }
 
       openSelector() {

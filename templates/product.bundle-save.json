@@ -210,7 +210,21 @@
         "review_interval": 5,
         "verified_label": "Verifierat köp",
         "guarantee_heading": "",
-        "guarantee_text": ""
+        "guarantee_text": "",
+        "goal_gift_label": "Gratis 50 ml Mystery-doft",
+        "goal_ship_label": "Gratis frakt",
+        "goal_msg_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goal_msg_ship": "Bara [x] kvar till gratis frakt!",
+        "goal_msg_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goal_unlock_gift": "🎉 Upplåst: gratis 50 ml Mystery-doft!",
+        "goal_unlock_ship": "🎉 Upplåst: gratis frakt!",
+        "goal_tier_ship": "Gratis frakt",
+        "row_designer_label": "Designerpris",
+        "sum_designer_label": "Designervärde",
+        "sum_save_designer_label": "Du sparar mot designerpriset",
+        "sum_regular_label": "Vårt ordinarie pris",
+        "sum_save_bundle_label": "Du sparar med paketet",
+        "sum_total_label": "Totalt"
       }
     },
     "pm_bs_benefits": {
@@ -558,7 +572,9 @@
         "rating_text": "Över 10 000 verifierade doftälskare",
         "verified_text": "Verifierat köp",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "prev_label": "Föregående recensioner",
+        "next_label": "Nästa recensioner"
       }
     },
     "pm_bs_compare_table": {

@@ -50,6 +50,7 @@
       The heading over the related scents sits in the grid; the price list under it. Empty and hidden otherwise.
     {%- endcomment -%}
     <div class="pm-csearch__frag" data-pm-cs-frag hidden></div>
-    <span hidden data-pm-masked-notice>{{ settings.pm_masked_notice | escape }}</span>
+    {%- capture ts_v -%}{%- render 'ts-set', id: 'pm_masked_notice', value: settings.pm_masked_notice -%}{%- endcapture %}
+    <span hidden data-pm-masked-notice>{{ ts_v | escape }}</span>
   </div>
 </div>
