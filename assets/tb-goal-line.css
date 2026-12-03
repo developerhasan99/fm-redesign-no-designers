@@ -382,6 +382,7 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
 
 .tb-goal__t {
   display: inline;
+  white-space: pre-wrap;
 }
 
 /* From tablet up the Kite sentence stays on one line (a second line would make the bar taller); the line gets the
