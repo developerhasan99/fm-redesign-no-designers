@@ -67,8 +67,8 @@
     {%- if pm_image -%}
       <img
         src="{{ pm_image | image_url: width: 540 }}"
-        srcset="{{ pm_image | image_url: width: 360 }} 360w, {{ pm_image | image_url: width: 540 }} 540w, {{ pm_image | image_url: width: 720 }} 720w"
-        sizes="(min-width: 750px) 25vw, 50vw"
+        srcset="{{ pm_image | image_url: width: 360 }} 360w, {{ pm_image | image_url: width: 450 }} 450w, {{ pm_image | image_url: width: 540 }} 540w, {{ pm_image | image_url: width: 720 }} 720w"
+        sizes="(min-width: 750px) 25vw, calc(50vw - 24px)"
         alt="{{ pm_alt | strip | default: product.title | escape }}"
         width="{{ pm_image.width }}"
         height="{{ pm_image.height }}"
