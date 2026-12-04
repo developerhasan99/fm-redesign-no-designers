@@ -12,7 +12,8 @@
     assign rp = ''
   endif
   assign skip = false
-  if template.name == 'search' or template.name == 'cart' or template.name == '404' or template.name == 'password' or template contains 'customers'
+  assign tn = template.name
+  if tn == 'search' or tn == 'cart' or tn == '404' or tn == 'password' or template.directory == 'customers'
     assign skip = true
   endif
 -%}

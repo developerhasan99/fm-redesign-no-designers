@@ -21,7 +21,8 @@
         "contactType": "customer service",
         "email": "hello@tryscent.co",
         "availableLanguage": ["sv", "da", "fi", "en"]
-      }
+      },
+      "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["SE", "DK", "FI"], "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://tryscent.co/policies/refund-policy"}
       {%- if settings.social_instagram_link != blank or settings.social_tiktok_link != blank or settings.social_facebook_link != blank or settings.social_youtube_link != blank -%}
       ,"sameAs": [
         {%- assign socials = "" -%}
