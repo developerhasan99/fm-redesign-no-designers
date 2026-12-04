@@ -414,7 +414,12 @@
         "nav_card_eyebrow": "Prisjämförelse",
         "nav_card_title": "Sök & jämför",
         "nav_card_text": "Jämför priset på din doft direkt",
-        "nav_card_button": "Sök"
+        "nav_card_button": "Sök",
+        "nav_label_categories": "Handla per kategori",
+        "nav_label_families": "Doftfamiljer",
+        "nav_label_deals": "Parfympaket",
+        "nav_deal_sub": "Paketpris · spara [percent]%",
+        "nav_label_more": "Mer"
       }
     },
     "pm_search": {
@@ -604,7 +609,22 @@
         "cmp_notes": "Din sökning har översatts till doftnoter:",
         "view_grid": "Rutnät",
         "ours_label": "Sponsrad länk",
-        "fine_print": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper."
+        "fine_print": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper.",
+        "step3_title": "Njut",
+        "label_man": "Herr",
+        "label_woman": "Dam",
+        "label_unisex": "Unisex",
+        "added_label": "Tillagd i varukorgen",
+        "cmp_reco": "Vi rekommenderar prisalternativ inom samma doftuniversum.",
+        "sort_label": "Sortera:",
+        "sort_cheap": "Billigast",
+        "sort_dear": "Dyrast",
+        "view_list": "Lista",
+        "ours_name": "MagyX {number}",
+        "view_product": "Se produkten",
+        "go_label": "Se hos {shop}",
+        "last_price": "Senaste pris: {date}",
+        "notes_label": "Utforska alternativ efter doftnot"
       }
     }
   },
