@@ -155,7 +155,7 @@
 {% unless product.template_suffix == 'cro-deck' %}
   <div class="!my-6">
     <p class="my-0 text-center font-semibold tracking-normal">
-      Levereras till
+      {{ 'ts_l10n.levereras_till' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
       inom 5 arbetsdagar.
     </p>

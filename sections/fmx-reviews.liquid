@@ -120,8 +120,8 @@ class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-b
     {%- if is_carousel -%}
         </div>
         <div class="pm-reviews__nav">
-          <button type="button" class="swiper-button-prev" aria-label="Föregående"></button>
-          <button type="button" class="swiper-button-next" aria-label="Nästa"></button>
+          <button type="button" class="swiper-button-prev" aria-label="{{ 'ts_l10n.foregaende' | t }}"></button>
+          <button type="button" class="swiper-button-next" aria-label="{{ 'ts_l10n.nasta' | t }}"></button>
         </div>
       </div>
     {%- else -%}

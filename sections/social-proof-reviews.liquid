@@ -224,7 +224,7 @@
         <div
           class="stars stars-lg"
           role="img"
-          aria-label="5 av 5 stjärnor">
+          aria-label="{{ 'ts_l10n.5_av_5_stjarnor' | t }}">
           {%- for i in (1..5) -%}
             <svg aria-hidden="true"><use href="#ts-star-{{ section.id }}" /></svg>
           {%- endfor -%}
@@ -275,13 +275,13 @@
         type="button"
         class="arrow"
         data-ts-prev
-        aria-label="Föregående recension">‹</button>
+        aria-label="{{ 'ts_l10n.foregaende_recension' | t }}">‹</button>
       <div class="dots" data-ts-dots></div>
       <button
         type="button"
         class="arrow"
         data-ts-next
-        aria-label="Nästa recension">›</button>
+        aria-label="{{ 'ts_l10n.nasta_recension' | t }}">›</button>
     </div>
   </div>
 </section>

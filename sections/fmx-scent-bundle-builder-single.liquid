@@ -391,7 +391,7 @@
           x-model="q"
           x-ref="searchInput"
           @keydown.enter.prevent>
-        <button type="button" class="fmx-fc__xsearch" aria-label="Rensa sökningen" x-show="q" x-cloak @click="q = ''; $refs.searchInput.focus()">&times;</button>
+        <button type="button" class="fmx-fc__xsearch" aria-label="{{ 'ts_l10n.rensa_sokningen' | t }}" x-show="q" x-cloak @click="q = ''; $refs.searchInput.focus()">&times;</button>
       </div>
       <p class="fmx-fc__status" x-show="q.trim() && filtered.length" x-cloak x-text="searchStatus"></p>
     </div>

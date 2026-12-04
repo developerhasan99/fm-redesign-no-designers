@@ -349,7 +349,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
 
               <div class="font-bold tracking-normal {% if collection.template_suffix == 'action-modal' %}text-sm{% else %}text-base{% endif %} flex items-center flex-wrap gap-1">
                 {% unless card_product.tags contains 'onsale' %}
-                  <span class="starts_at_text">Från</span>
+                  <span class="starts_at_text">{{ 'ts_l10n.fran' | t }}</span>
                 {% endunless %}
                 <span class="ab-current-price">{{ card_product.price | money }}</span>
                 {% if card_product.tags contains 'onsale' %}

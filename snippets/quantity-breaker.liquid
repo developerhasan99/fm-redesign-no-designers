@@ -225,12 +225,12 @@
               </div>
               {% if option_kind == 'size' and value_ml_key == '50' %}
                 <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
-                  Mest Populär
+                  {{ 'ts_l10n.mest_popular' | t }}
                 </span>
               {% endif %}
               {% if option_kind == 'size' and value_ml_key == '100' %}
                 <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-                  Bäst värde
+                  {{ 'ts_l10n.bast_varde' | t }}
                 </span>
               {% endif %}
             </button>
@@ -306,13 +306,13 @@
 
           {% if variant.title contains '50' %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
-              Mest Populär
+              {{ 'ts_l10n.mest_popular' | t }}
             </span>
           {% endif %}
 
           {% if variant.title contains '100' %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-              Bäst värde
+              {{ 'ts_l10n.bast_varde' | t }}
             </span>
           {% endif %}
 
@@ -466,7 +466,7 @@
 
                 <template x-if="!slot">
                   <div class="text-[13px] font-semibold text-gray-500">
-                    Välj doft
+                    {{ 'ts_l10n.valj_doft' | t }}
                   </div>
                 </template>
               </div>
@@ -602,7 +602,7 @@
                 @click="$store.qb.activeCategory = 'All'"
                 :class="$store.qb.activeCategory === 'All' ? 'mgx-pill-active' : 'mgx-pill'"
                 class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer mgx-hover-selected">
-                Bästsäljare
+                {{ 'ts_l10n.bastsaljare' | t }}
               </button>
 
               <button
@@ -669,7 +669,7 @@
                       <span
                         x-show="product.tags.some(tag => tag.toLowerCase() === 'bestseller')"
                         class="shrink-0 px-2 py-0.5 rounded-full bg-[#22613a] text-white text-[10px] font-semibold leading-tight">
-                        Bästsäljare
+                        {{ 'ts_l10n.bastsaljare' | t }}
                       </span>
                     </div>
 
@@ -1103,7 +1103,7 @@
 {% unless product.template_suffix == 'cro-deck' %}
   <div class="!my-6">
     <p class="my-0 text-center font-semibold tracking-normal">
-      Levereras till
+      {{ 'ts_l10n.levereras_till' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
       inom 5 arbetsdagar.
     </p>

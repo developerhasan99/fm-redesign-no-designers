@@ -80,7 +80,7 @@
             <div
               class="grid grid-cols-3 gap-3 mb-3"
               role="radiogroup"
-              aria-label="Välj storlek">
+              aria-label="{{ 'ts_l10n.valj_storlek' | t }}">
               {%- for v in alt.variants -%}
                 {%- if v.available -%}
                   {%- liquid
@@ -103,10 +103,10 @@
                       checked{% endif %}>
                     <div class="text-sm font-semibold">{{ v.title }}</div>
                     {% if v.title contains '50' %}
-                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">Mest Populär</span>
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{{ 'ts_l10n.mest_popular' | t }}</span>
                     {% endif %}
                     {% if v.title contains '100' %}
-                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{{ 'ts_l10n.bast_varde' | t }}</span>
                     {% endif %}
                     {% if v_ml > 0 %}
                       <div class="text-xs text-gray-500">{{ v.price | times: 1.0 | divided_by: v_ml | money }} / ml</div>

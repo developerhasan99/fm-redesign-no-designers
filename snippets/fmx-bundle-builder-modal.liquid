@@ -73,7 +73,7 @@
             </div>
             <input
             type="text"
-            placeholder="Söka..."
+            placeholder="{{ 'ts_l10n.soka' | t }}"
             x-model="$store.bundleBuilder.searchText"
             x-effect="$store.bundleBuilder.showModal && window.matchMedia('(hover: hover)').matches && $nextTick(() => $el.focus({ preventScroll: true }))"
             class="fmx-bb-search block w-full p-2 pl-8">
@@ -139,7 +139,7 @@
                       type="button"
                       x-show="!$store.bundleBuilder.isProductSelected(product.id)"
                       @click.stop="$store.bundleBuilder.addProduct(product)"
-                      aria-label="Lägg till"
+                      aria-label="{{ 'ts_l10n.lagg_till' | t }}"
                       class="fmx-bb-qty">+</button>
                     <div x-show="$store.bundleBuilder.isProductSelected(product.id)" class="flex items-center gap-1.5">
                       <button
@@ -151,7 +151,7 @@
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.addProduct(product)"
-                        aria-label="Lägg till"
+                        aria-label="{{ 'ts_l10n.lagg_till' | t }}"
                         class="fmx-bb-qty fmx-bb-qty--fill">+</button>
                     </div>
                 </div>

@@ -68,7 +68,7 @@
         id="doftmatch-tooltip-{{ product.id }}"
         class="doftmatch-tooltip__content"
         role="tooltip">
-        Baserat på verifierade kundbetyg av doftlikhet.
+        {{ 'ts_l10n.baserat_pa_verifierade_kundbetyg_av_doft' | t }}
       </span>
     </div>
     <div id="productSwiper-{{ gid }}" class="swiper">
@@ -147,10 +147,10 @@
   <div class="pm-gallery__bar">
     <span class="pm-gallery__count" aria-live="polite"><span data-fmx-current>1</span> / {{ slide_index }}</span>
     <div class="pm-gallery__arrows">
-      <button type="button" class="pm-gallery__arrow" id="fmxGalleryPrev-{{ gid }}" aria-label="Föregående bild">
+      <button type="button" class="pm-gallery__arrow" id="fmxGalleryPrev-{{ gid }}" aria-label="{{ 'ts_l10n.foregaende_bild' | t }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
       </button>
-      <button type="button" class="pm-gallery__arrow" id="fmxGalleryNext-{{ gid }}" aria-label="Nästa bild">
+      <button type="button" class="pm-gallery__arrow" id="fmxGalleryNext-{{ gid }}" aria-label="{{ 'ts_l10n.nasta_bild' | t }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>

@@ -118,11 +118,11 @@
                     <div class="flex items-center gap-1 text-xs text-[#297af4] font-medium">
                       <img
                         src="{{ 'verified-badge.svg' | asset_url }}"
-                        alt="Verifierad köpare"
+                        alt="{{ 'ts_l10n.verifierad_kopare' | t }}"
                         width="16"
                         height="16"
                         loading="lazy">
-                      Verifierad köpare
+                      {{ 'ts_l10n.verifierad_kopare' | t }}
                     </div>
                   {% endif %}
                 </div>
@@ -178,7 +178,7 @@
 
     <div id="load-more-container-{{ section.id }}" class="mt-12 text-center {% if section.blocks.size <= 20 %}hidden{% endif %}">
       <button id="load-more-btn-{{ section.id }}" class="px-5 py-2 border border-solid border-gray-400 rounded-lg text-slate-900 font-bold text-sm uppercase tracking-wide bg-white hover:bg-slate-900 hover:text-white transition-colors cursor-pointer">
-        Visa fler recensioner
+        {{ 'ts_l10n.visa_fler_recensioner' | t }}
       </button>
       <div id="loading-spinner-{{ section.id }}" class="hidden flex items-center justify-center gap-2 mt-4">
         <div class="loading-spinner"></div>

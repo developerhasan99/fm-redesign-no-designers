@@ -144,10 +144,10 @@
             {% unless value_available %}aria-disabled="true" title="{{ sold_out_label | escape }}"{% endunless %}>
             <span class="pm-size__title">{{ value }}</span>
             {% if option_kind == 'size' and value_ml_key == '50' %}
-              <span class="pm-size__flag pm-size__flag--popular">Mest Populär</span>
+              <span class="pm-size__flag pm-size__flag--popular">{{ 'ts_l10n.mest_popular' | t }}</span>
             {% endif %}
             {% if option_kind == 'size' and value_ml_key == '100' %}
-              <span class="pm-size__flag pm-size__flag--value">Bäst värde</span>
+              <span class="pm-size__flag pm-size__flag--value">{{ 'ts_l10n.bast_varde' | t }}</span>
             {% endif %}
           </button>
           {%- endif -%}
@@ -159,7 +159,7 @@
 {% elsif product.variants.size > 1 and product.available %}
   {% comment %} Variant Selector {% endcomment %}
   <div class="pm-size-head">
-    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">Välj storlek</h2>
+    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
     <span class="pm-size-head__hint">100 ml - vald av 8 av 10 kunder</span>
   </div>
 
@@ -206,10 +206,10 @@
         data-compare-price="{{ variant.compare_at_price | money }}">
         <span class="pm-size__title">{{ variant.title }}</span>
         {% if variant.title contains '50' %}
-          <span class="pm-size__flag pm-size__flag--popular">Mest Populär</span>
+          <span class="pm-size__flag pm-size__flag--popular">{{ 'ts_l10n.mest_popular' | t }}</span>
         {% endif %}
         {% if variant.title contains '100' %}
-          <span class="pm-size__flag pm-size__flag--value">Bäst värde</span>
+          <span class="pm-size__flag pm-size__flag--value">{{ 'ts_l10n.bast_varde' | t }}</span>
         {% endif %}
         {% if variant_ml > 0 %}
           <span class="pm-size__meta price-per-ml">{{ price_per_ml | money }} / ml</span>

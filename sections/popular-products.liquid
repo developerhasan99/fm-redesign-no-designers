@@ -31,8 +31,8 @@
           </div>
         {% endfor %}
       </div>
-      <button class="swiper-button-prev !top-6 !left-[calc(100%-85px)] border border-solid border-gray-200 rounded-full !flex bg-white !size-9 [&]:after:!text-base [&]:after:text-black disabled:!pointer-events-auto" aria-label="Föregående"></button>
-      <button class="swiper-button-next !top-6 !right-0 border border-solid border-gray-200 rounded-full !flex bg-white !size-9 [&]:after:!text-base [&]:after:text-black disabled:!pointer-events-auto" aria-label="Nästa"></button>
+      <button class="swiper-button-prev !top-6 !left-[calc(100%-85px)] border border-solid border-gray-200 rounded-full !flex bg-white !size-9 [&]:after:!text-base [&]:after:text-black disabled:!pointer-events-auto" aria-label="{{ 'ts_l10n.foregaende' | t }}"></button>
+      <button class="swiper-button-next !top-6 !right-0 border border-solid border-gray-200 rounded-full !flex bg-white !size-9 [&]:after:!text-base [&]:after:text-black disabled:!pointer-events-auto" aria-label="{{ 'ts_l10n.nasta' | t }}"></button>
     </div>
     <div class="text-center mt-6">
       <a href="{{ section.settings.button_link }}" class="text-black uppercase tracking-wider">{{ section.settings.button_text }}</a>

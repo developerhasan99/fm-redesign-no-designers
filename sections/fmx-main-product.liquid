@@ -267,7 +267,7 @@
                 {% if product.metafields.custom.bundle_product_content != blank %}
                   <div class="fmx-bdesc" {{ block.shopify_attributes }}>
                     <p class="pm-sdesc fmx-bdesc__text cheaper_than_text">{{ product.metafields.custom.bundle_product_content }}</p>
-                    <button type="button" class="pm-quicknav__link fmx-readmore" data-fmx-readmore>Läs mer</button>
+                    <button type="button" class="pm-quicknav__link fmx-readmore" data-fmx-readmore>{{ 'ts_l10n.las_mer' | t }}</button>
                   </div>
                   <script>
                     (function () {
@@ -622,7 +622,7 @@
                         <span class="pm-badge pm-badge--ink">{% if discount_percent > 0 %}-{{ discount_percent }}%{% else %}Rea{% endif %}</span>
                       {%- endif -%}
                       {%- if product.tags contains 'bestseller' -%}
-                        <span class="pm-badge pm-badge--outline">Bästsäljare</span>
+                        <span class="pm-badge pm-badge--outline">{{ 'ts_l10n.bastsaljare' | t }}</span>
                       {%- endif -%}
                     </div>
                   {%- endif -%}

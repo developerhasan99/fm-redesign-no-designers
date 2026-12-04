@@ -498,10 +498,10 @@
             {%- endif -%}
           </div>
           {%- if pm_media_count > 1 -%}
-            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--prev" @click="goTo(media - 1)" :disabled="media === 0" aria-label="Föregående">
+            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--prev" @click="goTo(media - 1)" :disabled="media === 0" aria-label="{{ 'ts_l10n.foregaende' | t }}">
               {%- render 'pm-icon', icon: 'chevron-right', size: 16 -%}
             </button>
-            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--next" @click="goTo(media + 1)" :disabled="media === {{ pm_media_count | minus: 1 }}" aria-label="Nästa">
+            <button type="button" class="pm-bs-gallery__arrow pm-bs-gallery__arrow--next" @click="goTo(media + 1)" :disabled="media === {{ pm_media_count | minus: 1 }}" aria-label="{{ 'ts_l10n.nasta' | t }}">
               {%- render 'pm-icon', icon: 'chevron-right', size: 16 -%}
             </button>
           {%- endif -%}

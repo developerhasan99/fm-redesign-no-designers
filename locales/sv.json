@@ -4054,10 +4054,66 @@
     }
   },
   "premium": {
-    "announcement": { "ends_in": "Slutar om" },
-    "card": { "new": "Nyhet" },
-    "general": { "close": "Stäng", "search": "Sök", "previous": "Föregående", "next": "Nästa", "shop_now": "Handla nu" },
-    "header": { "categories": "Kategorier", "menu": "Meny" },
-    "tabs": { "pick_collection": "Välj en kollektion för den här fliken.", "empty": "Inga produkter matchar den här fliken ännu." }
+    "announcement": {
+      "ends_in": "Slutar om"
+    },
+    "card": {
+      "new": "Nyhet"
+    },
+    "general": {
+      "close": "Stäng",
+      "search": "Sök",
+      "previous": "Föregående",
+      "next": "Nästa",
+      "shop_now": "Handla nu"
+    },
+    "header": {
+      "categories": "Kategorier",
+      "menu": "Meny"
+    },
+    "tabs": {
+      "pick_collection": "Välj en kollektion för den här fliken.",
+      "empty": "Inga produkter matchar den här fliken ännu."
+    }
+  },
+  "ts_l10n": {
+    "lagg_till_i_varukorgen": "Lägg till i varukorgen",
+    "vanliga_fragor": "Vanliga frågor",
+    "las_mer": "Läs mer",
+    "bastsaljare": "Bästsäljare",
+    "foregaende": "Föregående",
+    "nasta": "Nästa",
+    "rensa_sokningen": "Rensa sökningen",
+    "skyddar_bestallningen_mot_forlust_och_sk": "Skyddar beställningen mot förlust och skador.",
+    "lagg_till": "Lägg till",
+    "visa_fler_produkter": "Visa fler produkter",
+    "hallbarhet": "Hållbarhet",
+    "verifierad_kopare": "Verifierad köpare",
+    "visa_fler_recensioner": "Visa fler recensioner",
+    "5_av_5_stjarnor": "5 av 5 stjärnor",
+    "foregaende_recension": "Föregående recension",
+    "nasta_recension": "Nästa recension",
+    "vara_dofter": "Våra dofter",
+    "60_dagars_nojdhetsgaranti": "60 dagars nöjdhetsgaranti",
+    "soka": "Söka...",
+    "levereras_till": "Levereras till",
+    "fran": "Från",
+    "du_kommer_att_alska_dessa": "Du kommer att älska dessa",
+    "sa_doftar_den": "Så Doftar Den",
+    "djurforsoksfri": "Djurförsöksfri",
+    "baserat_pa_verifierade_kundbetyg_av_doft": "Baserat på verifierade kundbetyg av doftlikhet.",
+    "foregaende_bild": "Föregående bild",
+    "nasta_bild": "Nästa bild",
+    "mest_popular": "Mest Populär",
+    "bast_varde": "Bäst värde",
+    "valj_storlek": "Välj storlek",
+    "lagg_i_kundvagnen": "Lägg i kundvagnen",
+    "visa_alla": "Visa alla",
+    "se_alla": "Se alla",
+    "kop_mer_spara_mer": "Köp mer, spara mer",
+    "valj_doft": "Välj doft",
+    "haller_12_timmar": "Håller 12+ timmar",
+    "tidig_tillgang": "Tidig tillgång",
+    "search_placeholder": "Sök parfym eller märke"
   }
 }

@@ -70,7 +70,7 @@
             </div>
             <input
             type="text"
-            placeholder="Söka..."
+            placeholder="{{ 'ts_l10n.soka' | t }}"
             x-model="$store.bundleBuilder.searchText"
             x-effect="$store.bundleBuilder.showModal && window.matchMedia('(hover: hover)').matches && $nextTick(() => $el.focus({ preventScroll: true }))"
             class="block w-full p-2 pl-8 rounded-xl border-2 border-solid cursor-pointer bg-white border-gray-200 focus:outline-none focus:border-[#22613A] focus:shadow-none focus:border-2">
@@ -136,7 +136,7 @@
                       type="button"
                       x-show="!$store.bundleBuilder.isProductSelected(product.id)"
                       @click.stop="$store.bundleBuilder.addProduct(product)"
-                      aria-label="Lägg till"
+                      aria-label="{{ 'ts_l10n.lagg_till' | t }}"
                       class="size-8 p-0 bg-white cursor-pointer rounded-full border-[1.5px] border-solid border-[#22613A] flex items-center justify-center text-xl text-[#22613A]">+</button>
                     <div x-show="$store.bundleBuilder.isProductSelected(product.id)" class="flex items-center gap-1.5">
                       <button
@@ -148,7 +148,7 @@
                       <button
                         type="button"
                         @click.stop="$store.bundleBuilder.addProduct(product)"
-                        aria-label="Lägg till"
+                        aria-label="{{ 'ts_l10n.lagg_till' | t }}"
                         class="size-8 p-0 cursor-pointer rounded-full border-[1.5px] border-solid border-[#22613A] bg-[#22613A] flex items-center justify-center text-xl text-white">+</button>
                     </div>
                 </div>

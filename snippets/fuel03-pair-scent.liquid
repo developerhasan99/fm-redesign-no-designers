@@ -133,7 +133,7 @@
                 <input type="hidden" name="properties[Inspired By]" value="{{ f03_pair_short | escape }}">
               {%- endif -%}
               <button type="submit" name="add" class="fuel03-pair-scent__atc" aria-label="Lägg i kundvagnen: {{ pair_name | escape }}">
-                <span>Lägg i kundvagnen</span>
+                <span>{{ 'ts_l10n.lagg_i_kundvagnen' | t }}</span>
                 {%- render 'loading-spinner' -%}
               </button>
               <div class="product-form__error-message-wrapper" hidden>
