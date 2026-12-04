@@ -199,7 +199,7 @@
         (sections/pm-search-overlay.liquid in the header group); without JS it is a plain link to /search.
       {%- endcomment -%}
       <a href="{{ routes.search_url }}" class="pm-hsearch" aria-haspopup="dialog" aria-controls="PmSearch" data-pm-search-open>
-        <span class="pm-hsearch__text">{{ section.settings.nav_search_placeholder | default: 'Hitta din parfym' | escape }}</span>
+        <span class="pm-hsearch__text">{%- if request.locale.iso_code == 'sv' -%}{{ section.settings.nav_search_placeholder | default: 'Hitta din parfym' | escape }}{%- else -%}{{ 'ts_l10n.search_placeholder' | t | escape }}{%- endif -%}</span>
         <span class="pm-hsearch__btn" aria-hidden="true">
           {%- render 'pm-icon', icon: 'search', size: 16, stroke: 2, class: 'pm-hsearch__icon' -%}
         </span>

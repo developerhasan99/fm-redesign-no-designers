@@ -191,7 +191,7 @@
           </div>
 
           <a class="pm-nav__search" href="{{ routes.search_url }}" data-pm-search-open aria-haspopup="dialog" aria-controls="PmSearch">
-            <span class="pm-nav__search-text">{{ section.settings.nav_search_placeholder | escape }}</span>
+            <span class="pm-nav__search-text">{%- if request.locale.iso_code == 'sv' -%}{{ section.settings.nav_search_placeholder | escape }}{%- else -%}{{ 'ts_l10n.search_placeholder' | t | escape }}{%- endif -%}</span>
             <span class="pm-nav__search-btn" aria-hidden="true">
               {%- render 'pm-icon', icon: 'search', size: 16, stroke: 2 -%}
             </span>
