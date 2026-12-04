@@ -557,7 +557,11 @@
     "tsr_offer_promo": "Jouluale: 30 % alennus koko ostoskorista!",
     "tsr_offer_badge": "Jouluale −30 %",
     "tsr_offer_price_prefix": "Vain",
-    "tsr_offer_price_suffix": "per pullo"
+    "tsr_offer_price_suffix": "per pullo",
+    "filter_all": "Kaikki",
+    "filter_men": "Miehet",
+    "filter_women": "Naiset",
+    "filter_new_arrivals": "Uutuudet"
   },
   "timebar": {
     "countdown": {
@@ -841,7 +845,10 @@
       },
       "failed_payment": {
         "payment_not_processed_title": "Maksusi käsittely epäonnistui",
-        "payment_not_processed_text": "Sinulta ei ole veloitettu. Palaa ostoskoriisi viimeistelläksesi ostoksesi."
+        "payment_not_processed_text": "Sinulta ei ole veloitettu. Palaa ostoskoriisi viimeistelläksesi ostoksesi.",
+        "page_title": "Maksua ei voitu käsitellä",
+        "title": "Maksua ei voitu käsitellä",
+        "return_to_cart_button_label": "Takaisin ostoskoriin"
       },
       "general": {
         "breadcrumb": "Murupolku",
@@ -1462,7 +1469,8 @@
             "one": "%{price} per %{count} kappaleelta",
             "other": "%{price} per %{count} kappaletta"
           }
-        }
+        },
+        "collapse_order_summary": "Piilota tilauksen yhteenveto"
       },
       "order_payment_collection": {
         "custom_line_item_description": "Maksun määrä tilaukselle %{order_name}",
@@ -1944,7 +1952,8 @@
           "one": "{{count}} tuotetta"
         },
         "checkout_on_shop_label": "Siirry kassalle %{shop_name} -verkkokaupassa",
-        "single_shop_transition": "Ohjataan sinut %{advertiser}-sivustolle viimeistelemään ostoksesi."
+        "single_shop_transition": "Ohjataan sinut %{advertiser}-sivustolle viimeistelemään ostoksesi.",
+        "return_to_store_label": "Takaisin kauppaan"
       },
       "redeemable_errors": {
         "gift_card": {
@@ -2160,7 +2169,8 @@
         "third_party_address_timeout": "Osoitteiden lataaminen epäonnistui. Yritä uudelleen tai käytä toista osoitetta.",
         "third_party_address_error": "Virhe tapahtui osoitteen valinnan lataamisen aikana. Syötä osoitteesi manuaalisesti alla.",
         "third_party_payment_timeout": "Maksutapojen lataaminen epäonnistui. Yritä uudelleen tai käytä toista maksutapaa.",
-        "third_party_payment_error": "Virhe tapahtui maksutavan valinnan lataamisen aikana. Käytä toista maksutapaa."
+        "third_party_payment_error": "Virhe tapahtui maksutavan valinnan lataamisen aikana. Käytä toista maksutapaa.",
+        "split_shipping_merchandise_quantity_label_inline_primary": "Määrä: %{quantity}"
       },
       "session_errors": {
         "session_not_unique": "Tilauksesi käsittelyssä ilmeni ongelma. Päivitä tämä sivu palataksesi kauppaan.",
@@ -2623,7 +2633,8 @@
         "thank_you_title_payments_app_pending_buyer_action_required": "Tilauksesi on vastaanotettu",
         "thank_you_title_payments_app_failed_pending_payment": "Maksusi käsittely epäonnistui",
         "thank_you_unconfirmed_items_heading": {
-          "other": "Jotkut kohteet eivät ole vahvistettuja"
+          "other": "Jotkut kohteet eivät ole vahvistettuja",
+          "one": "1 tuotetta ei ole vahvistettu"
         },
         "thank_you_unconfirmed_items_description": {
           "one": "Sinulta ei ole veloitettu tästä",
@@ -2633,7 +2644,10 @@
         "unfulfilled_items_title": "Valmistautuminen lähetykseen",
         "unfulfilled_items_description": "Valmistelemme parhaillaan näitä tuotteita lähetykseen.",
         "verify_shop_account_message": "Tietosi tallennettiin Shopiin, vahvista tilisi käyttääksesi niitä automaattisesti miljoonissa kaupoissa.",
-        "verify_shop_account_confirmation": "Kassalle siirtymisen tiedot tallennettu"
+        "verify_shop_account_confirmation": "Kassalle siirtymisen tiedot tallennettu",
+        "payment_method_not_charged": "Ei ladattu",
+        "checkout_on_another_store": "Siirry kassalle toisessa kaupassa",
+        "confirmed_orders_title": "Tilauksesi on vahvistettu"
       },
       "tips": {
         "description": "Näytä tukesi joukkueelle %{shop_name}",
@@ -3047,8 +3061,334 @@
     }
   },
   "premium": {
-    "announcement": { "ends_in": "Päättyy" },
-    "general": { "close": "Sulje", "search": "Hae" },
-    "header": { "categories": "Kategoriat", "menu": "Valikko" }
+    "announcement": {
+      "ends_in": "Päättyy"
+    },
+    "general": {
+      "close": "Sulje",
+      "search": "Hae",
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "shop_now": "Osta nyt"
+    },
+    "header": {
+      "categories": "Kategoriat",
+      "menu": "Valikko"
+    },
+    "card": {
+      "new": "Uutuus"
+    },
+    "tabs": {
+      "pick_collection": "Valitse kokoelma tälle välilehdelle.",
+      "empty": "Tälle välilehdelle ei ole vielä tuotteita."
+    }
+  },
+  "customer_accounts": {
+    "payment_methods": {
+      "update_payment_method": {
+        "current": "Nykyinen",
+        "subscriptions_list_accessibility_label": "Tilaustuotteiden luettelo",
+        "pre_orders_list_accessibility_label": "Odottavan tilauksen tuoteluettelo"
+      },
+      "bank_account": {
+        "loading_accessibility_message": "Pankkitilipainiketta ladataan"
+      },
+      "add_payment_method_banner": "Lisää maksutapa nopeampaa kassaa tai ennalta valtuutettuja palveluja varten",
+      "expiration_warning_button_accessibility_label": "Näytä vanhenemisvaroitus: {{paymentMethodName}}, päättyy {{lastDigits}}",
+      "google_pay": {
+        "loading": "Ladataan Google Payta"
+      },
+      "store_credit": {
+        "accesibility_label": "Kauppahyvitys - {{formattedBalance}}",
+        "expirable_amounts_button": "Näytä vanhenevat summat",
+        "details_modal": {
+          "title": "Vanheneva kauppahyvitys",
+          "balance_label": "Saldo",
+          "event_label": "Tapahtumat",
+          "expirable_balance_info": "Osa saldostasi vanhenee myöhemmin",
+          "expirable_amount_label": "Vanhenevat yhteensä",
+          "expired_amounts_button": "Näytä vanhentuneet summat"
+        }
+      },
+      "payment_details": {
+        "preauthorized_payments": "Ennalta valtuutetut maksut"
+      },
+      "edit_payment_method": {
+        "billing_address_choose_from_list": "Valitse luettelosta",
+        "future_purchases_notice": "Tämä maksutapa tallennetaan tulevia ostoksia varten."
+      },
+      "card_fields": {
+        "card_start_label": "Myöntämispäivä (KK / VV)",
+        "card_start_placeholder": "Myöntämispäivä (KK / VV)"
+      },
+      "add_payment_method": {
+        "updating_contracts": {
+          "one": "Päivitetään {{count}} tilaussopimusta...",
+          "other": "Päivitetään {{count}} tilaussopimusta..."
+        },
+        "contracts_updated": {
+          "one": "{{count}} tilaussopimusta päivitetty",
+          "other": "{{count}} tilaussopimusta päivitetty"
+        }
+      }
+    },
+    "navigation_and_structure": {
+      "account_menu": {
+        "hide_accessibility_label": "Piilota tilivalikko"
+      },
+      "contact_email_subject": "Yhteydenotto verkkokaupasta {{shopName}}",
+      "delete_confirmation": {
+        "delete": "Poista"
+      },
+      "orders_link_label": "Tilaukset"
+    },
+    "account_information": {
+      "profile_card": {
+        "editable_email_help_text": "Tätä sähköpostia käytetään kirjautumiseen ja tilauspäivityksiin."
+      },
+      "verify_new_email_modal": {
+        "email_resend_button_error_banner_message": "Vahvistuskoodia ei voitu lähettää"
+      },
+      "email_update_success_modal": {
+        "title": "Vahvista sähköposti",
+        "description": "Sähköposti päivitetty. Ohjataan kirjautumiseen."
+      },
+      "email_update_confirmation_message": "Sähköposti päivitetty osoitteeseen {{email}}"
+    },
+    "orders": {
+      "list_layout_accessibility_label": "Asetteluvaihtoehdot",
+      "list_title_with_pending_orders": "Tilaukset:",
+      "order_list": {
+        "column_headers": {
+          "order": "Tilaus"
+        },
+        "empty_state_order_source_description": "Tässä näytetään vain osoitteella {{email}} tehdyt tilaukset.",
+        "empty_state_subtitle": "Siirry kauppaan tehdäksesi tilauksen.",
+        "estimated_shortform": "Perustettu {{date}}",
+        "estimated_delivery": "Odotettavissa {{date}}",
+        "carousel": {
+          "one_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}",
+          "two_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}",
+          "three_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}, {{lineItemName3}}, määrä {{lineItemQuantity3}}",
+          "four_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}, {{lineItemName3}}, määrä {{lineItemQuantity3}}, {{lineItemName4}}, määrä {{lineItemQuantity4}}",
+          "five_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}, {{lineItemName3}}, määrä {{lineItemQuantity3}}, {{lineItemName4}}, määrä {{lineItemQuantity4}}, {{lineItemName5}}, määrä {{lineItemQuantity5}}",
+          "six_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}, {{lineItemName3}}, määrä {{lineItemQuantity3}}, {{lineItemName4}}, määrä {{lineItemQuantity4}}, {{lineItemName5}}, määrä {{lineItemQuantity5}}, {{lineItemName6}}, määrä {{lineItemQuantity6}}",
+          "six_and_more_products_accessibility_label": "Tilauksessa on {{lineItemName1}}, määrä {{lineItemQuantity1}}, {{lineItemName2}}, määrä {{lineItemQuantity2}}, {{lineItemName3}}, määrä {{lineItemQuantity3}}, {{lineItemName4}}, määrä {{lineItemQuantity4}}, {{lineItemName5}}, määrä {{lineItemQuantity5}}, {{lineItemName6}}, määrä {{lineItemQuantity6}} ja muuta"
+        },
+        "pagination": {
+          "nav_accessibility_label": "Tilausten navigointipainikkeet",
+          "next_accessibility_label": "Seuraavat tilaukset",
+          "previous_accessibility_label": "Aiemmat tilaukset"
+        },
+        "order_status_message": {
+          "list_view": {
+            "view_order_for_details": "Katso tilauksen tiedot",
+            "estimated_delivery": "Odotettavissa {{date}}",
+            "last_updated": "Päivitetty viimeksi {{date}}"
+          },
+          "table_view": {
+            "estimated_delivery": "Arvioitu toimitus {{date}}"
+          }
+        },
+        "payment_status": {
+          "gallery_view": {
+            "overdue": "Maksu erääntynyt",
+            "due": "Maksu erääntyy {{date}}",
+            "due_today": "Maksu erääntyy tänään",
+            "due_without_date": "Maksu erääntyy",
+            "due_on_fulfillment": "Maksu erääntyy toimituksen yhteydessä",
+            "payment_not_due": "Maksu ei ole vielä erääntynyt"
+          }
+        },
+        "sort_hide_options_accessibility_label": "Piilota vahvistettujen tilausten lajitteluvaihtoehdot.",
+        "filter": {
+          "clear_all": "Tyhjennä kaikki"
+        },
+        "view_order": "Näytä tilaus",
+        "view_order_accessibility_label": "Näytä tilaus {{orderName}}"
+      },
+      "order_status": {
+        "ready_for_pickup_location": "Tilauksesi on noudettavissa",
+        "expected_by": "Odotettavissa {{date}}",
+        "delivery_promise_v2": {
+          "details_modal": {
+            "expired_delivery_guarantee_description": "Tämän tilauksen 30 päivän Shop Promise -takuu on päättynyt."
+          }
+        },
+        "delivery_promise": {
+          "details_modal": {
+            "shop_cash_claim": {
+              "expired_label": "Tähän tilaukseen ei voi hakea korvausta myöhästyneestä toimituksesta, koska 30 päivän takuu on päättynyt."
+            }
+          }
+        }
+      }
+    },
+    "order_details": {
+      "shipment_timeline": {
+        "expand_events_accessibility_label": "Näytä tilauksen toimitustiedot",
+        "hide_events_accessibility_label": "Piilota tilauksen toimitustiedot"
+      },
+      "card_ending_with": "päättyy {{lastDigits}}",
+      "fully_refunded_label": "HYVITETTY",
+      "image_gallery": {
+        "load_more_items": {
+          "one": "Lataa {{count}} tuotetta lisää",
+          "other": "Lataa {{count}} tuotetta lisää"
+        }
+      },
+      "mobile_summary_toggle_button": {
+        "closed": "Piilota tilauksen yhteenveto"
+      },
+      "no_data": "Ei mitään",
+      "partially_refunded_label": "OSITTAIN HYVITETTY",
+      "payment_confirmation": {
+        "dismiss_label": "Hylkää maksuvahvistus"
+      },
+      "payment": {
+        "status_in_review": "Maksu erääntyy tarkistuksen jälkeen",
+        "status_unpaid": "Maksu erääntyy {{date}}",
+        "card_payment_details": "päättyy {{lastDigits}} - {{formattedTransactionAmount}}",
+        "gift_card_payment_details": "päättyy {{lastDigits}} - {{formattedTransactionAmount}}",
+        "store_credit_payment_details": "Kauppahyvitys - {{formattedTransactionAmount}}",
+        "shop_pay_installments": {
+          "paid_in_installments": "Maksettu Shop Pay -osamaksulla"
+        },
+        "manual_payment_methods": {
+          "money_order": "Postiosoitus - {{formattedTransactionAmount}}",
+          "cash_on_delivery": "Postiennakko - {{formattedTransactionAmount}}",
+          "bank_deposit": "Pankkitalletus - {{formattedTransactionAmount}}",
+          "manual": "Manuaalinen - {{formattedTransactionAmount}}"
+        }
+      },
+      "request_return_failed": "Pyyntösi käsittelyssä tapahtui virhe. Yritä uudelleen.",
+      "marketing_description": "Saat markkinointisähköposteja. Voit perua tilauksen milloin tahansa.",
+      "returns": {
+        "ineligible_return_message": "Mitään tämän tilauksen tuotteista ei voi palauttaa.",
+        "ineligible_return_message_when_returned": "Tämän tilauksen muita tuotteita ei voi palauttaa."
+      },
+      "shipping": {
+        "method": "Toimitustapa"
+      },
+      "show_order_summary": "Näytä tilauksen yhteenveto",
+      "shop_order_tracking": {
+        "download_shop_to_track": "Lataa Shop-sovellus seurataksesi pakettia",
+        "real_time_delivery_updates": "Kauppa lähettää reaaliaikaisia toimituspäivityksiä, kun tilauksesi on lähetetty."
+      },
+      "edit_summary": {
+        "added_with_quantity": "Lisätty {{quantity}}",
+        "removed_with_quantity": "Poistettu {{quantity}}",
+        "returned_with_quantities": "Palautettu {{delta}}/{{total}}",
+        "removed_with_quantities": "Poistettu {{delta}}/{{total}}"
+      },
+      "shop_pay": {
+        "learn_more": "Lue lisää"
+      },
+      "login_to_view_all_order_details": "Kirjaudu sisään nähdäksesi kaikki tilauksen tiedot."
+    },
+    "addresses": {
+      "add_address_banner": "Lisää osoitteita kassalla käytettäväksi",
+      "delete_confirmation_message": "Poistetaanko osoite? Olemassa oleviin tilauksiin se ei vaikuta."
+    },
+    "address_form": {
+      "attention": "Huomio"
+    },
+    "B2B": {
+      "locations": {
+        "net_payment_terms_description": "{{name}}: maksut erääntyvät {{numberOfDays}} päivän kuluttua",
+        "pagination": {
+          "load_more": "Lataa lisää",
+          "load_more_accessibility_label": "Lataa lisää sijainteja"
+        },
+        "taxes_none": "Ei mitään"
+      },
+      "location_selection": {
+        "continue_to_store": "Jatka kauppaan",
+        "no_location_title": "Vain henkilökohtaiset tilaukset",
+        "no_location_description": "Sinulla ei ole enää oikeutta tehdä tilauksia yritykselle {{company}}. Voit edelleen tehdä henkilökohtaisia tilauksia.",
+        "clear_search": "Tyhjennä haku"
+      },
+      "orders": {
+        "draft_order_list": {
+          "hide_all": "Piilota kaikki",
+          "hide_all_accessibility_label": "Piilota kaikki tarkistettavat tilaukset",
+          "show_all_accessibility_label": "Näytä kaikki tarkistettavat tilaukset",
+          "show_all_orders_in_review": "Näytä kaikki tarkistettavat tilaukset",
+          "show_less_orders_in_review": "Näytä vähemmän tarkistettavia tilauksia",
+          "pagination": {
+            "nav_accessibility_label": "Tarkistettavien tilausten navigointipainikkeet"
+          }
+        },
+        "order_list_column_headers_location": "Sijainti",
+        "order_list_column_headers_contact": "Yhteystiedot",
+        "removed_company_contact_tooltip": "Poistettu yrityksestä"
+      },
+      "draft_order_details": {
+        "payment_status": {
+          "pending": {
+            "description_authorized": "Maksutapaasi veloitetaan eräpäivänä, tai voit maksaa nyt.",
+            "description_due_on_fulfillment": "Maksu erääntyy, kun kaikki tämän tilauksen tuotteet on toimitettu.",
+            "description_due_on_fulfillment_partially_paid": "Tämä tilaus on maksettu osittain. Sinulla on maksamaton saldo. Maksu erääntyy, kun kaikki tämän tilauksen tuotteet on toimitettu.",
+            "description_due_on_fulfillment_partially_paid_next": "Tämä tilaus on maksettu osittain. Sinulla on maksamaton saldo."
+          },
+          "draft": {
+            "description": "Maksutiedot vahvistetaan, kun tilaus vahvistetaan.",
+            "title": "Maksu ei ole vielä erääntynyt"
+          }
+        },
+        "order_timeline": {
+          "expand_events_accessibility_label": "Näytä luonnostilauksen tiedot",
+          "hide_events_accessibility_label": "Piilota luonnostilauksen tiedot"
+        }
+      },
+      "purchase_order_number": {
+        "add_accessibility_label": "Lisää PO-numero",
+        "add_modal_title": "Lisää PO-numero",
+        "close_modal_accessibility_label": "Sulje PO-numeron ikkuna",
+        "discard": "Hylkää",
+        "discard_changes_modal_title": "Hylätäänkö muutokset?",
+        "edit_accessibility_label": "Muokkaa PO-numeroa",
+        "edit_modal_title": "Muokkaa PO-numeroa",
+        "empty_state": "Ei PO-numeroa",
+        "modal_po_number_input_label": "PO-numero",
+        "modal_po_number_input_max_length_error": "PO-numerossa voi olla enintään {{maxLength}} merkkiä."
+      }
+    },
+    "profile_preview_bar": {
+      "saved_at": "Tallennettu {{date}} klo {{time}}",
+      "not_available": "Profiilitietoja ei ole saatavilla"
+    },
+    "active_inspector": {
+      "extension": {
+        "unselect": "Poista laajennuksen {{extensionName}} valinta",
+        "move_down": "Siirrä laajennus seuraavaan kohtaan",
+        "move_up": "Siirrä laajennus edelliseen kohtaan",
+        "move_down_tooltip": "Siirrä seuraavaan kohtaan",
+        "move_up_tooltip": "Siirrä edelliseen kohtaan"
+      }
+    },
+    "settings": {
+      "loading_accessibility_message": "Ladataan asetussivua",
+      "log_out_everywhere": {
+        "description": "Jos olet kadottanut laitteen tai olet huolissasi tietoturvasta, kirjaudu ulos kaikkialta suojataksesi tilisi.",
+        "warning_message": "Sinut kirjataan ulos myös tältä laitteelta."
+      }
+    },
+    "shop_ads": {
+      "title": "Muita tuotteita, joista saatat pitää",
+      "subtitle": "Saatavilla rajoitetun ajan"
+    },
+    "subscriptions": {
+      "update_payment_instrument": {
+        "current_method": "Nykyinen"
+      }
+    },
+    "intents": {
+      "subscription_replace_payment_method": {
+        "title": "Vaihda maksutapa",
+        "expiry_date": "Vanhenee {{expiryDate}}",
+        "edit_current_payment_method": "Muokkaa nykyistä maksutapaa"
+      }
+    }
   }
 }

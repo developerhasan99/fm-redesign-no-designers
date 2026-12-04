@@ -692,7 +692,8 @@
         "product_change_label": "Ændre",
         "total_label": "Total",
         "total_updated_label": "Opdateret totalpris:",
-        "total_updated_label_with_price": "Opdateret totalpris: %{totalPrice}"
+        "total_updated_label_with_price": "Opdateret totalpris: %{totalPrice}",
+        "gift_cards_apply_to_local_shop": "Gavekortet gælder kun for varer fra %{shop_name}"
       },
       "payment": {
         "payment_option": {
@@ -1340,7 +1341,16 @@
         "payment_information_title": "Betalingsoplysninger",
         "thank_you_confirmed_order_with_email": "Du vil snart modtage en bekræftelses-e-mail med dit ordrenummer.",
         "thank_you_confirmed_order_with_email_and_phone": "Du vil snart modtage en bekræftelses-e-mail med dit ordrenummer.",
-        "thank_you_title_payments_app_pending_default": "Din betaling bliver behandlet"
+        "thank_you_title_payments_app_pending_default": "Din betaling bliver behandlet",
+        "thank_you_unconfirmed_items_heading": {
+          "one": "1 vare er ikke bekræftet"
+        },
+        "thank_you_unconfirmed_items_description": {
+          "one": "Du er ikke blevet opkrævet for dette",
+          "other": "Du er ikke blevet opkrævet for disse"
+        },
+        "track_your_order_link_text": "Spor din ordre",
+        "confirmed_orders_title": "Dine ordrer er bekræftet"
       },
       "general": {
         "remove_chip": "Fjern vare",
@@ -1919,7 +1929,8 @@
         "pre_order_ships_date": "Skibe %{date}",
         "shipping_line_phone": "Din kurér kan bruge dette nummer til at kontakte dig.",
         "shipping_rate_discounted_amount": "Var: %{original_amount}. Nu: %{amount}",
-        "split_shipping_shipped_by_shop": "Sendt af %{shop_name}"
+        "split_shipping_shipped_by_shop": "Sendt af %{shop_name}",
+        "split_shipping_merchandise_quantity_label_inline_primary": "Antal: %{quantity}"
       },
       "localized_fields": {
         "additional_information": {
@@ -2106,7 +2117,10 @@
       },
       "failed_payment": {
         "payment_not_processed_text": "Du er ikke blevet opkrævet. Gå tilbage til din kurv for at fuldføre dit køb.",
-        "return_to_cart_button_label": "Gå tilbage til kurv"
+        "return_to_cart_button_label": "Gå tilbage til kurv",
+        "page_title": "Betalingen kunne ikke gennemføres",
+        "title": "Betalingen kunne ikke gennemføres",
+        "payment_not_processed_title": "Din betaling kunne ikke gennemføres"
       },
       "review": {
         "title": "Anmeldelse",
@@ -3114,7 +3128,8 @@
         "nav_accessibility_label": "Konto navigation",
         "open_menu_accessibility_label": "Åbn kontonavigation",
         "close_menu_accessibility_label": "Luk kontonavigation",
-        "loading_message": "Indlæser kontonavigation"
+        "loading_message": "Indlæser kontonavigation",
+        "hide_accessibility_label": "Skjul kontomenuen"
       },
       "contact_email_subject": "Kontakt fra {{shopName}} netbutik",
       "document_title": "{{sectionName}} - {{shopName}} - Konto",
@@ -3126,7 +3141,11 @@
       "no_locations_found": "Ingen lokationer fundet",
       "company_location": "Virksomhedens placering",
       "search": "Søgning",
-      "skip_to_content": "Spring til indholdet"
+      "skip_to_content": "Spring til indholdet",
+      "delete_confirmation": {
+        "delete": "Fjern"
+      },
+      "orders_link_label": "Ordrer"
     },
     "announcement_bar": {
       "expand_label": "Udvid meddelelseslinje",
@@ -3176,7 +3195,8 @@
         "errors": {
           "generic": "Der opstod et problem med Google Pay. Prøv igen eller brug en anden betalingsmetode.",
           "missing_billing_address": "Google Pay kræver en faktureringsadresse. Tilføj venligst en til din konto."
-        }
+        },
+        "loading": "Indlæser Google Pay"
       },
       "apple_pay": {
         "errors": {
@@ -3203,7 +3223,9 @@
           "pagination": {
             "load_more_label": "Indlæs mere",
             "load_more_accessibility_label": "Indlæs flere udløbende beløb"
-          }
+          },
+          "balance_label": "Saldo",
+          "event_label": "Begivenheder"
         }
       },
       "payment_details": {
@@ -3351,12 +3373,15 @@
         "order_number": "Bestil {{name}}",
         "pagination": {
           "previous_accessibility_label": "Tidligere ordrer",
-          "load_more": "Indlæs mere"
+          "load_more": "Indlæs mere",
+          "nav_accessibility_label": "Navigationsknapper for ordrer",
+          "next_accessibility_label": "Næste ordrer"
         },
         "order_status_message": {
           "list_view": {
             "view_order_for_details": "Se ordre for detaljer",
-            "last_updated": "Sidst opdateret {{date}}"
+            "last_updated": "Sidst opdateret {{date}}",
+            "estimated_delivery": "Forventet {{date}}"
           },
           "table_view": {
             "estimated_delivery": "Forventet levering {{date}}"
@@ -3368,7 +3393,8 @@
             "due": "Betaling forfalder {{date}}",
             "due_without_date": "Betaling forfalder",
             "due_on_fulfillment": "Betaling forfalder ved opfyldelse",
-            "payment_not_due": "Betaling ikke forfalden endnu"
+            "payment_not_due": "Betaling ikke forfalden endnu",
+            "due_today": "Betaling forfalder i dag"
           },
           "list_view": {
             "due": "Forfalden {{date}}",
@@ -3410,7 +3436,13 @@
           }
         },
         "show_order_actions_accessibility_label": "Vis ordrehandlinger for ordre {{name}}",
-        "view_order_accessibility_label": "Se ordre {{orderName}}"
+        "view_order_accessibility_label": "Se ordre {{orderName}}",
+        "column_headers": {
+          "order": "Ordre"
+        },
+        "empty_state_subtitle": "Gå til butikken for at afgive en ordre.",
+        "estimated_delivery": "Forventet {{date}}",
+        "view_order": "Se ordre"
       },
       "order_status": {
         "preparing_for_shipping_label": "Forbereder til forsendelse",
@@ -3482,7 +3514,8 @@
             "eligible_to_claim_shop_cash_description": "Fordi din ordre ankom sent, er du berettiget til at kræve {{amount}} Butikskredit.",
             "learn_more_button_label": "Lær mere",
             "claim_shop_cash_button_label": "Krav Shoppen Kontanter",
-            "scan_to_claim_shop_cash_label": "Scan for at gøre krav på {{amount}} Butikskredit"
+            "scan_to_claim_shop_cash_label": "Scan for at gøre krav på {{amount}} Butikskredit",
+            "expired_delivery_guarantee_description": "Denne ordres 30-dages Shop Promise-garanti er udløbet."
           }
         },
         "delivery_promise": {
@@ -3519,7 +3552,8 @@
       "fulfillment_status_title": "Opfyldelsesstatus: {{status}}",
       "manage_accessiblity_label": "Administrer ordre {{orderId}}",
       "group_title_label": "Del af: {{groupTitle}}",
-      "group_title_label_with_parent": "Til: {{groupTitle}}"
+      "group_title_label_with_parent": "Til: {{groupTitle}}",
+      "list_title_with_pending_orders": "Ordrer:"
     },
     "order_details": {
       "shipment_timeline": {
@@ -3559,7 +3593,8 @@
       "payment_confirmation": {
         "payment_received": "Tak! Din betaling på {{amount}} er modtaget.",
         "full_payment_received": "Tak! Din betaling på {{amount}} er modtaget, og denne ordre er nu fuldt betalt.",
-        "payment_authorized": "Tak! Saldoen opdateres, når betalingen er modtaget."
+        "payment_authorized": "Tak! Saldoen opdateres, når betalingen er modtaget.",
+        "dismiss_label": "Afvis betalingsbekræftelse"
       },
       "payment": {
         "status_in_review": "Betaling forfalder efter gennemgang",
@@ -3577,7 +3612,9 @@
         },
         "manual_payment_methods": {
           "cash_on_delivery": "Kontant ved levering (COD) - {{formattedTransactionAmount}}",
-          "manual": "Manual - {{formattedTransactionAmount}}"
+          "manual": "Manual - {{formattedTransactionAmount}}",
+          "money_order": "Postanvisning - {{formattedTransactionAmount}}",
+          "bank_deposit": "Bankindbetaling - {{formattedTransactionAmount}}"
         },
         "transactions": {
           "show_less": "Vis mindre"
@@ -3586,7 +3623,8 @@
           "auth": "AUTORISERET:",
           "aid": "HJÆLP:",
           "source": "Vi er Fluxidi, et mode e-handelsmærke.  \nVi sælger dametøj og herretøj med et premium skandinavisk–italiensk look: vinterjakker, lammeskinds- og læderjakker, frakker, strik, bukser, sko og accessories.  \nVi bruger to linjer: “Inspired by Design” (overkommelig) og “Premium” (high-end)."
-        }
+        },
+        "status_unpaid": "Betaling forfalder {{date}}"
       },
       "paid_with_shop_pay_installments_card": {
         "paid_with_shop_pay_installments": "Betalt med Shop Pay afdrag",
@@ -3667,7 +3705,9 @@
       "adjusted_total": "Justeret total",
       "due_on_date": "Forfalden {{date}}",
       "due_on_fulfillment": "Forfald ved opfyldelse",
-      "due_on_receipt": "Forfald ved modtagelse"
+      "due_on_receipt": "Forfald ved modtagelse",
+      "fully_refunded_label": "REFUNDERET",
+      "no_data": "Ingen"
     },
     "addresses": {
       "back_button_accessibility_label": "Tilbage til redigering af adresse {{address}}",
@@ -3719,14 +3759,16 @@
         "net_payment_terms_description": "{{name}}: betalinger forfalder inden for {{numberOfDays}} dage",
         "deposit_percentage": "{{percentage}} depositum",
         "pagination": {
-          "load_more": "Indlæs mere"
+          "load_more": "Indlæs mere",
+          "load_more_accessibility_label": "Indlæs flere steder"
         },
         "payment_terms": "Betalingsbetingelser",
         "section_title": "Placering",
         "shipping_address_required": "Tilføj en leveringsadresse til denne placering for at begynde at afgive ordrer.",
         "staff_and_permissions_title": "Personale og tilladelser",
         "tax_id": "Skatte-ID",
-        "tax_exemption_not_applicable": "Ikke relevant"
+        "tax_exemption_not_applicable": "Ikke relevant",
+        "taxes_none": "Ingen"
       },
       "location_selection": {
         "continue_to_store": "Fortsæt til butikken",
@@ -3741,7 +3783,9 @@
         "search_location_title": "Vælg en placering",
         "selection_confirmation_button": "Vælg placering",
         "title": "Hvilken placering køber du til?",
-        "title_choose_location": "Vælg en placering"
+        "title_choose_location": "Vælg en placering",
+        "no_location_description": "Du har ikke længere tilladelse til at afgive ordrer for {{company}}. Du kan stadig afgive personlige ordrer.",
+        "clear_search": "Ryd søgning"
       },
       "orders": {
         "draft_order_list": {
@@ -3757,10 +3801,14 @@
           },
           "pagination": {
             "nav_accessibility_label": "Ordrer under gennemgang navigationsknapper"
-          }
+          },
+          "hide_all": "Skjul alle",
+          "hide_all_accessibility_label": "Skjul alle ordrer under gennemgang",
+          "show_less_orders_in_review": "Vis færre ordrer under gennemgang"
         },
         "order_list_column_headers_location": "Placering",
-        "removed_company_contact_tooltip": "Fjernet fra virksomheden"
+        "removed_company_contact_tooltip": "Fjernet fra virksomheden",
+        "order_list_column_headers_contact": "Kontakt"
       },
       "draft_order_details": {
         "draft_order_subtitle": "Bekræftet {{date}} fra ordre {{draftOrderName}}",
@@ -3977,7 +4025,8 @@
         "move_up": "Flyt forlængelsen til den tidligere position",
         "remove": "Fjern udvidelse",
         "move_down_tooltip": "Flyt til næste position",
-        "move_up_tooltip": "Flyt til forrige position"
+        "move_up_tooltip": "Flyt til forrige position",
+        "unselect": "Fravælg udvidelsen {{extensionName}}"
       }
     },
     "editor": {
@@ -3987,12 +4036,14 @@
       "title": "Indfatninger",
       "loading_accessibility_message": "Indlæser indstillingsside",
       "log_out_everywhere": {
-        "description": "Hvis du har mistet en enhed eller har sikkerhedsbekymringer, skal du logge ud overalt for at sikre sikkerheden af din konto."
+        "description": "Hvis du har mistet en enhed eller har sikkerhedsbekymringer, skal du logge ud overalt for at sikre sikkerheden af din konto.",
+        "warning_message": "Du bliver også logget ud på denne enhed."
       }
     },
     "shop_ads": {
       "title": "Andre produkter, du måske kan lide",
-      "button": "Udforsk i Shop"
+      "button": "Udforsk i Shop",
+      "subtitle": "Tilgængelig i en begrænset periode"
     },
     "knowledge_base": {
       "self_serve_returns": {
@@ -4004,7 +4055,8 @@
       "update_payment_instrument": {
         "title": "Udskift betalingsmetode",
         "no_payment_methods_available": "Ingen betalingsmetoder tilgængelige",
-        "success": "Betalingsmetode opdateret"
+        "success": "Betalingsmetode opdateret",
+        "current_method": "Aktuel"
       }
     },
     "intents": {
@@ -4014,7 +4066,8 @@
         "success": "Betalingsmetode opdateret",
         "invalid_subscription_contract": "Kan ikke finde abonnementet",
         "edit_current_payment_method": "Rediger nuværende betalingsmetode",
-        "edit_selected_payment_method": "Rediger valgt betalingsmetode"
+        "edit_selected_payment_method": "Rediger valgt betalingsmetode",
+        "expiry_date": "Udløber {{expiryDate}}"
       }
     },
     "sign_in": {
@@ -4061,7 +4114,11 @@
     "tsr_offer_promo": "Julesalg: 30 % rabat på hele kurven!",
     "tsr_offer_badge": "Julesalg −30 %",
     "tsr_offer_price_prefix": "Kun",
-    "tsr_offer_price_suffix": "pr. flaske"
+    "tsr_offer_price_suffix": "pr. flaske",
+    "filter_all": "Alle",
+    "filter_men": "Mænd",
+    "filter_women": "Kvinder",
+    "filter_new_arrivals": "Nyheder"
   },
   "timebar": {
     "countdown": {
@@ -4072,8 +4129,26 @@
     }
   },
   "premium": {
-    "announcement": { "ends_in": "Slutter om" },
-    "general": { "close": "Luk", "search": "Søg" },
-    "header": { "categories": "Kategorier", "menu": "Menu" }
+    "announcement": {
+      "ends_in": "Slutter om"
+    },
+    "general": {
+      "close": "Luk",
+      "search": "Søg",
+      "previous": "Forrige",
+      "next": "Næste",
+      "shop_now": "Shop nu"
+    },
+    "header": {
+      "categories": "Kategorier",
+      "menu": "Menu"
+    },
+    "card": {
+      "new": "Nyhed"
+    },
+    "tabs": {
+      "pick_collection": "Vælg en kollektion til denne fane.",
+      "empty": "Ingen produkter matcher denne fane endnu."
+    }
   }
 }
