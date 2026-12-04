@@ -17,6 +17,7 @@
     assign skip = true
   endif
 -%}
+<!-- hl dbg tn={{ template.name }} skip={{ skip }} rp={{ rp }} -->
 {%- unless skip -%}
     <link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ rp }}">
     <link rel="alternate" hreflang="da-DK" href="{{ request.origin }}/da-dk{{ rp }}">
