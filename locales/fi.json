@@ -3429,6 +3429,19 @@
     "valj_doft": "Valitse tuoksu",
     "haller_12_timmar": "Kestää yli 12 tuntia",
     "tidig_tillgang": "Varhainen pääsy",
-    "search_placeholder": "Hae hajuvettä tai merkkiä"
+    "search_placeholder": "Hae hajuvettä tai merkkiä",
+    "100_ml_vald_av_8_av_10_kunder": "100 ml – 8/10 asiakkaan valinta",
+    "20_parfymolja_fran_grasse_frankrike_i_va": "Jokaisessa tuoksussa 20 % hajuvesiöljyä Grassesta, Ranskasta.",
+    "av_personerna_bakom_kanda_varumarken_ove": "Tunnettujen brändien takana olevilta tekijöiltä. Yli 90 tuoksua, joista valita.",
+    "for_henne": "Naisille",
+    "for_honom": "Miehille",
+    "hogkoncentrerad_eau_de_parfum": "Erittäin tiivis eau de parfum",
+    "inspirerad_av": "Inspiraationa",
+    "inte_din_doft_returnera_den_inom_60_daga": "Eikö tuoksu ollut sinun? Palauta se 60 päivän sisällä.",
+    "snabb_leverans_med_postnord": "Nopea toimitus PostNordilla",
+    "utan_ftalater_och_parabener_inga_hormons": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
+    "utvecklad_av_parfymexperter": "Hajuvesiasiantuntijoiden kehittämä",
+    "visa": "Näytä",
+    "delivery_html": "Toimitus maahan <span class=\"shipping_location\">{{ country }}</span> 5 arkipäivän kuluessa."
   }
 }

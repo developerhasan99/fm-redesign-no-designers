@@ -4189,6 +4189,19 @@
     "valj_doft": "Vælg duft",
     "haller_12_timmar": "Holder 12+ timer",
     "tidig_tillgang": "Tidlig adgang",
-    "search_placeholder": "Søg parfume eller mærke"
+    "search_placeholder": "Søg parfume eller mærke",
+    "100_ml_vald_av_8_av_10_kunder": "100 ml – valgt af 8 ud af 10 kunder",
+    "20_parfymolja_fran_grasse_frankrike_i_va": "20 % parfumeolie fra Grasse i Frankrig i hver duft.",
+    "av_personerna_bakom_kanda_varumarken_ove": "Skabt af folkene bag kendte brands. Over 90 dufte at vælge imellem.",
+    "for_henne": "Til hende",
+    "for_honom": "Til ham",
+    "hogkoncentrerad_eau_de_parfum": "Højkoncentreret eau de parfum",
+    "inspirerad_av": "Inspireret af",
+    "inte_din_doft_returnera_den_inom_60_daga": "Ikke din duft? Returnér den inden for 60 dage.",
+    "snabb_leverans_med_postnord": "Hurtig levering med PostNord",
+    "utan_ftalater_och_parabener_inga_hormons": "Uden ftalater og parabener. Ingen hormonforstyrrende stoffer.",
+    "utvecklad_av_parfymexperter": "Udviklet af parfumeeksperter",
+    "visa": "Vis",
+    "delivery_html": "Leveres til <span class=\"shipping_location\">{{ country }}</span> inden for 5 hverdage."
   }
 }
