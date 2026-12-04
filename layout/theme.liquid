@@ -12,7 +12,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
-    {% render 'seo-hreflang' %}
+    {%- liquid
+      assign mgx_rp = request.path
+      if routes.root_url != '/'
+        assign mgx_rp = mgx_rp | remove_first: routes.root_url
+      endif
+      if mgx_rp == '/'
+        assign mgx_rp = ''
+      endif
+    -%}
+    {%- unless template.name == 'search' or template.name == 'cart' or template.name == '404' or template.name == 'password' or template.directory == 'customers' -%}
+    <link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ mgx_rp }}">
+    <link rel="alternate" hreflang="da-DK" href="{{ request.origin }}/da-dk{{ mgx_rp }}">
+    <link rel="alternate" hreflang="fi-FI" href="{{ request.origin }}/fi-fi{{ mgx_rp }}">
+    {%- endunless -%}
 
     {%- if settings.favicon != blank -%}
       <link
