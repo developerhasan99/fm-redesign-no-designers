@@ -363,7 +363,7 @@
 
       {%- if tb_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">Slutar om</span>
+          <span class="mgx-tb__ends">{{ 'premium.announcement.ends_in' | t }}</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
               <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>Dag</span></span>
@@ -494,7 +494,7 @@
       var caps = {
         sv: ['Dag', 'Tim', 'Min', 'Sek'],
         da: ['Dag', 'Timer', 'Min', 'Sek'],
-        fi: ['Päivä', 'Tunti', 'Min', 'Sek'],
+        fi: ['Päivä', 'Tuntia', 'Min', 'S'],
         no: ['Dag', 'Time', 'Min', 'Sek']
       };
       function label(lang) {
