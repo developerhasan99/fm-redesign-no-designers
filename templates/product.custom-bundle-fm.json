@@ -101,7 +101,7 @@
           "settings": {
             "heading": "Är det äkta parfym?",
             "icon": "perfume",
-            "content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. På Try Scent erbjuder vi högkvalitativ Eau de Parfum (EDP) med 20% parfymolja, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i 12 timmar och längre. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>",
+            "content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. Hos TryScent får du högkvalitativ Eau de Parfum (EDP) med 20% parfymolja, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i 12 timmar och längre. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>",
             "page": ""
           }
         },
@@ -217,7 +217,7 @@
         "ours_note": "20% koncentration",
         "theirs_label": "Designer­märken",
         "dupes_enable": true,
-        "dupes_label": "Andra dupes",
+        "dupes_label": "Andra alternativ",
         "btn_text": "Bläddra bland bästsäljare",
         "btn_url": "/collections/best-sellers",
         "proof_1": "Håller 12+ timmar",
