@@ -4114,6 +4114,23 @@
     "valj_doft": "Välj doft",
     "haller_12_timmar": "Håller 12+ timmar",
     "tidig_tillgang": "Tidig tillgång",
-    "search_placeholder": "Sök parfym eller märke"
+    "search_placeholder": "Sök parfym eller märke",
+    "100_ml_vald_av_8_av_10_kunder": "100 ml - vald av 8 av 10 kunder",
+    "20_parfymolja_fran_grasse_frankrike_i_va": "20% parfymolja från Grasse, Frankrike, i varje doft.",
+    "av_personerna_bakom_kanda_varumarken_ove": "Av personerna bakom kända varumärken. Över 90 dofter att välja mellan.",
+    "for_henne": "För henne",
+    "for_honom": "För honom",
+    "hogkoncentrerad_eau_de_parfum": "Högkoncentrerad eau de parfum",
+    "inspirerad_av": "Inspirerad av",
+    "inte_din_doft_returnera_den_inom_60_daga": "Inte din doft? Returnera den inom 60 dagar.",
+    "snabb_leverans_med_postnord": "Snabb leverans med PostNord",
+    "utan_ftalater_och_parabener_inga_hormons": "Utan ftalater och parabener. Inga hormonstörande ämnen.",
+    "utvecklad_av_parfymexperter": "Utvecklad av parfymexperter",
+    "visa": "Visa",
+    "inom_5_arbetsdagar": "inom 5 arbetsdagar.",
+    "tillverkad_i_europa": "Tillverkad i Europa",
+    "testa_i_60_dagar": "Testa i 60 dagar",
+    "delivery_html": "Levereras till <span class=\"shipping_location\">{{ country }}</span> inom 5 arbetsdagar.",
+    "guarantee_60_html": "60 dagars pengarna-tillbaka-garanti"
   }
 }

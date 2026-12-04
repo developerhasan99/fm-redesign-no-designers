@@ -367,7 +367,7 @@
       </div>
       <div class="fmx-fc__foot">
         <button type="button" class="fmx-fc__apply" @click="fcDrawer = false">
-          <span>Visa</span>
+          <span>{{ 'ts_l10n.visa' | t }}</span>
           <span x-text="'(' + filtered.length + ')'"></span>
         </button>
         <button type="button" class="fmx-fc__clearlink" x-show="fcActive" x-cloak @click="clearAll()">Rensa alla</button>

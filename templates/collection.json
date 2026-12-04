@@ -258,7 +258,14 @@
         "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
         "fuel04_card_tier_2_count": "KÖP 5",
         "fuel04_card_tier_2_text": "Få en 100 ml Mystery Scent GRATIS",
-        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR"
+        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR",
+        "combo_msg_bottles": "Lägg till [count] till för [reward]",
+        "combo_msg_gift": "Handla för [amount] till för en gratis gåva",
+        "combo_msg_ship": "Handla för [amount] till för gratis frakt",
+        "combo_msg_done": "Grattis! Du har låst upp alla belöningar",
+        "combo_label_gift": "Gratis gåva",
+        "combo_texts_da": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker",
+        "combo_texts_fi": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa"
       }
     },
     "rich_text_fnCgkL": {

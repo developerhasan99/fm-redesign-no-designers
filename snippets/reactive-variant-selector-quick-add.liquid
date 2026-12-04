@@ -17,7 +17,7 @@
   {% comment %} Variant Selector {% endcomment %}
   <div class="flex justify-between items-center mb-3 !mt-6">
     <h2 class="m-0 text-sm md:text-base font-semibold">Välj storlek:</h2>
-    <div class="text-xs md:text-sm italic text-gray-500">100 ml - vald av 8 av 10 kunder</div>
+    <div class="text-xs md:text-sm italic text-gray-500">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</div>
   </div>
 
   <div class="grid grid-cols-3 gap-3" id="variant-selector">
@@ -136,7 +136,7 @@
     <p class="my-0 text-center font-semibold tracking-normal">
       {{ 'ts_l10n.levereras_till' | t }}
       <span class="shipping_location">{{ localization.country.name }}</span>
-      inom 5 arbetsdagar.
+      {{ 'ts_l10n.inom_5_arbetsdagar' | t }}
     </p>
   </div>
 {% endunless %}

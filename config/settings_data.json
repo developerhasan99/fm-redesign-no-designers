@@ -9,10 +9,16 @@
  */
 {
   "current": {
+    "fuel04_cart_text_start": "Lägg [n] flaskor till och *välj en 30 ml GRATIS*",
+    "fuel04_cart_text_start_one": "Lägg [n] flaska till och *välj en 30 ml GRATIS*",
+    "fuel04_cart_text_mid": "Din 30 ml är upplåst. Lägg [n] flaskor till och få även *en 100 ml Mystery Scent GRATIS*",
+    "fuel04_cart_text_mid_one": "Din 30 ml är upplåst. Lägg [n] flaska till och få även *en 100 ml Mystery Scent GRATIS*",
+    "fuel04_cart_text_done": "*Din 30 ml och din 100 ml Mystery Scent är upplåsta*",
     "enable_scent_quiz": true,
     "scent_quiz_bundle_product": "6-x-50ml-parfymflasko",
     "scent_quiz_collection": "top-sellers",
     "scent_quiz_show_floating_button": false,
+    "scent_quiz_button_label": "Hitta din doft",
     "scent_quiz_klaviyo_enabled": true,
     "scent_quiz_klaviyo_public_key": "RhTHcL",
     "scent_quiz_klaviyo_list_id": "ThzFmW",
@@ -136,6 +142,48 @@
     "cart_drawer_collection": "cart-upsell",
     "cart_color_scheme": "scheme-1",
     "product_card_promo_text": "Julrea: 30 % rabatt på hela varukorgen!",
+    "fuel06_pdp_lead": "Inte din doft?",
+    "fuel06_pdp_link": "Hitta din designerdoft för mindre",
+    "fuel06_heading": "Hitta din designerdoft för mindre",
+    "fuel06_modal_title": "Hitta din designerdoft för mindre",
+    "fuel06_search_label": "Sök en parfym du redan älskar",
+    "fuel06_popular_label": "Populära sökningar",
+    "fuel06_how_label": "Så fungerar det",
+    "fuel06_steps": "Sök en doft du redan älskar\nVi hittar den TryScent-doft som ligger närmast\nJämför doften och vad du sparar",
+    "fuel06_suggestions_label": "Förslag",
+    "fuel06_recent_label": "Senaste sökningar",
+    "fuel06_clear_label": "Rensa",
+    "fuel06_close_label": "Stäng",
+    "fuel06_loading_title": "Vi letar upp din närmaste match ...",
+    "fuel06_loading_sub": "Vi jämför doftprofil, noter och kundfavoriter.",
+    "fuel06_loading_note": "Vår matchningsteknik går igenom tusentals recensioner och doftdata för att hitta din perfekta match.",
+    "fuel06_result_title": "Din bästa match",
+    "fuel06_based_on": "Baserat på",
+    "fuel06_add_label": "Lägg i kundvagnen",
+    "fuel06_view_label": "Visa hela produktsidan",
+    "fuel06_again_label": "Inte rätt doft? Sök igen",
+    "fuel06_also_label": "Du kanske också gillar",
+    "fuel06_bag_label": "Visa kundvagn",
+    "fuel06_keep_label": "Fortsätt handla",
+    "fuel06_noresult_title": "Ingen match ännu",
+    "fuel06_empty": "Vi hittade inte den doften. Prova ett annat namn, eller välj en av de populära sökningarna.",
+    "fuel06_cart_error": "Något gick fel. Försök igen.",
+    "pm_home_description": "Parfym dupes inspirerade av världens mest älskade dofter. Eau de parfum med 19–21 % parfymolja, upp till 12 timmar. Från 169,99 kr. 60 dagars garanti.",
+    "pm_masked_notice": "Baserat på din sökning är det här de mest träffsäkra dofterna.",
+    "pm_hero_hint": "Tryck på en storlek för att lägga den i varukorgen.",
+    "pm_related_heading": "Relaterade dofter",
+    "pm_price_divider": "Butikspriser för din sökning",
+    "pm_price_title": "Prisinformation från återförsäljare",
+    "pm_price_intro": "Originalprodukter från andra varumärken, sålda av fristående återförsäljare. TryScent säljer inte produkterna och har ingen koppling till varumärkena.",
+    "pm_price_searched": "Din sökning",
+    "pm_price_brand": "Parfymer som matchar din sökning",
+    "pm_price_read": "Avläst {date}",
+    "pm_price_more": "Visa alla butiker ({n})",
+    "pm_price_less": "Visa färre",
+    "pm_price_none": "Inga butikspriser hittades för den här parfymen.",
+    "pm_frag_cta": "Se doftprofilen på Fragrantica",
+    "pm_price_how_title": "Så tas priserna fram",
+    "pm_price_how": "Priserna läses från respektive butiks offentliga produktsida vid den tidpunkt som står på varje rad. Priserna kan ha ändrats sedan dess.\n\nListan visar parfymen du sökte på och andra parfymer i samma doftfamilj. Raderna sorteras bara efter det du själv väljer: pris, pris per ml eller butik. Ingen butik betalar för att visas eller för sin placering. Staplarna visar priset per ml i förhållande till det högsta i listan.\n\nTryScents egna produkter ingår inte i jämförelsen. Butiker kan begära rättelse eller att ett pris tas bort via vår kundtjänst.",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -210,11 +258,6 @@
           "brand": false
         }
       },
-      "6174324309569838175": {
-        "type": "shopify://apps/smile-io/blocks/smile-shopify-app/2fae4e25-1841-4ea2-bc02-bd548478c4f6",
-        "disabled": true,
-        "settings": {}
-      },
       "17676059084223943535": {
         "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
         "disabled": false,
@@ -232,11 +275,6 @@
           "storefrontAccessToken": "",
           "scriptInitMode": "immediate"
         }
-      },
-      "6987625696575125306": {
-        "type": "shopify://apps/weglot-translate-your-store/blocks/weglot/3097482a-fafe-42ff-bc33-ea19e35c4a20",
-        "disabled": false,
-        "settings": {}
       },
       "12995158295224700252": {
         "type": "shopify://apps/insureful/blocks/app-embed/9d68bce0-511b-458e-a75c-59b30247783c",

@@ -170,7 +170,7 @@
                         {{ fmx_insp.image | image_url: width: 160 | image_tag: width: 80, height: 80, loading: 'eager', alt: fmx_insp_name, class: 'pm-inspired__img' }}
                       </span>
                       <span class="pm-inspired__text">
-                        <span class="pm-inspired__label">Inspirerad av</span>
+                        <span class="pm-inspired__label">{{ 'ts_l10n.inspirerad_av' | t }}</span>
                         <span class="pm-inspired__name inspiration_heading">{{ fmx_insp_name }}</span>
                         {{- fmx_insp_designer -}}
                       </span>
@@ -579,16 +579,16 @@
                   if product.tags contains 'Unisex' or product.tags contains 'unisex'
                     assign fmx_eyebrow = 'Unisex'
                   elsif product.tags contains 'Men' or product.tags contains 'men' or product.tags contains 'Man' or product.tags contains 'man' or product.tags contains 'Herr' or product.tags contains 'herr'
-                    assign fmx_eyebrow = 'För honom'
+                    assign fmx_eyebrow = 'ts_l10n.for_honom' | t
                   elsif product.tags contains 'Women' or product.tags contains 'women' or product.tags contains 'Woman' or product.tags contains 'woman' or product.tags contains 'Kvinna' or product.tags contains 'kvinna' or product.tags contains 'Dam' or product.tags contains 'dam' or product.tags contains 'fuer-frauen'
-                    assign fmx_eyebrow = 'För henne'
+                    assign fmx_eyebrow = 'ts_l10n.for_henne' | t
                   elsif fmx_gender != blank
                     if fmx_gender contains 'Unisex' or fmx_gender contains 'unisex'
                       assign fmx_eyebrow = 'Unisex'
                     elsif fmx_gender contains 'Kvinna' or fmx_gender contains 'kvinna' or fmx_gender contains 'Woman' or fmx_gender contains 'Women'
-                      assign fmx_eyebrow = 'För henne'
+                      assign fmx_eyebrow = 'ts_l10n.for_henne' | t
                     elsif fmx_gender contains 'Man' or fmx_gender contains 'man' or fmx_gender contains 'Men'
-                      assign fmx_eyebrow = 'För honom'
+                      assign fmx_eyebrow = 'ts_l10n.for_honom' | t
                     endif
                   endif
                   # Bundles hold scents for him and her: no gender eyebrow

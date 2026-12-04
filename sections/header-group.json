@@ -409,7 +409,12 @@
         "enable_customer_avatar": true,
         "margin_bottom": 0,
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "nav_search_placeholder": "Sök parfym eller märke",
+        "nav_card_eyebrow": "Prisjämförelse",
+        "nav_card_title": "Sök & jämför",
+        "nav_card_text": "Jämför priset på din doft direkt",
+        "nav_card_button": "Sök"
       }
     },
     "pm_search": {
@@ -583,7 +588,23 @@
         "view_one_plain_label": "Visa resultatet",
         "empty_text": "Inga träffar för ”[query]”. Prova ett märke eller ett nummer.",
         "loading_text": "Laddar dofter …",
-        "count_text": "[count] träffar"
+        "count_text": "[count] träffar",
+        "eyebrow": "Prisjämförelse",
+        "title": "Sök & jämför",
+        "subtitle": "Jämför priset på din doft direkt",
+        "step1_title": "Sök",
+        "step1_text": "Vilken doft letar du efter?",
+        "step2_title": "Upptäck",
+        "step2_text": "Jämför priser mellan butiker direkt",
+        "step3_text": "Lägg i varukorgen och hitta din nya favoritdoft",
+        "group_scents": "Våra dofter",
+        "add_label": "Lägg i varukorgen",
+        "cmp_title": "Prisjämförelse",
+        "cmp_back": "Sök igen",
+        "cmp_notes": "Din sökning har översatts till doftnoter:",
+        "view_grid": "Rutnät",
+        "ours_label": "Sponsrad länk",
+        "fine_print": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper."
       }
     }
   },

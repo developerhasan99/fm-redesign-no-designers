@@ -32,25 +32,25 @@
   # until the new sentence is translated in Weglot.
   assign badge_country = localization.country.name
   assign badge_delivery_head = 'Levereras till <span class="shipping_location">' | append: badge_country | append: '</span>'
-  assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-  assign badge_carrier = 'Snabb leverans med PostNord'
-  assign badge_guarantee = '60 dagars pengarna-tillbaka-garanti'
+  assign badge_delivery = 'ts_l10n.delivery_html' | t: country: badge_country
+  assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
+  assign badge_guarantee = 'ts_l10n.guarantee_60_html' | t
 
   # Per market; change a branch to give one market its own text. Norway, outside the EU, also gets
   # "Inga tullavgifter.", the customs line the bundle pages showed (same sentence as there).
   case localization.country.iso_code
     when 'SE'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = 'ts_l10n.delivery_html' | t: country: badge_country
+      assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
     when 'DK'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = 'ts_l10n.delivery_html' | t: country: badge_country
+      assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
     when 'NO'
       assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar. Inga tullavgifter.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
     when 'FI'
-      assign badge_delivery = badge_delivery_head | append: ' inom 5 arbetsdagar.'
-      assign badge_carrier = 'Snabb leverans med PostNord'
+      assign badge_delivery = 'ts_l10n.delivery_html' | t: country: badge_country
+      assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
   endcase
 
   if delivery_text != blank

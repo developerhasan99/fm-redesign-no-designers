@@ -74,7 +74,7 @@
             {% if product.template_suffix == 'cro-deck' and qa_insp_name != blank %}
               <h1 class="font-[700] leading-tight !tracking-normal text-xl md:text-2xl my-0 {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
                 {% assign title_list = product.title | split: '-' %}
-                <span class="title-prefix">Inspirerad av</span> {{ qa_insp_name }} - {{ title_list[1] }}
+                <span class="title-prefix">{{ 'ts_l10n.inspirerad_av' | t }}</span> {{ qa_insp_name }} - {{ title_list[1] }}
               </h1>
             {% else %}
               <h1 class="font-[700] leading-tight !tracking-normal text-xl md:text-2xl my-0 {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">

@@ -94,7 +94,7 @@
       <div class="pm-size-head">
         <h2 class="pm-eyebrow pm-size-head__label" id="{{ option_label_id }}">{{ option_heading }}</h2>
         {% if option_kind == 'size' %}
-          <span class="pm-size-head__hint">100 ml - vald av 8 av 10 kunder</span>
+          <span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>
         {% endif %}
       </div>
 
@@ -160,7 +160,7 @@
   {% comment %} Variant Selector {% endcomment %}
   <div class="pm-size-head">
     <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
-    <span class="pm-size-head__hint">100 ml - vald av 8 av 10 kunder</span>
+    <span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>
   </div>
 
   <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
