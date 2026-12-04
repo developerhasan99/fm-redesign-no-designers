@@ -37,7 +37,7 @@
             {{- 'icon-close.svg' | inline_asset_content -}}
           </span>
         </button>
-      </div>
+    </div>
       {%- comment -%}
         FUEL_04 progress bar. Inside .drawer__inner on purpose: cart-drawer.js
         re-renders that element through the section rendering API on every cart
@@ -45,8 +45,10 @@
         script of its own. Hidden unless the test is running.
       {%- endcomment -%}
       {%- render 'fuel04-cart-progress' -%}
-      {%- if cart != empty -%}{%- render 'cart-promo-notice' -%}{%- endif -%}
+      {%- if cart != empty -%}
+        {%- render 'cart-promo-notice' -%}{%- endif -%}
       <div class="flex-grow overflow-y-auto -mr-3 pr-3 bg-white">
+        <div data-ribbon-bar data-ribbon-location="drawer"></div>
         {%- if cart == empty -%}
           <div class="drawer__inner-empty">
             <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
@@ -161,7 +163,10 @@
                                   {%- assign property_first_char = property.first | slice: 0 -%}
                                   {%- if property.last != blank and property_first_char != '_' -%}
                                     <li class="product-option">
-                                      <dt>{% if property.first == 'Inspired By' %}Inspirerad av{% else %}{{ property.first }}{% endif %}:</dt>
+                                      <dt>
+                                        {% if property.first == 'Inspired By' %}Inspirerad av
+                                        {% else %}
+                                          {{ property.first }}{% endif %}:</dt>
                                       <dd>
                                         {%- if property.last contains '/uploads/' -%}
                                           <a
@@ -303,7 +308,10 @@
                                     </button>
                                   </quantity-input>
                                 </div>
-                                <cart-remove-button id="CartDrawer-Remove-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}" data-key="{{ item.key }}">
+                                <cart-remove-button
+                                  id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
+                                  data-index="{{ item.index | plus: 1 }}"
+                                  data-key="{{ item.key }}">
                                   <button
                                     type="button"
                                     class="button button--tertiary cart-remove-button"
@@ -433,99 +441,99 @@
         </cart-drawer-items>
         {% render 'cart-upsells' %}
 
-      {% if cart != empty %}
-        <div class="drawer__footer">
-          {%- if settings.show_cart_note -%}
-            <details id="Details-CartDrawer">
-              <summary>
-                <span class="summary__title">
-                  {{ 'sections.cart.note' | t }}
-                  {{- 'icon-caret.svg' | inline_asset_content -}}
-                </span>
-              </summary>
-              <cart-note class="cart__note field">
-                <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
-                <textarea
-                  id="CartDrawer-Note"
-                  class="text-area text-area--resize-vertical field__input"
-                  name="note"
-                  placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
-              </cart-note>
-            </details>
-          {%- endif -%}
-          <!-- Start blocks -->
-          <!-- Subtotals -->
-          <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
-            <div>
-              {%- if cart.cart_level_discount_applications.size > 0 -%}
-                <ul
-                  class="discounts list-unstyled"
-                  role="list"
-                  aria-label="{{ 'customer.order.discount' | t }}">
-                  {%- for discount in cart.cart_level_discount_applications -%}
-                    <li class="discounts__discount discounts__discount--end">
-                      {{- 'icon-discount.svg' | inline_asset_content -}}
-                      {{ discount.title | escape }}
-                      (-{{ discount.total_allocated_amount | money }})
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
+        {% if cart != empty %}
+          <div class="drawer__footer">
+            {%- if settings.show_cart_note -%}
+              <details id="Details-CartDrawer">
+                <summary>
+                  <span class="summary__title">
+                    {{ 'sections.cart.note' | t }}
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </summary>
+                <cart-note class="cart__note field">
+                  <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
+                  <textarea
+                    id="CartDrawer-Note"
+                    class="text-area text-area--resize-vertical field__input"
+                    name="note"
+                    placeholder="{{ 'sections.cart.note' | t }}">{{ cart.note }}</textarea>
+                </cart-note>
+              </details>
+            {%- endif -%}
+            <!-- Start blocks -->
+            <!-- Subtotals -->
+            <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+              <div>
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <ul
+                    class="discounts list-unstyled"
+                    role="list"
+                    aria-label="{{ 'customer.order.discount' | t }}">
+                    {%- for discount in cart.cart_level_discount_applications -%}
+                      <li class="discounts__discount discounts__discount--end">
+                        {{- 'icon-discount.svg' | inline_asset_content -}}
+                        {{ discount.title | escape }}
+                        (-{{ discount.total_allocated_amount | money }})
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
             </div>
-          </div>
 
-          {%- comment -%}{% render 'gift-wrap' %}{%- endcomment -%}
+            {%- comment -%}{% render 'gift-wrap' %}{%- endcomment -%}
 
-          <!-- CTAs -->
-          <div class="nvd-mini"></div>
+            <!-- CTAs -->
+            <div class="nvd-mini"></div>
 
-          {% if cart.total_price != cart.original_total_price %}
-            <div class="totals flex-wrap gap-4 !mb-2" role="status">
-              <h2 class="original_text">Delsumma:</h2>
-              <p class="original__total-value text-sm font-semibold">
-                {{ cart.original_total_price | money_with_currency }}
+            {% if cart.total_price != cart.original_total_price %}
+              <div class="totals flex-wrap gap-4 !mb-2" role="status">
+                <h2 class="original_text">Delsumma:</h2>
+                <p class="original__total-value text-sm font-semibold">
+                  {{ cart.original_total_price | money_with_currency }}
+                </p>
+              </div>
+
+              <div class="totals flex-wrap gap-4 !mb-2" role="status">
+                <h2 class="discount_text">Rabatt:</h2>
+                <p class="discount_value">
+                  <span class="text-green-700 text-sm font-semibold">-{{ cart.original_total_price | minus: cart.total_price | money_with_currency }}</span>
+                </p>
+              </div>
+            {% endif %}
+
+            <div class="totals flex-wrap gap-4 !mb-3" role="status">
+              <h2 class="totals__total">Totalt:</h2>
+              <p class="totals__total-value">
+                <span>{{ cart.total_price | money_with_currency }}</span>
               </p>
             </div>
 
-            <div class="totals flex-wrap gap-4 !mb-2" role="status">
-              <h2 class="discount_text">Rabatt:</h2>
-              <p class="discount_value">
-                <span class="text-green-700 text-sm font-semibold">-{{ cart.original_total_price | minus: cart.total_price | money_with_currency }}</span>
-              </p>
+            <div class="cart__ctas [&_.gfgPageWrapper]:!mb-0 [&_.gfgPageWrapper]:!hidden" {{ block.shopify_attributes }}>
+              <button
+                type="submit"
+                id="CartDrawer-Checkout"
+                class="cart__checkout-button button rounded bg-[#226139] font-bold text-lg tracking-wider shadow"
+                name="checkout"
+                form="CartDrawer-Form"
+                {% if cart == empty %}
+                disabled
+                {% endif %}>
+                {{ 'sections.cart.checkout' | t }}
+              </button>
             </div>
-          {% endif %}
-
-          <div class="totals flex-wrap gap-4 !mb-3" role="status">
-            <h2 class="totals__total">Totalt:</h2>
-            <p class="totals__total-value">
-              <span>{{ cart.total_price | money_with_currency }}</span>
-            </p>
+            <img
+              style="margin-top: 20px; filter:grayscale(1)"
+              src="{{ 'payment-badge.png' | asset_img_url: '800x' }}"
+              srcset="{{ 'payment-badge.png' | asset_img_url: '800x' }} 800w, {{ 'payment-badge.png' | asset_img_url: '1200x' }} 1200w"
+              sizes="(min-width: 750px) 400px, 100vw"
+              alt="Payment methods"
+              width="100%"
+              height="auto"
+              loading="lazy">
           </div>
-
-          <div class="cart__ctas [&_.gfgPageWrapper]:!mb-0 [&_.gfgPageWrapper]:!hidden" {{ block.shopify_attributes }}>
-            <button
-              type="submit"
-              id="CartDrawer-Checkout"
-              class="cart__checkout-button button rounded bg-[#226139] font-bold text-lg tracking-wider shadow"
-              name="checkout"
-              form="CartDrawer-Form"
-              {% if cart == empty %}
-              disabled
-              {% endif %}>
-              {{ 'sections.cart.checkout' | t }}
-            </button>
-          </div>
-          <img
-            style="margin-top: 20px; filter:grayscale(1)"
-            src="{{ 'payment-badge.png' | asset_img_url: '800x' }}"
-    srcset="{{ 'payment-badge.png' | asset_img_url: '800x' }} 800w, {{ 'payment-badge.png' | asset_img_url: '1200x' }} 1200w"
-    sizes="(min-width: 750px) 400px, 100vw"
-            alt="Payment methods"
-            width="100%"
-            height="auto"
-            loading="lazy">
-        </div>
-      {% endif %}
+        {% endif %}
       </div>
     </div>
   </div>
