@@ -1355,17 +1355,12 @@
         "padding_top": 72,
         "padding_bottom": 72
       }
-    },
-    "home_tiles": {
-      "type": "home-tiles",
-      "settings": {}
     }
   },
   "order": [
     "insta_story",
     "black_friday_hero",
     "homepage_hero_GDeBtq",
-    "home_tiles",
     "home_hero_banner_qmaB3G",
     "marquee_labels_RLdqpN",
     "custom_liquid_tstrust",
