@@ -3442,6 +3442,14 @@
     "utan_ftalater_och_parabener_inga_hormons": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
     "utvecklad_av_parfymexperter": "Hajuvesiasiantuntijoiden kehittämä",
     "visa": "Näytä",
-    "delivery_html": "Toimitus maahan <span class=\"shipping_location\">{{ country }}</span> 5 arkipäivän kuluessa."
+    "delivery_html": "Toimitus maahan <span class=\"shipping_location\">{{ country }}</span> 5 arkipäivän kuluessa.",
+    "doftlikhet_badge": "95 % tuoksun samankaltaisuus",
+    "doftlikhet_hallbarhet": "95 % tuoksun samankaltaisuus. Jopa 12 tunnin kesto.",
+    "gg_in_cart": "[n] tuoksua ostoskorissa",
+    "gg_in_cart_one": "1 tuoksu ostoskorissa",
+    "gg_start": "Kun valitset vähintään [n] tuoksua, säästät [pct] %",
+    "gg_save": "Säästät [amount]",
+    "vip_join": "Liity VIP-jäseneksi",
+    "vip_select": "Valitse ostoskorissa ’Liity VIP-jäseneksi’, niin pääset jäseneksi hintaan {{ price }}. Voit keskeyttää tai lopettaa jäsenyyden milloin tahansa."
   }
 }

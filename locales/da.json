@@ -4202,6 +4202,14 @@
     "utan_ftalater_och_parabener_inga_hormons": "Uden ftalater og parabener. Ingen hormonforstyrrende stoffer.",
     "utvecklad_av_parfymexperter": "Udviklet af parfumeeksperter",
     "visa": "Vis",
-    "delivery_html": "Leveres til <span class=\"shipping_location\">{{ country }}</span> inden for 5 hverdage."
+    "delivery_html": "Leveres til <span class=\"shipping_location\">{{ country }}</span> inden for 5 hverdage.",
+    "doftlikhet_badge": "95 % duftlighed",
+    "doftlikhet_hallbarhet": "95 % duftlighed. Op til 12 timers holdbarhed.",
+    "gg_in_cart": "[n] dufte i kurven",
+    "gg_in_cart_one": "1 duft i kurven",
+    "gg_start": "Fra [n] dufte sparer du [pct] %",
+    "gg_save": "Du sparer [amount]",
+    "vip_join": "Bliv VIP",
+    "vip_select": "Vælg ’Bliv VIP’ i kurven for at blive medlem for kun {{ price }}. Du kan sætte medlemskabet på pause eller opsige det når som helst."
   }
 }
