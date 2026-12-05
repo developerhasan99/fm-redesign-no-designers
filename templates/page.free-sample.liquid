@@ -49,6 +49,17 @@
             </span>
           </div>
 
+          {%- case request.locale.iso_code -%}
+          {%- when 'fi' -%}
+          <h1 class="text-4xl md:text-4xl font-serif leading-[1.1] mt-0 mb-6 text-[#333]">Hanki <span class="bg-[#137c44] text-white px-3 py-1 italic inline-block transform -rotate-1 mx-1">ILMAISET hajuvesinäytteet</span> <br class="hidden md:block">luksustuoksuista</h1>
+          <p class="text-[#137c44] font-medium text-lg mb-8">3 näytettä itse valitsemistasi tuoksuista</p>
+          {%- when 'da' -%}
+          <h1 class="text-4xl md:text-4xl font-serif leading-[1.1] mt-0 mb-6 text-[#333]">Få en <span class="bg-[#137c44] text-white px-3 py-1 italic inline-block transform -rotate-1 mx-1">GRATIS prøvepakke</span> <br class="hidden md:block">med luksusdufte</h1>
+          <p class="text-[#137c44] font-medium text-lg mb-8">3 duftprøver efter eget valg</p>
+          {%- when 'sv' -%}
+          <h1 class="text-4xl md:text-4xl font-serif leading-[1.1] mt-0 mb-6 text-[#333]">Få ett <span class="bg-[#137c44] text-white px-3 py-1 italic inline-block transform -rotate-1 mx-1">GRATIS provpaket</span> <br class="hidden md:block">med lyxdofter</h1>
+          <p class="text-[#137c44] font-medium text-lg mb-8">3 doftprover efter eget val</p>
+          {%- else -%}
           <h1 class="text-4xl md:text-4xl font-serif leading-[1.1] mt-0 mb-6 text-[#333]">
             Get A
             <span class="bg-[#137c44] text-white px-3 py-1 italic inline-block transform -rotate-1 mx-1">
@@ -61,6 +72,7 @@
           <p class="text-[#137c44] font-medium text-lg mb-8">
             3 x Premium Decants (your choice of vibes)
           </p>
+          {%- endcase -%}
 
           <div class="bg-[#EFEBE5] rounded-xl p-8 mb-8 relative border border-[#DED9D1] space-y-3 text-left">
             <div class="flex items-center">
