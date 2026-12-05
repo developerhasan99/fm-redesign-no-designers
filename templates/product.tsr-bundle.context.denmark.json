@@ -34,7 +34,7 @@
       "blocks": {
         "stack_ERHc6h": {
           "settings": {
-            "stack_heading": "≈95 % lighed i duften - vurderet af verificeredekunder"
+            "stack_heading": "≈95 % lighed i duften – vurderet af verificerede kunder"
           }
         }
       }
@@ -51,9 +51,9 @@
       "disabled": false,
       "settings": {
         "background_color": "#fcfbf9",
-        "heading": "Gå med 10 000+ nöjda kunder",
+        "heading": "Bliv en af 10.000+ tilfredse kunder",
         "review_text": "4,9/5 baserat på 10 000+ recensioner",
-        "button_text": "Visa fler recensioner",
+        "button_text": "Vis flere anmeldelser",
         "button_link": "#",
         "header-22ce92d6be36c68a2684937d971e6cb2": null,
         "padding_top": 60,
@@ -65,10 +65,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h48_27.png",
-            "content": "<p>\"Detta är mitt första köp och jag är fast. Jag kommer aldrig att köpa parfym någon annanstans igen. Jag har aldrig kunnat hitta en dupe-doft som verkligen luktade autentiskt och konsekvent.\"</p>",
+            "content": "<p>\"Det er mit første køb, og jeg er solgt. Jeg køber aldrig parfume andre steder igen. Jeg har aldrig før fundet en duft til den pris, der dufter så ægte og ens hver gang.\"</p>",
             "author": "Alexander",
             "author_image": null,
-            "date": "för 1 dag sedan",
+            "date": "for 1 dag siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "bergamot-sage-cedar-50-ml"
@@ -79,10 +79,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Camila_Sena_Oliveira.jpg",
-            "content": "<p>\"Det här är den bästa doften jag har känt på väldigt länge, tonerna gör mig helt lycklig. Jag kommer att ha den här som en ständig favorit för alltid.\"</p>",
+            "content": "<p>\"Det er den bedste duft, jeg har mærket i rigtig lang tid. Noterne gør mig helt glad. Den bliver min faste favorit for altid.\"</p>",
             "author": "Dagmar",
             "author_image": null,
-            "date": "för 2 dagar sedan",
+            "date": "for 2 dage siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "3x-50ml-perfume-bottles"
@@ -93,10 +93,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/ugc15.png",
-            "content": "<p>\"Den luktar väldigt gott, jag älskade den.\"</p>",
+            "content": "<p>\"Den dufter rigtig godt, jeg elskede den.\"</p>",
             "author": "Freja ",
             "author_image": null,
-            "date": "för 3 månader sedan",
+            "date": "for 3 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "tryscent-collection"
@@ -107,10 +107,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Carolina_Maresca_1.png",
-            "content": "<p>\"Alla tre dofterna jag fick är väldigt bra. De håller länge och luktar som de ska. Det enda jag inte var nöjd med var tiden det tog att få dem. Men ärligt talat gjorde jag en andra beställning, så räkna bara med lite väntetid. Haha!<br/>\"</p>",
+            "content": "<p>\"Alle tre dufte, jeg fik, er virkelig gode. De holder længe og dufter, som de skal. Det eneste, jeg ikke var vild med, var hvor lang tid det tog at få dem. Men ærligt talt har jeg bestilt igen, så regn bare med lidt ventetid. Haha!<br/>\"</p>",
             "author": "Magrethe",
             "author_image": null,
-            "date": "för 2 dagar sedan",
+            "date": "for 2 dage siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "apple-cinnamon-sandalwood"
@@ -121,10 +121,10 @@
           "disabled": true,
           "settings": {
             "review_image": "shopify://shop_images/dupestore_3221df98-e409-4141-82ec-bdbe62af3756.jpg",
-            "content": "<p>\"Jag har försökt hitta dofter som luktar exklusivt och dessutom håller länge, utan framgång. Den här är precis vad jag letade efter..\"</p>",
+            "content": "<p>\"Jeg har prøvet at finde dufte, der dufter eksklusivt og samtidig holder længe, uden held. Den her er lige præcis, hvad jeg ledte efter..\"</p>",
             "author": "Tiana N.",
             "author_image": "shopify://shop_images/ugc15.png",
-            "date": "för 2 dagar sedan",
+            "date": "for 2 dage siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "fresh-escape-premium"
@@ -135,10 +135,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/ugc1.png",
-            "content": "<p>\"Fantastiskt varumärke och fantastiska produkter!\"</p>",
+            "content": "<p>\"Fantastisk brand og fantastiske produkter!\"</p>",
             "author": "Gertrud",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "3x-50ml-perfume-bottles"
@@ -149,10 +149,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Camila_Sena_Oliveira_2.jpg",
-            "content": "<p>\"Jag visste inte riktigt vad jag skulle förvänta mig, men det här imponerade verkligen på mig. Den luktar superfräscht och är ärligt talat ganska nära originalet. Den håller bra och priset är mycket bättre.\"</p>",
+            "content": "<p>\"Jeg vidste ikke helt, hvad jeg skulle forvente, men den her imponerede mig virkelig. Den dufter superfrisk, holder godt, og prisen er meget bedre.\"</p>",
             "author": "Holger",
             "author_image": null,
-            "date": "för 2 dagar sedan",
+            "date": "for 2 dage siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz"
@@ -163,10 +163,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"En av mina favoritdofter. Jag fick den väldigt snabbt. Doftar så gott.\"</p>",
+            "content": "<p>\"En af mine yndlingsdufte. Den kom virkelig hurtigt. Dufter så godt.\"</p>",
             "author": "Alex W.",
             "author_image": null,
-            "date": "för 2 dagar sedan",
+            "date": "for 2 dage siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": ""
@@ -177,10 +177,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/beatricedcastle_2.jpg",
-            "content": "<p>\" Jag ääälskar de här parfymerna!!! Varenda en jag fick doftar gudomligt. Vissa skulle jag säga är bättre än originalet.\"</p>",
+            "content": "<p>\"Jeg eeelsker de her parfumer!!! Hver eneste, jeg fik, dufter guddommeligt.\"</p>",
             "author": "Kirstine N.",
             "author_image": null,
-            "date": "för 5 dagar sedan",
+            "date": "for 5 dage siden",
             "rating": 4,
             "show_verified_badge": false,
             "product": ""
@@ -191,10 +191,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h41_42.png",
-            "content": "<p>\"Först var jag orolig eftersom leveransen blev lite försenad, men när jag väl fick dem blev jag helt imponerad av doften. När den har lagt sig, herregud, då är den bara fantastisk.\"</p>",
+            "content": "<p>\"Først var jeg bekymret, fordi leveringen blev lidt forsinket, men da jeg fik dem, var jeg helt imponeret over duften. Når den har sat sig, du godeste, så er den bare fantastisk.\"</p>",
             "author": "Lærke ",
             "author_image": null,
-            "date": "för 7 dagar sedan",
+            "date": "for 7 dage siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "4x-100ml-perfume-bottles"
@@ -205,10 +205,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h57_29.png",
-            "content": "<p>\"Den luktar väldigt gott men håller inte så länge som den borde.\"</p>",
+            "content": "<p>\"Den dufter rigtig godt, men holder ikke helt så længe, som den burde.\"</p>",
             "author": "Magrethe",
             "author_image": null,
-            "date": "för 2 månader sedan",
+            "date": "for 2 måneder siden",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -219,10 +219,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Chiara_Onorini_2.jpg",
-            "content": "<p>\"Den är perfekt och vacker 🥰🥰🥰\"</p>",
+            "content": "<p>\"Den er perfekt og smuk 🥰🥰🥰\"</p>",
             "author": "Rikke",
             "author_image": null,
-            "date": "för 2 månader sedan",
+            "date": "for 2 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "saffron-rose-amber-50-ml-1-7-fl-oz"
@@ -233,10 +233,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Parfymerna doftar perfekt, dofterna sitter kvar väldigt länge, fantastisk kvalitet.\"</p>",
+            "content": "<p>\"Parfumerne dufter perfekt, duftene sidder rigtig længe, fantastisk kvalitet.\"</p>",
             "author": "Thyra",
             "author_image": null,
-            "date": "för 3 månader sedan",
+            "date": "for 3 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "6x-30ml-perfume-bottles"
@@ -247,10 +247,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Luktar precis som Luna Rossa Carbon, men är mycket billigare. Kan inte fatta hur lik den är.\"</p>",
+            "content": "<p>\"Dufter præcis som Luna Rossa Carbon, men er meget billigere. Kan ikke fatte, hvor ens de er.\"</p>",
             "author": "Robinson D.",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 4,
             "show_verified_badge": false,
             "product": ""
@@ -261,10 +261,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Ana_Gandarez.jpg",
-            "content": "<p>\"Det här är den typen av doft som får dig att känna dig välfixad. Inte för stark, bara helt rätt. 👌\"</p>",
+            "content": "<p>\"Det er den slags duft, der får dig til at føle dig velsoigneret. Ikke for stærk, bare helt rigtig. 👌\"</p>",
             "author": "Nikolaj ",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "alpha-oil"
@@ -275,10 +275,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/ugc3.png",
-            "content": "<p>\"Produkten kom fram fint. Parfymen var inte trasig, läckte inte och var i gott skick. Doften är perfekt och luktade inte illa. Jag älskar den, hög kvalitet.\"</p>",
+            "content": "<p>\"Produktet kom fint frem. Parfumen var hel, lækkede ikke og var i god stand. Duften er perfekt. Jeg elsker den, høj kvalitet.\"</p>",
             "author": "Sofie",
             "author_image": null,
-            "date": "för 5 månader sedan",
+            "date": "for 5 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "jasmine-cocoa-tonka"
@@ -289,10 +289,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h58_13.png",
-            "content": "<p>\"Jag har använt Creed i flera år, men det här är den närmaste dupe jag har hittat, och till en bråkdel av priset. Kombinationen av ananas och vanilj sitter helt rätt.\"</p>",
+            "content": "<p>\"Jeg har brugt dyre nichedufte i årevis, men det her er det bedste, jeg har fundet til en brøkdel af prisen. Kombinationen af ananas og vanilje sidder lige i skabet.\"</p>",
             "author": "Esben",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz"
@@ -303,10 +303,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h55_49.png",
-            "content": "<p>\"Produkten kom fram fint. Parfymen var inte trasig, läckte inte och var i gott skick. Doften är perfekt och luktade inte illa. Jag älskar den, hög kvalitet.\"</p>",
+            "content": "<p>\"Produktet kom fint frem. Parfumen var hel, lækkede ikke og var i god stand. Duften er perfekt. Jeg elsker den, høj kvalitet.\"</p>",
             "author": "Vigga",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "azure-dreams-pure"
@@ -317,10 +317,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/2026-07-02_16h49_01.png",
-            "content": "<p>\"Underbar doft. Håller länge. <br/>Söt och varm. Bra och snabb leverans. <br/>Kommer att köpa igen.\"</p>",
+            "content": "<p>\"Skøn duft. Holder længe.&nbsp;<br/>Sød og varm. God og hurtig levering.&nbsp;<br/>Køber igen.\"</p>",
             "author": "Yrsa ",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "6x-30ml-perfume-bottles"
@@ -331,10 +331,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Jag är nöjd med TryScent. Doften luktar väldigt likt originalet och håller bra. Förpackningen är snygg och flaskan ser fin ut. Överlag är det ett jättebra alternativ om du vill ha en kvalitetsdoft till ett rimligt pris.\"</p>",
+            "content": "<p>\"Jeg er glad for TryScent. Duften holder godt, emballagen er pæn, og flasken ser lækker ud. Alt i alt et rigtig godt valg, hvis du vil have en kvalitetsduft til en fornuftig pris.\"</p>",
             "author": "Alina M",
             "author_image": null,
-            "date": "för 5 månader sedan",
+            "date": "for 5 måneder siden",
             "rating": 5,
             "show_verified_badge": false,
             "product": "black-berry-vanilla-musk"
@@ -345,10 +345,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Anastasiia_Komisarova.jpg",
-            "content": "<p>\"Deras produkter håller bra kvalitet till ett väldigt överkomligt pris.\"</p>",
+            "content": "<p>\"Deres produkter har god kvalitet til en meget overkommelig pris.\"</p>",
             "author": "Amanda G",
             "author_image": null,
-            "date": "för 5 månader sedan",
+            "date": "for 5 måneder siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "amber-glow"
@@ -359,10 +359,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Fantastiska dofter, fantastiska produkter, inga problem.\"</p>",
+            "content": "<p>\"Fantastiske dufte, fantastiske produkter, ingen problemer.\"</p>",
             "author": "Alex S.",
             "author_image": null,
-            "date": "för 6 månader sedan",
+            "date": "for 6 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "azure-dreams-pure"
@@ -373,10 +373,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Från service till produkt var upplevelsen fenomenal. Köper gärna igen när som helst.\"</p>",
+            "content": "<p>\"Fra service til produkt var oplevelsen fænomenal. Køber gerne igen når som helst.\"</p>",
             "author": "Benjamin M",
             "author_image": null,
-            "date": "för 5 månader sedan",
+            "date": "for 5 måneder siden",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -387,10 +387,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Fantastisk produkt! Ett superprisvärt alternativ till märkesparfymerna. Doften håller länge och du får verkligen mycket för pengarna.\"</p>",
+            "content": "<p>\"Fantastisk produkt! Et superprisvenligt alternativ til de dyre mærkeparfumer. Duften holder længe, og du får virkelig meget for pengene.\"</p>",
             "author": "EM",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "bergamote-le-labo-bergamote-22"
@@ -401,10 +401,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Omg jag älskade den, wow! Precis som originalet och den håller hela dagen!❤️‍🔥❤️‍🔥\"</p>",
+            "content": "<p>\"Omg, jeg elsker den, wow! Den holder hele dagen!❤️‍🔥❤️‍🔥\"</p>",
             "author": "شيطانة YT",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 4,
             "show_verified_badge": true,
             "product": "desert-storm"
@@ -415,10 +415,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Doften på den här parfymen är superrik och jag älskar hur vacker flaskan är och dess design. Jag skulle absolut använda den igen.\"</p>",
+            "content": "<p>\"Duften er superfyldig, og jeg elsker, hvor smuk flasken og designet er. Jeg ville helt klart bruge den igen.\"</p>",
             "author": "Eliannys Y",
             "author_image": null,
-            "date": "för 7 månader sedan",
+            "date": "for 7 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "aldehydes-rose-sandalwood-50-ml-1-7-fl-oz"
@@ -429,10 +429,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Jag gillar den! Jag gillar den här doften. Bra parfym.\"</p>",
+            "content": "<p>\"Jeg kan lide den! Jeg kan virkelig lide den her duft. God parfume.\"</p>",
             "author": "Aleksandra M",
             "author_image": null,
-            "date": "för 7 månader sedan",
+            "date": "for 7 måneder siden",
             "rating": 5,
             "show_verified_badge": false,
             "product": "alpha-oil"
@@ -443,10 +443,10 @@
           "disabled": false,
           "settings": {
             "review_image": "shopify://shop_images/Carolina_Maresca_2.png",
-            "content": "<p>\"Fantastisk produkt, luktar otroligt gott. Jag får alltid folk som frågar om min doft och vad jag använder.\"</p>",
+            "content": "<p>\"Fantastisk produkt, dufter utroligt godt. Folk spørger mig altid, hvilken duft jeg har på.\"</p>",
             "author": "Damario R",
             "author_image": null,
-            "date": "för 7 månader sedan",
+            "date": "for 7 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "azure-dreams-pure"
@@ -457,10 +457,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Efter en liten försening har jag äntligen fått mina TryScent-parfymer och de är helt träffsäkra! Jag kan knappt tro hur lika de är originalen. Som referens köpte jag \\\"Ylang Ylang Rose Jasmine\\\" och \\\"Aldehydes Rose Sandalwood\\\" och de är verkligen vackra dofter.\"</p>",
+            "content": "<p>\"Efter en lille forsinkelse har jeg endelig fået mine TryScent-parfumer, og de rammer plet! Jeg købte \\\"Ylang Ylang Rose Jasmine\\\" og \\\"Aldehydes Rose Sandalwood\\\", og de er virkelig smukke dufte.\"</p>",
             "author": "Gabriella K",
             "author_image": null,
-            "date": "för 7 månader sedan",
+            "date": "for 7 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "amalfi-coast-mandarino-di-amalfi-fragrance"
@@ -471,10 +471,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Väldigt bra varumärke, jag älskar förpackningen och doften.\"</p>",
+            "content": "<p>\"Rigtig godt brand, jeg elsker emballagen og duften.\"</p>",
             "author": "Rosa B",
             "author_image": null,
-            "date": "för 7 månader sedan",
+            "date": "for 7 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "bergamote-le-labo-bergamote-22"
@@ -485,10 +485,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Jag är väldigt intresserad av cologne så jag är ganska kräsen när det gäller kloner, men TryScent vann verkligen över mig helt. Jag beställde först Sauvage-klonen från startsidan och kände igen doften direkt när jag sprayade. Nu äger jag totalt fyra TryScent-dofter och jag älskar dem allihop. Jag har dessutom tre till på väg tack vare deras bundelerbjudanden. Om du vill ha något som fungerar med en budget och levererar prestanda i designerklass kan jag inte rekommendera dem nog.\"</p>",
+            "content": "<p>\"Jeg er meget optaget af dufte, så jeg er ret kræsen, men TryScent har vundet mig fuldstændig. Jeg bestilte først en duft fra forsiden og var solgt, så snart jeg sprayede. Nu har jeg fire TryScent-dufte, og jeg elsker dem alle. Jeg har endda tre mere på vej takket være deres pakketilbud. Hvis du vil have noget, der passer til budgettet og stadig leverer i topklasse, kan jeg ikke anbefale dem nok.\"</p>",
             "author": "Sean P",
             "author_image": null,
-            "date": "för 4 månader sedan",
+            "date": "for 4 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "fresh-escape-premium"
@@ -499,10 +499,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Jag är väldigt nöjd med parfymen från det här märket. Den har en så vacker doft, luktar som originalet och är billigare. Jag kommer definitivt att köpa den igen.\"</p>",
+            "content": "<p>\"Jeg er meget tilfreds med parfumen fra det her mærke. Den har en virkelig smuk duft og er billigere. Jeg køber den helt sikkert igen.\"</p>",
             "author": "Angel",
             "author_image": null,
-            "date": "för 8 månader sedan",
+            "date": "for 8 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "6x-30ml-perfume-bottles"
@@ -513,10 +513,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"I somras fick jag ett prov av Creed i present och jag gillade det verkligen, men jag hade inte råd med originalet så jag började leta efter dupes. Jag hittade TryScent och beställde \\\"Pineapple Smoke Vanilla\\\". Jag fick den på ungefär en vecka och den luktar riktigt gott, dessutom väldigt nära mitt originalprov. Jag är väldigt nöjd med produkten, särskilt för priset.\"</p>",
+            "content": "<p>\"I sommer fik jeg en prøve på en dyr nicheduft i gave, og jeg var vild med den, men jeg havde ikke råd til en hel flaske, så jeg begyndte at lede efter alternativer. Jeg fandt TryScent og bestilte \\\"Pineapple Smoke Vanilla\\\". Den kom på cirka en uge og dufter rigtig godt. Jeg er meget tilfreds med produktet, især til prisen.\"</p>",
             "author": "Hwan H",
             "author_image": null,
-            "date": "för 8 månader sedan",
+            "date": "for 8 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "3x-50ml-perfume-bottles"
@@ -527,10 +527,10 @@
           "disabled": false,
           "settings": {
             "review_image": null,
-            "content": "<p>\"Jag testade deras 7,5 ml provdofter och till min förvåning gillade jag dem. Jag har beställt en andra omgång och den här gången tog jag de större flaskorna. Jag måste säga att jag fick mina beställningar i tid och att de levererade de dofter jag gillar!\"</p>",
+            "content": "<p>\"Jeg prøvede deres 7,5 ml prøvedufte, og til min overraskelse kunne jeg lide dem. Nu har jeg bestilt igen, og denne gang tog jeg de store flasker. Mine ordrer kom til tiden, og jeg fik præcis de dufte, jeg kan lide!\"</p>",
             "author": "Lauri E",
             "author_image": null,
-            "date": "för 8 månader sedan",
+            "date": "for 8 måneder siden",
             "rating": 5,
             "show_verified_badge": true,
             "product": "black-berry-vanilla-musk"
