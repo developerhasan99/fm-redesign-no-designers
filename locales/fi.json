@@ -3392,6 +3392,9 @@
     }
   },
   "ts_l10n": {
+    "note_top": "Lähtönuotit",
+    "note_middle": "Sydännuotit",
+    "note_base": "Pohjanuotit",
     "lagg_till_i_varukorgen": "Lisää ostoskoriin",
     "vanliga_fragor": "Usein kysytyt kysymykset",
     "las_mer": "Lue lisää",

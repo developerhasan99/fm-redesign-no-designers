@@ -27,7 +27,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Toppnoter:</strong> {{ product.metafields.custom.top_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'ts_l10n.note_top' | t }}:</strong> {{ product.metafields.custom.top_notes.value.heading }}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.top_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -40,7 +40,7 @@
                 <rect x="4" y="14" width="12" height="11" rx="2" fill="currentColor" fill-opacity="0.2"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Mellannoter:</strong> {{ product.metafields.custom.middle_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'ts_l10n.note_middle' | t }}:</strong> {{ product.metafields.custom.middle_notes.value.heading }}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.middle_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -53,7 +53,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2" fill="currentColor" fill-opacity="0.35"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Basnoter:</strong> {{ product.metafields.custom.base_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{{ 'ts_l10n.note_base' | t }}:</strong> {{ product.metafields.custom.base_notes.value.heading }}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.base_notes.value.description | metafield_text }}</p>
             </div>
             </div>

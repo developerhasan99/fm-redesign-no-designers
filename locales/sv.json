@@ -4077,6 +4077,9 @@
     }
   },
   "ts_l10n": {
+    "note_top": "Toppnoter",
+    "note_middle": "Mellannoter",
+    "note_base": "Basnoter",
     "lagg_till_i_varukorgen": "Lägg till i varukorgen",
     "vanliga_fragor": "Vanliga frågor",
     "las_mer": "Läs mer",
