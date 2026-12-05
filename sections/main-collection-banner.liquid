@@ -105,7 +105,7 @@
       </h1>
 
       {%- comment -%} NO-DESIGNERS.md: the stored collection texts name brands, so they show only when Theme settings > Designer names in search > "Show collection SEO text" is on (Adrian 15.11: hide). {%- endcomment -%}
-      {%- if settings.pm_show_collection_text and section.settings.show_collection_description and collection.description != blank -%}
+      {%- if section.settings.show_collection_description and collection.description != blank and settings.pm_show_collection_text or section.settings.show_collection_description and collection.description != blank and collection.metafields.custom.text_clean == true -%}
         {%- comment -%}
           Folded to the first two sentences (theessencevault.co.uk pattern): the script below runs as the page is
           parsed, before the first paint, so the full text never flashes up. Without JavaScript the whole
