@@ -4131,6 +4131,14 @@
     "tillverkad_i_europa": "Tillverkad i Europa",
     "testa_i_60_dagar": "Testa i 60 dagar",
     "delivery_html": "Levereras till <span class=\"shipping_location\">{{ country }}</span> inom 5 arbetsdagar.",
-    "guarantee_60_html": "60 dagars pengarna-tillbaka-garanti"
+    "guarantee_60_html": "60 dagars pengarna-tillbaka-garanti",
+    "doftlikhet_badge": "95 % doftlikhet",
+    "doftlikhet_hallbarhet": "95% doftlikhet. Upp till 12 timmars hållbarhet.",
+    "gg_in_cart": "[n] dofter i varukorgen",
+    "gg_in_cart_one": "1 doft i varukorgen",
+    "gg_start": "Från [n] dofter sparar du [pct]%",
+    "gg_save": "Du sparar [amount]",
+    "vip_join": "Gå med i VIP",
+    "vip_select": "Välj ’Gå med i VIP’ i varukorgen för att bli medlem för endast {{ price }}. Du kan pausa eller avsluta när som helst."
   }
 }

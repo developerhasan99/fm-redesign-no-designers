@@ -175,9 +175,9 @@
 
             <div class="exm-select-mem">
               {%- if exm_popup_first_month != blank -%}
-                Välj &rsquo;Gå med i VIP&rsquo; i varukorgen för att bli medlem för endast {{ exm_popup_first_month }}. Du kan pausa eller avsluta när som helst.
+                {{ 'ts_l10n.vip_select' | t: price: exm_popup_first_month }}
               {%- else -%}
-                Välj &rsquo;Gå med i VIP&rsquo; i varukorgen för att bli medlem för endast {{ exm_popup_trial_fallback }}. Du kan pausa eller avsluta när som helst.
+                {{ 'ts_l10n.vip_select' | t: price: exm_popup_trial_fallback }}
               {%- endif -%}
             </div>
 

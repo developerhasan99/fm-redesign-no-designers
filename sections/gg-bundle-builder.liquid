@@ -83,9 +83,9 @@
   assign tx_add = st.add_label | default: 'Lägg till'
   assign tx_new = st.new_badge | default: 'Nyhet'
   assign tx_best = st.best_badge | default: 'Bästsäljare'
-  assign tx_in_cart = '[n] dofter i varukorgen'
-  assign tx_in_cart_one = '1 doft i varukorgen'
-  assign tx_start = 'Från [n] dofter sparar du [pct]%'
+  assign tx_in_cart = 'ts_l10n.gg_in_cart' | t
+  assign tx_in_cart_one = 'ts_l10n.gg_in_cart_one' | t
+  assign tx_start = 'ts_l10n.gg_start' | t
   assign tx_to_one = 'Lägg till [n] doft till för [pct]% rabatt'
   assign tx_to_many = 'Lägg till [n] dofter till för [pct]% rabatt'
   assign tx_top = 'Högsta rabatten uppnådd'
@@ -93,7 +93,7 @@
     assign tx_start = bb_flat
     assign tx_top = bb_flat
   endif
-  assign tx_save = 'Du sparar [amount]'
+  assign tx_save = 'ts_l10n.gg_save' | t
   assign tx_added = st.added_label | default: 'Tillagd i varukorgen'
   assign tx_goal_gift = st.goal_gift_label | default: 'Mysteriedoft'
   assign tx_goal_ship = st.goal_ship_label | default: 'Fri frakt'
