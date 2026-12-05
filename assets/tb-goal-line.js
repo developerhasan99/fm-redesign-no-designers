@@ -1,5 +1,6 @@
 /* tb-goal-line.js: goal line in the top bar (snippets/tb-goal-line.liquid). Display only: it adds no discount, no
-   gift and no cart property. The discount comes from the discount codes, the gifts from Kite.
+   gift and no cart property. The discount comes from the discount codes, the gifts from the gift app (Ribbon, which
+   replaced Kite; Kite still read where Ribbon is absent).
 
    The sentence speaks only about the discount steps (the BFCM offer: "Lägg till 1 flaska till och få 30% RABATT").
    The track carries one plain marker per discount step, no values, from the section setting ("2:25, 4:30, 6:35,
@@ -87,6 +88,51 @@
   function cartValue(cart) {
     var wrap = typeof window.giftWrapCents === 'function' ? window.giftWrapCents(cart) : 0;
     return Math.max(0, ((cart && cart.total_price) || 0) - (wrap || 0));
+  }
+
+  // Goal source "Kite goals" on a store where the Ribbon app replaced Kite: Ribbon's tiers from #ribbon-config, read
+  // with Ribbon's own rules (assets/ribbon.js of its app embed) so the line matches Ribbon's cart bar: threshold =
+  // the pinned amount for this currency or base x RibbonContext.rate; progress = original line prices ("after":
+  // final line prices) of every line that is not a Ribbon gift (_ribbon_gift). Not eligible (dates, login, tags,
+  // countries), disabled or counting quantity: no goals. Returns { goals, value(cart) } or null when Ribbon is absent.
+  function readRibbon() {
+    var el = document.getElementById('ribbon-config');
+    if (!el) return null;
+    var c = null;
+    try { c = JSON.parse(el.textContent); } catch (e) { c = null; }
+    var none = { goals: [], value: cartValue };
+    if (!c || c.version !== 1 || c.enabled === false || !Array.isArray(c.tiers) || c.progress === 'quantity') return none;
+    var ctx = window.RibbonContext || {};
+    var customer = ctx.customer || {};
+    var e = c.eligibility || {};
+    var now = Date.now();
+    if (c.startsAt && now < Date.parse(c.startsAt)) return none;
+    if (c.endsAt && now >= Date.parse(c.endsAt)) return none;
+    if (e.loggedIn && !customer.loggedIn) return none;
+    if (e.tags && e.tags.length) {
+      var mine = (customer.tags || []).map(function (x) { return String(x).toLowerCase(); });
+      if (!e.tags.some(function (x) { return mine.indexOf(String(x).toLowerCase()) >= 0; })) return none;
+    }
+    var codes = (e.countries && e.countries.codes) || [];
+    if (codes.length && ctx.country && (e.countries.mode === 'exclude') === (codes.indexOf(ctx.country) >= 0)) return none;
+    var currency = ctx.currency || (window.Shopify && window.Shopify.currency && window.Shopify.currency.active);
+    var rate = Number(ctx.rate) || 1;
+    var goals = c.tiers.map(function (t) {
+      var pinned = t.thresholds && t.thresholds[currency];
+      var major = pinned != null ? Number(pinned) : Number(t.threshold) * rate;
+      return { amount: Math.round(major * 100), ship: !!(t.reward && t.reward.type === 'free_shipping') };
+    }).filter(function (g) { return g.amount > 0; }).sort(function (a, b) { return a.amount - b.amount; });
+    return {
+      goals: goals,
+      value: function (cart) {
+        var sum = 0;
+        ((cart && cart.items) || []).forEach(function (i) {
+          if (i.properties && i.properties._ribbon_gift) return;
+          sum += c.basis === 'after' && i.final_line_price != null ? i.final_line_price : i.original_line_price || 0;
+        });
+        return sum;
+      }
+    };
   }
 
   function init(root) {
@@ -324,6 +370,7 @@
     var lines = root.querySelectorAll('[data-kline]');
     var market = root.dataset.market || '';
     var goals = [];
+    var valueOf = cartValue;
     var marks = [];
     var total = 0;
     var painted = false;
@@ -393,7 +440,7 @@
 
     function applyCart(cart, animate) {
       if (!cart || typeof cart.total_price !== 'number') return;
-      total = cartValue(cart);
+      total = valueOf(cart);
       render(animate);
     }
 
@@ -415,7 +462,14 @@
 
     function start(tries) {
       if (!root.isConnected) return;
-      goals = readKiteGoals(market);
+      var ribbon = readRibbon();
+      if (ribbon) {
+        goals = ribbon.goals;
+        valueOf = ribbon.value;
+        if (!goals.length) return root.remove();
+      } else {
+        goals = readKiteGoals(market);
+      }
       if (!goals.length) {
         if (tries < 24) setTimeout(function () { start(tries + 1); }, 500);
         else root.remove();
