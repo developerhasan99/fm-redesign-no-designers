@@ -1,0 +1,31 @@
+{%- comment -%} collection-faq: renders collection.metafields.custom.faq_v2 ([{"q","a"}]) as an accordion + FAQPage schema, below the grid. Added 2026-12-05. {%- endcomment -%}
+{%- assign faq = collection.metafields.custom.faq_v2.value -%}
+{%- if faq != blank and faq.size > 0 -%}
+<section class="cfaq page-width" aria-labelledby="cfaq-h-{{ section.id }}">
+  <style>
+    .cfaq{max-width:820px;margin:48px auto 56px;padding:0 16px}
+    .cfaq h2{font-size:clamp(22px,3vw,28px);margin:0 0 16px;line-height:1.25}
+    .cfaq details{border-top:1px solid rgba(0,0,0,.12)}
+    .cfaq details:last-of-type{border-bottom:1px solid rgba(0,0,0,.12)}
+    .cfaq summary{cursor:pointer;list-style:none;padding:16px 32px 16px 0;font-weight:600;font-size:16px;line-height:1.4;position:relative}
+    .cfaq summary::-webkit-details-marker{display:none}
+    .cfaq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:20px;font-weight:400}
+    .cfaq details[open] summary::after{content:"\2212"}
+    .cfaq .cfaq-a{padding:0 0 18px;line-height:1.65;font-size:15px}
+    .cfaq .cfaq-a p{margin:0 0 .8em}.cfaq .cfaq-a a{text-decoration:underline}
+  </style>
+  <h2 id="cfaq-h-{{ section.id }}">{{ section.settings.heading | default: 'FAQ' }}</h2>
+  {%- for item in faq -%}
+    <details{% if forloop.first %} open{% endif %}>
+      <summary>{{ item.q | escape }}</summary>
+      <div class="cfaq-a"><p>{{ item.a }}</p></div>
+    </details>
+  {%- endfor -%}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for item in faq -%}{"@type":"Question","name":{{ item.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | strip_html | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+  </script>
+</section>
+{%- endif -%}
+{% schema %}
+{"name":"Collection FAQ","settings":[{"type":"text","id":"heading","label":"Heading","default":"Vanliga frågor"}],"presets":[{"name":"Collection FAQ"}]}
+{% endschema %}

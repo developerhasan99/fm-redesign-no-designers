@@ -317,6 +317,10 @@
         "padding_top": 60,
         "padding_bottom": 60
       }
+    },
+    "collection_faq": {
+      "type": "collection-faq",
+      "settings": {}
     }
   },
   "order": [
@@ -326,6 +330,7 @@
     "banner",
     "popular_products_F6w4h9",
     "product-grid",
+    "collection_faq",
     "rich_text_fnCgkL",
     "rich_text_xNhyE6"
   ]
