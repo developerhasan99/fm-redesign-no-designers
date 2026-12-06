@@ -329,7 +329,7 @@
   if cart.currency.iso_code == 'SEK' or cart.currency.iso_code == 'DKK'
     assign fmx_save = fmx_save | divided_by: 100.0 | round | times: 100
   endif
--%}{%- if fmx_save > 0 -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{%- case request.locale.iso_code -%}{%- when "da" -%}Du sparer {{ fmx_save | money_without_trailing_zeros }} i dag{%- when "fi" -%}Säästät {{ fmx_save | money_without_trailing_zeros }} tänään{%- else -%}Du sparar {{ fmx_save | money_without_trailing_zeros }} idag{%- endcase -%}</div>{%- endif -%}
+-%}{%- if fmx_save > 0 -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{%- case request.locale.iso_code -%}{%- when "da" -%}Du sparer {{ fmx_save | money_without_trailing_zeros | replace: '.', ' ' }} i dag{%- when "fi" -%}Säästät {{ fmx_save | money_without_trailing_zeros | replace: '.', ' ' }} tänään{%- else -%}Du sparar {{ fmx_save | money_without_trailing_zeros | replace: '.', ' ' }} idag{%- endcase -%}</div>{%- endif -%}
                   </div>
                 {% endif %}
               {%- when 'mobile_gallery' -%}
