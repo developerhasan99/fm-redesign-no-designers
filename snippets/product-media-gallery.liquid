@@ -11,6 +11,17 @@
     assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
     assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
     assign no_marketing_images = shop.metaobjects['marketing_images']['norwegian'].images.value
+    # F-50: Weglot is gone, so pick the Danish/Finnish marketing images on the server by Shopify locale.
+    case request.locale.iso_code
+      when 'da'
+        if da_marketing_images != blank
+          assign marketing_images = da_marketing_images
+        endif
+      when 'fi'
+        if fi_marketing_images != blank
+          assign marketing_images = fi_marketing_images
+        endif
+    endcase
   endunless
 %}
 
