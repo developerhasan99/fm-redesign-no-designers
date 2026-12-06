@@ -222,7 +222,12 @@
                     <div class="text-lg font-semibold text-black leading-normal">
                       {{ 'bundle.price_per_bottle' | t: price: price_per_bottle }}
                     </div>
-                    <div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>Du sparar 670 kr idag</div>
+                    {%- liquid
+  assign fmx_save = 0
+  if product.compare_at_price > product.price
+    assign fmx_save = product.compare_at_price | minus: product.price
+  endif
+-%}{%- if product.metafields.custom.bundle_saving_text != blank -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{{ product.metafields.custom.bundle_saving_text }}</div>{%- elsif fmx_save > 0 -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>Du sparar {{ fmx_save | money_without_trailing_zeros }} idag</div>{%- endif -%}
                   </div>
                 {% endif %}
               {%- when 'mobile_gallery' -%}
