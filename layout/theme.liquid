@@ -12,6 +12,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}B-016: test/non-target market folders stay live but out of search{%- endcomment -%}
+    {%- if localization.country.iso_code == 'KE' -%}<meta name="robots" content="noindex, follow">{%- endif -%}
     {% render 'seo-hreflang' %}
 
     {%- if settings.favicon != blank -%}
