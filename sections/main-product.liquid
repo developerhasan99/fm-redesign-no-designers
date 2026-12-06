@@ -223,11 +223,24 @@
                       {{ 'bundle.price_per_bottle' | t: price: price_per_bottle }}
                     </div>
                     {%- liquid
+  assign fmx_n = product.metafields.custom.bundle_size.value | default: product.metafields.custom.choose_your_fragrances_options.value | default: 0 | plus: 0
+  assign fmx_ml = product.metafields.custom.select_bundle_dropdown_ml.value | default: '50' | append: '' | downcase | remove: 'ml' | remove: ' ' | strip | append: 'ml'
+  assign fmx_ref = all_products['tryscent-no-247m']
+  assign fmx_unit = 0
+  for fmx_v in fmx_ref.variants
+    assign fmx_vt = fmx_v.title | downcase | remove: ' '
+    if fmx_vt == fmx_ml
+      assign fmx_unit = fmx_v.price
+    endif
+  endfor
   assign fmx_save = 0
-  if product.compare_at_price > product.price
+  if fmx_unit > 0 and fmx_n > 1
+    assign fmx_save = fmx_unit | times: fmx_n | minus: product.price
+  endif
+  if fmx_save <= 0 and product.compare_at_price > product.price
     assign fmx_save = product.compare_at_price | minus: product.price
   endif
--%}{%- if product.metafields.custom.bundle_saving_text != blank -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{{ product.metafields.custom.bundle_saving_text }}</div>{%- elsif fmx_save > 0 -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>Du sparar {{ fmx_save | money_without_trailing_zeros }} idag</div>{%- endif -%}
+-%}{%- if fmx_save > 0 -%}<div class="inline-flex items-center gap-1 mt-2 bg-[#F2F8F4] text-[#22613A] font-bold text-sm rounded-full py-1 px-2 border border-solid border-[#cfe6d8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{%- case request.locale.iso_code -%}{%- when "da" -%}Du sparer {{ fmx_save | money_without_trailing_zeros }} i dag{%- when "fi" -%}Säästät {{ fmx_save | money_without_trailing_zeros }} tänään{%- else -%}Du sparar {{ fmx_save | money_without_trailing_zeros }} idag{%- endcase -%}</div>{%- endif -%}
                   </div>
                 {% endif %}
               {%- when 'mobile_gallery' -%}
