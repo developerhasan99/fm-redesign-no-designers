@@ -393,6 +393,8 @@
               {%- when 'magic_perfume_atc' -%}
                 {% render 'magic-perfume-atc' %}
               {%- when 'fuel01_heading' -%}
+                {%- comment -%} B-005 6 Dec: builder templates (custom-bundle-fm) have no title block, so the product title is the H1 here. {%- endcomment -%}
+                <h1 class="pm-h1">{{ product.title | escape }}</h1>
                 <div class="fuel01 fuel01--heading" {{ block.shopify_attributes }}>
                   {% render 'fuel01-bundle', product: product, block: block, mode: 'heading', with_assets: true %}
                 </div>
