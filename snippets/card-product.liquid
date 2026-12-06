@@ -89,7 +89,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'sv';
+        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || (document.documentElement.lang || 'sv').slice(0, 2);
         translateCardLabels(currentLang);
 
         if (window.Weglot && typeof Weglot.on === 'function') {

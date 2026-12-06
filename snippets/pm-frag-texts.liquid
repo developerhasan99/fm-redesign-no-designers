@@ -3,6 +3,13 @@
   same scent family, and the retailer price list. Printed once per page from layout/theme.liquid as hidden page text,
   so Weglot translates them on DK / FI / NO. Edit in Theme settings > Designer names in search.
 {%- endcomment -%}
+{%- comment -%} F-52: Weglot is gone, so Danish/Finnish pages take the visible texts from ts_l10n. {%- endcomment -%}
+{%- liquid
+  assign pm_l10n = false
+  if request.locale.iso_code == 'da' or request.locale.iso_code == 'fi'
+    assign pm_l10n = true
+  endif
+-%}
 <div
   class="pm-frag-texts"
   hidden
@@ -13,13 +20,13 @@
   <div data-pm-frag-text="cta">{{ settings.pm_frag_cta | escape }}</div>
   <div data-pm-frag-text="closeHeading">{{ settings.pm_close_heading | escape }}</div>
   <div data-pm-frag-text="familyTag">{{ settings.pm_family_tag | escape }}</div>
-  <div data-pm-frag-text="heroHint">{{ settings.pm_hero_hint | escape }}</div>
-  <div data-pm-frag-text="heroAdded">{{ settings.pm_hero_added | escape }}</div>
-  <div data-pm-frag-text="heroCta">{{ settings.pm_hero_cta | escape }}</div>
+  <div data-pm-frag-text="heroHint">{%- if pm_l10n -%}{{ 'ts_l10n.pm_hero_hint' | t }}{%- else -%}{{ settings.pm_hero_hint | escape }}{%- endif -%}</div>
+  <div data-pm-frag-text="heroAdded">{%- if pm_l10n -%}{{ 'ts_l10n.pm_hero_added' | t }}{%- else -%}{{ settings.pm_hero_added | escape }}{%- endif -%}</div>
+  <div data-pm-frag-text="heroCta">{%- if pm_l10n -%}{{ 'ts_l10n.pm_hero_cta' | t }}{%- else -%}{{ settings.pm_hero_cta | escape }}{%- endif -%}</div>
   {%- comment -%} Same words as the product cards' line ("Inspirerad av:"), so Weglot uses the same translation. {%- endcomment -%}
   <div data-pm-frag-text="inspired">{{ 'ts_l10n.inspirerad_av' | t }}</div>
-  <div data-pm-frag-text="familyHeading">{{ settings.pm_family_heading | escape }}</div>
-  <div data-pm-frag-text="relatedHeading">{{ settings.pm_related_heading | escape }}</div>
+  <div data-pm-frag-text="familyHeading">{%- if pm_l10n -%}{{ 'ts_l10n.pm_family_heading' | t }}{%- else -%}{{ settings.pm_family_heading | escape }}{%- endif -%}</div>
+  <div data-pm-frag-text="relatedHeading">{%- if pm_l10n -%}{{ 'ts_l10n.pm_related_heading' | t }}{%- else -%}{{ settings.pm_related_heading | escape }}{%- endif -%}</div>
   <div data-pm-frag-text="priceDivider">{{ settings.pm_price_divider | escape }}</div>
   <div data-pm-frag-text="priceTitle">{{ settings.pm_price_title | escape }}</div>
   <div data-pm-frag-text="priceIntro">{{ settings.pm_price_intro | escape }}</div>

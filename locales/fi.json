@@ -3392,6 +3392,11 @@
     }
   },
   "ts_l10n": {
+    "pm_hero_hint": "Napauta kokoa lisätäksesi sen ostoskoriin.",
+    "pm_hero_added": "Lisätty ostoskoriin",
+    "pm_hero_cta": "Katso tuoksu",
+    "pm_family_heading": "Lisää samasta tuoksuperheestä",
+    "pm_related_heading": "Samankaltaisia tuoksuja",
     "f48_trust_eu_p": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
     "f48_trust_edp_h": "Väkevä eau de parfum",
     "f48_trust_edp_p": "Jokaisessa tuoksussa 20 % hajuvesiöljyä Grassesta, Ranskasta.",

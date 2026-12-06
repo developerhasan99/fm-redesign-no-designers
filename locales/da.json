@@ -4152,6 +4152,11 @@
     }
   },
   "ts_l10n": {
+    "pm_hero_hint": "Tryk på en størrelse for at lægge den i kurven.",
+    "pm_hero_added": "Lagt i kurven",
+    "pm_hero_cta": "Se duften",
+    "pm_family_heading": "Flere i samme duftfamilie",
+    "pm_related_heading": "Relaterede dufte",
     "f48_trust_eu_p": "Uden ftalater og parabener. Ingen hormonforstyrrende stoffer.",
     "f48_trust_edp_h": "Højkoncentreret eau de parfum",
     "f48_trust_edp_p": "20 % parfumeolie fra Grasse i Frankrig i hver duft.",

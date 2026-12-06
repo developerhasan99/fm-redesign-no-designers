@@ -126,7 +126,7 @@
     }
 
     function initLocalImage() {
-      var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'sv';
+      var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || (document.documentElement.lang || 'sv').slice(0, 2);
       changeLocalImage(currentLang);
 
       if (window.Weglot && typeof Weglot.on === 'function') {
