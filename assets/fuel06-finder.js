@@ -84,7 +84,7 @@
       // hidden copy block. The text wins, because the store's translation app
       // translates text on the page and leaves data attributes in Swedish.
       this.copy = Object.assign({}, this.dataset);
-      this.querySelectorAll('[data-f06-copy-key]').forEach((node) => {
+      (this.querySelector('template[data-f06-copy]') ? this.querySelector('template[data-f06-copy]').content : this).querySelectorAll('[data-f06-copy-key]').forEach((node) => {
         const text = node.textContent.trim();
         if (text) this.copy[node.dataset.f06CopyKey] = text;
       });
@@ -1031,9 +1031,7 @@
           <div class="fuel06-finder__cell fuel06-finder__cell--save">
             <div class="fuel06-finder__cell-l">${escapeHtml(copy.f06SaveLabel)}</div>
             <div class="fuel06-finder__cell-v">${escapeHtml(match.save_f)}</div>
-            <div class="fuel06-finder__cell-n"><span class="fuel06-finder__pill">${escapeHtml(
-              match.save_pct
-            )}% ${escapeHtml(copy.f06LessSuffix)}</span></div>
+            
           </div>`;
       }
 
