@@ -76,7 +76,7 @@
 {%- if exm_plan_settings.ds == '1' and exm_plan_settings.ds_info.rules != blank -%}
   {%- assign exm_popup_has_tiers = true -%}
 {%- endif -%}
-{%- assign exm_popup_tier_labels = 'Köp 1&ndash;2 varor|Köp 3&ndash;5 varor|Köp 6+ varor' | split: '|' -%}
+{%- assign exm_popup_tier_labels = 'ts_l10n.f48_vip_tiers' | t | split: '|' -%}
 {%- assign exm_popup_tier_values = '10|25|30' | split: '|' -%}
 
 {%- if exm_plan_settings.plan_id > 0 -%}
@@ -108,9 +108,9 @@
 
             <div class="exm_dialog-description">
               {%- if exm_popup_first_month != blank -%}
-                Endast <b>{{ exm_popup_first_month }}</b> för första månaden, sedan <b>{{ exm_popup_price }}</b> per månad som blir till butikskredit.
+                {{ 'ts_l10n.f48_vip_desc_html' | t: first: exm_popup_first_month, price: exm_popup_price }}
               {%- else -%}
-                Endast <b>{{ exm_popup_trial_fallback }}</b> för första månaden, sedan <b>{{ exm_popup_price }}</b> per månad som blir till butikskredit.
+                {{ 'ts_l10n.f48_vip_desc_html' | t: first: exm_popup_trial_fallback, price: exm_popup_price }}
               {%- endif -%}
             </div>
 
@@ -122,35 +122,35 @@
                   {%- capture exm_tier_label -%}
                     {%- if exm_plan_settings.ds_info.discount_rule_type == 'items' -%}
                       {%- if forloop.last -%}
-                        Köp {{ exm_tier_from }}+ varor
+                        {{ 'ts_l10n.f48_tier_plus' | t: n: exm_tier_from }}
                       {%- else -%}
                         {%- assign exm_tier_to = exm_plan_settings.ds_info.rules[exm_tier_next_index].ds_cart_amount | round | minus: 1 -%}
                         {%- if exm_tier_to > exm_tier_from -%}
-                          Köp {{ exm_tier_from }}&ndash;{{ exm_tier_to }} varor
+                          {{ 'ts_l10n.f48_tier_range' | t: from: exm_tier_from, to: exm_tier_to }}
                         {%- else -%}
-                          Köp {{ exm_tier_from }} vara
+                          {{ 'ts_l10n.f48_tier_one' | t: n: exm_tier_from }}
                         {%- endif -%}
                       {%- endif -%}
                     {%- else -%}
                       {%- if forloop.last -%}
-                        Handla för {{ exm_tier_from | times: 100 | money_without_trailing_zeros }}+
+                        {%- assign exm_amt = exm_tier_from | times: 100 | money_without_trailing_zeros -%}{{ 'ts_l10n.f48_spend_plus' | t: amount: exm_amt }}
                       {%- else -%}
                         {%- assign exm_tier_to = exm_plan_settings.ds_info.rules[exm_tier_next_index].ds_cart_amount | round | minus: 1 -%}
-                        Handla för {{ exm_tier_from | times: 100 | money_without_trailing_zeros }}&ndash;{{ exm_tier_to | times: 100 | money_without_trailing_zeros }}
+                        {%- assign exm_amt1 = exm_tier_from | times: 100 | money_without_trailing_zeros -%}{%- assign exm_amt2 = exm_tier_to | times: 100 | money_without_trailing_zeros -%}{{ 'ts_l10n.f48_spend_range' | t: from: exm_amt1, to: exm_amt2 }}
                       {%- endif -%}
                     {%- endif -%}
                   {%- endcapture -%}
 
                   <div class="exm-tier{% if forloop.last %} exm-tier--top{% endif %}">
                     <span class="exm-tier-label">{{ exm_tier_label | strip }}</span>
-                    <span class="exm-tier-value">{{ rule.ds_value | round }} % RABATT</span>
+                    <span class="exm-tier-value">{%- assign exm_dv = rule.ds_value | round -%}{{ 'ts_l10n.f48_vip_discount' | t: n: exm_dv }}</span>
                   </div>
                 {%- endfor -%}
               {%- else -%}
                 {%- for label in exm_popup_tier_labels -%}
                   <div class="exm-tier{% if forloop.last %} exm-tier--top{% endif %}">
                     <span class="exm-tier-label">{{ label }}</span>
-                    <span class="exm-tier-value">{{ exm_popup_tier_values[forloop.index0] }} % RABATT</span>
+                    <span class="exm-tier-value">{{ 'ts_l10n.f48_vip_discount' | t: n: exm_popup_tier_values[forloop.index0] }}</span>
                   </div>
                 {%- endfor -%}
               {%- endif -%}
@@ -159,7 +159,7 @@
             <div class="exm-plan-items">
               <div class="exm-plan-item">
                 <svg class="exm-plan-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 0.90625C6.61553 0.90625 5.26216 1.31679 4.11101 2.08596C2.95987 2.85513 2.06266 3.94838 1.53285 5.22747C1.00303 6.50655 0.86441 7.91402 1.13451 9.27188C1.4046 10.6298 2.07129 11.877 3.05026 12.856C4.02922 13.835 5.2765 14.5017 6.63437 14.7717C7.99224 15.0418 9.39971 14.9032 10.6788 14.3734C11.9579 13.8436 13.0511 12.9464 13.8203 11.7952C14.5895 10.6441 15 9.29072 15 7.90625C15 6.04974 14.2625 4.26926 12.9498 2.9565C11.637 1.64375 9.85652 0.90625 8 0.90625ZM7 10.7013L4.5 8.20125L5.295 7.40625L7 9.11125L10.705 5.40625L11.503 6.19925L7 10.7013Z" fill="#424242"/></svg>
-                <div class="exm-plan-item-description">{{ exm_popup_price }} i månatlig butikskredit</div>
+                <div class="exm-plan-item-description">{{ 'ts_l10n.f48_vip_credit' | t: price: exm_popup_price }}</div>
               </div>
 
               <div class="exm-plan-item">
