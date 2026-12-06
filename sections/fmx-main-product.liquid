@@ -1359,6 +1359,7 @@
       {%- capture fmx_ld_desc -%}{%- render 'pm-designer-short', product: product, text: page_description -%}{%- endcapture -%}
       {%- capture fmx_ld_json -%}{%- render 'pm-ld-description', json: fmx_ld_json, description: fmx_ld_desc -%}{%- endcapture -%}
     {%- endif -%}
+    {%- capture fmx_ld_json -%}{%- render 'ld-add-rating', json: fmx_ld_json, product: product -%}{%- endcapture -%}
     <script type="application/ld+json">
       {% render 'pm-designer-short', product: product, text: fmx_ld_json %}
     </script>

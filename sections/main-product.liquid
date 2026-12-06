@@ -1180,6 +1180,7 @@
       {%- capture mp_ld_desc -%}{%- render 'pm-designer-short', product: product, text: page_description -%}{%- endcapture -%}
       {%- capture mp_ld_json -%}{%- render 'pm-ld-description', json: mp_ld_json, description: mp_ld_desc -%}{%- endcapture -%}
     {%- endif -%}
+    {%- capture mp_ld_json -%}{%- render 'ld-add-rating', json: mp_ld_json, product: product -%}{%- endcapture -%}
     <script type="application/ld+json">
       {% render 'pm-designer-short', product: product, text: mp_ld_json %}
     </script>
