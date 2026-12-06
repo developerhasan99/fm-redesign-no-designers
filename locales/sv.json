@@ -4077,6 +4077,12 @@
     }
   },
   "ts_l10n": {
+    "f48_trust_eu_p": "Utan ftalater och parabener. Inga hormonstörande ämnen.",
+    "f48_trust_edp_h": "Högkoncentrerad eau de parfum",
+    "f48_trust_edp_p": "20% parfymolja från Grasse, Frankrike, i varje doft.",
+    "f48_trust_exp_h": "Utvecklad av parfymexperter",
+    "f48_trust_exp_p": "Av personerna bakom kända varumärken. Över 90 dofter att välja mellan.",
+    "f48_trust_60_p": "Inte din doft? Returnera den inom 60 dagar.",
     "f48_trust_match": "≈95 % Doftmatch ⓘ",
     "f48_trust_same": "Samma doft bättre pris",
     "f48_trust_buyers": "10 000+ nöjda köpare",

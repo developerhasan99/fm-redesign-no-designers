@@ -3392,6 +3392,12 @@
     }
   },
   "ts_l10n": {
+    "f48_trust_eu_p": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
+    "f48_trust_edp_h": "Väkevä eau de parfum",
+    "f48_trust_edp_p": "Jokaisessa tuoksussa 20 % hajuvesiöljyä Grassesta, Ranskasta.",
+    "f48_trust_exp_h": "Parfyymiasiantuntijoiden kehittämä",
+    "f48_trust_exp_p": "Tunnettujen brändien takana olevien tekijöiden luoma. Yli 90 tuoksua, joista valita.",
+    "f48_trust_60_p": "Eikö tuoksu ole sinun? Palauta se 60 päivän kuluessa.",
     "inom_5_arbetsdagar": "5 arkipäivän kuluessa.",
     "tillverkad_i_europa": "Valmistettu Euroopassa",
     "testa_i_60_dagar": "Testaa 60 päivää",

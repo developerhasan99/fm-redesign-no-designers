@@ -4152,6 +4152,12 @@
     }
   },
   "ts_l10n": {
+    "f48_trust_eu_p": "Uden ftalater og parabener. Ingen hormonforstyrrende stoffer.",
+    "f48_trust_edp_h": "Højkoncentreret eau de parfum",
+    "f48_trust_edp_p": "20 % parfumeolie fra Grasse i Frankrig i hver duft.",
+    "f48_trust_exp_h": "Udviklet af parfumeeksperter",
+    "f48_trust_exp_p": "Af folkene bag kendte mærker. Over 90 dufte at vælge imellem.",
+    "f48_trust_60_p": "Ikke din duft? Returnér den inden for 60 dage.",
     "inom_5_arbetsdagar": "inden for 5 hverdage.",
     "tillverkad_i_europa": "Produceret i Europa",
     "testa_i_60_dagar": "Prøv i 60 dage",
