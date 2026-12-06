@@ -14,7 +14,7 @@
     .cfaq .cfaq-a{padding:0 0 18px;line-height:1.65;font-size:15px}
     .cfaq .cfaq-a p{margin:0 0 .8em}.cfaq .cfaq-a a{text-decoration:underline}
   </style>
-  <h2 id="cfaq-h-{{ section.id }}">{{ section.settings.heading | default: 'FAQ' }}</h2>
+  <h2 id="cfaq-h-{{ section.id }}">{%- case request.locale.iso_code -%}{%- when 'da' -%}Ofte stillede spørgsmål{%- when 'fi' -%}Usein kysyttyä{%- else -%}{{ section.settings.heading | default: 'FAQ' }}{%- endcase -%}</h2>
   {%- for item in faq -%}
     <details{% if forloop.first %} open{% endif %}>
       <summary>{{ item.q | escape }}</summary>
