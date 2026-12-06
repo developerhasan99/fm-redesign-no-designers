@@ -240,7 +240,7 @@
                 name: "{{ bundle_product.title }}",
                 image: "{{ bundle_product.featured_image | image_url: width: 120, height: 120 }}",
                 nuta: "{{ fmx_bb_short | strip }}",
-                inspiration_image: "{% if bundle_product.metafields.custom.inspiration.value and fmx_bb_masked != '1' and fmx_bb_short != blank %}{{ bundle_product.metafields.custom.inspiration.value.image | image_url: width: 90, height: 90 }}{% endif %}",
+                inspiration_image: "{% if bundle_product.metafields.custom.inspiration.value.image != blank and fmx_bb_masked != '1' and fmx_bb_short != blank %}{{ bundle_product.metafields.custom.inspiration.value.image | image_url: width: 90, height: 90 }}{% endif %}",
                 inspiration_name: "{{ fmx_bb_short | strip }}",
                 tags: {{ bundle_product.tags | json }},
                 collections: "{{ collection_handles }}",
