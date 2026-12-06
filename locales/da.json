@@ -4152,6 +4152,10 @@
     }
   },
   "ts_l10n": {
+    "inom_5_arbetsdagar": "inden for 5 hverdage.",
+    "tillverkad_i_europa": "Produceret i Europa",
+    "testa_i_60_dagar": "Prøv i 60 dage",
+    "guarantee_60_html": "60 dages pengene-tilbage-garanti",
     "f48_trust_match": "≈95 % duftmatch ⓘ",
     "f48_trust_same": "Samme duft, bedre pris",
     "f48_trust_buyers": "10.000+ tilfredse købere",

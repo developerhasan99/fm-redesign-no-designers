@@ -3392,6 +3392,10 @@
     }
   },
   "ts_l10n": {
+    "inom_5_arbetsdagar": "5 arkipäivän kuluessa.",
+    "tillverkad_i_europa": "Valmistettu Euroopassa",
+    "testa_i_60_dagar": "Testaa 60 päivää",
+    "guarantee_60_html": "60 päivän rahat takaisin -takuu",
     "f48_trust_match": "≈95 % tuoksuvastaavuus ⓘ",
     "f48_trust_same": "Sama tuoksu, parempi hinta",
     "f48_trust_buyers": "Yli 10 000 tyytyväistä ostajaa",
