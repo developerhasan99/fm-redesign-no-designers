@@ -4077,6 +4077,15 @@
     }
   },
   "ts_l10n": {
+    "f62_delsumma": "Delsumma",
+    "f62_totalt": "Totalt",
+    "f62_slutsald": "Slutsåld",
+    "f62_gastkassa": "Gästkassa",
+    "f62_eller": "eller",
+    "f62_vip_badge": "{{ tier }} % rabatt idag",
+    "f62_vip_try": "Testa för {{ trial }} · sedan {{ monthly }}/mån.",
+    "f62_villkor": "Villkor gäller.",
+    "f62_methods": "Endast kort, Apple Pay eller Google Pay",
     "f48_trust_eu_p": "Utan ftalater och parabener. Inga hormonstörande ämnen.",
     "f48_trust_edp_h": "Högkoncentrerad eau de parfum",
     "f48_trust_edp_p": "20% parfymolja från Grasse, Frankrike, i varje doft.",

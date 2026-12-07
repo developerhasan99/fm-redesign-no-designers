@@ -3392,6 +3392,15 @@
     }
   },
   "ts_l10n": {
+    "f62_delsumma": "Välisumma",
+    "f62_totalt": "Yhteensä",
+    "f62_slutsald": "Loppuunmyyty",
+    "f62_gastkassa": "Kassalle vieraana",
+    "f62_eller": "tai",
+    "f62_vip_badge": "{{ tier }} % alennus tänään",
+    "f62_vip_try": "Kokeile hintaan {{ trial }} · sen jälkeen {{ monthly }}/kk.",
+    "f62_villkor": "Ehdot ovat voimassa.",
+    "f62_methods": "Vain kortti, Apple Pay tai Google Pay",
     "pm_hero_hint": "Napauta kokoa lisätäksesi sen ostoskoriin.",
     "pm_hero_added": "Lisätty ostoskoriin",
     "pm_hero_cta": "Katso tuoksu",

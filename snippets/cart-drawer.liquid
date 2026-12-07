@@ -489,7 +489,7 @@
 
             {% if cart.total_price != cart.original_total_price %}
               <div class="totals flex-wrap gap-4 !mb-2" role="status">
-                <h2 class="original_text">Delsumma:</h2>
+                <h2 class="original_text">{{ 'ts_l10n.f62_delsumma' | t }}:</h2>
                 <p class="original__total-value text-sm font-semibold">
                   {{ cart.original_total_price | money_with_currency }}
                 </p>
@@ -504,7 +504,7 @@
             {% endif %}
 
             <div class="totals flex-wrap gap-4 !mb-3" role="status">
-              <h2 class="totals__total">Totalt:</h2>
+              <h2 class="totals__total">{{ 'ts_l10n.f62_totalt' | t }}:</h2>
               <p class="totals__total-value">
                 <span>{{ cart.total_price | money_with_currency }}</span>
               </p>

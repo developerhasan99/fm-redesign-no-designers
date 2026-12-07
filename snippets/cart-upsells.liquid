@@ -69,7 +69,7 @@
                           disabled{% elsif variant.id == product.selected_or_first_available_variant.id %}
                           selected{% endif %}>
                           {{ variant.title }} - {{ variant.price | money }}{% if variant.available == false %}
-                            - Slutsåld{% endif %}
+                            - {{ 'ts_l10n.f62_slutsald' | t }}{% endif %}
                         </option>
                       {% endfor %}
                     </select>

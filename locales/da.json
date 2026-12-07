@@ -4152,6 +4152,15 @@
     }
   },
   "ts_l10n": {
+    "f62_delsumma": "Subtotal",
+    "f62_totalt": "I alt",
+    "f62_slutsald": "Udsolgt",
+    "f62_gastkassa": "Gå til kassen som gæst",
+    "f62_eller": "eller",
+    "f62_vip_badge": "{{ tier }} % rabat i dag",
+    "f62_vip_try": "Prøv for {{ trial }} · derefter {{ monthly }}/md.",
+    "f62_villkor": "Vilkår gælder.",
+    "f62_methods": "Kun kort, Apple Pay eller Google Pay",
     "pm_hero_hint": "Tryk på en størrelse for at lægge den i kurven.",
     "pm_hero_added": "Lagt i kurven",
     "pm_hero_cta": "Se duften",

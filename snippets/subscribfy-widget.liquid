@@ -144,7 +144,7 @@
         >
           <span class="exm-cta__label">
             {%- if exm_show_choice -%}
-              Gästkassa
+              {{ 'ts_l10n.f62_gastkassa' | t }}
             {%- else -%}
               {{ 'sections.cart.checkout' | t }}
             {%- endif -%}
@@ -192,10 +192,10 @@
         </a>
 
         {%- if exm_show_choice -%}
-          <div class="exm-cta__or"><span>eller</span></div>
+          <div class="exm-cta__or"><span>{{ 'ts_l10n.f62_eller' | t }}</span></div>
 
           <div class="exm-cta__vip">
-            <span class="exm-cta__badge">{{ shop.name }}+ &middot; {{ exm_tier }} % rabatt idag</span>
+            <span class="exm-cta__badge">{{ shop.name }}+ &middot; {{ 'ts_l10n.f62_vip_badge' | t: tier: exm_tier }}</span>
 
             <button type="button" class="exm-cta__btn exm-cta__btn--vip" data-exm-cta="vip">
               {{ 'ts_l10n.vip_join' | t }}
@@ -234,14 +234,14 @@
 
           <p class="exm-cta__terms">
             {%- if exm_trial_price != blank -%}
-              Testa för {{ exm_trial_price }} &middot; sedan {{ exm_monthly_price }}/mån.
+              {{ 'ts_l10n.f62_vip_try' | t: trial: exm_trial_price, monthly: exm_monthly_price }}
             {%- else -%}
-              Testa för {{ exm_trial_fallback }} &middot; sedan {{ exm_monthly_price }}/mån.
+              {{ 'ts_l10n.f62_vip_try' | t: trial: exm_trial_fallback, monthly: exm_monthly_price }}
             {%- endif %}
-            <a href="{{ pages['membership'].url | default: '/pages/membership' }}">Villkor gäller.</a>
+            <a href="{{ pages['membership'].url | default: '/pages/membership' }}">{{ 'ts_l10n.f62_villkor' | t }}</a>
           </p>
 
-          <p class="exm-cta__methods">Endast kort, Apple Pay eller Google Pay</p>
+          <p class="exm-cta__methods">{{ 'ts_l10n.f62_methods' | t }}</p>
         {%- endif -%}
 
         <button
