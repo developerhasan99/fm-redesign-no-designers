@@ -4,7 +4,7 @@
 {%- endcomment -%}
     <div class="scent-notes-panel font-['Figtree'] text-gray-800">
         <div class="mb-5">
-            <p class="text-xs text-gray-500 mb-3 m-0">Huvudnoter:</p>
+            <p class="text-xs text-gray-500 mb-3 m-0">{{ 'ts_l10n.note_main' | t }}</p>
             <div class="flex flex-wrap gap-6">
                 {% for note in product.metafields.custom.main_notes.value %}
                     <figure class="m-0 flex flex-col items-center text-center">
