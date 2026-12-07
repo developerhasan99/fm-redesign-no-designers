@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "denmark"
+  },
+  "parent": "collection.collection-lander-v3.json",
+  "sections": {
+    "product-grid": {
+      "blocks": {
+        "fuel05_td_1": {
+          "disabled": false,
+          "settings": {
+            "position": 3,
+            "video": "shopify://files/videos/dk_NannaEriksen_No232.mp4",
+            "product": "232m-tom-ford-fucking-fabulous-unisex-ersatz"
+          }
+        },
+        "fuel05_td_2": {
+          "disabled": true
+        },
+        "fuel05_td_3": {
+          "disabled": false,
+          "settings": {
+            "position": 8,
+            "video": "shopify://files/videos/dk_Tobiasschou_No349.mp4",
+            "product": "magic-perfume-no-349m"
+          }
+        },
+        "fuel05_td_4": {
+          "disabled": true
+        },
+        "fuel05_td_5": {
+          "disabled": true
+        },
+        "fuel05_td_6": {
+          "disabled": false,
+          "settings": {
+            "position": 12,
+            "video": "shopify://files/videos/dk_NatasjaMalou_No469.mp4",
+            "product": "magic-perfume-no-469w"
+          }
+        },
+        "fuel05_td_7": {
+          "disabled": true
+        },
+        "fuel05_tm_1": {
+          "disabled": false,
+          "settings": {
+            "position": 2,
+            "video": "shopify://files/videos/dk_NannaEriksen_No232.mp4"
+          }
+        },
+        "fuel05_tm_2": {
+          "disabled": true
+        },
+        "fuel05_tm_3": {
+          "disabled": false,
+          "settings": {
+            "position": 6,
+            "video": "shopify://files/videos/dk_Tobiasschou_No349.mp4"
+          }
+        },
+        "fuel05_tm_4": {
+          "disabled": false,
+          "settings": {
+            "position": 10,
+            "video": "shopify://files/videos/dk_NatasjaMalou_No469.mp4"
+          }
+        },
+        "fuel05_tm_6": {
+          "disabled": true
+        },
+        "fuel05_tm_7": {
+          "disabled": true
+        }
+      }
+    }
+  }
+}

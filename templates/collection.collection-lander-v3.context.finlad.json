@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "finlad"
+  },
+  "parent": "collection.collection-lander-v3.json",
+  "sections": {
+    "product-grid": {
+      "blocks": {
+        "fuel05_td_1": {
+          "disabled": true
+        },
+        "fuel05_td_2": {
+          "disabled": true
+        },
+        "fuel05_td_3": {
+          "disabled": true
+        },
+        "fuel05_td_4": {
+          "disabled": true
+        },
+        "fuel05_td_5": {
+          "disabled": true
+        },
+        "fuel05_td_6": {
+          "disabled": true
+        },
+        "fuel05_td_7": {
+          "disabled": true
+        },
+        "fuel05_tm_1": {
+          "disabled": true
+        },
+        "fuel05_tm_2": {
+          "disabled": true
+        },
+        "fuel05_tm_3": {
+          "disabled": true
+        },
+        "fuel05_tm_4": {
+          "disabled": true
+        },
+        "fuel05_tm_6": {
+          "disabled": true
+        },
+        "fuel05_tm_7": {
+          "disabled": true
+        }
+      }
+    }
+  }
+}
