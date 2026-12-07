@@ -3392,6 +3392,7 @@
     }
   },
   "ts_l10n": {
+    "f62_upto": "Jopa {{ pct }} % alennus",
     "f62_delsumma": "Välisumma",
     "f62_totalt": "Yhteensä",
     "f62_slutsald": "Loppuunmyyty",

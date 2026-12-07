@@ -4152,6 +4152,7 @@
     }
   },
   "ts_l10n": {
+    "f62_upto": "Op til {{ pct }} % rabat",
     "f62_delsumma": "Subtotal",
     "f62_totalt": "I alt",
     "f62_slutsald": "Udsolgt",

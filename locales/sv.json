@@ -4077,6 +4077,7 @@
     }
   },
   "ts_l10n": {
+    "f62_upto": "Upp till {{ pct }} % rabatt",
     "f62_delsumma": "Delsumma",
     "f62_totalt": "Totalt",
     "f62_slutsald": "Slutsåld",
