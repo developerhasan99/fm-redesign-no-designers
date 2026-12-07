@@ -6,6 +6,7 @@
   assign ar_add = ''
   assign ar_rev = ''
   assign ar_k = 0
+  assign ar_seen = '|'
   if ar_c > 0 and ar_v != blank
     unless ar_json contains 'aggregateRating'
       assign ar_add = ',"aggregateRating":{"@type":"AggregateRating","ratingValue":' | append: ar_v | append: ',"bestRating":5,"worstRating":1,"ratingCount":' | append: ar_c | append: '}'
@@ -21,6 +22,11 @@
           assign rn = r.author.name | default: 'Anonym' | strip | json
           assign rd = r.datePublished | json
           assign rb = r.reviewBody | default: '' | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines | strip | json
+          assign rbk = rb | downcase
+          if ar_seen contains rbk
+            continue
+          endif
+          assign ar_seen = ar_seen | append: rbk | append: '|'
           assign one = '{"@type":"Review","author":{"@type":"Person","name":' | append: rn | append: '},"datePublished":' | append: rd | append: ',"reviewRating":{"@type":"Rating","ratingValue":' | append: rs | append: ',"bestRating":5,"worstRating":1},"reviewBody":' | append: rb | append: '}'
           if ar_k > 0
             assign ar_rev = ar_rev | append: ','
@@ -52,6 +58,11 @@
           assign rn = rn | json
           assign t = p | split: "jdgm-rev__body'>"
           assign rb = t[1] | split: '</div>' | first | replace: '</p>', ' ' | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | strip | json
+          assign rbk = rb | downcase
+          if ar_seen contains rbk
+            continue
+          endif
+          assign ar_seen = ar_seen | append: rbk | append: '|'
           assign one = '{"@type":"Review","author":{"@type":"Person","name":' | append: rn | append: '},"datePublished":' | append: rd | append: ',"reviewRating":{"@type":"Rating","ratingValue":' | append: rs | append: ',"bestRating":5,"worstRating":1},"reviewBody":' | append: rb | append: '}'
           if ar_k > 0
             assign ar_rev = ar_rev | append: ','
