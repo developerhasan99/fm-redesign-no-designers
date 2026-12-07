@@ -15,18 +15,22 @@
       assign l_top = 'Topnoter'
       assign l_mid = 'Hjertenoter'
       assign l_base = 'Basenoter'
+      assign l_fam = 'Duftfamilie'
     when 'fi'
       assign l_top = 'Lähtötuoksu'
       assign l_mid = 'Sydäntuoksu'
       assign l_base = 'Pohjatuoksu'
+      assign l_fam = 'Tuoksuperhe'
     when 'de'
       assign l_top = 'Kopfnote'
       assign l_mid = 'Herznote'
       assign l_base = 'Basisnote'
+      assign l_fam = 'Duftfamilie'
     else
       assign l_top = 'Toppnoter'
       assign l_mid = 'Hjärtnoter'
       assign l_base = 'Basnoter'
+      assign l_fam = 'Doftfamilj'
   endcase
   assign cur = cart.currency.iso_code
 -%}
@@ -92,6 +96,9 @@
   endif
   if bn != blank
     assign d = d | append: ' ' | append: l_base | append: ': ' | append: bn | append: '.'
+  endif
+  if tn == blank and mn == blank and bn == blank and product.metafields.custom.fragrance_family != blank
+    assign d = d | append: ' ' | append: l_fam | append: ': ' | append: product.metafields.custom.fragrance_family.value | append: '.'
   endif
 -%}
 {%- for v in product.variants -%}
