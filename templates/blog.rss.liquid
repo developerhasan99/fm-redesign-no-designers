@@ -5,13 +5,20 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>{{ shop.name | escape }} – {{ blog.title | escape }}</title>
-<link>{{ base }}{{ blog.url | remove_first: routes.root_url | prepend: '/' | replace: '//', '/' }}</link>
+<link>{{ request.origin }}{{ blog.url }}</link>
 <description>{{ blog.title | escape }} – {{ shop.name | escape }}</description>
 <language>{{ request.locale.iso_code }}</language>
 {%- paginate blog.articles by 25 -%}
 {%- for article in blog.articles -%}
-{%- assign img = article.image | default: article.metafields.global.image -%}
-{%- unless img -%}{%- assign img = settings.share_image -%}{%- endunless -%}
+{%- assign img = article.image -%}
+{%- unless img -%}
+{%- if article.content contains '/products/' -%}
+{%- assign ph = article.content | split: '/products/' | slice: 1 | first | split: '"' | first | split: '?' | first | split: '#' | first -%}
+{%- assign img = all_products[ph].featured_image -%}
+{%- endif -%}
+{%- endunless -%}
+{%- unless img -%}{%- assign img = shop.brand.cover_image | default: settings.share_image -%}{%- endunless -%}
+{%- unless img -%}{%- assign img = collections['all'].products.first.featured_image -%}{%- endunless -%}
 {%- if img -%}
 {%- capture aurl -%}{{ request.origin }}{{ article.url }}{%- endcapture -%}
 {%- if article.excerpt != blank -%}{%- assign desc = article.excerpt | strip_html | strip_newlines | truncate: 300 -%}{%- else -%}{%- assign desc = article.content | strip_html | strip_newlines | truncate: 300 -%}{%- endif -%}
