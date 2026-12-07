@@ -1,16 +1,76 @@
-{%- comment -%} Adds AggregateRating to a Product JSON-LD string from the standard reviews metafields, only when rating_count > 0 (6 Dec). {%- endcomment -%}
+{%- comment -%} Adds AggregateRating (6 Dec) and up to 5 real product reviews (F-07, 7 Dec) to the Product JSON-LD string. Source = the product's own review data the page renders (judgeme json_ld metafield, else the widget HTML). Skips products with 0 reviews. {%- endcomment -%}
 {%- liquid
   assign ar_json = json | strip
   assign ar_c = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
   assign ar_v = product.metafields.reviews.rating.value.rating
+  assign ar_add = ''
+  assign ar_rev = ''
+  assign ar_k = 0
   if ar_c > 0 and ar_v != blank
     unless ar_json contains 'aggregateRating'
-      assign ar_n = ar_json | size | minus: 1
-      assign ar_last = ar_json | slice: ar_n, 1
-      if ar_last == '}'
-        assign ar_json = ar_json | slice: 0, ar_n | append: ',"aggregateRating":{"@type":"AggregateRating","ratingValue":' | append: ar_v | append: ',"bestRating":5,"worstRating":1,"ratingCount":' | append: ar_c | append: '}}'
+      assign ar_add = ',"aggregateRating":{"@type":"AggregateRating","ratingValue":' | append: ar_v | append: ',"bestRating":5,"worstRating":1,"ratingCount":' | append: ar_c | append: '}'
+    endunless
+    unless ar_json contains '"review":'
+      assign ar_jl = product.metafields.judgeme.review_widget_json_ld.value
+      if ar_jl.review.size > 0
+        for r in ar_jl.review limit: 5
+          assign rs = r.reviewRating.ratingValue | plus: 0
+          if rs < 1 or r.datePublished == blank
+            continue
+          endif
+          assign rn = r.author.name | default: 'Anonym' | strip | json
+          assign rd = r.datePublished | json
+          assign rb = r.reviewBody | default: '' | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines | strip | json
+          assign one = '{"@type":"Review","author":{"@type":"Person","name":' | append: rn | append: '},"datePublished":' | append: rd | append: ',"reviewRating":{"@type":"Rating","ratingValue":' | append: rs | append: ',"bestRating":5,"worstRating":1},"reviewBody":' | append: rb | append: '}'
+          if ar_k > 0
+            assign ar_rev = ar_rev | append: ','
+          endif
+          assign ar_rev = ar_rev | append: one
+          assign ar_k = ar_k | plus: 1
+        endfor
+      elsif product.metafields.judgeme.widget != blank
+        assign ar_parts = product.metafields.judgeme.widget | split: "<div class='jdgm-rev "
+        for p in ar_parts offset: 1
+          if ar_k >= 5
+            break
+          endif
+          unless p contains "data-score='" and p contains "datetime='" and p contains "jdgm-rev__body'>"
+            continue
+          endunless
+          assign t = p | split: "data-score='"
+          assign rs = t[1] | split: "'" | first | plus: 0
+          if rs < 1
+            continue
+          endif
+          assign t = p | split: "datetime='"
+          assign rd = t[1] | split: "'" | first | strip | json
+          assign rn = 'Anonym'
+          if p contains "jdgm-rev__author'>"
+            assign t = p | split: "jdgm-rev__author'>"
+            assign rn = t[1] | split: '</span>' | first | strip_html | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' | strip | default: 'Anonym'
+          endif
+          assign rn = rn | json
+          assign t = p | split: "jdgm-rev__body'>"
+          assign rb = t[1] | split: '</div>' | first | replace: '</p>', ' ' | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | strip | json
+          assign one = '{"@type":"Review","author":{"@type":"Person","name":' | append: rn | append: '},"datePublished":' | append: rd | append: ',"reviewRating":{"@type":"Rating","ratingValue":' | append: rs | append: ',"bestRating":5,"worstRating":1},"reviewBody":' | append: rb | append: '}'
+          if ar_k > 0
+            assign ar_rev = ar_rev | append: ','
+          endif
+          assign ar_rev = ar_rev | append: one
+          assign ar_k = ar_k | plus: 1
+        endfor
+      endif
+      if ar_rev != ''
+        assign ar_add = ar_add | append: ',"review":[' | append: ar_rev | append: ']'
       endif
     endunless
+  endif
+  if ar_add != ''
+    assign ar_n = ar_json | size | minus: 1
+    assign ar_last = ar_json | slice: ar_n, 1
+    if ar_last == '}'
+      assign ar_json = ar_json | slice: 0, ar_n | append: ar_add | append: '}'
+    endif
   endif
   echo ar_json
 -%}
