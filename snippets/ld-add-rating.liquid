@@ -14,7 +14,10 @@
     unless ar_json contains '"review":'
       assign ar_jl = product.metafields.judgeme.review_widget_json_ld.value
       if ar_jl.review.size > 0
-        for r in ar_jl.review limit: 5
+        for r in ar_jl.review limit: 40
+          if ar_k >= 5
+            break
+          endif
           assign rs = r.reviewRating.ratingValue | plus: 0
           if rs < 1 or r.datePublished == blank
             continue
