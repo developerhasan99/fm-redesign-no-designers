@@ -85,11 +85,11 @@
 <g:item_group_id>{{ product.id }}</g:item_group_id>
 <g:title>{{ own | append: ' Eau de Parfum ' | append: v.title | replace: 'Default Title', '' | strip | escape }}</g:title>
 <g:description>{{ d | escape }}</g:description>
-<g:link>{{ request.origin }}{{ v.url }}</g:link>
+<g:link>{{ request.origin | append: v.url | escape }}</g:link>
 {%- assign img = v.featured_image | default: product.featured_image -%}
-{%- if img %}<g:image_link>{{ img | image_url: width: 1000, format: 'jpg' | prepend: 'https:' }}</g:image_link>{% endif -%}
-{%- for im in product.images offset: 1 limit: 4 %}
-<g:additional_image_link>{{ im | image_url: width: 1000, format: 'jpg' | prepend: 'https:' }}</g:additional_image_link>
+{%- if img %}<g:image_link>{{ img | image_url: width: 1000, format: 'jpg' | prepend: 'https:' | escape }}</g:image_link>{% endif -%}
+{%- for im in product.images offset: 1 limit: 4 %}{% if im.src contains 'made_in' %}{% continue %}{% endif %}
+<g:additional_image_link>{{ im | image_url: width: 1000, format: 'jpg' | prepend: 'https:' | escape }}</g:additional_image_link>
 {%- endfor %}
 {%- if v.compare_at_price > v.price -%}
 <g:price>{{ v.compare_at_price | divided_by: 100.0 }} {{ cur }}</g:price>
