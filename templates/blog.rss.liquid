@@ -1,0 +1,30 @@
+{%- layout none -%}
+{%- assign base = request.origin | append: routes.root_url | remove_last: '/' -%}
+{%- if routes.root_url == '/' -%}{%- assign base = request.origin -%}{%- endif -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ shop.name | escape }} – {{ blog.title | escape }}</title>
+<link>{{ base }}{{ blog.url | remove_first: routes.root_url | prepend: '/' | replace: '//', '/' }}</link>
+<description>{{ blog.title | escape }} – {{ shop.name | escape }}</description>
+<language>{{ request.locale.iso_code }}</language>
+{%- paginate blog.articles by 25 -%}
+{%- for article in blog.articles -%}
+{%- assign img = article.image | default: article.metafields.global.image -%}
+{%- unless img -%}{%- assign img = settings.share_image -%}{%- endunless -%}
+{%- if img -%}
+{%- capture aurl -%}{{ request.origin }}{{ article.url }}{%- endcapture -%}
+{%- if article.excerpt != blank -%}{%- assign desc = article.excerpt | strip_html | strip_newlines | truncate: 300 -%}{%- else -%}{%- assign desc = article.content | strip_html | strip_newlines | truncate: 300 -%}{%- endif -%}
+<item>
+<title>{{ article.title | escape }}</title>
+<link>{{ aurl | escape }}</link>
+<guid isPermaLink="true">{{ aurl | escape }}</guid>
+<pubDate>{{ article.published_at | date: '%a, %d %b %Y %H:%M:%S %z' }}</pubDate>
+<description>{{ desc | escape }}</description>
+<enclosure url="https:{{ img | image_url: width: 1000, format: 'pjpg' | escape }}" length="0" type="image/jpeg"/>
+</item>
+{%- endif -%}
+{%- endfor -%}
+{%- endpaginate -%}
+</channel>
+</rss>
