@@ -65,9 +65,24 @@
       assign own = brand | append: ' No. ' | append: num
     endif
   endif
-  assign tn = product.metafields.custom.top_notes.value.heading | default: product.metafields.custom.top_notes.value.first.heading
-  assign mn = product.metafields.custom.middle_notes.value.heading | default: product.metafields.custom.middle_notes.value.first.heading
-  assign bn = product.metafields.custom.base_notes.value.heading | default: product.metafields.custom.base_notes.value.first.heading
+  assign tn = product.metafields.custom.top_notes.value.heading
+  if tn == blank
+    for x in product.metafields.custom.top_notes.value limit: 1
+      assign tn = x.heading
+    endfor
+  endif
+  assign mn = product.metafields.custom.middle_notes.value.heading
+  if mn == blank
+    for x in product.metafields.custom.middle_notes.value limit: 1
+      assign mn = x.heading
+    endfor
+  endif
+  assign bn = product.metafields.custom.base_notes.value.heading
+  if bn == blank
+    for x in product.metafields.custom.base_notes.value limit: 1
+      assign bn = x.heading
+    endfor
+  endif
   assign d = 'Eau de Parfum.'
   if tn != blank
     assign d = d | append: ' ' | append: l_top | append: ': ' | append: tn | append: '.'
@@ -88,9 +103,7 @@
 <g:link>{{ request.origin | append: v.url | escape }}</g:link>
 {%- assign img = v.featured_image | default: product.featured_image -%}
 {%- if img %}<g:image_link>{{ img | image_url: width: 1000, format: 'jpg' | prepend: 'https:' | escape }}</g:image_link>{% endif -%}
-{%- for im in product.images offset: 1 limit: 4 %}{% if im.src contains 'made_in' %}{% continue %}{% endif %}
-<g:additional_image_link>{{ im | image_url: width: 1000, format: 'jpg' | prepend: 'https:' | escape }}</g:additional_image_link>
-{%- endfor %}
+
 {%- if v.compare_at_price > v.price -%}
 <g:price>{{ v.compare_at_price | divided_by: 100.0 }} {{ cur }}</g:price>
 <g:sale_price>{{ v.price | divided_by: 100.0 }} {{ cur }}</g:sale_price>
