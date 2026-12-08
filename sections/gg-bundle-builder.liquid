@@ -432,15 +432,15 @@
           {%- comment -%} Totals as the cart drawer shows them (snippets/cart-drawer.liquid): Delsumma / Rabatt / Totalt {%- endcomment -%}
           <div class="gg-bb__totals" data-totals hidden>
             <div class="gg-bb__tot" data-tot-sub-row>
-              <span>Delsumma:</span>
+              <span>{{ 'ts_l10n.f62_delsumma' | t }}:</span>
               <span data-tot-sub></span>
             </div>
             <div class="gg-bb__tot" data-tot-off-row>
-              <span>Rabatt:</span>
+              <span>{{ 'ts_l10n.f62_rabatt' | t }}:</span>
               <span class="text-green-700" data-tot-off></span>
             </div>
             <div class="gg-bb__tot gg-bb__tot--total">
-              <span>Totalt:</span>
+              <span>{{ 'ts_l10n.f62_totalt' | t }}:</span>
               <span data-tot-total></span>
             </div>
           </div>

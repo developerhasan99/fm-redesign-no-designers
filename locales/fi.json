@@ -3492,6 +3492,7 @@
     "gg_start": "Kun valitset vähintään [n] tuoksua, säästät [pct] %",
     "gg_save": "Säästät [amount]",
     "vip_join": "Liity VIP-jäseneksi",
-    "vip_select": "Valitse ostoskorissa ’Liity VIP-jäseneksi’, niin pääset jäseneksi hintaan {{ price }}. Voit keskeyttää tai lopettaa jäsenyyden milloin tahansa."
+    "vip_select": "Valitse ostoskorissa ’Liity VIP-jäseneksi’, niin pääset jäseneksi hintaan {{ price }}. Voit keskeyttää tai lopettaa jäsenyyden milloin tahansa.",
+    "f62_rabatt": "Alennus"
   }
 }

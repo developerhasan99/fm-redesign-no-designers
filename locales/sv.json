@@ -4172,6 +4172,7 @@
     "gg_start": "Från [n] dofter sparar du [pct]%",
     "gg_save": "Du sparar [amount]",
     "vip_join": "Gå med i VIP",
-    "vip_select": "Välj ’Gå med i VIP’ i varukorgen för att bli medlem för endast {{ price }}. Du kan pausa eller avsluta när som helst."
+    "vip_select": "Välj ’Gå med i VIP’ i varukorgen för att bli medlem för endast {{ price }}. Du kan pausa eller avsluta när som helst.",
+    "f62_rabatt": "Rabatt"
   }
 }

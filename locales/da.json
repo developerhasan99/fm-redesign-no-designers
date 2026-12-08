@@ -4252,6 +4252,7 @@
     "gg_start": "Fra [n] dufte sparer du [pct] %",
     "gg_save": "Du sparer [amount]",
     "vip_join": "Bliv VIP",
-    "vip_select": "Vælg ’Bliv VIP’ i kurven for at blive medlem for kun {{ price }}. Du kan sætte medlemskabet på pause eller opsige det når som helst."
+    "vip_select": "Vælg ’Bliv VIP’ i kurven for at blive medlem for kun {{ price }}. Du kan sætte medlemskabet på pause eller opsige det når som helst.",
+    "f62_rabatt": "Rabat"
   }
 }
