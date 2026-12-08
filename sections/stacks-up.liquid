@@ -17,7 +17,7 @@
   class="section-{{ section.id }}-padding"
   style="background-color: {{ section.settings.background_color }}">
   <div class="page-width">
-    <p class="text-center text-[#137c44] font-bold tracking-wider">Oss vs. original</p>
+    <p class="text-center text-[#137c44] font-bold tracking-wider">{{ 'ts_l10n.su_us_vs_original' | t }}</p>
     <h2 class="text-center text-2xl md:text-4xl font-bold max-w-2xl mx-auto mt-0">{{ section.settings.title }}</h2>
     <div class="grid gap-0 w-full max-w-3xl grid-cols-4 mx-auto">
       <div class="col-span-2 !flex items-end border-0 border-b border-[#12121233] border-solid px-4 py-4 text-sm font-black md:text-base"></div>
@@ -28,7 +28,7 @@
         <span class="[display:none] md:inline-block text-xs font-bold text-[#8dffcf] py-1 px-2 rounded-full bg-[#ffffff1a]">19-21% koncentration</span>
       </div>
       <div class="flex items-center justify-center rounded-t-xl border-0 border-solid border-b border-[#12121233] px-2 md:px-4 py-4 text-center text-sm font-black md:text-base [overflow-wrap:anywhere]">
-        Designermärken
+        {{ 'ts_l10n.su_designer_brands' | t }}
       </div>
       {% for block in section.blocks %}
         {% if block.type == "stack" %}
@@ -43,14 +43,14 @@
           <div class="flex items-center justify-center [word-break:break-word] border-0 border-solid border-b border-[#12121233] bg-[#137c44] text-white px-4 py-4 text-sm tracking-normal md:text-base ">
             <img
               src="{{ 'check-circle-svgrepo-com.svg' | asset_url }}"
-              alt="Check"
+              alt="{{ 'ts_l10n.su_check_alt' | t }}"
               height="40"
               width="40">
           </div>
           <div class="flex items-center justify-center [word-break:break-word] border-0 border-solid border-b border-[#12121233] p-4 py-4 text-sm tracking-normal md:text-base">
             <img
               src="{{ 'times-circle-svgrepo-com.svg' | asset_url }}"
-              alt="Check"
+              alt="{{ 'ts_l10n.su_check_alt' | t }}"
               height="40"
               width="40">
           </div>
@@ -64,7 +64,7 @@
       <a
         href="{{ section.settings.btn_url }}"
         class="no-underline text-white tracking-normal font-medium px-8 py-3 bg-[#137c44] hover:bg-[#02491c] rounded-full text-lg text-center transition-colors w-full block tabs-cta-ripple-animation"
-        aria-label="View All">
+        aria-label="{{ 'ts_l10n.su_view_all' | t }}">
         {{ section.settings.btn_text }}
       </a>
       <ul class="flex justify-center flex-wrap gap-x-6 gap-y-3 list-unstyled">
@@ -73,8 +73,8 @@
             src="/cdn/shop/files/sandwatch.svg?v=1753955350"
             height="16"
             width="auto"
-            alt="Icon">
-          <span class="leading-none">Håller i 12+ timmar</span>
+            alt="{{ 'ts_l10n.su_icon_alt' | t }}">
+          <span class="leading-none">{{ 'ts_l10n.su_lasts_12h' | t }}</span>
         </li>
 
         <li class="flex items-center gap-1.5">
@@ -82,8 +82,8 @@
             src="/cdn/shop/files/heart.svg?v=1753955924"
             height="16"
             width="auto"
-            alt="Icon">
-          <span class="leading-none">älskad av 10 000+</span>
+            alt="{{ 'ts_l10n.su_icon_alt' | t }}">
+          <span class="leading-none">{{ 'ts_l10n.su_loved_by' | t }}</span>
         </li>
 
         <li class="flex items-center gap-1.5">
@@ -91,7 +91,7 @@
             src="/cdn/shop/files/sheild-star.svg?v=1753955264"
             height="16"
             width="auto"
-            alt="Icon">
+            alt="{{ 'ts_l10n.su_icon_alt' | t }}">
           <span class="leading-none">{{ 'ts_l10n.60_dagars_nojdhetsgaranti' | t }}</span>
         </li>
 

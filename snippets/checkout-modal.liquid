@@ -3,14 +3,14 @@
 <!-- Checkout Confirmation Modal -->
 <div id="checkout-modal" class="fixed inset-0 z-[99999] flex items-center justify-center md:px-6 hidden">
   <div class="absolute inset-0 bg-black/50 -z-10">
-    <span class="sr-only">Checkout Modal Overlay</span>
+    <span class="sr-only">{{ 'ts_l10n.cm_overlay' | t }}</span>
   </div>
   <div class="bg-white md:rounded-xl shadow-xl max-w-[1000px] w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-full overflow-y-auto relative">
     <button
       type="button"
       id="checkout-modal-close"
       class="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors cursor-pointer"
-      aria-label="Close modal">
+      aria-label="{{ 'ts_l10n.cm_close' | t }}">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="h-5 w-5"
@@ -44,15 +44,15 @@
       {% else %}
         <img
           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23f5f5f5' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='20' fill='%23999'%3ENo Image%3C/text%3E%3C/svg%3E"
-          alt="No Image"
+          alt="{{ 'ts_l10n.cm_no_image' | t }}"
           class="w-full h-auto object-contain"
           width="400"
           height="400">
       {% endif %}
     </div>
     <div class="p-6 md:p-10 flex flex-col justify-center bg-[#f7f7f7]">
-      <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-2 mt-0">En doft du inte visste att du saknade.</h3>
-      <p class="text-lg text-black italic my-0">Vårt bäst bevarade hemlighet, utvald just för dig.</p>
+      <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-2 mt-0">{{ 'ts_l10n.cm_heading' | t }}</h3>
+      <p class="text-lg text-black italic my-0">{{ 'ts_l10n.cm_sub' | t }}</p>
       <h4 class="text-2xl font-semibold mb-2 mt-4">{{ mystery_product.title }}</h4>
       <a href="#reviews" class="flex gap-1 items-center no-underline text-gray-700 scroll-smooth">
         <img
@@ -68,19 +68,19 @@
       <div class="text-2xl font-bold text-black mb-6">{{ mystery_product.price | money }}
         {% if mystery_product.compare_at_price > mystery_product.price %}
           <span class="text-sm text-gray-500 line-through">{{ mystery_product.compare_at_price | money }}</span>
-          <span class="text-sm text-green-600">{{ mystery_product.compare_at_price | minus: mystery_product.price | times: 100.0 | divided_by: mystery_product.compare_at_price | round }}% AV</span>
+          <span class="text-sm text-green-600">{{ mystery_product.compare_at_price | minus: mystery_product.price | times: 100.0 | divided_by: mystery_product.compare_at_price | round }}% {{ 'ts_l10n.cm_off' | t }}</span>
         {% endif %}
       </div>
       <div class="flex flex-col gap-4">
         <button
           type="button"
           class="shimmer-btn [font-family:'Figtree'] px-6 py-3 rounded-lg font-medium cursor-pointer border-none text-base hover:bg-[#17803d] bg-[#146b32] text-white hover:opacity-90 flex justify-center"
-          id="checkout-modal-confirm">Ge mig min hemliga doft
+          id="checkout-modal-confirm">{{ 'ts_l10n.cm_confirm' | t }}
         </button>
         <button
           type="button"
           class="[font-family:'Figtree'] px-6 py-3 rounded-lg font-medium cursor-pointer border-2 border-solid border-gray-300 text-base bg-white text-gray-700 hover:opacity-90"
-          id="checkout-modal-cancel">Nej tack</button>
+          id="checkout-modal-cancel">{{ 'ts_l10n.cm_decline' | t }}</button>
       </div>
     </div>
   </div>
@@ -153,7 +153,7 @@
 
         // Show loading state
         modalConfirm.disabled = true;
-        modalConfirm.innerHTML = '<svg class="animate-spin h-5 w-5 mr-2 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Claiming your treasure...';
+        modalConfirm.innerHTML = '<svg class="animate-spin h-5 w-5 mr-2 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>' + {{ 'ts_l10n.cm_claiming' | t | json }};
 
         // Add mystery product to cart
         const mysteryProductId = '{{ mystery_product.selected_or_first_available_variant.id }}';
@@ -178,7 +178,7 @@
           // Reset button state on error
           modalConfirm.disabled = originalDisabled;
           modalConfirm.innerHTML = originalText;
-          alert('There was an error adding the product. Please try again.');
+          alert({{ 'ts_l10n.cm_error' | t | json }});
         });
       });
 

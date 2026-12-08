@@ -19,7 +19,7 @@
 {% endcomment %}
 
 {%- liquid
-  assign heading = 'Älskad av tusentals'
+  assign heading = 'ts_l10n.fu_loved_by_thousands' | t
   for b in section.blocks
     if b.type == 'fuel05_ugc' and b.settings.heading != blank
       assign heading = b.settings.heading

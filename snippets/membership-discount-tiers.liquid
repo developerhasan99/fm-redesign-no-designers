@@ -41,10 +41,10 @@
         {%- render 'membership-icon', icon: 'tag' -%}
       </span>
       <div class="hf-mlp__tiers-heading">
-        <h3 class="hf-mlp__tiers-title">{{ title | default: 'Köp mer, spara mer' | escape }}</h3>
+        <h3 class="hf-mlp__tiers-title">{%- assign mdt_title_d = 'ts_l10n.kop_mer_spara_mer' | t -%}{{ title | default: mdt_title_d | escape }}</h3>
         {%- if tier_max > 0 -%}
           <p class="hf-mlp__tiers-sub">
-            {{- subtitle_prefix | default: 'Upp till' | escape }} {{ tier_max | round }} % RABATT
+            {%- assign mdt_upto_d = 'ts_l10n.mdt_up_to' | t -%}{{- subtitle_prefix | default: mdt_upto_d | escape }} {{ tier_max | round }} {{ 'ts_l10n.mdt_pct_off' | t }}
           </p>
         {%- endif -%}
       </div>
@@ -59,33 +59,24 @@
             if rule_type == 'amount'
               assign tier_money = tier_from | times: 100 | money_without_trailing_zeros
               capture tier_label
-                echo 'Spend '
-                echo tier_money
-                echo '+'
+                echo 'ts_l10n.mdt_spend' | t | replace: '[amount]', tier_money
               endcapture
             elsif forloop.last
               capture tier_label
-                echo 'Buy '
-                echo tier_from
-                echo '+ items'
+                echo 'ts_l10n.mdt_buy_plus' | t | replace: '[n]', tier_from
               endcapture
             else
               assign tier_to = tier_rules[forloop.index].ds_cart_amount | times: 1 | minus: 1
               if tier_to > tier_from
                 capture tier_label
-                  echo 'Buy '
-                  echo tier_from
-                  echo '–'
-                  echo tier_to
-                  echo ' items'
+                  echo 'ts_l10n.mdt_buy_range' | t | replace: '[from]', tier_from | replace: '[to]', tier_to
                 endcapture
               else
                 capture tier_label
-                  echo 'Buy '
-                  echo tier_from
-                  echo ' item'
                   if tier_from != 1
-                    echo 's'
+                    echo 'ts_l10n.mdt_buy_n' | t | replace: '[n]', tier_from
+                  else
+                    echo 'ts_l10n.mdt_buy_one' | t | replace: '[n]', tier_from
                   endif
                 endcapture
               endif
@@ -93,14 +84,14 @@
           -%}
           <div class="hf-mlp__tier">
             <dt class="hf-mlp__tier-label">{{ tier_label }}</dt>
-            <dd class="hf-mlp__tier-value">{{ rule.ds_value | times: 1.0 | round }} % RABATT</dd>
+            <dd class="hf-mlp__tier-value">{{ rule.ds_value | times: 1.0 | round }} {{ 'ts_l10n.mdt_pct_off' | t }}</dd>
           </div>
         {%- endfor -%}
       {%- else -%}
         {%- for tier_block in tier_blocks -%}
           <div class="hf-mlp__tier" {{ tier_block.shopify_attributes }}>
             <dt class="hf-mlp__tier-label">{{ tier_block.settings.label | escape }}</dt>
-            <dd class="hf-mlp__tier-value">{{ tier_block.settings.value | times: 1.0 | round }} % RABATT</dd>
+            <dd class="hf-mlp__tier-value">{{ tier_block.settings.value | times: 1.0 | round }} {{ 'ts_l10n.mdt_pct_off' | t }}</dd>
           </div>
         {%- endfor -%}
       {%- endif -%}

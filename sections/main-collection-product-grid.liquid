@@ -573,7 +573,7 @@
                     aria-hidden="true">{{ 'ts_l10n.visa_fler_produkter' | t }}</button>
                   <div id="loading-indicator" class="pm-loadmore__status" role="status">
                     <span class="pm-loader" aria-hidden="true"></span>
-                    Laddar fler produkter
+                    {{ 'ts_l10n.mcg_loading_more' | t }}
                   </div>
                 </div>
               {%- endif -%}
@@ -584,10 +584,10 @@
                     id="load-more-btn"
                     class="button"
                     data-next-url="{{ paginate.next.url }}"
-                    style="visibility: hidden; height: 1px; overflow: hidden; padding: 0; border: none;">Load More Products</button>
+                    style="visibility: hidden; height: 1px; overflow: hidden; padding: 0; border: none;">{{ 'ts_l10n.mcg_load_more_en' | t }}</button>
                   <div id="loading-indicator" style="display: none; font-size: 16px; color: #000;">
                     <span style="display: inline-block; animation: spin 1s linear infinite;">⏳</span>
-                    Laddar fler produkter...
+                    {{ 'ts_l10n.mcg_loading_more_dots' | t }}
                   </div>
                   <style>
                     @keyframes spin {

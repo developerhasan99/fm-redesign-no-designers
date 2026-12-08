@@ -35,7 +35,8 @@
     assign ggc_list = product.metafields.custom.fixed_bundle_products.value
     assign ggc_title = product.metafields.custom.gift_title.value | default: product.title
     assign ggc_subtitle = product.metafields.custom.gift_subtitle.value
-    assign ggc_word = inspired_word | default: 'Inspiriert von'
+    assign ggc_word_d = 'ts_l10n.ggc_inspired' | t
+    assign ggc_word = inspired_word | default: ggc_word_d
 
     # Guard: scents whose product is not on the Online Store (e.g. Draft) drop out of the variant list on the
     # storefront without any error, so the cart would carry fewer scents than the set promises. Sell only when
@@ -82,14 +83,17 @@
     endif
 
     assign ggc_media = product.featured_media
+    assign ggc_bottle_d = 'ts_l10n.ggc_bottle' | t
+    assign ggc_added_d = 'ts_l10n.ggc_added' | t
+    assign ggc_error_d = 'ts_l10n.ggc_error' | t
   -%}
   <gg-buy
     class="gg-card"
     data-variant="{{ ggc_variant.id }}"
-    data-label="{{ bottle_label | default: 'Flasche' | escape }}"
+    data-label="{{ bottle_label | default: ggc_bottle_d | escape }}"
     data-title="{{ ggc_title | escape }}"
-    data-added="{{ added_label | default: 'Hinzugefügt' | escape }}"
-    data-error="{{ error_label | default: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' | escape }}"
+    data-added="{{ added_label | default: ggc_added_d | escape }}"
+    data-error="{{ error_label | default: ggc_error_d | escape }}"
   >
     <script type="application/json" data-gg-scents>
       [
@@ -116,7 +120,7 @@
           loading="lazy"
         >
       {%- else -%}
-        {%- render 'gg-placeholder', label: 'Geschenkset', size: '1:1' -%}
+        {%- assign ggc_ph_label = 'ts_l10n.ggc_gift_set' | t -%}{%- render 'gg-placeholder', label: ggc_ph_label, size: '1:1' -%}
       {%- endif -%}
     </a>
 
@@ -151,15 +155,16 @@
         {%- endif -%}
         {%- if ggc_choose and ggc_buyable -%}
           <a class="gg-btn gg-btn--primary gg-btn--block gg-card__atc" href="{{ product.url }}">
-            {{- choose_label | default: 'Düfte auswählen' | escape -}}
+            {%- assign ggc_choose_d = 'ts_l10n.ggc_choose' | t -%}{{- choose_label | default: ggc_choose_d | escape -}}
           </a>
         {%- elsif ggc_buyable -%}
           <button type="button" class="gg-btn gg-btn--primary gg-btn--block gg-card__atc" data-gg-atc>
-            <span data-gg-atc-text>{{ atc_label | default: 'In den Warenkorb' | escape }}</span>
+            <span data-gg-atc-text>{%- assign ggc_atc_d = 'ts_l10n.ggc_atc' | t -%}{{ atc_label | default: ggc_atc_d | escape }}</span>
           </button>
         {%- else -%}
           <button type="button" class="gg-btn gg-btn--primary gg-btn--block gg-card__atc" disabled>
-            {{ soldout_label | default: 'Ausverkauft' | escape }}
+            {%- assign ggc_soldout_d = 'ts_l10n.ggc_soldout' | t %}
+            {{ soldout_label | default: ggc_soldout_d | escape }}
           </button>
         {%- endif -%}
         <p class="gg-card__status" data-gg-status role="status" aria-live="polite"></p>
@@ -187,7 +192,7 @@
       {%- render 'gg-contents-rows', product: product, heading: contents_heading, inspired_word: ggc_word -%}
 
       <div class="gg-card__foot">
-        <a class="gg-link" href="{{ product.url }}">{{ details_label | default: 'Alle Details' | escape }}</a>
+        <a class="gg-link" href="{{ product.url }}">{%- assign ggc_details_d = 'ts_l10n.ggc_details' | t -%}{{ details_label | default: ggc_details_d | escape }}</a>
         {%- if show_swap and ggc_list != blank and swap_label != blank and ggc_set_size <= ggc_swap_max -%}
           <button type="button" class="gg-link gg-card__swap" data-gg-swap>
             {{ swap_label | escape }} <span aria-hidden="true">&rarr;</span>

@@ -23,7 +23,7 @@
 -%}
 {%- capture gw_row -%}
   <label class="gift-wrap__card">
-    <input type="checkbox" class="gift-wrap__input" aria-label="Lägg till {{ gw_product.title | escape }}"{% if gw_qty > 0 %} checked{% endif %}>
+    <input type="checkbox" class="gift-wrap__input" aria-label="{{ 'ts_l10n.lagg_till' | t }} {{ gw_product.title | escape }}"{% if gw_qty > 0 %} checked{% endif %}>
     <span class="gift-wrap__box" aria-hidden="true">
       <svg viewBox="0 0 16 16" width="14" height="14" fill="none" focusable="false"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
@@ -32,7 +32,7 @@
     {%- endif -%}
     <span class="gift-wrap__text">
       <span class="gift-wrap__title">{{ gw_product.title | escape }}</span>
-      <span class="gift-wrap__price">Lägg till för +{{ gw_variant.price | money }}</span>
+      <span class="gift-wrap__price">{{ 'ts_l10n.gw_add_for' | t }} +{{ gw_variant.price | money }}</span>
     </span>
   </label>
 {%- endcapture -%}

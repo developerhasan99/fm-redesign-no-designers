@@ -28,7 +28,52 @@
     frequency: {{ settings.scent_quiz_frequency | default: 'once_per_session' | json }},
     klaviyoEnabled: {{ settings.scent_quiz_klaviyo_enabled | json }},
     klaviyoPublicKey: {{ settings.scent_quiz_klaviyo_public_key | json | replace: '</', '<\/' }},
-    klaviyoListId: {{ settings.scent_quiz_klaviyo_list_id | json | replace: '</', '<\/' }}
+    klaviyoListId: {{ settings.scent_quiz_klaviyo_list_id | json | replace: '</', '<\/' }},
+    i18n: {
+      stampLove: {{ 'ts_l10n.sq_stamp_love' | t | json }},
+      stampSkip: {{ 'ts_l10n.sq_stamp_skip' | t | json }},
+      skip: {{ 'ts_l10n.sq_skip_label' | t | json }},
+      save: {{ 'ts_l10n.sq_save_label' | t | json }},
+      no: {{ 'ts_l10n.sq_card_no' | t | json }},
+      profile: {{ 'ts_l10n.sq_card_profile' | t | json }},
+      inspired: {{ 'ts_l10n.inspirerad_av' | t | json }},
+      shopMode: {{ 'ts_l10n.sq_shop_mode' | t | json }},
+      altScent: {{ 'ts_l10n.sq_alt_scent' | t | json }},
+      full: {{ 'ts_l10n.sq_toast_full' | t | json }},
+      saved1: {{ 'ts_l10n.sq_toast_1' | t | json }},
+      saved3: {{ 'ts_l10n.sq_toast_3' | t | json }},
+      saved5: {{ 'ts_l10n.sq_toast_5' | t | json }},
+      saved6: {{ 'ts_l10n.sq_toast_6' | t | json }},
+      fullTitle: {{ 'ts_l10n.sq_res_full_title' | t | json }},
+      fullSub: {{ 'ts_l10n.sq_res_full_sub' | t | json }},
+      shopAllCount: {{ 'ts_l10n.sq_shopall_count' | t | json }},
+      shopAll: {{ 'ts_l10n.sq_shopall' | t | json }},
+      oneScent: {{ 'ts_l10n.sq_one_scent' | t | json }},
+      manyScents: {{ 'ts_l10n.sq_many_scents' | t | json }},
+      emptyTitle: {{ 'ts_l10n.sq_empty_title' | t | json }},
+      emptySub: {{ 'ts_l10n.sq_empty_sub' | t | json }},
+      emptyH: {{ 'ts_l10n.sq_empty_h' | t | json }},
+      emptyP: {{ 'ts_l10n.sq_empty_p' | t | json }},
+      perfect: {{ 'ts_l10n.sq_perfect' | t | json }},
+      board: {{ 'ts_l10n.sq_res_title' | t | json }},
+      errNone: {{ 'ts_l10n.sq_err_none' | t | json }},
+      errTimeout: {{ 'ts_l10n.sq_err_timeout' | t | json }},
+      errGeneric: {{ 'ts_l10n.sq_err_generic' | t | json }},
+      errToast: {{ 'ts_l10n.sq_err_toast' | t | json }},
+      sending: {{ 'ts_l10n.sq_sending' | t | json }},
+      send: {{ 'ts_l10n.sq_lead_submit' | t | json }},
+      tags: {
+        Date: {{ 'ts_l10n.sq_tag_date' | t | json }},
+        Party: {{ 'ts_l10n.sq_tag_party' | t | json }},
+        Autumn: {{ 'ts_l10n.sq_tag_autumn' | t | json }},
+        Office: {{ 'ts_l10n.sq_tag_office' | t | json }},
+        Everyday: {{ 'ts_l10n.sq_tag_everyday' | t | json }},
+        Summer: {{ 'ts_l10n.sq_tag_summer' | t | json }},
+        Evening: {{ 'ts_l10n.sq_tag_evening' | t | json }},
+        Winter: {{ 'ts_l10n.sq_tag_winter' | t | json }},
+        Spring: {{ 'ts_l10n.sq_tag_spring' | t | json }}
+      }
+    }
   };
 </script>
 
@@ -82,8 +127,9 @@
           assign sq_variant = sq_variant | default: product.selected_or_first_available_variant
 
           assign sq_no = blank
-          if product.title contains 'No.'
-            assign sq_no = product.title | split: 'No.' | last | strip | split: ' ' | first
+          assign sq_title = product.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+          if sq_title contains 'No.'
+            assign sq_no = sq_title | split: 'No.' | last | strip | split: ' ' | first
           endif
           assign sq_desc = product.metafields.custom.inspiration.value.name | default: ''
           assign sq_emo = product.metafields.custom.scent_quiz_emo | default: ''
@@ -154,14 +200,14 @@
   onload="this.media='all'">
 <noscript>{{ 'scent-quiz-popup.css' | asset_url | stylesheet_tag }}</noscript>
 
-{% raw %}
+
   <div id="scent-quiz-popup-overlay" hidden>
     <div id="sq-app">
       <button
         type="button"
         id="sq-close"
         class="sq-close"
-        aria-label="Stäng doftquiz">
+        aria-label="{{ 'ts_l10n.sq_close_aria' | t }}">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -179,45 +225,34 @@
         <div class="intro-hero">
           <span class="badge-pill">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.33-8.24C.9 10.02 1.9 6.5 5.1 5.66c1.98-.52 3.9.37 4.9 1.98C11 6.03 12.92 5.14 14.9 5.66c3.2.84 4.2 4.36 2.43 7.1C18.7 16.65 12 21 12 21z" /></svg>
-            Doftquizet
+            {{ 'ts_l10n.sq_badge' | t }}
           </span>
-          <h1>Hitta din
-            <em>signaturdoft</em><br>på 60 sekunder</h1>
-          <p class="sub">Swipa genom 24 dofter, spara upp till
-            <b>6 favoriter</b>
-            och få ditt
-            <b>personliga doftboard</b>
-            att shoppa från.</p>
+          <h1>{{ 'ts_l10n.sq_title_html' | t }}</h1>
+          <p class="sub">{{ 'ts_l10n.sq_sub_html' | t }}</p>
           <div class="social-proof">
-            <b>10 000+ nöjda kunder</b>
+            <b>{{ 'ts_l10n.sq_social_proof' | t }}</b>
           </div>
           <div class="intro-preview" id="sq-introPreview"></div>
           <div class="steps">
             <div class="step">
               <span class="num">1</span>
               <span class="txt">
-                <b>Swipa</b>
-                genom 24 dofter</span>
+                {{ 'ts_l10n.sq_step1_html' | t }}</span>
             </div>
             <div class="step">
               <span class="num">2</span>
               <span class="txt">
-                <b>Höger</b>
-                för att spara,
-                <b>vänster</b>
-                för att hoppa över</span>
+                {{ 'ts_l10n.sq_step2_html' | t }}</span>
             </div>
             <div class="step">
               <span class="num">3</span>
-              <span class="txt">Få ditt
-                <b>personliga doftboard</b>
-                att shoppa från</span>
+              <span class="txt">{{ 'ts_l10n.sq_step3_html' | t }}</span>
             </div>
           </div>
         </div>
         <div class="intro-cta">
           <button class="btn-primary" id="sq-startBtn">
-            Börja swipa
+            {{ 'ts_l10n.sq_start' | t }}
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -234,7 +269,7 @@
                 stroke="currentColor"
                 stroke-width="2.5"
                 stroke-linecap="round"
-                stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Upp till 21 % parfymolja</span>
+                stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>{{ 'ts_l10n.sq_trust_oil' | t }}</span>
             <span>
               <svg
                 viewBox="0 0 24 24"
@@ -250,7 +285,7 @@
                 stroke="currentColor"
                 stroke-width="2.5"
                 stroke-linecap="round"
-                stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Vegansk &amp; cruelty-free</span>
+                stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>{{ 'ts_l10n.sq_trust_vegan' | t }}</span>
           </div>
         </div>
       </section>
@@ -266,7 +301,7 @@
           </div>
           <span class="count-chip" id="sq-countChip">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.33-8.24C.9 10.02 1.9 6.5 5.1 5.66c1.98-.52 3.9.37 4.9 1.98C11 6.03 12.92 5.14 14.9 5.66c3.2.84 4.2 4.36 2.43 7.1C18.7 16.65 12 21 12 21z" /></svg>
-            <span id="sq-countNum">0</span>/6 sparade
+            <span id="sq-countNum">0</span>{{ 'ts_l10n.sq_count_suffix' | t }}
           </span>
         </div>
         <div class="swipe-hint" id="sq-swipeHint">
@@ -278,13 +313,11 @@
               stroke-width="2.8"
               stroke-linecap="round"
               stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-            <span>Vänster för att
-              <b>hoppa över</b>
+            <span>{{ 'ts_l10n.sq_hint_skip_html' | t }}
             </span>
           </span>
           <span class="sh-save">
-            <span>Höger för att
-              <b>spara</b>
+            <span>{{ 'ts_l10n.sq_hint_save_html' | t }}
             </span>
             <svg
               viewBox="0 0 24 24"
@@ -300,7 +333,7 @@
           <button
             class="act undo"
             id="sq-undoBtn"
-            aria-label="Ångra senaste svepet"
+            aria-label="{{ 'ts_l10n.sq_undo_aria' | t }}"
             disabled>
             <svg
               viewBox="0 0 24 24"
@@ -309,12 +342,12 @@
               stroke-width="2.4"
               stroke-linecap="round"
               stroke-linejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h11a6 6 0 0 1 0 12h-3" /></svg>
-            <span class="act-lbl">Ångra</span>
+            <span class="act-lbl">{{ 'ts_l10n.sq_undo' | t }}</span>
           </button>
           <button
             class="act skip"
             id="sq-skipBtn"
-            aria-label="Hoppa över doften">
+            aria-label="{{ 'ts_l10n.sq_skip_aria' | t }}">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -322,14 +355,14 @@
               stroke-width="2.6"
               stroke-linecap="round"
               stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-            <span class="act-lbl">&#8592; Hoppa över</span>
+            <span class="act-lbl">&#8592; {{ 'ts_l10n.sq_skip_label' | t }}</span>
           </button>
           <button
             class="act love"
             id="sq-loveBtn"
-            aria-label="Spara doften">
+            aria-label="{{ 'ts_l10n.sq_save_aria' | t }}">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.33-8.24C.9 10.02 1.9 6.5 5.1 5.66c1.98-.52 3.9.37 4.9 1.98C11 6.03 12.92 5.14 14.9 5.66c3.2.84 4.2 4.36 2.43 7.1C18.7 16.65 12 21 12 21z" /></svg>
-            <span class="act-lbl">Spara &#8594;</span>
+            <span class="act-lbl">{{ 'ts_l10n.sq_save_label' | t }} &#8594;</span>
           </button>
         </div>
         <div class="see-wrap">
@@ -337,7 +370,7 @@
             class="see-matches"
             id="sq-seeMatches"
             hidden>
-            Visa mina matchningar
+            {{ 'ts_l10n.sq_see_matches' | t }}
             <b>(<span id="sq-seeCount">0</span>)</b>
             <svg
               viewBox="0 0 24 24"
@@ -357,9 +390,9 @@
       <!-- ============ RESULTS ============ -->
       <section id="sq-results" class="screen">
         <div class="res-head">
-          <span class="kicker">Din doftmatchning</span>
-          <h1 id="sq-resTitle">Ditt doftboard</h1>
-          <p id="sq-resSub">Här är dofterna du älskade. Tryck på en för att shoppa den.</p>
+          <span class="kicker">{{ 'ts_l10n.sq_kicker' | t }}</span>
+          <h1 id="sq-resTitle">{{ 'ts_l10n.sq_res_title' | t }}</h1>
+          <p id="sq-resSub">{{ 'ts_l10n.sq_res_sub' | t }}</p>
           <span class="res-save">
             <svg
               viewBox="0 0 24 24"
@@ -367,11 +400,11 @@
               stroke="currentColor"
               stroke-width="2.2"
               stroke-linecap="round"
-              stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4" /><path d="M4 6v12a2 2 0 0 0 2 2h14v-4" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>Sex 50 ml-flaskor för mindre än en designerparfym</span>
+              stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4" /><path d="M4 6v12a2 2 0 0 0 2 2h14v-4" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>{{ 'ts_l10n.sq_res_save' | t }}</span>
         </div>
 
         <div class="board-title">
-          <h2>Dina sparade dofter</h2>
+          <h2>{{ 'ts_l10n.sq_board_title' | t }}</h2>
           <span class="cnt" id="sq-boardCnt"></span>
         </div>
         <div class="board" id="sq-board"></div>
@@ -384,7 +417,7 @@
               stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
-              stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Upp till 21 % parfymolja</span>
+              stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>{{ 'ts_l10n.sq_trust_oil' | t }}</span>
           <span>
             <svg
               viewBox="0 0 24 24"
@@ -400,7 +433,7 @@
               stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
-              stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Vegansk &amp; cruelty-free</span>
+              stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>{{ 'ts_l10n.sq_trust_vegan' | t }}</span>
         </div>
 
         <div class="lead-card" id="sq-leadCard">
@@ -420,8 +453,8 @@
                   rx="2" /><path d="m22 7-10 5L2 7" /></svg>
             </div>
             <div>
-              <h3>Mejla ditt doftboard till dig själv</h3>
-              <div class="lc-sub">Vi skickar dina sparade dofter så att du kan komma tillbaka till dem när du vill.</div>
+              <h3>{{ 'ts_l10n.sq_lead_title' | t }}</h3>
+              <div class="lc-sub">{{ 'ts_l10n.sq_lead_sub' | t }}</div>
             </div>
           </div>
           <form
@@ -433,10 +466,10 @@
               id="sq-emailInput"
               inputmode="email"
               autocomplete="email"
-              placeholder="din@mejl.se"
-              aria-label="E-postadress">
+              placeholder="{{ 'ts_l10n.sq_email_placeholder' | t }}"
+              aria-label="{{ 'ts_l10n.sq_email_aria' | t }}">
             <button type="submit" id="sq-leadSubmitBtn">
-              <span id="sq-leadSubmitLabel">Skicka mitt board</span>
+              <span id="sq-leadSubmitLabel">{{ 'ts_l10n.sq_lead_submit' | t }}</span>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -445,7 +478,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
-            <div class="lead-fine">Ingen spam, bara doftidéer. Avsluta när du vill.</div>
+            <div class="lead-fine">{{ 'ts_l10n.sq_lead_fine' | t }}</div>
           </form>
           <div class="lead-success" id="sq-leadSuccess">
             <div class="chk">
@@ -457,13 +490,13 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
             </div>
-            <h3>Skickat! Kolla din inkorg.</h3>
-            <p>Ditt doftboard är på väg.</p>
+            <h3>{{ 'ts_l10n.sq_lead_ok_title' | t }}</h3>
+            <p>{{ 'ts_l10n.sq_lead_ok_text' | t }}</p>
           </div>
         </div>
 
         <div class="explainer">
-          <h3>Två sätt att shoppa ditt board</h3>
+          <h3>{{ 'ts_l10n.sq_exp_title' | t }}</h3>
           <div class="exp-cols">
             <div class="exp-col">
               <div class="h">
@@ -473,8 +506,8 @@
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
-                  stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>Shoppa dem var för sig</div>
-              <p>Tryck på en doft på ditt board för att shoppa den separat.</p>
+                  stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>{{ 'ts_l10n.sq_exp1_h' | t }}</div>
+              <p>{{ 'ts_l10n.sq_exp1_p' | t }}</p>
             </div>
             <div class="exp-col">
               <div class="h">
@@ -484,8 +517,8 @@
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
-                  stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5c0 2 1 3 1 5h8c0-2 1-3 1-5a5 5 0 0 0-5-5Z" /><path d="M9 17h6M10 21h4" /></svg>Bygg bundlet med 6 dofter</div>
-              <p>Ta med hela ditt board till bundle-byggaren. Dina val kommer förifyllda.</p>
+                  stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5c0 2 1 3 1 5h8c0-2 1-3 1-5a5 5 0 0 0-5-5Z" /><path d="M9 17h6M10 21h4" /></svg>{{ 'ts_l10n.sq_exp2_h' | t }}</div>
+              <p>{{ 'ts_l10n.sq_exp2_p' | t }}</p>
             </div>
           </div>
         </div>
@@ -498,7 +531,7 @@
             stroke-width="2.3"
             stroke-linecap="round"
             stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
-          Börja om
+          {{ 'ts_l10n.sq_retake' | t }}
         </button>
 
         <div class="res-cta-float">
@@ -513,7 +546,7 @@
                 <circle stroke-width="6" cx="33" cy="33" r="30" fill="none" class="path"></circle>
               </svg>
             </span>
-            <span class="btn-shopall__label">Bygg mitt bundle med 6 dofter</span>
+            <span class="btn-shopall__label">{{ 'ts_l10n.sq_shopall' | t }}</span>
           </a>
           <div class="btn-shopall__error" id="sq-shopAllError" role="alert" hidden></div>
         </div>
@@ -521,16 +554,17 @@
 
     </div>
   </div>
-{% endraw %}
+
 
 {%- comment -%} Hidden on the Bundle & Save page (Adrian 07.11) {%- endcomment -%}
 {% if settings.scent_quiz_show_floating_button and product.template_suffix != 'bundle-save' %}
+  {%- assign ts_sq_fab_fallback = 'ts_l10n.sq_fab_label' | t -%}
   <button
     type="button"
     id="scent-quiz-fab"
     class="sq-fab sq-fab--{{ settings.scent_quiz_button_position | default: 'bottom_right' }}">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.33-8.24C.9 10.02 1.9 6.5 5.1 5.66c1.98-.52 3.9.37 4.9 1.98C11 6.03 12.92 5.14 14.9 5.66c3.2.84 4.2 4.36 2.43 7.1C18.7 16.65 12 21 12 21z" /></svg>
-    <span>{{ settings.scent_quiz_button_label | default: 'Hitta din doft' }}</span>
+    <span>{{ settings.scent_quiz_button_label | default: ts_sq_fab_fallback }}</span>
   </button>
 {% endif %}
 

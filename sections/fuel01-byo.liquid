@@ -80,7 +80,7 @@
 
     assign ribbon = st.ribbon_text
     if ribbon == blank and paid_count > 0
-      assign ribbon = 'Köp ' | append: paid_count | append: ', få 1 gratis'
+      assign ribbon = 'ts_l10n.buy_x_get_y' | t: paid: paid_count, free: 1
     endif
 
     comment
@@ -244,8 +244,8 @@
                     <button
                       type="button"
                       class="fuel01-slot__x"
-                      :aria-label="'Ta bort ' + slot({{ slot_index }}).name"
-                      :title="'Ta bort ' + slot({{ slot_index }}).name"
+                      :aria-label="{{ 'ts_l10n.ta_bort' | t | json | escape }} + ' ' + slot({{ slot_index }}).name"
+                      :title="{{ 'ts_l10n.ta_bort' | t | json | escape }} + ' ' + slot({{ slot_index }}).name"
                       @click="removeAt({{ slot_index }})">
                       <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                     </button>
@@ -381,10 +381,10 @@
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M2 6 H18 M5 10 H15 M8 14 H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          Filtrera och sortera
+          {{ 'ts_l10n.byo_filter_sort' | t }}
         </button>
         <span class="fuel01-controls__count" x-text="countText">
-          {%- if eligible_count == 1 -%}1 produkt{%- else -%}{{ eligible_count }} produkter{%- endif -%}
+          {%- if eligible_count == 1 -%}{{ 'ts_l10n.byo_count_one' | t }}{%- else -%}{{ 'ts_l10n.byo_count_many' | t | replace: '[n]', eligible_count }}{%- endif -%}
         </span>
         {%- comment -%}
           The search stands on its own above the disclosure, at every width.
@@ -413,22 +413,22 @@
         </form>
         <div class="fuel01-controls__row">
           <div class="fuel01-controls__filters">
-            <span class="fuel01-controls__label" aria-hidden="true">Filter:</span>
+            <span class="fuel01-controls__label" aria-hidden="true">{{ 'ts_l10n.byo_filter_label' | t }}</span>
             {%- comment -%} No brand filter: house names are not shown, see NO-DESIGNERS.md. {%- endcomment -%}
             {%- if gender_options.size > 0 -%}
-              <select class="fuel01-controls__select" aria-label="Kön" x-model="gender">
-                <option value="">Kön</option>
+              <select class="fuel01-controls__select" aria-label="{{ 'ts_l10n.byo_gender' | t }}" x-model="gender">
+                <option value="">{{ 'ts_l10n.byo_gender' | t }}</option>
                 {%- for option in gender_options -%}
                   <option value="{{ option | escape }}">{{ option | escape }}</option>
                 {%- endfor -%}
               </select>
             {%- endif -%}
             <label class="fuel01-controls__sort">
-              <span class="fuel01-controls__label">Sortera efter:</span>
+              <span class="fuel01-controls__label">{{ 'ts_l10n.sort_by' | t }}</span>
               <select class="fuel01-controls__select" x-model="sort" @change="resort()">
-                <option value="featured">Utvald</option>
-                <option value="price-asc">Pris: lågt till högt</option>
-                <option value="price-desc">Pris: högt till lågt</option>
+                <option value="featured">{{ 'ts_l10n.sort_featured' | t }}</option>
+                <option value="price-asc">{{ 'ts_l10n.sort_price_asc' | t }}</option>
+                <option value="price-desc">{{ 'ts_l10n.sort_price_desc' | t }}</option>
               </select>
             </label>
           </div>
@@ -541,7 +541,7 @@
             {%- endcomment -%}
             <div class="fuel01-card__titles">
               <p class="fuel01-card__title">
-                <a class="fuel01-card__title-link" href="{{ grid_product.url }}" target="_blank" rel="noopener">{{ grid_product.title | escape }}<span class="visually-hidden"> (öppnas i ny flik)</span></a>
+                <a class="fuel01-card__title-link" href="{{ grid_product.url }}" target="_blank" rel="noopener">{{ grid_product.title | escape }}<span class="visually-hidden"> {{ 'ts_l10n.opens_new_tab' | t }}</span></a>
               </p>
             </div>
             <p class="fuel01-card__price">
@@ -563,7 +563,7 @@
               :class="{ 'fuel01-card__cta--active': isSelected({{ grid_product.id }}), 'fuel01-card__cta--blocked': !canToggle({{ grid_product.id }}) }"
               :disabled="!canToggle({{ grid_product.id }})"
               :aria-pressed="isSelected({{ grid_product.id }})"
-              aria-label="Lägg till {{ grid_product.title | escape }}"
+              aria-label="{{ 'ts_l10n.lagg_till' | t }} {{ grid_product.title | escape }}"
               :aria-label="ctaName({{ grid_product.id }}, $el)"
               :title="ctaName({{ grid_product.id }}, $el)"
               @click="toggle({{ grid_product.id }})">
@@ -618,8 +618,8 @@
                   <button
                     type="button"
                     class="fuel01-sticky__x"
-                    :aria-label="'Ta bort ' + slot({{ forloop.index0 }}).name"
-                    :title="'Ta bort ' + slot({{ forloop.index0 }}).name"
+                    :aria-label="{{ 'ts_l10n.ta_bort' | t | json | escape }} + ' ' + slot({{ forloop.index0 }}).name"
+                    :title="{{ 'ts_l10n.ta_bort' | t | json | escape }} + ' ' + slot({{ forloop.index0 }}).name"
                     @click="removeAt({{ forloop.index0 }})">
                     <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                   </button>
@@ -974,7 +974,7 @@
             // How many scents match, not how many happen to be rendered, and
             // Swedish wants "1 produkt" for one of them.
             const n = this.matchCount;
-            return n === 1 ? '1 produkt' : n + ' produkter';
+            return n === 1 ? {{ 'ts_l10n.byo_count_one' | t | json }} : {{ 'ts_l10n.byo_count_many' | t | json }}.replace('[n]', n);
           },
           resort() {
             const wrap = this.$refs.cards;
@@ -1012,7 +1012,7 @@
             // The visible label says which step the scent is in; the name says
             // what pressing the button will do, and to which scent.
             const card = el ? el.closest('[data-fuel01-card]') : null;
-            return (this.isSelected(id) ? 'Ta bort ' : 'Lägg till ') + (card ? card.dataset.name : '');
+            return (this.isSelected(id) ? {{ 'ts_l10n.ta_bort' | t | json }} + ' ' : {{ 'ts_l10n.lagg_till' | t | json }} + ' ') + (card ? card.dataset.name : '');
           },
           canToggle(id) {
             if (this.isSelected(id)) return true;
@@ -1230,7 +1230,7 @@
             } catch (err) {
               this.busy = false;
               // The store's own error text (e.g. sold out) is Swedish; a network error's message is the browser's English.
-              window.alert(err?.description || 'Något gick fel. Försök igen.');
+              window.alert(err?.description || {{ 'ts_l10n.error_try_again' | t | json }});
             }
           }
         };

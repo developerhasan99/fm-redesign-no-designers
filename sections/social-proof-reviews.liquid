@@ -244,7 +244,7 @@
             <div
               class="stars review-stars"
               role="img"
-              aria-label="{{ block.settings.rating }} av 5 stjärnor">
+              aria-label="{{ 'ts_l10n.spr_rating_of_5' | t: rating: block.settings.rating }}">
               {%- for i in (1..5) -%}
                 <svg
                   {% if i > block.settings.rating %}
@@ -316,7 +316,7 @@
         var d = document.createElement('button');
         d.type = 'button';
         d.className = 'dot';
-        d.setAttribute('aria-label', 'Recension ' + (i + 1));
+        d.setAttribute('aria-label', {{ 'ts_l10n.spr_review_n' | t | json }}.replace('[n]', i + 1));
         d.addEventListener('click', go.bind(null, i));
         dotsWrap.appendChild(d);
       }

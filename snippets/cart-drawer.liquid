@@ -164,7 +164,7 @@
                                   {%- if property.last != blank and property_first_char != '_' -%}
                                     <li class="product-option">
                                       <dt>
-                                        {% if property.first == 'Inspired By' %}Inspirerad av
+                                        {% if property.first == 'Inspired By' %}{{ 'ts_l10n.inspirerad_av' | t }}
                                         {% else %}
                                           {{ property.first }}{% endif %}:</dt>
                                       <dd>
@@ -496,7 +496,7 @@
               </div>
 
               <div class="totals flex-wrap gap-4 !mb-2" role="status">
-                <h2 class="discount_text">Rabatt:</h2>
+                <h2 class="discount_text">{{ 'ts_l10n.f62_rabatt' | t }}:</h2>
                 <p class="discount_value">
                   <span class="text-green-700 text-sm font-semibold">-{{ cart.original_total_price | minus: cart.total_price | money_with_currency }}</span>
                 </p>
@@ -528,7 +528,7 @@
               src="{{ 'payment-badge.png' | asset_img_url: '800x' }}"
               srcset="{{ 'payment-badge.png' | asset_img_url: '800x' }} 800w, {{ 'payment-badge.png' | asset_img_url: '1200x' }} 1200w"
               sizes="(min-width: 750px) 400px, 100vw"
-              alt="Payment methods"
+              alt="{{ 'ts_l10n.qb_payment_methods_alt' | t }}"
               width="100%"
               height="auto"
               loading="lazy">

@@ -37,6 +37,7 @@
   if pm_fm != blank
     assign pm_image = pm_fm.preview_image
   endif
+  assign pm_alt_src = pm_fm.alt | default: product.featured_media.alt | default: pm_image.alt
 
   assign pm_tags = product.tags | join: ',' | downcase | prepend: ',' | append: ','
   assign pm_is_new = false
@@ -60,7 +61,7 @@
   {%- if request.page_type == 'search' or pm_frag_role == 'search' -%}{%- assign pm_show_insp = false -%}{%- endif -%}
 {%- endif -%}
 {%- comment -%} Brand-free name for every product (masked ones also lose the bottle image), alt with brands removed (NO-DESIGNERS.md). {%- endcomment -%}
-{%- capture pm_alt -%}{%- render 'pm-designer-short', product: product, text: pm_image.alt -%}{%- endcapture -%}
+{%- capture pm_alt -%}{%- render 'pm-designer-short', product: product, text: pm_alt_src -%}{%- endcapture -%}
 
 <a href="{{ product.url }}" class="pm-card pm-card--product fm-grid-card{% if atc_variant %} ts-atc-card{% if atc_sizes > 1 %} ts-atc-card--sizes{% endif %}{% endif %}"{% if atc_variant %} data-ts-variant-id="{{ atc_variant.id }}"{% endif %}>
   <div class="pm-card__media">
@@ -138,7 +139,7 @@
       {%- comment -%} Room for the chips and the button, which sit outside the link (product-card.liquid) {%- endcomment -%}
       <div class="ts-atc-spacer" aria-hidden="true"></div>
     {%- else -%}
-      <span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: 'Se doften' }}</span>
+      {%- assign pm_btn_d = 'ts_l10n.se_doften' | t -%}<span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: pm_btn_d }}</span>
     {%- endif -%}
   </div>
 </a>

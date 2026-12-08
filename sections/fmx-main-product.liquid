@@ -157,7 +157,7 @@
                   {%- capture fmx_insp_designer -%}
                     {%- if fmx_insp_show_price -%}
                       <span class="pm-inspired__designer">
-                        <span class="pm-inspired__designer-label">Designerpris</span>
+                        <span class="pm-inspired__designer-label">{{ 'ts_l10n.designer_price' | t }}</span>
                         <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
                       </span>
                     {%- endif -%}
@@ -185,7 +185,7 @@
               {% when 'scent_intensity' %}
                 {% if product.metafields.custom.scent_intensity != blank %}
                   <div class="flex items-center gap-[5px]">
-                    Doftintensitetsskala: <span class="text-highlight leading-4">Påstående</span>
+                    {{ 'ts_l10n.intensity_scale' | t }} <span class="text-highlight leading-4">{{ 'ts_l10n.intensity_assertive' | t }}</span>
                     {% assign intensity = product.metafields.custom.scent_intensity.value | times: 1 %}
                     <div class="flex gap-[5px] items-center justify-center ml-1">
                         {% for i in (1..3) %}
@@ -197,7 +197,7 @@
               {% when 'made_in_the_eu' %}
                 <div {{ block.shopify_attributes }}>
                   <div class="fmx-eu">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="🇪🇺" height="20" width="20" class="fmx-eu__flag"> <span>Made in the EU</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" alt="🇪🇺" height="20" width="20" class="fmx-eu__flag"> <span>{{ 'ts_l10n.made_in_eu' | t }}</span>
                   </div>
                 </div>
               {%- when 'social_proof_review' -%}
@@ -214,7 +214,7 @@
                   {%- endif -%}
                   <p class="text-sm text-gray-800 leading-snug m-0 flex items-center gap-1">
                     <span class="font-bold">{{ block.settings.author_name }}</span>
-                    <img src="{{ 'trust-star.svg' |  asset_url }}" alt="Star" height="18" width="18">
+                    <img src="{{ 'trust-star.svg' |  asset_url }}" alt="{{ 'ts_l10n.star_alt' | t }}" height="18" width="18">
                     {{ block.settings.review_text }}
                   </p>
                 </div>
@@ -222,7 +222,7 @@
                 {%- comment -%} FM editorial designer price line; same value and money format as live. {%- endcomment -%}
                 {% if product.metafields.custom.original_retail_price != blank %}
                   <p class="pm-designer-line" {{ block.shopify_attributes }}>
-                    <span class="pm-designer-line__label">Designerpris</span>
+                    <span class="pm-designer-line__label">{{ 'ts_l10n.designer_price' | t }}</span>
                     <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
                   </p>
                 {% endif %}
@@ -409,10 +409,10 @@
               {%- when 'shipping_text' -%}
                 <div class="!my-6">
                   <p class="my-0 text-center font-semibold tracking-normal">
-                    5-8 Days Delivery to <span class="shipping_location">{{ localization.country.name }}</span>
+                    {{ 'ts_l10n.ship_days_to' | t }} <span class="shipping_location">{{ localization.country.name }}</span>
                   </p>
                   <p class="my-0 text-center tracking-normal shipping_text_canada">
-                    *Shipping Fee Calculated At Checkout
+                    {{ 'ts_l10n.shipping_fee_checkout' | t }}
                   </p>
                 </div>
               {%- when 'selling_points' -%}
@@ -452,7 +452,7 @@
                   <div class="fmx-guarantee__row">
                     <img
                       src="https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431"
-                      alt="Tumme upp märke"
+                      alt="{{ 'ts_l10n.thumbs_up_alt' | t }}"
                       class="fmx-guarantee__img"
                       width="40"
                       height="40" />
@@ -561,7 +561,7 @@
                 {% endif %}
               {%- when 'afterpay' -%}
                 <div id="afterpay" class="flex items-center gap-1.5 flex-wrap tracking-normal">
-                  <span class="text-black">4 räntefria delbetalningar på <span id="afterpay_price">{{ product.price |  divided_by: 4 |  money }}</span> med</span> <img src="{{ "Klarna_Payment_Badge.svg" |  asset_url }}" height="21" width="60" alt="AfterPay">
+                  <span class="text-black">{{ 'ts_l10n.klarna_pre' | t }} <span id="afterpay_price">{{ product.price |  divided_by: 4 |  money }}</span> {{ 'ts_l10n.klarna_post' | t }}</span> <img src="{{ "Klarna_Payment_Badge.svg" |  asset_url }}" height="21" width="60" alt="AfterPay">
                 </div>
               {%- when 'selling_fast' -%}
                 {% render 'selling-fast', block: block %}
@@ -571,7 +571,7 @@
                     <img class="w-full h-auto" src="https://cdn.shopify.com/s/files/1/0086/7932/5753/files/people-images.png?v=1756736550" alt="" height="" width="">
                   </div>
                   <div class="col-span-2">
-                    <p class="my-0 leading-snug tracking-normal">Over <strong>826</strong> peoples from <span class="shipping_location font-semibold">{{ localization.country.name }}</span> have ordered in the last 7 days.</p>
+                    <p class="my-0 leading-snug tracking-normal">{{ 'ts_l10n.people_ordered_pre_html' | t }} <span class="shipping_location font-semibold">{{ localization.country.name }}</span> {{ 'ts_l10n.people_ordered_post' | t }}</p>
                   </div>
                 </div>
               {%- when 'cta_review' -%}
@@ -581,7 +581,7 @@
                   </div>
                   <h3 class="mb-0 mt-2 text-base font-semibold text-gray-500 tracking-normal">
                     {{ product.metafields.custom.cta_review.value.author }}
-                    <span class="jdgm-prev-badge__stars text-sm ml-2" data-score="5.00" tabindex="0" aria-label="5.00 stars" role="button"> <span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span> </span>
+                    <span class="jdgm-prev-badge__stars text-sm ml-2" data-score="5.00" tabindex="0" aria-label="{{ 'ts_l10n.stars_5_aria' | t }}" role="button"> <span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span><span class="jdgm-star jdgm--on"></span> </span>
                   </h3>
                 </div>
               {%- when 'videos' -%}
@@ -626,7 +626,7 @@
                   <span class="pm-rating__score">
                     {%- render 'fmx-stars', rating: block.settings.rating, size: 14 -%}
                     {%- if block.settings.rating != blank -%}
-                      <span class="pm-rating__label">Utmärkt {{ block.settings.rating }}</span>
+                      <span class="pm-rating__label">{{ 'ts_l10n.rating_excellent' | t: rating: block.settings.rating }}</span>
                       <span class="pm-rating__sep" aria-hidden="true">|</span>
                     {%- endif -%}
                     <a class="pm-rating__link" href="#reviews">{{ block.settings.text }}</a>
@@ -642,7 +642,7 @@
                         {%- if product.compare_at_price > product.price -%}
                           {%- assign discount_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
                         {%- endif -%}
-                        <span class="pm-badge pm-badge--ink">{% if discount_percent > 0 %}-{{ discount_percent }}%{% else %}Rea{% endif %}</span>
+                        <span class="pm-badge pm-badge--ink">{% if discount_percent > 0 %}-{{ discount_percent }}%{% else %}{{ 'ts_l10n.sale_badge' | t }}{% endif %}</span>
                       {%- endif -%}
                       {%- if product.tags contains 'bestseller' -%}
                         <span class="pm-badge pm-badge--outline">{{ 'ts_l10n.bastsaljare' | t }}</span>
@@ -1192,16 +1192,16 @@
               {% when 'dialect_notes' %}
                 {% if product.metafields.custom.upper_notes.value != blank or product.metafields.custom.center_notes.value != blank or product.metafields.custom.deeper_notes.value != blank %}
                   <div class="space-y-4">
-                    <h3 class="font-semibold text-lg">Så Doftar Den:</h3>
+                    <h3 class="font-semibold text-lg">{{ 'ts_l10n.sa_doftar_den' | t }}:</h3>
                     {% if product.metafields.custom.upper_notes.value != blank %}
                       <div class="flex gap-3 flex-wrap">
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'top-notes.png' | asset_url }}"
-                            alt="Top Notes"
+                            alt="{{ 'ts_l10n.notes_top_alt' | t }}"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">TOP</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'ts_l10n.notes_top_caps' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.upper_notes.value %}
@@ -1223,10 +1223,10 @@
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'middle-notes.png' | asset_url }}"
-                            alt="Middle Notes"
+                            alt="{{ 'ts_l10n.notes_middle_alt' | t }}"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">MIDDLE</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'ts_l10n.notes_middle_caps' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.center_notes.value %}
@@ -1248,10 +1248,10 @@
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'base-notes.png' | asset_url }}"
-                            alt="Base Notes"
+                            alt="{{ 'ts_l10n.notes_base_alt' | t }}"
                             width="24"
                             height="24">
-                          <h3 class="font-semibold tracking-widest text-sm my-0">BASE</h3>
+                          <h3 class="font-semibold tracking-widest text-sm my-0">{{ 'ts_l10n.notes_base_caps' | t }}</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                           {% for note in product.metafields.custom.deeper_notes.value %}

@@ -60,7 +60,8 @@
   endif
   assign bb_limit = st.pool_limit | default: 200 | plus: 0
   assign bb_size_tok = st.bottle_size | default: '50ml' | strip | downcase | remove: ' '
-  assign bb_word = st.inspired_word | default: 'Inspirerad av'
+  assign bb_word_d = 'ts_l10n.inspirerad_av' | t
+  assign bb_word = st.inspired_word | default: bb_word_d
   assign bb_anchor = st.anchor | default: 'skapa-eget' | handleize
   assign bb_img = st.image
   if bb_img == blank and st.image_product != blank
@@ -79,31 +80,46 @@
   endfor
 
   # Every string the JS writes: printed once below as hidden page text (Weglot translates it) and once in the config
-  assign tx_count = st.count_label | default: '[n] dofter'
-  assign tx_add = st.add_label | default: 'Lägg till'
-  assign tx_new = st.new_badge | default: 'Nyhet'
-  assign tx_best = st.best_badge | default: 'Bästsäljare'
+  assign tx_count_d = 'ts_l10n.gg_count' | t
+  assign tx_count = st.count_label | default: tx_count_d
+  assign tx_add_d = 'ts_l10n.lagg_till' | t
+  assign tx_add = st.add_label | default: tx_add_d
+  assign tx_new_d = 'ts_l10n.gg_new' | t
+  assign tx_new = st.new_badge | default: tx_new_d
+  assign tx_best_d = 'ts_l10n.bastsaljare' | t
+  assign tx_best = st.best_badge | default: tx_best_d
   assign tx_in_cart = 'ts_l10n.gg_in_cart' | t
   assign tx_in_cart_one = 'ts_l10n.gg_in_cart_one' | t
   assign tx_start = 'ts_l10n.gg_start' | t
-  assign tx_to_one = 'Lägg till [n] doft till för [pct]% rabatt'
-  assign tx_to_many = 'Lägg till [n] dofter till för [pct]% rabatt'
-  assign tx_top = 'Högsta rabatten uppnådd'
+  assign tx_to_one = 'ts_l10n.gg_to_one' | t
+  assign tx_to_many = 'ts_l10n.gg_to_many' | t
+  assign tx_top = 'ts_l10n.gg_top' | t
   if bb_flat != blank
     assign tx_start = bb_flat
     assign tx_top = bb_flat
   endif
   assign tx_save = 'ts_l10n.gg_save' | t
-  assign tx_added = st.added_label | default: 'Tillagd i varukorgen'
-  assign tx_goal_gift = st.goal_gift_label | default: 'Mysteriedoft'
-  assign tx_goal_ship = st.goal_ship_label | default: 'Fri frakt'
-  assign tx_to_gift = 'Ytterligare [amount] till en mysteriedoft'
-  assign tx_to_ship = 'Ytterligare [amount] till fri frakt'
-  assign tx_goals_done = 'Alla presenter upplåsta'
-  assign tx_remove = 'Ta bort'
-  assign tx_error = st.error | default: 'Det gick inte. Försök igen.'
-  assign tx_none = st.no_results | default: 'Ingen doft hittades.'
-  assign tx_more = st.show_more | default: 'Visa [n] dofter till'
+  assign tx_added_d = 'ts_l10n.gg_added' | t
+  assign tx_added = st.added_label | default: tx_added_d
+  assign tx_goal_gift_d = 'ts_l10n.gg_goal_gift' | t
+  assign tx_goal_gift = st.goal_gift_label | default: tx_goal_gift_d
+  assign tx_goal_ship_d = 'ts_l10n.gg_goal_ship' | t
+  assign tx_goal_ship = st.goal_ship_label | default: tx_goal_ship_d
+  assign tx_to_gift = 'ts_l10n.gg_to_gift' | t
+  assign tx_to_ship = 'ts_l10n.gg_to_ship' | t
+  assign tx_goals_done = 'ts_l10n.gg_goals_done' | t
+  assign tx_remove = 'ts_l10n.ta_bort' | t
+  assign tx_error_d = 'ts_l10n.gg_error' | t
+  assign tx_error = st.error | default: tx_error_d
+  assign tx_none_d = 'ts_l10n.gg_none' | t
+  assign tx_none = st.no_results | default: tx_none_d
+  assign tx_more_d = 'ts_l10n.gg_more' | t
+  assign tx_more = st.show_more | default: tx_more_d
+  assign tx_bottle_d = 'ts_l10n.gg_bottle' | t
+  assign tx_number = 'ts_l10n.gg_number' | t
+  assign tx_set_title_d = 'ts_l10n.gg_set_title' | t
+  assign tx_checkout_d = 'ts_l10n.gg_checkout' | t
+  assign tx_to_cart_d = 'ts_l10n.gg_to_cart' | t
 
   assign bb_status0 = tx_start | replace: '[n]', bb_first_min | replace: '[pct]', bb_first_pct
 -%}
@@ -121,7 +137,7 @@
       <script type="application/json" data-gg-config>
         {
           "steps": [{{ bb_steps_json }}],
-          "bottleLabel": {{ st.bottle_label | default: 'Flaska' | json }},
+          "bottleLabel": {{ st.bottle_label | default: tx_bottle_d | json }},
           "pageSize": 12,
           "cartUrl": {{ routes.cart_url | json }},
           "moneyWithCurrency": {{ shop.money_with_currency_format | json }},
@@ -145,7 +161,7 @@
             {%- endfor -%}
           ],
           "t": {
-            "number": "Nr. [n]",
+            "number": {{ tx_number | json }},
             "inspired": {{ bb_word | json }},
             "count": {{ tx_count | json }},
             "add": {{ tx_add | json }},
@@ -178,7 +194,7 @@
         elements (Weglot merges those into one untranslated sentence). gg-builder.js reads these over the config.
       {%- endcomment -%}
       <div hidden data-gg-texts>
-        <div data-k="number">Nr. [n]</div>
+        <div data-k="number">{{ tx_number | escape }}</div>
         <div data-k="inspired">{{ bb_word | escape }}</div>
         <div data-k="count">{{ tx_count | escape }}</div>
         <div data-k="add">{{ tx_add | escape }}</div>
@@ -361,7 +377,7 @@
 
         <div class="gg-bb__sum" data-sum>
           <div class="gg-bb__sum-line">
-            <span class="gg-bb__sum-title">{{ st.set_title | default: 'Ditt set' | escape }}</span>
+            <span class="gg-bb__sum-title">{{ st.set_title | default: tx_set_title_d | escape }}</span>
             <span class="gg-bb__of" data-of>{{ tx_in_cart | replace: '[n]', '0' | escape }}</span>
           </div>
 
@@ -377,7 +393,7 @@
                 {%- if s_min < 1 or s_pct < 1 -%}{%- continue -%}{%- endif -%}
                 <li class="gg-bb__step-mark" data-step-min="{{ s_min }}">
                   <strong>-{{ s_pct }}%</strong>
-                  <span>{{ s_min }} dofter</span>
+                  <span>{{ tx_count_d | replace: '[n]', s_min }}</span>
                 </li>
               {%- endfor -%}
             </ol>
@@ -407,7 +423,7 @@
                 {{ bb_wrap_img | image_url: width: 160 | image_tag: class: 'gg-bb__wrap-img', width: 48, height: 48, loading: 'lazy', alt: '' }}
               {%- endif -%}
               <span class="gg-bb__wrap-txt">
-                <span class="gg-bb__wrap-title">{{ bb_wrap_block.settings.label | default: 'Slå in som present' | escape }}</span>
+                <span class="gg-bb__wrap-title">{%- assign bb_wrap_label_d = 'ts_l10n.gg_wrap' | t -%}{{ bb_wrap_block.settings.label | default: bb_wrap_label_d | escape }}</span>
                 {%- if bb_wrap_block.settings.text != blank -%}
                   <span class="gg-bb__wrap-sub">{{ bb_wrap_block.settings.text | escape }}</span>
                 {%- endif -%}
@@ -423,7 +439,7 @@
             <input class="gg-bb__wrap-input" type="checkbox" data-ins>
             <span class="gg-bb__wrap-switch" aria-hidden="true"></span>
             <span class="gg-bb__wrap-txt">
-              <span class="gg-bb__wrap-title gg-bb__ins-title" data-ins-title>Fraktskydd</span>
+              <span class="gg-bb__wrap-title gg-bb__ins-title" data-ins-title>{{ 'ts_l10n.gg_shipping_protection' | t }}</span>
               <span class="gg-bb__wrap-sub" data-ins-sub>{{ 'ts_l10n.skyddar_bestallningen_mot_forlust_och_sk' | t }}</span>
             </span>
             <span class="gg-bb__wrap-price" data-ins-price></span>
@@ -446,7 +462,7 @@
           </div>
 
           <p class="gg-bb__added" role="status" aria-live="polite" data-bb-added hidden></p>
-          <button type="button" class="gg-btn gg-btn--primary gg-btn--block gg-bb__cta" data-cta disabled>{{ st.checkout_label | default: 'Till kassan' | escape }}</button>
+          <button type="button" class="gg-btn gg-btn--primary gg-btn--block gg-bb__cta" data-cta disabled>{{ st.checkout_label | default: tx_checkout_d | escape }}</button>
           <p class="gg-bb__err" role="alert" data-err hidden></p>
           {%- if st.fine_print != blank -%}<p class="gg-bb__fine">{{ st.fine_print | escape }}</p>{%- endif -%}
           {%- comment -%} Same trust pair as the store's FM buy box (fmx-variant-selector) {%- endcomment -%}
@@ -557,7 +573,7 @@
         <p class="gg-bb__added gg-bb__bar-added" aria-hidden="true" data-bb-added hidden></p>
         <div class="gg-bb__bar-in">
           <div class="gg-bb__bar-steps">{{ bb_steps_html }}</div>
-          <button type="button" class="gg-bb__bar-cart" data-bar-cta aria-label="{{ st.cta | default: 'Till varukorgen' | escape }}" disabled>
+          <button type="button" class="gg-bb__bar-cart" data-bar-cta aria-label="{{ st.cta | default: tx_to_cart_d | escape }}" disabled>
             {%- comment -%} Same bag icon as the header cart (sections/header.liquid) {%- endcomment -%}
             {%- render 'pm-icon', icon: 'bag', size: 24, stroke: 1.5, class: 'icon icon-cart' -%}
             <span class="gg-bb__bar-badge" data-bar-badge hidden>0</span>

@@ -45,10 +45,10 @@
         assign option_index = forloop.index0
         assign option_name_down = option.name | downcase
         assign option_kind = 'other'
-        assign option_heading = 'Välj ' | append: option_name_down
+        assign option_heading = 'ts_l10n.opt_choose_option' | t: option: option_name_down
         if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym'
           assign option_kind = 'size'
-          assign option_heading = 'Välj storlek'
+          assign option_heading = 'ts_l10n.valj_storlek' | t
         endif
       %}
       <div class="flex justify-between items-center mb-3 {% if forloop.first %}!mt-6{% else %}!mt-4{% endif %}">
@@ -95,7 +95,7 @@
 {% elsif product.variants.size > 1 and product.available %}
   {% comment %} Variant Selector {% endcomment %}
   <div class="flex justify-between items-center mb-3 !mt-6">
-    <h2 class="m-0 text-base font-semibold">Välj storlek:</h2>
+    <h2 class="m-0 text-base font-semibold">{{ 'ts_l10n.valj_storlek' | t }}:</h2>
     <div class="text-sm italic text-gray-500">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</div>
   </div>
 
@@ -229,7 +229,7 @@
   <img
     class="max-w-full mx-auto mt-8 block [filter:grayscale(1)]"
     src="{{ 'payment-badge.png' | asset_url }}"
-    alt="Payment methods"
+    alt="{{ 'ts_l10n.qb_payment_methods_alt' | t }}"
     width="100%"
     height="auto"
     loading="lazy">
@@ -352,12 +352,12 @@
       if(variantSuggestion && typeof variantSuggestion !== 'undefined') {
         if(variantData.title !== "100ML") {
           if(variantData.title === '50ML') {
-            variantSuggestion.innerHTML = `You're <strong>${variantData.priceDifference}</strong> away from the best value size.`;
+            variantSuggestion.innerHTML = {{ 'ts_l10n.vs_away_best_value_html' | t | json }}.replace('[diff]', variantData.priceDifference);
           } else {
-            variantSuggestion.innerHTML = `Upgrade to ${variantData.nextVariant} for <strong>${variantData.priceDifference}</strong> more!`;
+            variantSuggestion.innerHTML = {{ 'ts_l10n.vs_upgrade_to_html' | t | json }}.replace('[next]', variantData.nextVariant).replace('[diff]', variantData.priceDifference);
           }
         } else {
-          variantSuggestion.innerHTML = 'Congratulations! You have the best deal!';
+          variantSuggestion.innerHTML = {{ 'ts_l10n.vs_best_deal' | t | json }};
         }
       }
     }

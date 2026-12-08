@@ -37,12 +37,13 @@
       if tags_dc contains ',hidden,' or tags_dc contains ',giftbox-ghost-product,'
         continue
       endif
-      unless product.title contains 'No.'
+      assign psi_title = product.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+      unless psi_title contains 'No.'
         continue
       endunless
 
       assign number = ''
-      assign after = product.title | split: 'No.' | last | strip
+      assign after = psi_title | split: 'No.' | last | strip
       assign after_chars = after | split: ''
       for c in after_chars
         if digits contains c

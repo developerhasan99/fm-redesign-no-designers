@@ -150,7 +150,7 @@
   };
   // "Ananas Rök - No. 288" -> "288" (leading zeros dropped); '' when the title has no number.
   const scentNumber = (title) => {
-    const match = String(title || '').match(/No\.?\s*0*(\d+)/i);
+    const match = String(title || '').match(/(?:No\.?|Nro|Nr\.?)\s*0*(\d+)/i);
     return match ? match[1] : '';
   };
   const productHref = (url, variantId) => `${url}${String(url).includes('?') ? '&' : '?'}variant=${variantId}`;

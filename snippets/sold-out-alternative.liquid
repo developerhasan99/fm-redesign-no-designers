@@ -21,11 +21,11 @@
   endfor
 -%}
 <div class="!mt-6 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-100 text-gray-500 !py-3 !px-3 text-center cursor-not-allowed select-none" aria-disabled="true">
-  <span class="text-[16px] leading-snug md:text-[19px] font-semibold">{{ 'products.product.sold_out' | t }} – tillfälligt slut i lager</span>
+  <span class="text-[16px] leading-snug md:text-[19px] font-semibold">{{ 'products.product.sold_out' | t }} – {{ 'ts_l10n.soa_temp_out' | t }}</span>
   {%- if alt -%}
-    <span class="text-sm leading-snug">Den här doften kan inte beställas just nu. Prova vårt alternativ nedan.</span>
+    <span class="text-sm leading-snug">{{ 'ts_l10n.soa_cannot_order_try_alt' | t }}</span>
   {%- else -%}
-    <span class="text-sm leading-snug">Den här doften kan inte beställas just nu.</span>
+    <span class="text-sm leading-snug">{{ 'ts_l10n.soa_cannot_order' | t }}</span>
   {%- endif -%}
 </div>
 {%- if alt -%}
@@ -43,7 +43,7 @@
   {%- capture soa_alt_masked -%}{%- render 'pm-designer-masked', product: alt -%}{%- endcapture -%}
   {%- capture soa_alt_short -%}{%- render 'pm-designer-short', product: alt -%}{%- endcapture -%}
   <div class="mt-4 rounded-xl border-2 border-solid border-gray-200 overflow-hidden bg-white" data-sold-out-alternative>
-    <div class="bg-[#22613a] text-white font-semibold px-4 py-2">✓ Rekommenderat alternativ</div>
+    <div class="bg-[#22613a] text-white font-semibold px-4 py-2">✓ {{ 'ts_l10n.soa_recommended' | t }}</div>
     <div class="p-4">
       <a href="{{ alt.url }}" class="flex items-center gap-4 no-underline text-black">
         {%- if alt.featured_image -%}
@@ -58,10 +58,10 @@
         <div>
           <h2 class="my-0 font-semibold text-lg tracking-tight">{{ alt.title }}</h2>
           {%- if soa_alt_short != blank -%}
-            <h4 class="text-base tracking-normal my-0 text-gray-700 leading-snug">Inspirerad av {{ soa_alt_short }}</h4>
+            <h4 class="text-base tracking-normal my-0 text-gray-700 leading-snug">{{ 'ts_l10n.inspirerad_av' | t }} {{ soa_alt_short }}</h4>
           {%- endif -%}
           <p class="mt-1 mb-0 text-sm text-green-700 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>I lager</p>
+            <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>{{ 'ts_l10n.in_stock' | t }}</p>
         </div>
       </a>
       <product-form
@@ -75,7 +75,7 @@
           , data-type: 'add-to-cart-form' -%}
           {%- if alt.variants.size > 1 -%}
             <div class="flex justify-between items-center mb-3 !mt-6">
-              <h2 class="m-0 text-base font-semibold">Välj storlek:</h2>
+              <h2 class="m-0 text-base font-semibold">{{ 'ts_l10n.valj_storlek' | t }}:</h2>
             </div>
             <div
               class="grid grid-cols-3 gap-3 mb-3"

@@ -22,8 +22,8 @@
 {% if product.variants.size > 1 %}
   {% comment %} Variant Selector {% endcomment %}
   <div class="flex justify-between items-center mb-3 !mt-6">
-    <h2 class="m-0 text-base font-semibold">Välj storlek :</h2>
-    <div class="text-sm italic text-gray-500">50 ml - vald av 8 av 10 kunder</div>
+    <h2 class="m-0 text-base font-semibold">{{ 'ts_l10n.valj_storlek' | t }} :</h2>
+    <div class="text-sm italic text-gray-500">{{ 'ts_l10n.mpa_50ml_chosen' | t }}</div>
   </div>
 
   <div class="flex gap-3" id="variant-selector">
@@ -46,10 +46,10 @@
             {{- per_ml }} Per Spray</div>
         </div>
         {% if variant.title == '50ML' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5">Popular</span>
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5">{{ 'ts_l10n.mpa_popular' | t }}</span>
         {% endif %}
         {% if variant.title == '100ML' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5">Bestseller</span>
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5">{{ 'ts_l10n.mpa_bestseller' | t }}</span>
         {% endif %}
       </button>
     {% endfor %}
@@ -95,11 +95,11 @@
       name="add"
       value="1"
       class="atc-button shimmer-btn cta_product_from_submit_btn flex flex-wrap items-center !mb-0 text-2xl !pb-3 !pt-3 rounded-lg button bg-[#22613a] hover:bg-[#368856] transition-colors shadow-xl tracking-normal button--full-width button--primary"
-      aria-label="Add to cart"
+      aria-label="{{ 'ts_l10n.mpa_add_to_cart' | t }}"
       {% if product.metafields.custom.bundle_size != blank %}
       disabled="disabled"
       {% endif %}>
-      <span>Add to cart</span>
+      <span>{{ 'ts_l10n.mpa_add_to_cart' | t }}</span>
       <div class="ml-2 pl-2 border-0 border-l flex items-center border-solid border-gray-200/20">
         <div
           class="inline-block text-lg bg-[#1E5834] px-3 rounded"
@@ -121,13 +121,13 @@
   <div class="flex items-center gap-3 text-base">
     <img
       src="https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431"
-      alt="Thumbs up badge"
+      alt="{{ 'ts_l10n.mpa_thumbs_alt' | t }}"
       class="w-10 h-10 flex-shrink-0"
       width="40"
       height="40" />
     <div class="text-slate-900">
-      <strong class="font-semibold">Try it for 60 days, risk-free.</strong>
-      <span class="[display:none] md:block">If you're not absolutely thrilled, we'll give you a full refund!</span>
+      <strong class="font-semibold">{{ 'ts_l10n.mpa_try_60' | t }}</strong>
+      <span class="[display:none] md:block">{{ 'ts_l10n.mpa_full_refund' | t }}</span>
     </div>
   </div>
 </div>

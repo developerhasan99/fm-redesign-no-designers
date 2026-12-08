@@ -326,7 +326,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                     {%- capture pm_card_short -%}{%- render 'pm-designer-short', product: card_product -%}{%- endcapture -%}
                     {%- if pm_card_short != blank -%}
                       <div class="mb-3">
-                        <p class="text-xs my-0">Inspirerad av:</p>
+                        <p class="text-xs my-0">{{ 'ts_l10n.inspirerad_av' | t }}:</p>
                         <h4 class="text-sm font-semibold my-0 line-clamp-1 inspiration_heading">{{ pm_card_short }}</h4>
                       </div>
                     {%- endif -%}
@@ -339,7 +339,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 <div class="flex items-center gap-2 mb-3">
                   <img class="object-contain object-center" src="{{ card_product.metafields.custom.inspiration.value.image |  image_url: width: 90, height: 90 }}" alt="{{ pm_card_img_alt | strip | escape }}" width="35" height="35">
                   <div>
-                    <p class="text-xs my-0">Inspirerad av:</p>
+                    <p class="text-xs my-0">{{ 'ts_l10n.inspirerad_av' | t }}:</p>
                     <h4 class="text-sm font-semibold my-0 line-clamp-1 inspiration_heading">{{ pm_card_short }}</h4>
                   </div>
                 </div>
@@ -363,13 +363,13 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 {% assign discount_percent = card_product.compare_at_price | minus: card_product.price | times: 100.0 | divided_by: card_product.compare_at_price | round %}
               {% endif %}
               <span class="inline-block bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded">
-                <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.5 3.5-1.5 5.5-3 7.5C7.5 11.4 6 13.3 6 16a6 6 0 0 0 12 0c0-2.6-1.2-4.6-2.6-6.2-.3 1.5-1.1 2.6-2.4 3.2.4-3.8-.2-7.8-1-11z"></path></svg> BOGO
+                <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.5 3.5-1.5 5.5-3 7.5C7.5 11.4 6 13.3 6 16a6 6 0 0 0 12 0c0-2.6-1.2-4.6-2.6-6.2-.3 1.5-1.1 2.6-2.4 3.2.4-3.8-.2-7.8-1-11z"></path></svg> {{ 'ts_l10n.card_bogo' | t }}
               </span>
             {% endif %}
               </div>
             <div class="mt-2 flex flex-col gap-1 font-bold tracking-normal text-[#c8202f] text-sm leading-tight">
-              <p class="m-0 !text-[#c8202f]">Köp 2, få 2 gratis</p>
-              <p class="m-0 !text-[#c8202f]">Köp 4, få 4 gratis</p>
+              <p class="m-0 !text-[#c8202f]">{{ 'ts_l10n.buy_x_get_y' | t: paid: 2, free: 2 }}</p>
+              <p class="m-0 !text-[#c8202f]">{{ 'ts_l10n.buy_x_get_y' | t: paid: 4, free: 4 }}</p>
             </div>
             
             {%- if card_product.quantity_price_breaks_configured? -%}
@@ -735,7 +735,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 {%- assign discount = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price | round -%}
               {%- endif -%}
               {%- if discount > 0 -%}
-                {{ discount }}% OFF
+                {{ discount }}% {{ 'ts_l10n.card_off' | t }}
               {%- else -%}
                 {{- 'products.product.on_sale' | t -}}
               {%- endif -%}

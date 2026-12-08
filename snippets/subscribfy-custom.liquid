@@ -38,7 +38,7 @@
   const EXM_IS_CART_PAGE = {% if template.name == 'cart' %}true{% else %}false{% endif %};
   const EXM_IS_ACTIVE_MEMBER = {% if customer_subscription1.status == 'ACTIVE' or customer_subscription2.status == 'ACTIVE' %}true{% else %}false{% endif %};
   const EXM_PAYG_IN_CART = {% if exm_product_subscription_in_cart == 1 %}true{% else %}false{% endif %};
-  var EXM_VIP_INFO_LABEL = {{ 'Läs mer om ' | append: shop.name | append: '+-medlemskapet' | escape | json }};
+  var EXM_VIP_INFO_LABEL = {{ 'ts_l10n.vip_read_more' | t: shop: shop.name | json }};
   var EXM_VIP_VARIANT_ID = '{{ shop.metafields.exison.exison_plan_settings.product_variant_id }}';
   var EXM_VIP_PLAN_ID = '{{ shop.metafields.exison.exison_plan_settings.plan_id }}';
   var EXM_CART_URL = {{ routes.cart_url | json }};
@@ -88,9 +88,9 @@
         <div class="exm-main-content_container">
           <div class="exm_heading">
             <div class="exm-header">Tryscent<span class="exm-header-plus">+</span></div>
-            <div class="exm_subtitle">VIP-medlemskap</div>
+            <div class="exm_subtitle">{{ 'ts_l10n.vip_membership' | t }}</div>
           </div>
-          <button type="button" class="exm_clr-button exm_dialog-close" title="Stäng">
+          <button type="button" class="exm_clr-button exm_dialog-close" title="{{ 'ts_l10n.close' | t }}">
             <svg width="25" height="25" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g clip-path="url(#clip0_65_2009)">
                 <path d="M10.8295 21.118C16.5117 21.118 21.118 16.5117 21.118 10.8295C21.118 5.14733 16.5117 0.541016 10.8295 0.541016C5.14733 0.541016 0.541016 5.14733 0.541016 10.8295C0.541016 16.5117 5.14733 21.118 10.8295 21.118Z" fill="none"/>
@@ -164,12 +164,12 @@
 
               <div class="exm-plan-item">
                 <svg class="exm-plan-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 0.90625C6.61553 0.90625 5.26216 1.31679 4.11101 2.08596C2.95987 2.85513 2.06266 3.94838 1.53285 5.22747C1.00303 6.50655 0.86441 7.91402 1.13451 9.27188C1.4046 10.6298 2.07129 11.877 3.05026 12.856C4.02922 13.835 5.2765 14.5017 6.63437 14.7717C7.99224 15.0418 9.39971 14.9032 10.6788 14.3734C11.9579 13.8436 13.0511 12.9464 13.8203 11.7952C14.5895 10.6441 15 9.29072 15 7.90625C15 6.04974 14.2625 4.26926 12.9498 2.9565C11.637 1.64375 9.85652 0.90625 8 0.90625ZM7 10.7013L4.5 8.20125L5.295 7.40625L7 9.11125L10.705 5.40625L11.503 6.19925L7 10.7013Z" fill="#424242"/></svg>
-                <div class="exm-plan-item-description">Tidig tillgång till nya släpp</div>
+                <div class="exm-plan-item-description">{{ 'ts_l10n.vip_early_access' | t }}</div>
               </div>
 
               <div class="exm-plan-item">
                 <svg class="exm-plan-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 0.90625C6.61553 0.90625 5.26216 1.31679 4.11101 2.08596C2.95987 2.85513 2.06266 3.94838 1.53285 5.22747C1.00303 6.50655 0.86441 7.91402 1.13451 9.27188C1.4046 10.6298 2.07129 11.877 3.05026 12.856C4.02922 13.835 5.2765 14.5017 6.63437 14.7717C7.99224 15.0418 9.39971 14.9032 10.6788 14.3734C11.9579 13.8436 13.0511 12.9464 13.8203 11.7952C14.5895 10.6441 15 9.29072 15 7.90625C15 6.04974 14.2625 4.26926 12.9498 2.9565C11.637 1.64375 9.85652 0.90625 8 0.90625ZM7 10.7013L4.5 8.20125L5.295 7.40625L7 9.11125L10.705 5.40625L11.503 6.19925L7 10.7013Z" fill="#424242"/></svg>
-                <div class="exm-plan-item-description">VIP-support</div>
+                <div class="exm-plan-item-description">{{ 'ts_l10n.vip_support' | t }}</div>
               </div>
             </div>
 
@@ -182,10 +182,10 @@
             </div>
 
             <div class="exm_continue_shopping">
-              <a href="javascript:;" class="exm_dialog-learn-more">Fortsätt handla</a>
+              <a href="javascript:;" class="exm_dialog-learn-more">{{ 'ts_l10n.continue_shopping' | t }}</a>
             </div>
 
-            <a class="exm_dialog-membership-link" href="{{ pages['membership'].url | default: '/pages/membership' }}">Läs mer om Tryscent+-medlemskapet</a>
+            <a class="exm_dialog-membership-link" href="{{ pages['membership'].url | default: '/pages/membership' }}">{{ 'ts_l10n.vip_read_more' | t: shop: 'Tryscent' }}</a>
           </div>
         </div>
       </div>

@@ -82,11 +82,11 @@
         assign option_index = forloop.index0
         assign option_name_down = option.name | downcase
         assign option_kind = 'other'
-        assign option_heading = 'Välj ' | append: option_name_down
+        assign option_heading = 'ts_l10n.opt_choose_option' | t: option: option_name_down
         assign option_passes = 'rest' | split: ','
         if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym'
           assign option_kind = 'size'
-          assign option_heading = 'Välj storlek'
+          assign option_heading = 'ts_l10n.valj_storlek' | t
           assign option_passes = fmx_vs_passes
         endif
         assign option_label_id = 'fmx-size-label-' | append: section.id | append: '-' | append: option_index
@@ -424,12 +424,12 @@
       if(variantSuggestion && typeof variantSuggestion !== 'undefined') {
         if(variantData.title !== "100ML") {
           if(variantData.title === '50ML') {
-            variantSuggestion.innerHTML = `You're <strong>${variantData.priceDifference}</strong> away from the best value size.`;
+            variantSuggestion.innerHTML = {{ 'ts_l10n.vs_away_best_value_html' | t | json }}.replace('[diff]', variantData.priceDifference);
           } else {
-            variantSuggestion.innerHTML = `Upgrade to ${variantData.nextVariant} for <strong>${variantData.priceDifference}</strong> more!`;
+            variantSuggestion.innerHTML = {{ 'ts_l10n.vs_upgrade_to_html' | t | json }}.replace('[next]', variantData.nextVariant).replace('[diff]', variantData.priceDifference);
           }
         } else {
-          variantSuggestion.innerHTML = 'Congratulations! You have the best deal!';
+          variantSuggestion.innerHTML = {{ 'ts_l10n.vs_best_deal' | t | json }};
         }
       }
     }
