@@ -127,7 +127,7 @@
           assign sq_variant = sq_variant | default: product.selected_or_first_available_variant
 
           assign sq_no = blank
-          assign sq_title = product.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+          assign sq_title = product.title | replace: ' Nro ', ' No. '
           if sq_title contains 'No.'
             assign sq_no = sq_title | split: 'No.' | last | strip | split: ' ' | first
           endif

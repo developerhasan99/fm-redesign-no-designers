@@ -239,7 +239,7 @@
     endcomment
     if fuel09_picks
       assign fuel09_short = product.title
-      assign fuel09_title = product.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+      assign fuel09_title = product.title | replace: ' Nro ', ' No. '
       if fuel09_title contains 'No.'
         assign fuel09_short = fuel09_title | split: 'No.' | last | strip | prepend: 'No. '
       endif

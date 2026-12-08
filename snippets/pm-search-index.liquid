@@ -37,7 +37,7 @@
       if tags_dc contains ',hidden,' or tags_dc contains ',giftbox-ghost-product,'
         continue
       endif
-      assign psi_title = product.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+      assign psi_title = product.title | replace: ' Nro ', ' No. '
       unless psi_title contains 'No.'
         continue
       endunless

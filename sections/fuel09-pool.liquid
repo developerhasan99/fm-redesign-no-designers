@@ -79,7 +79,7 @@
           room for under a slot and what the store' s own labels carry.
         endcomment
         assign pool_short = item.title
-        assign pool_title = item.title | replace: ' Nro ', ' No. ' | replace: ' Nr. ', ' No. '
+        assign pool_title = item.title | replace: ' Nro ', ' No. '
         if pool_title contains 'No.'
           assign pool_short = pool_title | split: 'No.' | last | strip | prepend: 'No. '
         endif
