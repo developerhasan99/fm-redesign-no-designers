@@ -17,7 +17,7 @@
       "login_form_error": "Väärä salasana!",
       "login_form_submit": "Kirjaudu sisään",
       "admin_link_html": "Oletko kaupan omistaja? <a href=\"/admin\" class=\"link underlined-link\">Kirjaudu sisään tästä</a>",
-      "powered_by_shopify_html": "Tämän kaupan toimii {{ shopify }} avulla"
+      "powered_by_shopify_html": "Tämän kaupan alustana toimii {{ shopify }}"
     },
     "social": {
       "alt_text": {
@@ -60,9 +60,9 @@
       "close": "Sulje jakaminen"
     },
     "slider": {
-      "of": "of",
-      "next_slide": "Liiku oikealle",
-      "previous_slide": "Liukuta vasemmalle",
+      "of": "/",
+      "next_slide": "Liu'uta oikealle",
+      "previous_slide": "Liu'uta vasemmalle",
       "name": "Liukusäädin"
     }
   },
@@ -79,13 +79,13 @@
     "error": "Virhe",
     "refresh_page": "Valinnan tekeminen päivittää koko sivun.",
     "link_messages": {
-      "new_window": "Avaa uuteen ikkunaan.",
-      "external": "Avaa ulkoinen verkkosivusto."
+      "new_window": "Avautuu uuteen ikkunaan.",
+      "external": "Avaa ulkoisen verkkosivuston."
     },
     "loading": "Ladataan...",
     "skip_to_product_info": "Siirry tuotetietoihin",
     "total_reviews": "arvostelujen kokonaismäärä",
-    "star_reviews_info": "{{ rating_value }} / {{ rating_max }} tähdestä",
+    "star_reviews_info": "{{ rating_value }}/{{ rating_max }} tähteä",
     "collapsible_content_title": "Kutistuva sisältö",
     "complementary_products": "Täydentävät tuotteet"
   },
@@ -117,7 +117,7 @@
     "product": {
       "add_to_cart": "Lisää ostoskoriin",
       "description": "Kuvaus",
-      "on_sale": "Alennusmyynti",
+      "on_sale": "Ale",
       "quantity": {
         "label": "Määrä",
         "input_label": "Määrä tuotteelle {{ product }}",
@@ -171,8 +171,8 @@
       "variant_sold_out_or_unavailable": "Vaihtoehto loppuunmyyty tai ei saatavilla",
       "inventory_in_stock": "Varastossa",
       "inventory_in_stock_show_count": "{{ quantity }} varastossa",
-      "inventory_low_stock": "Vähissä varastoissa",
-      "inventory_low_stock_show_count": "Vähissä: jäljellä {{ quantity }}",
+      "inventory_low_stock": "Varasto vähissä",
+      "inventory_low_stock_show_count": "Varasto vähissä: {{ quantity }} jäljellä",
       "inventory_out_of_stock": "Loppuunmyyty",
       "sku": "Tuotekoodi",
       "inventory_out_of_stock_continue_selling": "Varastossa",
@@ -180,7 +180,7 @@
         "title": "Määräalennukset",
         "note": "Määräalennukset saatavilla",
         "minimum": "Yli {{ quantity }}",
-        "price_range": "{{ minimum }} - {{ maximum }}",
+        "price_range": "{{ minimum }}–{{ maximum }}",
         "price_at_each_html": "hinta {{ price }}/kpl"
       },
       "product_variants": "Tuotevariantit",
@@ -209,13 +209,13 @@
         "other": "{{ product_count }} / {{ count }} tuotetta"
       },
       "product_count_simple": {
-        "one": "{{ count }} tuotetta",
+        "one": "{{ count }} tuote",
         "other": "{{ count }} tuotetta"
       },
       "reset": "Nollaa",
       "sort_button": "Lajittele",
       "sort_by_label": "Lajittele:",
-      "to": "Vastaanottaja",
+      "to": "Enintään",
       "clear_filter": "Poista suodatin",
       "filter_selected_accessibility": "{{ type }} ({{ count }} suodatinta valittu)",
       "show_more": "Näytä lisää",
@@ -227,23 +227,23 @@
     "search": {
       "no_results": "Tuloksia ei löytynyt hakusanalla ”{{ terms }}”. Tarkista oikeinkirjoitus tai käytä eri sanaa tai ilmaisua.",
       "results_with_count": {
-        "one": "{{ count }} tulosta",
-        "other": "{{ count }} tulosta"
+        "one": "Tuloksia: {{ count }}",
+        "other": "Tuloksia: {{ count }}"
       },
       "title": "Hakutulokset",
       "page": "Sivu",
       "products": "Tuotteet",
-      "search_for": "Hae kohdetta \"{{ terms }}\"",
+      "search_for": "Hae: ”{{ terms }}”",
       "results_with_count_and_term": {
-        "one": "{{ count }} tulosta löytyi hakusanalla ”{{ terms }}”",
-        "other": "{{ count }} tulosta löytyi hakusanalla ”{{ terms }}”"
+        "one": "Hakusanalla ”{{ terms }}” löytyi tuloksia: {{ count }}",
+        "other": "Hakusanalla ”{{ terms }}” löytyi tuloksia: {{ count }}"
       },
       "results_pages_with_count": {
         "one": "{{ count }} sivu",
         "other": "{{ count }} sivua"
       },
       "results_products_with_count": {
-        "one": "{{ count }} tuotetta",
+        "one": "{{ count }} tuote",
         "other": "{{ count }} tuotetta"
       },
       "suggestions": "Ehdotukset",
@@ -264,7 +264,7 @@
         "comment": "Kommentti",
         "send": "Lähetä",
         "post_success": "Kiitos, että otit meihin yhteyttä. Vastaamme sinulle mahdollisimman pian.",
-        "error_heading": "Ole hyvä ja säädä seuraavat:",
+        "error_heading": "Korjaa seuraavat kohdat:",
         "title": "Yhteydenottolomake"
       }
     },
@@ -278,15 +278,15 @@
       "announcement": "Ilmoitus",
       "menu": "Valikko",
       "cart_count": {
-        "one": "{{ count }} kohde",
+        "one": "{{ count }} tuote",
         "other": "{{ count }} tuotetta"
       }
     },
     "cart": {
-      "title": "Ostoskoriisi",
+      "title": "Ostoskorisi",
       "caption": "Ostoskorin tuotteet",
       "remove_title": "Poista {{ title }}",
-      "note": "Tilaa erityisohjeet",
+      "note": "Tilauksen lisätiedot",
       "checkout": "Kassa",
       "empty": "Ostoskorisi on tyhjä",
       "cart_error": "Ostoskorisi päivityksessä tapahtui virhe. Yritä uudelleen.",
@@ -304,7 +304,7 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Kirjaudu sisään</a> nopeuttaaksesi kassalle siirtymistä."
       },
       "estimated_total": "Arvioitu kokonaishinta",
-      "new_estimated_total": "Uusi arvioitu kokonaismäärä",
+      "new_estimated_total": "Uusi arvioitu kokonaishinta",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Sisältää tullit ja verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
       "duties_and_taxes_included_shipping_at_checkout_without_policy": "Sisältää tullit ja verot. Alennukset ja toimituskulut lasketaan kassalla.",
       "taxes_included_shipping_at_checkout_with_policy_html": "Sisältää verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
@@ -344,14 +344,14 @@
       "pause_slideshow": "Keskeytä diaesitys",
       "play_slideshow": "Toista diaesitys",
       "carousel": "Karuselli",
-      "slide": "Liukusäädin"
+      "slide": "Dia"
     },
     "page": {
       "title": "Sivun otsikko"
     },
     "announcements": {
       "previous_announcement": "Edellinen ilmoitus",
-      "next_announcement": "Ilmoitus",
+      "next_announcement": "Seuraava ilmoitus",
       "carousel": "Karuselli",
       "announcement": "Ilmoitus",
       "announcement_bar": "Ilmoituspalkki"
@@ -362,13 +362,13 @@
       "each": "{{ money }}/kpl",
       "product": "Tuote",
       "variant": "Muunnelma",
-      "variant_total": "Varianttien yhteensä",
+      "variant_total": "Muunnelma yhteensä",
       "items_added": {
-        "one": "{{ quantity }} tuotetta lisätty",
+        "one": "{{ quantity }} tuote lisätty",
         "other": "{{ quantity }} tuotetta lisätty"
       },
       "items_removed": {
-        "one": "{{ quantity }} tuotetta poistettu",
+        "one": "{{ quantity }} tuote poistettu",
         "other": "{{ quantity }} tuotetta poistettu"
       },
       "product_variants": "Tuotevariantit",
@@ -378,7 +378,7 @@
       "cancel": "Peruuta",
       "remove_all_single_item_confirmation": "Poistetaanko 1 tuote ostoskoristasi?",
       "min_error": "Tällä tuotteella on vähimmäismäärä {{ min }}",
-      "max_error": "Tällä tuotteella on enintään {{ max }}",
+      "max_error": "Tämän tuotteen enimmäismäärä on {{ max }}",
       "step_error": "Voit lisätä tämän tuotteen vain {{ step }} kappaleen erissä."
     }
   },
@@ -389,7 +389,7 @@
     "update_country": "Päivitä maa/alue",
     "search": "Hae",
     "popular_countries_regions": "Suositut maat/alueet",
-    "country_results_count": "{{ count }} maata/aluetta löydetty"
+    "country_results_count": "{{ count }} maata/aluetta löytyi"
   },
   "customer": {
     "account": {
@@ -447,7 +447,7 @@
     },
     "orders": {
       "title": "Tilaushistoria",
-      "order_number": "Tilaa",
+      "order_number": "Tilaus",
       "order_number_link": "Tilausnumero {{ number }}",
       "date": "Päivämäärä",
       "payment_status": "Maksun tila",
@@ -476,8 +476,8 @@
       "submit": "Nollaa salasana"
     },
     "order": {
-      "title": "Tilaa {{ name }}",
-      "date_html": "Sijoitettu {{ date }}",
+      "title": "Tilaus {{ name }}",
+      "date_html": "Tehty {{ date }}",
       "cancelled_html": "Tilaus peruutettu {{ date }}",
       "cancelled_reason": "Syy: {{ reason }}",
       "billing_address": "Laskutusosoite",
@@ -495,7 +495,7 @@
       "fulfilled_at_html": "Toimitettu {{ date }}",
       "track_shipment": "Seuraa lähetystä",
       "tracking_url": "Seurantalinkki",
-      "tracking_company": "Kuljettaja",
+      "tracking_company": "Kuljetusyhtiö",
       "tracking_number": "Seurantanumero",
       "subtotal": "Välisumma",
       "total_duties": "Tullimaksut",
@@ -504,7 +504,7 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Tässä on {{ shop }} -lahjakorttisi {{ value }} saldo!",
+      "title": "Tässä on {{ shop }} -lahjakorttisi, saldo {{ value }}!",
       "subtext": "Lahjakorttisi",
       "gift_card_code": "Lahjakorttikoodi",
       "shop_link": "Vieraile verkkokaupassa",
@@ -526,16 +526,16 @@
       "name": "Nimi",
       "message_label": "Viesti (valinnainen)",
       "message": "Viesti",
-      "max_characters": "{{ max_chars }} merkkiä enintään",
+      "max_characters": "Enintään {{ max_chars }} merkkiä",
       "email_label_optional_for_no_js_behavior": "Vastaanottajan sähköposti (valinnainen)",
       "send_on": "VVVV-KK-PP",
-      "send_on_label": "Lähetä (valinnainen)",
+      "send_on_label": "Lähetyspäivä (valinnainen)",
       "expanded": "Lahjakortin saajan lomake laajennettuna",
       "collapsed": "Lahjakortin saajan lomake suljettu"
     }
   },
   "bundle": {
-    "upgrade_cta": "Päivitä {{ size }}ML-kokoon {{ price }} lisähintaan.",
+    "upgrade_cta": "Päivitä {{ size }} ml:n kokoon {{ price }} lisähintaan.",
     "free_bottle": "Ilmainen pullo",
     "choose_your_perfume": "Valitse hajuvesi",
     "select_more": "VALITSE {{ count }} LISÄÄ",
@@ -544,15 +544,15 @@
     "add_more_scent": "LISÄÄ {{ count }} TUOKSUA VIELÄ",
     "add_more_scents": "LISÄÄ {{ count }} TUOKSUA VIELÄ",
     "add_more_prefix": "LISÄÄ",
-    "add_more_suffix_singular": "ENEMMÄN TUOKSUA",
-    "add_more_suffix_plural": "LISÄÄ TUOKSUJA",
-    "top_sellers": "Suosituimmat myyjät",
-    "top_sellers_men": "Parhaat myyjät miehille",
-    "top_sellers_women": "Parhaat myyjät naisille",
+    "add_more_suffix_singular": "TUOKSU VIELÄ",
+    "add_more_suffix_plural": "TUOKSUA VIELÄ",
+    "top_sellers": "Myydyimmät",
+    "top_sellers_men": "Myydyimmät miehille",
+    "top_sellers_women": "Myydyimmät naisille",
     "redirecting_to_checkout": "Uudelleenohjataan kassalle...",
-    "inspired_by": "Innoittamana:",
+    "inspired_by": "Inspiraationa:",
     "price_per_bottle": "Hinta on vain {{ price }}/pullo",
-    "tsr_offer_save": "Säästä {{ percent }}%",
+    "tsr_offer_save": "Säästä {{ percent }} %",
     "tsr_offer_heading": "Paras tarjouksemme: Kokoa oma pakettisi!",
     "tsr_offer_promo": "Jouluale: 30 % alennus koko ostoskorista!",
     "tsr_offer_badge": "Jouluale −30 %",
@@ -3636,7 +3636,7 @@
     "f62_eller": "tai",
     "f62_vip_badge": "{{ tier }} % alennus tänään",
     "f62_vip_try": "Kokeile hintaan {{ trial }} · sen jälkeen {{ monthly }}/kk.",
-    "f62_villkor": "Ehdot ovat voimassa.",
+    "f62_villkor": "Ehtoja sovelletaan.",
     "f62_methods": "Vain kortti, Apple Pay tai Google Pay",
     "pm_hero_hint": "Napauta kokoa lisätäksesi sen ostoskoriin.",
     "pm_hero_added": "Lisätty ostoskoriin",
@@ -3644,11 +3644,11 @@
     "pm_family_heading": "Lisää samasta tuoksuperheestä",
     "pm_related_heading": "Samankaltaisia tuoksuja",
     "f48_trust_eu_p": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
-    "f48_trust_edp_h": "Väkevä eau de parfum",
+    "f48_trust_edp_h": "Korkean pitoisuuden eau de parfum",
     "f48_trust_edp_p": "Jokaisessa tuoksussa 20 % hajuvesiöljyä Grassesta, Ranskasta.",
-    "f48_trust_exp_h": "Parfyymiasiantuntijoiden kehittämä",
+    "f48_trust_exp_h": "Hajuvesiasiantuntijoiden kehittämä",
     "f48_trust_exp_p": "Tunnettujen brändien takana olevien tekijöiden luoma. Yli 90 tuoksua, joista valita.",
-    "f48_trust_60_p": "Eikö tuoksu ole sinun? Palauta se 60 päivän kuluessa.",
+    "f48_trust_60_p": "Eikö tuoksu ole sinun juttusi? Palauta se 60 päivän sisällä.",
     "inom_5_arbetsdagar": "5 arkipäivän kuluessa.",
     "tillverkad_i_europa": "Valmistettu Euroopassa",
     "testa_i_60_dagar": "Testaa 60 päivää",
@@ -3672,7 +3672,7 @@
     "lagg_till_i_varukorgen": "Lisää ostoskoriin",
     "vanliga_fragor": "Usein kysytyt kysymykset",
     "las_mer": "Lue lisää",
-    "bastsaljare": "Myydyin",
+    "bastsaljare": "Myydyimmät",
     "foregaende": "Edellinen",
     "nasta": "Seuraava",
     "rensa_sokningen": "Tyhjennä haku",
@@ -3690,7 +3690,7 @@
     "soka": "Hae...",
     "levereras_till": "Toimitus maahan",
     "fran": "Alkaen",
-    "du_kommer_att_alska_dessa": "Näistä tulet pitämään",
+    "du_kommer_att_alska_dessa": "Saatat pitää myös näistä",
     "sa_doftar_den": "Miltä se tuoksuu",
     "djurforsoksfri": "Eläinkokeeton",
     "baserat_pa_verifierade_kundbetyg_av_doft": "Perustuu vahvistettuihin asiakasarvioihin tuoksun samankaltaisuudesta.",
@@ -3709,12 +3709,12 @@
     "search_placeholder": "Hae hajuvettä tai merkkiä",
     "100_ml_vald_av_8_av_10_kunder": "100 ml – 8/10 asiakkaan valinta",
     "20_parfymolja_fran_grasse_frankrike_i_va": "Jokaisessa tuoksussa 20 % hajuvesiöljyä Grassesta, Ranskasta.",
-    "av_personerna_bakom_kanda_varumarken_ove": "Tunnettujen brändien takana olevilta tekijöiltä. Yli 90 tuoksua, joista valita.",
+    "av_personerna_bakom_kanda_varumarken_ove": "Tunnettujen brändien takana olevien tekijöiden luoma. Yli 90 tuoksua, joista valita.",
     "for_henne": "Naisille",
     "for_honom": "Miehille",
-    "hogkoncentrerad_eau_de_parfum": "Erittäin tiivis eau de parfum",
+    "hogkoncentrerad_eau_de_parfum": "Korkean pitoisuuden eau de parfum",
     "inspirerad_av": "Inspiraationa",
-    "inte_din_doft_returnera_den_inom_60_daga": "Eikö tuoksu ollut sinun? Palauta se 60 päivän sisällä.",
+    "inte_din_doft_returnera_den_inom_60_daga": "Eikö tuoksu ole sinun juttusi? Palauta se 60 päivän sisällä.",
     "snabb_leverans_med_postnord": "Nopea toimitus PostNordilla",
     "utan_ftalater_och_parabener_inga_hormons": "Ei ftalaatteja eikä parabeeneja. Ei hormonitoimintaa häiritseviä aineita.",
     "utvecklad_av_parfymexperter": "Hajuvesiasiantuntijoiden kehittämä",
