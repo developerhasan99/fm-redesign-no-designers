@@ -1181,6 +1181,24 @@
       {%- capture mp_ld_json -%}{%- render 'pm-ld-description', json: mp_ld_json, description: mp_ld_desc -%}{%- endcapture -%}
     {%- endif -%}
     {%- capture mp_ld_json -%}{%- render 'ld-add-rating', json: mp_ld_json, product: product -%}{%- endcapture -%}
+{%- liquid
+  case localization.country.iso_code
+    when 'DK'
+      assign ldx_rate = '79.00'
+      assign ldx_cur = 'DKK'
+      assign ldx_ctry = 'DK'
+    when 'FI'
+      assign ldx_rate = '7.99'
+      assign ldx_cur = 'EUR'
+      assign ldx_ctry = 'FI'
+    else
+      assign ldx_rate = '59.00'
+      assign ldx_cur = 'SEK'
+      assign ldx_ctry = 'SE'
+  endcase
+-%}
+{%- capture ldx_offer -%}"@type":"Offer","itemCondition":"https://schema.org/NewCondition","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"{{ ldx_ctry }}","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","refundType":"https://schema.org/FullRefund","merchantReturnLink":"https://tryscent.co/policies/refund-policy"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"{{ ldx_rate }}","currency":"{{ ldx_cur }}"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"{{ ldx_ctry }}"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":3,"unitCode":"DAY"}}},{%- endcapture -%}
+    {%- assign mp_ld_json = mp_ld_json | replace: '"@type":"Offer",', ldx_offer -%}
     <script type="application/ld+json">
       {% render 'pm-designer-short', product: product, text: mp_ld_json %}
     </script>
