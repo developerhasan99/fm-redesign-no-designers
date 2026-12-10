@@ -1390,6 +1390,10 @@
     {% render 'fmx-bundle-builder-modal' %}
 {% endif %}
   
+{%- comment -%} SE-04 10 Dec: plain PDP -> Swedish guide link, sv only, rollback agentic/2026-12-10/sweden/rollback-se04.json {%- endcomment -%}
+{%- if request.locale.iso_code == 'sv' and product.metafields.custom.se_guide_url != blank and product.metafields.custom.se_guide_anchor != blank -%}
+  <div class="page-width"><p class="ts-guide-link"><a href="{{ product.metafields.custom.se_guide_url.value }}">{{ product.metafields.custom.se_guide_anchor.value | escape }}</a> – läs guiden</p></div>
+{%- endif -%}
 {% render 'schema-breadcrumbs' %}
 {% render 'schema-product' %}
 {% comment %} {% render 'schema-faq' %} {% endcomment %}
