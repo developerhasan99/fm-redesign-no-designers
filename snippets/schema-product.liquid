@@ -4,3 +4,27 @@
   which conflicted with Shopify's own ProductGroup (brand MAGYX, GTIN, all variants) in main-product.
   One product, one schema.
 {%- endcomment -%}
+
+{%- comment -%}
+  AB-17 (10 Dec 2026): isSimilarTo on the main ProductGroup (same @id, merged by Google), restating only the
+  visible "inspirerad av / inspireret af" line. Skips the 5 L'Oreal/Coty test titles (141, 503, 367, 191, 55),
+  gift sets and every notes-descriptor title. Rollback agentic/2026-12-10/rollback-bets-ts-issimilarto.json.
+{%- endcomment -%}
+{%- liquid
+  assign ab17_skip = '|8245969518662|8407768203334|8546890907718|10230803791942|10346933420102|'
+  assign ab17_key = '|' | append: product.id | append: '|'
+  assign ab17_name = ''
+  unless ab17_skip contains ab17_key or product.title contains 'Presentset' or product.title contains 'Gaveæske'
+    if product.title contains 'inspirerad av '
+      assign ab17_name = product.title | split: 'inspirerad av ' | last | strip
+    elsif product.title contains 'inspireret af '
+      assign ab17_name = product.title | split: 'inspireret af ' | last | strip
+    endif
+  endunless
+  if ab17_name contains ','
+    assign ab17_name = ''
+  endif
+-%}
+{%- if ab17_name != blank -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProductGroup","@id":{{ product.url | append: '#product' | json }},"isSimilarTo":{"@type":"Product","name":{{ ab17_name | json }}}}</script>
+{%- endif -%}
