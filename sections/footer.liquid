@@ -283,10 +283,10 @@
             <ul class="list list-payment" role="list">
               {%- comment -%} CRO11 10 Dec: Sweden shows what its checkout takes (same list as snippets/fmx-payment-icons), not Shopify Payments' ACH/Amazon/Diners. {%- endcomment -%}
               {%- assign ft_pay_types = shop.enabled_payment_types -%}
-              {%- case localization.country.iso_code -%}{%- when 'SE' -%}{%- assign ft_pay_types = 'swish,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'DK' -%}{%- assign ft_pay_types = 'mobilepay,dankort,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'FI' -%}{%- assign ft_pay_types = 'mobilepay,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- endcase -%}
+              {%- case localization.country.iso_code -%}{%- when 'SE' -%}{%- assign ft_pay_types = 'swish,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'DK' -%}{%- assign ft_pay_types = 'mobilepay,dankort,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'FI' -%}{%- assign ft_pay_types = 'mobilepay,verkkopankki,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- endcase -%}
               {%- for type in ft_pay_types -%}
                 <li class="list-payment__item">
-                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                  {%- if type == 'verkkopankki' -%}<svg class="icon icon--full-color" viewBox="0 0 76 24" width="76" height="24" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pi-verkkopankki"><title id="pi-verkkopankki">Verkkopankki</title><rect x=".5" y=".5" width="75" height="23" rx="2.5" fill="#fff" stroke="#000" stroke-opacity=".15"/><text x="38" y="15.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#1a1a1a">Verkkopankki</text></svg>{%- else -%}{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}{%- endif -%}
                 </li>
               {%- endfor -%}
             </ul>

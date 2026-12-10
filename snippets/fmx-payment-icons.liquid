@@ -21,7 +21,7 @@
 {%- liquid
   assign fmx_pay_se = 'swish,klarna,visa,master,apple_pay,google_pay,paypal'
   assign fmx_pay_dk = 'mobilepay,dankort,klarna,visa,master,apple_pay,google_pay,paypal'
-  assign fmx_pay_fi = 'mobilepay,klarna,visa,master,apple_pay,google_pay,paypal'
+  assign fmx_pay_fi = 'mobilepay,verkkopankki,klarna,visa,master,apple_pay,google_pay,paypal'
   assign fmx_pay_no = 'vipps,klarna,visa,master,apple_pay,google_pay,paypal'
 
   case localization.country.iso_code
@@ -43,6 +43,10 @@
 </style>
 <ul class="fmx-pay-icons" role="list" aria-label="Betalningsmetoder">
   {%- for type in fmx_pay_types -%}
+    {%- if type == 'verkkopankki' -%}
+      <li data-wg-notranslate style="flex-basis: 76px;"><svg class="fmx-pay-icons__icon" viewBox="0 0 76 24" width="76" height="24" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pi-verkkopankki"><title id="pi-verkkopankki">Verkkopankki</title><rect x=".5" y=".5" width="75" height="23" rx="2.5" fill="#fff" stroke="#000" stroke-opacity=".15"/><text x="38" y="15.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#1a1a1a">Verkkopankki</text></svg></li>
+      {%- continue -%}
+    {%- endif -%}
     {%- capture fmx_pay_icon -%}{{ type | strip | payment_type_svg_tag: class: 'fmx-pay-icons__icon' }}{%- endcapture -%}
     {%- comment -%}
       data-wg-notranslate: each icon carries its brand name as SVG <title> ("Visa"), and Weglot read
