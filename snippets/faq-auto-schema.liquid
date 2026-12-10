@@ -1,0 +1,40 @@
+{%- comment -%}
+faq-auto-schema: builds FAQPage JSON-LD from visible <details><summary>Question</summary>Answer</details> blocks
+in the article / page / product body. Emits only if >= 2 Q&As and the body itself does not already carry FAQPage.
+Render once in layout/theme.liquid <head> (after content_for_header): {% render 'faq-auto-schema' %}
+Do NOT render on templates whose theme section already emits FAQPage (one FAQPage per URL).
+Managers' Q&A blocks must use <details><summary>Q</summary><p>A</p></details> in the body (visible, no hidden text).
+{%- endcomment -%}
+{%- liquid
+  assign src = ''
+  case request.page_type
+    when 'article'
+      assign src = article.content
+    when 'page'
+      assign src = page.content
+    when 'product'
+      assign src = product.description
+    when 'collection'
+      assign src = collection.description
+  endcase
+  assign parts = src | split: '<details'
+  assign n = 0
+-%}
+{%- if parts.size > 2 and src contains '</summary>' -%}{%- unless src contains 'FAQPage' -%}
+{%- capture items -%}
+{%- for part in parts offset: 1 -%}
+  {%- unless part contains '</summary>' -%}{%- continue -%}{%- endunless -%}
+  {%- assign full = '<details' | append: part -%}
+  {%- assign q = full | split: '</summary>' | first | strip_html | strip -%}
+  {%- assign a = full | split: '</summary>' | last | split: '</details>' | first | strip_html | strip | strip_newlines -%}
+  {%- if q != blank and a != blank -%}
+    {%- if n > 0 -%},{%- endif -%}
+    {"@type":"Question","name":{{ q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a | json }}}}
+    {%- assign n = n | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if n >= 2 -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ canonical_url | append: '#faq' | json }},"mainEntity":[{{ items }}]}</script>
+{%- endif -%}
+{%- endunless -%}{%- endif -%}
