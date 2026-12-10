@@ -1394,6 +1394,9 @@
 {%- if request.locale.iso_code == 'sv' and product.metafields.custom.se_guide_url != blank and product.metafields.custom.se_guide_anchor != blank -%}
   <div class="page-width"><p class="ts-guide-link"><a href="{{ product.metafields.custom.se_guide_url.value }}">{{ product.metafields.custom.se_guide_anchor.value | escape }}</a> – läs guiden</p></div>
 {%- endif -%}
+{%- if request.locale.iso_code == 'da' and product.metafields.custom.dk_guide_url != blank and product.metafields.custom.dk_guide_anchor != blank -%}
+  <div class="page-width"><p class="ts-guide-link"><a href="{{ product.metafields.custom.dk_guide_url.value }}">{{ product.metafields.custom.dk_guide_anchor.value | escape }}</a> – læs guiden</p></div>
+{%- endif -%}
 {% render 'schema-breadcrumbs' %}
 {% render 'schema-product' %}
 {% comment %} {% render 'schema-faq' %} {% endcomment %}
