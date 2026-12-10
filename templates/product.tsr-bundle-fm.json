@@ -30,7 +30,7 @@
         "fmx_selling_points": {
           "type": "selling_points",
           "settings": {
-            "benefit_1": "20% parfymolja för 12+ timmars hållbarhet",
+            "benefit_1": "20 % parfymolja för 12+ timmars hållbarhet",
             "benefit_2": "95% doftlikhet med originalet",
             "benefit_3": "Utan ftalater och parabener"
           }
@@ -360,7 +360,7 @@
             "tier_1_count": 3,
             "tier_1_text": "Välj en 30 ml GRATIS",
             "tier_2_count": 5,
-            "tier_2_text": "100 ml Mystery Scent GRATIS"
+            "tier_2_text": "Gratis mysteriedoft på 100 ml"
           }
         },
         "fuel03_pair_v2": {
@@ -438,7 +438,7 @@
         "collapsible_row_2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Vad betyder 20% parfymolja?",
+            "heading": "Vad betyder 20 % parfymolja?",
             "row_content": "<p>Procentandelen anger koncentrationen av rena doftoljor i produkten. I vårt fall betyder 20% parfymkoncentration:</p><p>✔️ Den klassificeras som Eau de Parfum (EDP), en av de mest intensiva parfymtyperna för dagligt bruk.</p><p>✔️ Det höga innehållet av doftoljor ger utmärkt hållbarhet. Doften är märkbar på huden i 12 timmar och längre.</p><p>✔️ Stark projektion och djup. Doften utvecklas i lager och behåller en rik, bestående karaktär.</p><p>Som jämförelse innehåller en vanlig Eau de Toilette ofta 5–15 % doftoljor. Med 20% får du en intensiv, långvarig och högkvalitativ doftupplevelse till ett överkomligt pris.</p>"
           }
         },
@@ -453,7 +453,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "Hur länge håller doften?",
-            "row_content": "<p>Med 20% parfymolja håller doften i 12 timmar och längre på huden. Hållbarheten varierar med hudtyp och hur du applicerar den. För bäst resultat sprayar du på pulspunkterna på ren, fuktad hud.</p>"
+            "row_content": "<p>Med 20 % parfymolja håller doften i 12 timmar och längre på huden. Hållbarheten varierar med hudtyp och hur du applicerar den. För bäst resultat sprayar du på pulspunkterna på ren, fuktad hud.</p>"
           }
         },
         "collapsible_row_5": {

@@ -96,7 +96,7 @@
         "fuel04_offer_tier_1_count": 3,
         "fuel04_offer_tier_1_text": "Välj en 30 ml GRATIS",
         "fuel04_offer_tier_2_count": 5,
-        "fuel04_offer_tier_2_text": "100 ml Mystery Scent GRATIS"
+        "fuel04_offer_tier_2_text": "Gratis mysteriedoft på 100 ml"
       }
     },
     "insta_story_6kD6Ki": {
@@ -257,7 +257,7 @@
         "fuel04_card_tier_1_count": "Köp 3",
         "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
         "fuel04_card_tier_2_count": "KÖP 5",
-        "fuel04_card_tier_2_text": "Få en 100 ml Mystery Scent GRATIS",
+        "fuel04_card_tier_2_text": "Få en mysteriedoft på 100 ml på köpet",
         "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR",
         "combo_msg_bottles": "Lägg till [count] till för [reward]",
         "combo_msg_gift": "Handla för [amount] till för en gratis gåva",

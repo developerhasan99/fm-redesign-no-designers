@@ -32,7 +32,7 @@
         "fmx_selling_points": {
           "type": "selling_points",
           "settings": {
-            "benefit_1": "20% parfymolja för 12+ timmars hållbarhet",
+            "benefit_1": "20 % parfymolja för 12+ timmars hållbarhet",
             "benefit_2": "95% doftlikhet med originalet",
             "benefit_3": "Utan ftalater och parabener"
           }
@@ -101,16 +101,16 @@
           "settings": {
             "heading": "Är det äkta parfym?",
             "icon": "perfume",
-            "content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. Hos TryScent får du högkvalitativ Eau de Parfum (EDP) med 20% parfymolja, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i 12 timmar och längre. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>",
+            "content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. Hos TryScent får du högkvalitativ Eau de Parfum (EDP) med 20 % parfymolja, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i 12 timmar och längre. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>",
             "page": ""
           }
         },
         "collapsible_tab_pdYPYn": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Vad betyder 20% parfymolja?",
+            "heading": "Vad betyder 20 % parfymolja?",
             "icon": "perfume",
-            "content": "<p>Procentandelen anger koncentrationen av rena doftoljor i produkten. I vårt fall betyder 20% parfymolja:</p><p>✔️ Den klassificeras som Eau de Parfum (EDP), en av de mest intensiva parfymtyperna som finns för dagligt bruk.</p><p>✔️ Högt innehåll av doftoljor säkerställer utmärkt hållbarhet: doften håller sig märkbar på huden i 12 timmar och längre.</p><p>✔️ Stark projektion och djup: doften vecklas ut i lager och bibehåller en rik, bestående karaktär. Som jämförelse: Eau de Toilette innehåller 5-15% doftoljor, Eau de Parfum 15-25% och Parfum över 25%, men är ofta mycket dyrare. Kort sagt: Med 20% parfymolja får du en intensiv, långvarig och högkvalitativ doftupplevelse, perfekt för alla som vill ha designerliknande prestanda till ett överkomligt pris.</p>",
+            "content": "<p>Procentandelen anger koncentrationen av rena doftoljor i produkten. I vårt fall betyder 20 % parfymolja:</p><p>✔️ Den klassificeras som Eau de Parfum (EDP), en av de mest intensiva parfymtyperna som finns för dagligt bruk.</p><p>✔️ Högt innehåll av doftoljor säkerställer utmärkt hållbarhet: doften håller sig märkbar på huden i 12 timmar och längre.</p><p>✔️ Stark projektion och djup: doften vecklas ut i lager och bibehåller en rik, bestående karaktär. Som jämförelse: Eau de Toilette innehåller 5-15% doftoljor, Eau de Parfum 15-25% och Parfum över 25%, men är ofta mycket dyrare. Kort sagt: Med 20 % parfymolja får du en intensiv, långvarig och högkvalitativ doftupplevelse, perfekt för alla som vill ha designerliknande prestanda till ett överkomligt pris.</p>",
             "page": ""
           }
         },

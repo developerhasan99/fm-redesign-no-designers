@@ -259,7 +259,7 @@
     <svg class="fmx-fc__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
   {%- endcapture -%}
   {%- capture fmx_fc_sort -%}
-    {%- assign fmx_sorts = '|Bästsäljare;title-ascending|Alfabetiskt, A-Ö;title-descending|Alfabetiskt, Ö-A;price-ascending|Pris, lågt till högt;price-descending|Pris, högt till lågt' | split: ';' -%}
+    {%- assign fmx_sorts = '|Bästsäljare;title-ascending|Alfabetiskt, A-Ö;title-descending|Alfabetiskt, Ö-A;price-ascending|Pris: lägst först;price-descending|Pris: högst först' | split: ';' -%}
     {%- for s in fmx_sorts -%}
       {%- assign s_parts = s | split: '|' -%}
       {%- assign s_value = s_parts[0] | default: '' -%}

@@ -16,7 +16,7 @@
           "type": "benefit",
           "settings": {
             "icon": "drop",
-            "text": "20% parfymolja (Eau de Parfum)"
+            "text": "20 % parfymolja (Eau de Parfum)"
           }
         },
         "b2": {
@@ -220,7 +220,7 @@
           "type": "benefit",
           "settings": {
             "icon": "drop",
-            "title": "20% parfymolja",
+            "title": "20 % parfymolja",
             "text": "Eau de Parfum-koncentration, för en doft som märks."
           }
         },
@@ -257,7 +257,7 @@
         "g6": {
           "type": "ticker_item",
           "settings": {
-            "text": "20% parfymolja"
+            "text": "20 % parfymolja"
           }
         },
         "g7": {
@@ -353,8 +353,8 @@
             "is_ours": true,
             "strength": "Tydlig utan att ta över",
             "longevity": "Över 12 timmar",
-            "oil": "20% parfymolja",
-            "summary": "20% parfymolja i varje flaska. Du betalar för doften, inte för namnet."
+            "oil": "20 % parfymolja",
+            "summary": "20 % parfymolja i varje flaska. Du betalar för doften, inte för namnet."
           }
         }
       },
@@ -384,7 +384,7 @@
           "type": "our_point",
           "settings": {
             "icon": "drop",
-            "text": "20% parfymolja"
+            "text": "20 % parfymolja"
           }
         },
         "v2": {
@@ -576,7 +576,7 @@
           "type": "row",
           "settings": {
             "label": "Doftolja",
-            "ours": "20% parfymolja",
+            "ours": "20 % parfymolja",
             "theirs": "Beror på märke och parfymtyp"
           }
         },
@@ -630,7 +630,7 @@
           "type": "question",
           "settings": {
             "question": "Hur mycket doftolja innehåller parfymerna?",
-            "answer": "<p>20% parfymolja, samma nivå som en Eau de Parfum. Doften märks tydligt och sitter länge utan att ta över.</p>"
+            "answer": "<p>20 % parfymolja, samma nivå som en Eau de Parfum. Doften märks tydligt och sitter länge utan att ta över.</p>"
           }
         },
         "q3": {
