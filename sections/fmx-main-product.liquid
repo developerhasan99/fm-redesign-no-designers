@@ -1396,6 +1396,7 @@
 {%- endif -%}
 {%- if request.locale.iso_code == 'da' and product.metafields.custom.dk_guide_url != blank and product.metafields.custom.dk_guide_anchor != blank -%}
   <div class="page-width"><p class="ts-guide-link"><a href="{{ product.metafields.custom.dk_guide_url.value }}">{{ product.metafields.custom.dk_guide_anchor.value | escape }}</a> – læs guiden</p></div>
+  {%- if product.metafields.custom.dk_more.value != blank -%}<div class="page-width"><p class="ts-guide-link">Flere dufte der minder om denne: {%- for l in product.metafields.custom.dk_more.value -%} <a href="{{ l.u }}">{{ l.a | escape }}</a>{%- unless forloop.last -%} ·{%- endunless -%}{%- endfor -%}</p></div>{%- endif -%}
 {%- endif -%}
 {%- if request.locale.iso_code == 'sv' and product.metafields.custom.se_magyx_link.value == '1' -%}
   <div class="page-width"><p class="ts-guide-link"><a href="/sv-se/collections/magyx-parfym">MAGYX parfym</a> – se hela kollektionen</p></div>
