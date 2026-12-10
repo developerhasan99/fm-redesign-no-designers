@@ -283,7 +283,7 @@
             <ul class="list list-payment" role="list">
               {%- comment -%} CRO11 10 Dec: Sweden shows what its checkout takes (same list as snippets/fmx-payment-icons), not Shopify Payments' ACH/Amazon/Diners. {%- endcomment -%}
               {%- assign ft_pay_types = shop.enabled_payment_types -%}
-              {%- case localization.country.iso_code -%}{%- when 'SE' -%}{%- assign ft_pay_types = 'swish,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'DK' or 'FI' -%}{%- assign ft_pay_types = 'mobilepay,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- endcase -%}
+              {%- case localization.country.iso_code -%}{%- when 'SE' -%}{%- assign ft_pay_types = 'swish,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'DK' -%}{%- assign ft_pay_types = 'mobilepay,dankort,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- when 'FI' -%}{%- assign ft_pay_types = 'mobilepay,paytrail,klarna,visa,master,apple_pay,google_pay,paypal' | split: ',' -%}{%- endcase -%}
               {%- for type in ft_pay_types -%}
                 <li class="list-payment__item">
                   {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
