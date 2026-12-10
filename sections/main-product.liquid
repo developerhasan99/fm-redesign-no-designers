@@ -153,7 +153,15 @@
                 </div>
               {% when 'designer_price' %}
                 {% if product.metafields.custom.original_retail_price != blank %}
-                  <div>({{ 'ts_l10n.designer_price' | t }}: {{ product.metafields.custom.original_retail_price.value | money }})</div>
+                  {%- capture ts_dp -%}{{ product.metafields.custom.original_retail_price.value | money }}{%- endcapture -%}
+                  {%- if cart.currency.iso_code == 'SEK' -%}
+                    {%- assign ts_dpn = product.metafields.custom.original_retail_price.value | money_without_currency | remove: '.' | remove: ' ' | replace: ',', '.' | plus: 0 | round -%}
+                    {%- if ts_dpn >= 1000 -%}
+                      {%- assign ts_k = ts_dpn | divided_by: 1000 -%}{%- assign ts_r = ts_dpn | modulo: 1000 | prepend: '00' | slice: -3, 3 -%}
+                      {%- capture ts_dp -%}{{ ts_k }}&nbsp;{{ ts_r }}&nbsp;kr{%- endcapture -%}
+                    {%- else -%}{%- capture ts_dp -%}{{ ts_dpn }}&nbsp;kr{%- endcapture -%}{%- endif -%}
+                  {%- endif -%}
+                  <div>({{ 'ts_l10n.designer_price' | t }}: {{ ts_dp }})</div>
                 {% endif %}
               {% when 'cheaper_than' %}
                 <div>
