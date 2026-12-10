@@ -349,7 +349,7 @@
     </div>
   </div>
   {%- else -%}
-
+<div data-ribbon-bar data-ribbon-location="drawer"></div>
   <div id="{{ section.id }}">
     {%- unless tb_bs -%}{% render 'fuel04-announcement', section: section %}{%- endunless -%}
     {%- comment -%} No link set: plain banner (div, no click). {%- endcomment -%}
