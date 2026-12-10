@@ -339,7 +339,7 @@
 -%}
       {%- if tb_timer -%}
             {%- if tb_top != blank or tb_prepend != blank -%}<span class="pm-timebar__sep" aria-hidden="true">&middot;</span>{%- endif -%}
-            <span class="pm-timebar__ends">Julleverans går ut om<span class="pm-timebar__clock" data-pm-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">00:00:00</span></span>
+            <span class="pm-timebar__ends">{%- if request.locale.iso_code == 'sv' -%}Julleverans går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%} <span class="pm-timebar__clock" data-pm-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">00:00:00</span></span>
           {%- endif -%}
         </span>
         {%- if tb_append != blank -%}
@@ -376,7 +376,7 @@
 
       {%- if tb_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">Julleverans går ut om</span>
+          <span class="mgx-tb__ends">{%- if request.locale.iso_code == 'sv' -%}Julleverans går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%}</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
               <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>{{ tb_c0 }}</span></span>
