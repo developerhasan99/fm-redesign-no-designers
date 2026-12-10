@@ -291,7 +291,8 @@
           "settings": {
             "show_quantity_breaker": false,
             "size_order": "100,50,30",
-            "default_size": "50"
+            "default_size": "50",
+            "hide_sizes": ""
           }
         },
         "fuel03_pair_1": {
@@ -346,9 +347,8 @@
         },
         "tsr_block_CWYfba": {
           "type": "tsr_block",
-          "disabled": true,
           "settings": {
-            "product": "bundle-and-save"
+            "product": "5-x-100ml-parfymflaskor"
           }
         },
         "fuel04_offer_banner_1": {
