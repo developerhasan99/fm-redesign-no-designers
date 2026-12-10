@@ -126,11 +126,11 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Julrean är här",
-        "prepend_text": "30% RABATT PÅ HELA VARUKORGEN",
-        "countdown_date": "",
+        "top_banner_text": "Julrean är här  |  30% RABATT PÅ HELA VARUKORGEN",
+        "prepend_text": "Julleverans går ut om",
+        "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
-        "link": "shopify://collections/all",
+        "link": "",
         "fuel04_line": "",
         "fuel04_sub": "",
         "goal_line_enable": true,
@@ -149,6 +149,7 @@
           "type": "nav_category",
           "settings": {
             "label": "Presentguide",
+            "collection": "",
             "url": "/pages/presentguide",
             "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
           }
@@ -158,6 +159,7 @@
           "settings": {
             "label": "Till Honom",
             "collection": "man",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_01.webp"
           }
         },
@@ -166,6 +168,7 @@
           "settings": {
             "label": "Till Henne",
             "collection": "woman",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_02.webp"
           }
         },
@@ -174,6 +177,7 @@
           "settings": {
             "label": "Unisex",
             "collection": "unisex",
+            "url": "",
             "image": "shopify://shop_images/Magyx_Website_03.webp"
           }
         },
@@ -230,8 +234,7 @@
           "settings": {
             "product": "3-x-50ml-parfym-startpaket-380",
             "title": "3 × 50 ml Startpaket",
-            "badge": "",
-            "image": ""
+            "badge": ""
           }
         },
         "nav_deal_5x50": {
@@ -239,8 +242,7 @@
           "settings": {
             "product": "5-x-50ml-doftgarderob-629",
             "title": "5 × 50 ml Doftgarderob",
-            "badge": "",
-            "image": ""
+            "badge": ""
           }
         },
         "nav_deal_8x50": {
@@ -248,8 +250,7 @@
           "settings": {
             "product": "8-x-50ml-doftgarderob-999",
             "title": "8 × 50 ml Doftgarderob",
-            "badge": "Bäst värde",
-            "image": ""
+            "badge": "Bäst värde"
           }
         },
         "menu_item_Presenter": {
@@ -394,7 +395,11 @@
         "margin_bottom": 0,
         "padding_top": 0,
         "padding_bottom": 0,
+        "nav_accent": "#d4a72c",
+        "nav_accent_text": "#121212",
+        "nav_card_bg": "#0f3d27",
         "nav_search_placeholder": "Sök parfym eller märke",
+        "nav_show_card": true,
         "nav_card_eyebrow": "Prisjämförelse",
         "nav_card_title": "Sök & jämför",
         "nav_card_text": "Jämför priset på din doft direkt",
@@ -566,9 +571,20 @@
         "dialog_label": "Sök",
         "clear_label": "Rensa",
         "close_label": "Stäng sökningen",
+        "eyebrow": "Prisjämförelse",
+        "title": "Sök & jämför",
+        "subtitle": "Jämför priset på din doft direkt",
+        "step1_title": "Sök",
+        "step1_text": "Vilken doft letar du efter?",
+        "step2_title": "Upptäck",
+        "step2_text": "Jämför priser mellan butiker direkt",
+        "step3_title": "Njut",
+        "step3_text": "Lägg i varukorgen och hitta din nya favoritdoft",
+        "show_start_pills": false,
         "heading_categories": "Kategorier",
         "heading_terms": "Doftfamiljer",
         "heading_products": "Populära paket",
+        "group_scents": "Våra dofter",
         "inspired_label": "Inspirerad av",
         "from_label": "från",
         "view_all_label": "Visa alla [count] resultat för ”[query]”",
@@ -578,37 +594,30 @@
         "empty_text": "Inga träffar för ”[query]”. Prova ett märke eller ett nummer.",
         "loading_text": "Laddar dofter …",
         "count_text": "[count] träffar",
-        "eyebrow": "Prisjämförelse",
-        "title": "Sök & jämför",
-        "subtitle": "Jämför priset på din doft direkt",
-        "step1_title": "Sök",
-        "step1_text": "Vilken doft letar du efter?",
-        "step2_title": "Upptäck",
-        "step2_text": "Jämför priser mellan butiker direkt",
-        "step3_text": "Lägg i varukorgen och hitta din nya favoritdoft",
-        "group_scents": "Våra dofter",
-        "add_label": "Lägg i varukorgen",
-        "cmp_title": "Prisjämförelse",
-        "cmp_back": "Sök igen",
-        "cmp_notes": "Din sökning har översatts till doftnoter:",
-        "view_grid": "Rutnät",
-        "ours_label": "Sponsrad länk",
-        "fine_print": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper.",
-        "step3_title": "Njut",
         "label_man": "Herr",
         "label_woman": "Dam",
         "label_unisex": "Unisex",
+        "add_label": "Lägg i varukorgen",
         "added_label": "Tillagd i varukorgen",
+        "cmp_title": "Prisjämförelse",
+        "cmp_back": "Sök igen",
+        "cmp_notes": "Din sökning har översatts till doftnoter:",
         "cmp_reco": "Vi rekommenderar prisalternativ inom samma doftuniversum.",
         "sort_label": "Sortera:",
         "sort_cheap": "Billigast",
         "sort_dear": "Dyrast",
+        "sort_ml": "kr/ml",
         "view_list": "Lista",
+        "view_grid": "Rutnät",
+        "ours_label": "Sponsrad länk",
         "ours_name": "MagyX {number}",
+        "per_100ml": "kr/100ml",
         "view_product": "Se produkten",
         "go_label": "Se hos {shop}",
         "last_price": "Senaste pris: {date}",
-        "notes_label": "Utforska alternativ efter doftnot"
+        "fine_print": "Priserna är hämtade från respektive butiks webbplats det datum som visas. Endast vägledande: kontrollera slutpriset i butiken innan du köper.",
+        "notes_label": "Utforska alternativ efter doftnot",
+        "dim_opacity": 50
       }
     }
   },
