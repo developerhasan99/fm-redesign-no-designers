@@ -65,7 +65,7 @@
                     aria-checked="{% if ts_v.id == ts_atc_variant.id %}true{% else %}false{% endif %}"
                     data-variant-id="{{ ts_v.id }}"
                     data-price="{{ ts_v.price | money | escape }}"
-                    data-compare="{% if ts_v.compare_at_price > ts_v.price %}{{ cart.currency.symbol }}{{ ts_v.compare_at_price | money_without_currency | escape }}{% endif %}"
+                    data-compare="{% if ts_v.compare_at_price > ts_v.price %}{{ ts_v.compare_at_price | money | escape }}{% endif %}"
                     {% unless ts_v.available %}disabled{% endunless %}>
                     {{- ts_size | remove: 'ml' }} ml
                   </button>
