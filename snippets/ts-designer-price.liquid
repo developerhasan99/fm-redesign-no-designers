@@ -1,0 +1,5 @@
+{%- comment -%}CRO-16: SEK designer price rounded to whole kronor, Swedish format (4 312 kr). Other currencies unchanged.{%- endcomment -%}
+{%- if cart.currency.iso_code == 'SEK' -%}
+{%- assign ts_dpn = dp | money_without_currency | remove: '.' | remove: ' ' | remove: '&nbsp;' | replace: ',', '.' | plus: 0 | round -%}
+{%- if ts_dpn >= 1000 -%}{%- assign ts_k = ts_dpn | divided_by: 1000 -%}{%- assign ts_r = ts_dpn | modulo: 1000 | prepend: '00' | slice: -3, 3 -%}{{ ts_k }}&nbsp;{{ ts_r }}&nbsp;kr{%- else -%}{{ ts_dpn }}&nbsp;kr{%- endif -%}
+{%- else -%}{{ dp | money }}{%- endif -%}

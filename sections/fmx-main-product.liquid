@@ -158,7 +158,7 @@
                     {%- if fmx_insp_show_price -%}
                       <span class="pm-inspired__designer">
                         <span class="pm-inspired__designer-label">{{ 'ts_l10n.designer_price' | t }}</span>
-                        <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
+                        <s class="fmx-designer-price">{%- render 'ts-designer-price', dp: product.metafields.custom.original_retail_price.value -%}</s>
                       </span>
                     {%- endif -%}
                   {%- endcapture -%}
@@ -223,7 +223,7 @@
                 {% if product.metafields.custom.original_retail_price != blank %}
                   <p class="pm-designer-line" {{ block.shopify_attributes }}>
                     <span class="pm-designer-line__label">{{ 'ts_l10n.designer_price' | t }}</span>
-                    <s class="fmx-designer-price">{{ product.metafields.custom.original_retail_price.value | money }}</s>
+                    <s class="fmx-designer-price">{%- render 'ts-designer-price', dp: product.metafields.custom.original_retail_price.value -%}</s>
                   </p>
                 {% endif %}
               {% when 'cheaper_than' %}
