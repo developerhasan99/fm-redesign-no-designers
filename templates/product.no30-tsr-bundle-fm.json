@@ -475,7 +475,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "Hur lång är leveranstiden?",
-            "row_content": "<p>Din beställning levereras inom 5 arbetsdagar.</p>"
+            "row_content": "<p>Din beställning levereras inom 2–4 arbetsdagar.</p>"
           }
         }
       },
