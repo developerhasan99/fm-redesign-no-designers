@@ -30,15 +30,6 @@ class CartItems extends HTMLElement {
   cartUpdateUnsubscriber = undefined;
 
   connectedCallback() {
-    // snippets/kite-recheck.liquid: Kite added or removed its gift after these rows were drawn. Redraw them from
-    // the real cart (never opens the drawer); waits while a change of ours is in flight.
-    this.onKiteLines = debounce(() => {
-      if (this.busy) return this.onKiteLines();
-      if (this.isConnected) this.renderFreshSections();
-      // This element was replaced by a redraw meanwhile: hand the event to the one now on the page.
-      else document.querySelector(this.localName)?.onKiteLines?.();
-    }, 400);
-    document.addEventListener("kite:lines-changed", this.onKiteLines);
     this.cartUpdateUnsubscriber = subscribe(
       PUB_SUB_EVENTS.cartUpdate,
       (event) => {
@@ -51,7 +42,6 @@ class CartItems extends HTMLElement {
   }
 
   disconnectedCallback() {
-    document.removeEventListener("kite:lines-changed", this.onKiteLines);
     if (this.cartUpdateUnsubscriber) {
       this.cartUpdateUnsubscriber();
     }
@@ -178,7 +168,7 @@ class CartItems extends HTMLElement {
   updateQuantity(line, quantity, event, name, variantId, key) {
     this.enableLoading(line);
 
-    // By line key, not row number: Kite inserts its gift at the top of the cart ~1 s after a change, so a row
+    // By line key, not row number: a gift app can insert its gift at the top of the cart after a change, so a row
     // number can point at another product when the request lands. `line` = the row the shopper clicked on screen.
     const body = JSON.stringify({
       ...(key ? { id: key } : { line }),
@@ -393,13 +383,9 @@ class CartItems extends HTMLElement {
     return element ? element.dataset.index : null;
   }
 
-  // Redraw this cart from a fresh Section Rendering read (no cart write): after a failed change, or after Kite
-  // changed the lines. Same path as the page, so a translated page gets translated sections.
+  // Redraw this cart from a fresh Section Rendering read (no cart write): after a failed change. Same path as the page, so a translated page gets translated sections.
   renderFreshSections(reloadOnFail = false) {
     const sections = this.getSectionsToRender();
-    // Cart writes counted by kite-recheck: one landing while this read is in flight makes the read stale.
-    const writes = () => window.__kiteRecheck && window.__kiteRecheck.writes;
-    const seq = writes();
     const redraw = fetch(
       `${window.location.pathname}?sections=${sections.map((section) => section.section).join(",")}&_=${Date.now()}`
     )
@@ -408,7 +394,6 @@ class CartItems extends HTMLElement {
         return response.json();
       })
       .then((html) => {
-        if (writes() !== seq) return this.renderFreshSections(reloadOnFail); // read again after that write
         sections.forEach((section) => {
           const container = document.getElementById(section.id);
           if (!container || !html[section.section]) return;
@@ -425,7 +410,7 @@ class CartItems extends HTMLElement {
       .catch((e) => {
         console.error(e);
         // Cart page after a failed change: a reload is the only way left to show the real cart (the drawer is
-        // redrawn on next open). Not after a Kite redraw: a stale row there recovers on its next tap.
+        // redrawn on next open).
         if (reloadOnFail && this.tagName === "CART-ITEMS") window.location.reload();
       });
     return redraw;

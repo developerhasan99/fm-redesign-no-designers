@@ -13,8 +13,8 @@
   - FUEL_04 multi-buy row (snippets/fuel04-announcement.liquid): still rendered, hidden unless its
     A/B class is on.
   - Countdown labels per Weglot language (sv / da / fi / no), filled by the script below.
-  - Goal line (snippets/tb-goal-line.liquid, "Goal line" settings), classic style only, not on the Bundle & Save
-    page: next goal in words + one marker per goal (discount steps, gift app's goals). After the countdown; without
+  - Ribbon progress (snippets/tb-ribbon-bar.liquid, "Ribbon progress" settings), classic style only, not on the
+    Bundle & Save page: the Ribbon app's reward bar, restyled for the bar. After the countdown; without
     the countdown it gets its own slot after the offer.
 
   Colours: Primary = bar background, Secondary = bar text and button fill (the old bar used them the
@@ -376,7 +376,7 @@
             <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="s">00</span><span class="mgx-tb__cap" data-cap="3" data-wg-notranslate>Sek</span></span>
           </span>
 
-          {%- unless tb_bs -%}{% render 'tb-goal-line', section: section %}{%- endunless -%}
+          {%- unless tb_bs -%}{% render 'tb-ribbon-bar', section: section %}{%- endunless -%}
 
           {%- if tb_badges -%}
             <span class="mgx-tb__badges">
@@ -396,7 +396,7 @@
           {%- endif -%}
         </div>
       {%- else -%}
-        <div class="tb-goal-slot">{% render 'tb-goal-line', section: section %}</div>
+        <div class="tb-ribbon-slot">{% render 'tb-ribbon-bar', section: section %}</div>
       {%- endif -%}
 
     {%- if tb_link != blank -%}</a>{%- else -%}</div>{%- endif %}
@@ -631,16 +631,16 @@
       },
       {
         "type": "header",
-        "content": "Goal line"
+        "content": "Ribbon progress"
       },
       {
         "type": "paragraph",
-        "content": "Classic style only. One sentence about the next discount step above a track with one marker per goal: the discount steps below plus the gift app's goals (free gifts, free shipping; marker only, never in the sentence). Display only: the discount comes from the discount codes, the gifts from the gift app."
+        "content": "Classic style only. The Ribbon app's progress bar (tiers, amounts and labels are set in Ribbon), shown after the countdown in the bar's colours; fill and reached tiers in the bar's accent (the countdown separator colour)."
       },
       {
         "type": "checkbox",
         "id": "goal_line_enable",
-        "label": "Show the goal line",
+        "label": "Show Ribbon progress",
         "default": true
       },
       {
@@ -648,123 +648,6 @@
         "id": "goal_line_markets",
         "label": "Markets",
         "info": "Market handles, comma separated. Empty = every market."
-      },
-      {
-        "type": "select",
-        "id": "goal_source",
-        "label": "Goal source",
-        "info": "Kite goals = the gift app's progress bar goals for the shopper's market (free gifts, free shipping), filled with the cart value. The line stays hidden on markets where Kite has no goals.",
-        "options": [
-          { "value": "steps", "label": "Discount steps (bottles)" },
-          { "value": "kite", "label": "Kite goals (cart value)" }
-        ],
-        "default": "steps"
-      },
-      {
-        "type": "text",
-        "id": "goal_kite_gift",
-        "label": "Kite text, next goal is a gift",
-        "info": "[x] = amount still needed",
-        "default": "Bara [x] kvar till en gratis 50 ml Mystery-doft!"
-      },
-      {
-        "type": "text",
-        "id": "goal_kite_ship",
-        "label": "Kite text, next goal is free shipping",
-        "info": "[x] = amount still needed",
-        "default": "Bara [x] kvar till gratis frakt!"
-      },
-      {
-        "type": "text",
-        "id": "goal_kite_done",
-        "label": "Kite text, every goal reached",
-        "default": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉"
-      },
-      {
-        "type": "text",
-        "id": "goal_steps",
-        "label": "Discount steps",
-        "info": "bottles:percent, comma separated. Must match the discount codes. Every bottle size counts as 1.",
-        "default": "2:25, 4:30, 6:35, 8:40"
-      },
-      {
-        "type": "text",
-        "id": "goal_bs_handle",
-        "label": "Choose & Save product handle",
-        "info": "Its price per bottle places the gift app's markers on the track.",
-        "default": "bundle-and-save"
-      },
-      {
-        "type": "text",
-        "id": "goal_text_empty",
-        "label": "Text, empty cart",
-        "info": "[n] = bottles of the first step, [pct] = its discount",
-        "default": "Lägg till [n] och få [pct] RABATT"
-      },
-      {
-        "type": "text",
-        "id": "goal_text_step",
-        "label": "Text, next discount step",
-        "info": "[n] = bottles still needed, [pct] = that step's discount",
-        "default": "Lägg till [n] till och få [pct] RABATT"
-      },
-      {
-        "type": "text",
-        "id": "goal_text_unlocked",
-        "label": "Text, step reached",
-        "info": "Shown for 3 seconds after the cart reaches a discount step. [rewards] = the label below",
-        "default": "[rewards] upplåst"
-      },
-      {
-        "type": "text",
-        "id": "goal_text_done",
-        "label": "Text, every step reached",
-        "info": "[pct] = the top discount",
-        "default": "Du får [pct] RABATT"
-      },
-      {
-        "type": "text",
-        "id": "goal_label_pct",
-        "label": "Label, discount",
-        "default": "[pct] RABATT"
-      },
-      {
-        "type": "text",
-        "id": "goal_word_one",
-        "label": "Word, 1 bottle",
-        "default": "flaska"
-      },
-      {
-        "type": "text",
-        "id": "goal_word_many",
-        "label": "Word, bottles",
-        "default": "flaskor"
-      },
-      {
-        "type": "header",
-        "content": "Goal line, other languages"
-      },
-      {
-        "type": "paragraph",
-        "content": "Weglot doesn't translate the line, so Danish, Finnish and Norwegian pages use these texts. One line each, in the order of the Swedish fields above: 1 empty cart, 2 next discount step, 3 step reached, 4 every step reached, 5 discount label, 6 word for 1 bottle, 7 word for bottles. A language with fewer than 7 lines doesn't show the goal line."
-      },
-      {
-        "type": "textarea",
-        "id": "goal_texts_da",
-        "label": "Danish",
-        "default": "Tilføj [n] og få [pct] RABAT\nTilføj [n] mere og få [pct] RABAT\n[rewards] låst op\nDu får [pct] RABAT\n[pct] RABAT\nflaske\nflasker"
-      },
-      {
-        "type": "textarea",
-        "id": "goal_texts_fi",
-        "label": "Finnish",
-        "default": "Lisää [n] ja saat [pct] ALENNUSTA\nLisää vielä [n] ja saat [pct] ALENNUSTA\n[rewards] avattu\nSaat [pct] ALENNUKSEN\n[pct] ALENNUS\npullo\npulloa"
-      },
-      {
-        "type": "textarea",
-        "id": "goal_texts_no",
-        "label": "Norwegian",
-        "default": "Legg til [n] og få [pct] RABATT\nLegg til [n] til og få [pct] RABATT\n[rewards] låst opp\nDu får [pct] RABATT\n[pct] RABATT\nflaske\nflasker"
       },
       {
         "type": "header",
