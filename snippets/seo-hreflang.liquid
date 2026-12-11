@@ -1,6 +1,7 @@
 {%- comment -%}
   SEO 2026-11-03: hreflang for the three Nordic storefronts.
   Each page points to its Swedish, Danish and Finnish version. x-default is left to Shopify (/sv-se).
+  2026-12-11: da-DK/fi-FI removed. Shopify already emits them with the translated handles; ours repeated the Swedish handle and conflicted.
 {%- endcomment -%}
 {%- liquid
   assign rp = request.path
@@ -19,6 +20,4 @@
 -%}
 {%- unless skip -%}
     <link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ rp }}">
-    <link rel="alternate" hreflang="da-DK" href="{{ request.origin }}/da-dk{{ rp }}">
-    <link rel="alternate" hreflang="fi-FI" href="{{ request.origin }}/fi-fi{{ rp }}">
 {%- endunless -%}
