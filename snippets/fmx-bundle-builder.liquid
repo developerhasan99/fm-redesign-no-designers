@@ -231,6 +231,11 @@
                     assign collection_handles = collection_handles | append: ','
                   endif
                 endfor
+
+                # UTIQUE is never part of a bundle, whatever collection feeds the pool
+                if collection_handles contains 'black-utique'
+                  continue
+                endif
               %}
               {%- comment -%} Masked scents: short name only, no designer bottle, see NO-DESIGNERS.md. {%- endcomment -%}
               {%- capture fmx_bb_masked -%}{%- render 'pm-designer-masked', product: bundle_product -%}{%- endcapture -%}
