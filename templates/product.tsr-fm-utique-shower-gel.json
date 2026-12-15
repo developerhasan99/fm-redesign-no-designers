@@ -1,0 +1,1122 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "fmx-main-product",
+      "blocks": {
+        "custom_rating_text_6nA37B": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "Över 10 000 verifierade doftälskare",
+            "rating": ""
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "inspired_by_CYaPpm": {
+          "type": "inspired_by",
+          "settings": {}
+        },
+        "fmx_selling_points": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": ""
+          }
+        },
+        "custom_liquid_eKzwKK": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+          }
+        },
+        "subscribfy_block_product_page_vip_widget_yWfexG": {
+          "type": "shopify://apps/subscribfy/blocks/block-product-page-Vip-widget/92b2aa79-0e8b-44a2-8415-48904e56b61e",
+          "settings": {
+            "join_title": "10 % rabatt med Tryscent+",
+            "join_you_save_label": "Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp",
+            "join_body_text": "<p>Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp</p>",
+            "non-member_title": "Handla till ordinarie pris",
+            "active_member_title": "10 % rabatt med Tryscent+",
+            "active_member_you_save_label": "Du sparar",
+            "active_member_body_text": "<p>Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp</p>",
+            "custom_form_id": "product-form-[section.id]",
+            "color_member_price": "#000000",
+            "default_join": false,
+            "widget_template": "3",
+            "template3_control_style": "checkbox",
+            "member_badge_image": "shopify://shop_images/MAGYX_VIP_Membership.webp",
+            "always_show_widget": true,
+            "hide_discount_badge": true,
+            "hide_price": true,
+            "cart_item_title": "",
+            "cart_item_text": ""
+          }
+        },
+        "fuel09_box_a": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "a",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "REKOMMENDERAS",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 3,
+            "card_3_free": 3,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 4,
+            "card_4_free": 4,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": true,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "1PLUS1",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "fuel09_box_b": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "b",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "BÄST VÄRDE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 4,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": true,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "fuel09_box_c": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "c",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 3,
+            "card_2_mystery": 0,
+            "card_2_badge": "BÄST VÄRDE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 6,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "",
+            "mystery_code": "",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "2PLUS3",
+            "card_3_code": "4PLUS6",
+            "card_4_code": "",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "atc_bundle_builder_aLJUaV": {
+          "type": "atc_bundle_builder",
+          "disabled": true,
+          "settings": {
+            "collection_handles": "best-sellers,new",
+            "skip_atc_button": true,
+            "open_checkout": false
+          }
+        },
+        "quantity_breaker_fm": {
+          "type": "quantity_breaker",
+          "settings": {
+            "show_quantity_breaker": false,
+            "size_order": "200",
+            "default_size": "200"
+          }
+        },
+        "fuel03_pair_1": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Komplettera din doftgarderob med en fräsch och självsäker vardagsdoft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_2": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "pink-mirage",
+            "pair_product": "black-berry-vanilla-musk",
+            "pair_name": "Berry Vanilla — No. 132",
+            "reason": "Gillar du den här blommiga doften? Lägg till något varmare och fylligare för kvällen.",
+            "inspired_name": "YSL Black Opium"
+          }
+        },
+        "fuel03_pair_3": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-349m",
+            "pair_product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Pineapple Smoke — No. 288",
+            "reason": "Balansera den här varma, kraftfulla doften med något fräscht och mångsidigt för dagen.",
+            "inspired_name": "Creed"
+          }
+        },
+        "fuel03_pair_4": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-206m",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Komplettera Fahrenheits varma, kryddiga karaktär med en fräsch och mångsidig doft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_5": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-360m",
+            "pair_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Lavender Mint — No. 247",
+            "reason": "Komplettera din doftgarderob med en varmare, mer förförisk doft för kvällen.",
+            "inspired_name": "Jean Paul Gaultier Le Male"
+          }
+        },
+        "tsr_block_CWYfba": {
+          "type": "tsr_block",
+          "disabled": true,
+          "settings": {
+            "product": "bundle-and-save"
+          }
+        },
+        "fuel04_offer_banner_1": {
+          "type": "fuel04_offer_banner",
+          "settings": {
+            "heading": "Köp fler, *spara mer!* 🎉",
+            "sub_text": "Dina gåvor låses upp automatiskt.",
+            "unit_label": "× 200 ml",
+            "tier_1_count": 3,
+            "tier_1_text": "Välj en 30 ml GRATIS",
+            "tier_2_count": 5,
+            "tier_2_text": "Gratis mysteriedoft på 100 ml"
+          }
+        },
+        "fuel03_pair_v2": {
+          "type": "fuel03_pair_scent_v2",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "custom_rating_text_6nA37B",
+        "title",
+        "inspired_by_CYaPpm",
+        "fmx_selling_points",
+        "custom_liquid_eKzwKK",
+        "subscribfy_block_product_page_vip_widget_yWfexG",
+        "fuel09_box_a",
+        "fuel09_box_b",
+        "fuel09_box_c",
+        "atc_bundle_builder_aLJUaV",
+        "quantity_breaker_fm",
+        "fuel03_pair_1",
+        "fuel03_pair_2",
+        "fuel03_pair_3",
+        "fuel03_pair_4",
+        "fuel03_pair_5",
+        "tsr_block_CWYfba",
+        "fuel04_offer_banner_1",
+        "fuel03_pair_v2"
+      ],
+      "custom_css": [],
+      "settings": {
+        "fmx_font_body": "figtree_n4",
+        "fmx_font_heading": "figtree_n8",
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 8
+      }
+    },
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Upptäck våra nya dofter",
+        "collection": "new",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "scent_notes": {
+          "type": "scent_notes",
+          "settings": {
+            "heading": "Så Doftar Den"
+          }
+        },
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad gör UTIQUE-duschgelen speciell?",
+            "row_content": "<p>UTIQUE-duschgelen förvandlar din duschritual till en fascinerande upplevelse som skämmer bort dina sinnen. Tack vare innovativa ingredienser förbättrar den hudens kondition och gör huden silkeslen, omsluten av förföriska doftkompositioner med en lugnande effekt.</p><p>Resultatet? Du känner dig helt avslappnad. Unna dig en stund av oförglömlig njutning med den lyxiga UTIQUE-duschgelen.</p>"
+          }
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad är Biohydration Plus™?",
+            "row_content": "<p>Biohydration Plus™ är en innovativ sammansättning som är speciellt utvald för FM World. Den bidrar till att förbättra hudens kondition och ger en behaglig känsla av återfuktning.</p><p>Formulan rengör skonsamt och torkar inte ut huden, så att huden känns mjuk och silkeslen efter varje dusch.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag använda den tillsammans med min parfym?",
+            "row_content": "<p>Ja! UTIQUE-duschgelen är utvecklad med samma förfinade doftkompositioner som UTIQUE-parfymerna. Använd duschgelen som första steg i din doftlayering för att förstärka och förlänga doften under dagen.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur länge håller doften efter duschen?",
+            "row_content": "<p>Duschgelen lämnar en fascinerande och avkopplande doft på huden. Hur länge doften sitter kvar varierar med hudtyp och hur mycket du använder. För bästa resultat torkar du huden försiktigt och kompletterar gärna med din favoritparfym.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Är era duschgeler veganska och djurförsöksfria?",
+            "row_content": "<p>Ja. Våra duschgeler är <strong>veganska</strong> och <strong>djurförsöksfria</strong>.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag returnera om jag inte gillar doften?",
+            "row_content": "<p>Ja. Vi erbjuder 60 dagars pengarna-tillbaka-garanti. Är du inte helt nöjd lämnar du tillbaka produkten inom 60 dagar och får pengarna tillbaka.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur lång är leveranstiden?",
+            "row_content": "<p>Din beställning levereras inom 2–4 arbetsdagar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "scent_notes",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Vanliga frågor",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "band_background": "#000000",
+        "heading": "Doftnoter",
+        "label_top": "Topp",
+        "label_heart": "Hjärta",
+        "label_base": "Bas",
+        "show_attributes": true,
+        "label_family": "Doftfamilj",
+        "label_occasion": "Tillfälle",
+        "label_season": "Säsong",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
+      "blocks": {
+        "stack_bYEPRF": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Biohydration Plus™-formel",
+            "stack_subheading": "Vårdar och återfuktar huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_6Lb6R6": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Sammetslent skum",
+            "stack_subheading": "Löddrar perfekt och skonsamt",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_CD4imb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Rengör skonsamt",
+            "stack_subheading": "Torkar inte ut huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_ERHc6h": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Förförande doft",
+            "stack_subheading": "Lämnar en avkopplande arom på huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_RUmWyb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "För alla hudtyper",
+            "stack_subheading": "Skonsam och återfuktande",
+            "dupes_mark": "yes"
+          }
+        },
+        "stack_MD4Nma": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Djurförsöksfri formel",
+            "stack_subheading": "Rena ingredienser, säkra för huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_P8fdyi": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "60 dagars pengarna-tillbaka-garanti",
+            "stack_subheading": "Älska den eller få pengarna tillbaka, inga frågor",
+            "dupes_mark": "no"
+          }
+        }
+      },
+      "block_order": [
+        "stack_bYEPRF",
+        "stack_6Lb6R6",
+        "stack_CD4imb",
+        "stack_ERHc6h",
+        "stack_RUmWyb",
+        "stack_MD4Nma",
+        "stack_P8fdyi"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "UTIQUE vs. vanliga duschgeler",
+        "title": "Så står sig UTIQUE",
+        "ours_label": "UTIQUE",
+        "ours_note": "Biohydration Plus™",
+        "theirs_label": "Duschgeler",
+        "dupes_enable": true,
+        "dupes_label": "Andra alternativ",
+        "btn_text": "Bläddra bland bästsäljare",
+        "btn_url": "/collections/best-sellers",
+        "proof_1": "Skickas inom 24 timmar",
+        "proof_2": "Älskad av 10 000+",
+        "yes_label": "Ja",
+        "no_label": "Nej",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "content": "Inga billiga importer. Tillverkade utan hårda kemikalier.",
+            "heading_type": "h2",
+            "font_size": 32,
+            "mobile_font_size": 24,
+            "text_color": "#000000"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "content": "<p>Tillverkad i anläggningar inom EU med ingredienser och sammansättningar som uppfyller IFRA:s krav.</p><ul><li>Ftalatfri</li><li>Utan parabener</li><li>Vegansk</li><li>Djurförsöksfritt</li><li>IFRA-godkänd</li><li>Utvecklad enligt EU-standarder</li><li>Inga kända hormonstörande ämnen</li></ul><p>Vi tillverkar duschgeler enligt strikta europeiska kosmetikstandarder</p>",
+            "mobile_content": "",
+            "font_size": 18,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
+        "video_start": 70,
+        "rounded_image": true,
+        "eyebrow": "Tillverkade utan hårda kemikalier",
+        "layout": "split",
+        "image_placement": "1",
+        "mobile_image_placement": "under_heading",
+        "button_text": "Upptäck mer",
+        "button_url": "/pages/about-us",
+        "content_alignment": "center",
+        "blocks_gap": 24,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
+      }
+    },
+    "fmx_reviews": {
+      "type": "fmx-reviews",
+      "blocks": {
+        "review_sv_01": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ärligt talat blev jag förvånad över hur lyxig den här duschgelen känns. Den löddrar perfekt, huden känns mjuk och silkeslen efteråt och doften stannar kvar länge. Att få en så fin duschupplevelse till det priset känns helt rimligt. Klart värt det, och jag kommer att beställa igen.\"</p>",
+            "author": "Luciana R.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_02": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev positivt överraskad av kvaliteten. Skummet är krämigt och doften är precis lagom – varken för stark eller för svag. Huden känns återfuktad och inte alls uttorkad efter duschen. Jag har redan fått komplimanger för hur gott jag luktar!\"</p>",
+            "author": "Alina M.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_03": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag köpte den här duschgelen och är otroligt imponerad!! Doften är helt klockren och känns lyxig hela dagen. Huden blir mjuk och len efter varje dusch. Wow.\"</p>",
+            "author": "Steen J.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_04": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag blev förvånad över hur bra duschgelen är. Den rengör skonsamt och huden känns återfuktad och mjuk – inte alls stram. Doften sitter kvar på kroppen långt efter duschen. Rekommenderas om du letar efter något extra.\"</p>",
+            "author": "Maria F.",
+            "date": "för 5 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_05": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev riktigt förvånad över hur fin duschgelen är, och doften håller bra. Jag har handlat två gånger hittills och kommer tillbaka när flaskan tar slut 😀\"</p>",
+            "author": "Pernille O.",
+            "date": "för 5 månader sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_06": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Kvaliteten på duschgelen överraskade mig positivt. Den luktar väldigt lyxigt men kostar mycket mindre än de dyra märkena. Skummet är mjukt och huden känns silkeslen. Ett riktigt bra alternativ för dig som älskar exklusiv doft men inte vill betala de höga priserna.\"</p>",
+            "author": "Tetiana H.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_07": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har letat länge efter en duschgel med en fräsch och maskulin doft, och den här träffar helt rätt. Den skummar perfekt och huden känns fräsch och återfuktad. Bäst av allt? Priset. Nu kan jag unna mig en lyxig dusch varje dag utan att oroa mig.\"</p>",
+            "author": "Michael D.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_08": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag blev faktiskt riktigt överraskad av hur bra den här duschgelen är. Doften är välbalanserad, mjuk och avkopplande utan att bli för stark. Den ger en ren och elegant känsla som funkar både till vardags och finare tillfällen. Huden blir silkeslen efteråt. Allt som allt är jag jättenöjd och rekommenderar den gärna.\"</p>",
+            "author": "Zein H.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_09": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Min dejt trodde på allvar att jag hade på mig en dyr parfym. Doften stannar kvar långt efter duschen, vilket är otroligt särskilt för det här priset.\"</p>",
+            "author": "Nick D.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_10": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Håller längre än jag trodde. Doften sitter kvar på huden bra efter duschen, och den märks lagom mycket – varken för stark eller för svag.\"</p>",
+            "author": "Peter S.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_11": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag älskade verkligen min duschgel! Doften är underbar och huden känns så mjuk och len efteråt. Jag kommer definitivt att köpa fler sorter!\"</p>",
+            "author": "A'Miracle F.",
+            "date": "för 9 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_12": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ett riktigt fynd! Doften är nästan identisk med min favoritdoft, och alla andra säger bara ”fan vad gott du luktar”. Önskar att jag hade hittat den här tidigare!!!\"</p>",
+            "author": "Eric M.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_13": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag är såååå nöjd med allt, duschgelen doftar fantastiskt och huden känns mjuk och fräsch. Den håller riktigt länge!\"</p>",
+            "author": "Lena A.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_14": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag letade efter en duschgel med en speciell doft och fick hjälp att hitta den. Den var precis vad jag ville ha och doften sitter i hela dagen! Jag får bara komplimanger. Tack!\"</p>",
+            "author": "Rozhin D.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_15": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Lite räcker långt. Första gången använde jag alldeles för mycket, den här löddrar rejält! Nu räcker en liten mängd och doften håller hela dagen. Doften känns mysig men ändå vuxen.\"</p>",
+            "author": "Kevin O.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_16": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har älskat den här doften i flera år och duschgelen motsvarar alla förväntningar. Doften är mysig men känns ändå sofistikerad.\"</p>",
+            "author": "Emily C.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_17": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har köpt duschgel till både mig själv och min fru och vi luktar riktigt gott båda två. Precis som dofterna de är inspirerade av. Rekommenderas.\"</p>",
+            "author": "Mattias E.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_18": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Den luktar helt underbart. Doften känns fräsch och naturlig, och den stannar kvar fantastiskt länge på huden.\"</p>",
+            "author": "Kiara B.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_19": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Underbart och ärligt företag. REKOMMENDERAS 10/10, riktigt fina duschgeler som luktar precis som originalen, och verkligen ärliga priser. Har beställt två gånger.\"</p>",
+            "author": "Ayham A.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_20": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ett riktigt bra köp. Skummet är mjukt och huden känns återfuktad efteråt. Doften är behaglig och håller länge.\"</p>",
+            "author": "Jason C.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_21": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Duschgeler av riktigt bra kvalitet till lågt pris!! Jag kommer absolut att beställa mer. Jag använde en liten mängd bara för att testa och kunde känna doften i flera timmar!!!! Riktigt bra service. Rekommenderar!!\"</p>",
+            "author": "Julia P.",
+            "date": "för 3 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_22": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Luktar otroligt lyxigt och fräscht. Doften känns förfinad och huden blir silkeslen. Rekommenderas varmt.\"</p>",
+            "author": "John M.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_23": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Inte bara för män. Jag är tjej och var orolig att den skulle vara för maskulin, men den är faktiskt perfekt. Doften är mjuk och behaglig och huden blir len.\"</p>",
+            "author": "Priya S.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_24": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har handlat flera gånger och är supernöjd! Bra kvalitet, tydlig innehållsförteckning och doften håller i många timmar!\"</p>",
+            "author": "René V.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_25": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Det är den jag använder de kvällar jag stannar hemma och bara vill skämma bort mig själv. Doften och skummet gör duschen så mysig.\"</p>",
+            "author": "Emily S.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_26": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag beställde två duschgeler och är riktigt imponerad. Dofterna är väldigt lika originalen och kvaliteten överträffade mina förväntningar. Dessutom var servicen snabb och proffsig. Jag är jättenöjd med köpet och kan varmt rekommendera er till andra. Tack för en fantastisk upplevelse.\"</p>",
+            "author": "Amran T.",
+            "date": "för 3 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_27": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har använt duschgel dagligen i flera år och den här träffar helt rätt. Doften sitter perfekt och håller lika länge.\"</p>",
+            "author": "Brian O.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_28": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Det här är andra gången jag beställer! Bra duschgeler som luktar gott och gör huden mjuk. Den här doften är min favorit, den luktar supergott!\"</p>",
+            "author": "Tina H.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_29": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Klockrent. Är det här ens lagligt? Så nära originalet man kan komma. Doften håller länge och det svider knappt i plånboken att beställa. Rekommenderas varmt! 👍🏻\"</p>",
+            "author": "Håcan A.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_30": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag jobbar sena kvällar och behövde något att fräscha upp mig med innan jag går ut. Den här gör susen: ren, inte påträngande och doften håller.\"</p>",
+            "author": "Malik J.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_31": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Älskar duschgelerna, de luktar som originalen och huden känns återfuktad och mjuk 😍 Jag har beställt 10 och älskar alla.\"</p>",
+            "author": "Christina T.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_32": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev faktiskt förvånad över hur lyxigt den här duschgelen luktar. Doften håller längre än de flesta dyra duschgeler jag testat, och jag har sparat massor av pengar.\"</p>",
+            "author": "Adam G.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_33": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Duschgelerna är riktigt bra! Det är nästan ingen skillnad mot originalen och jag är faktiskt jättenöjd med köpet. Bra pris.\"</p>",
+            "author": "Rimuska B.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_34": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Till skillnad från en del andra alternativ luktar den här inte billigt eller kemiskt. Jag gillar blandningen och doften stannar kvar länge på huden.\"</p>",
+            "author": "Claire H.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_35": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Doften överraskade mig verkligen, den är helt enastående! Jag älskar den, och förpackningen är också väldigt elegant.\"</p>",
+            "author": "Silvana R.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_36": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag älskade den här duschgelen, doften är otrolig och huden känns mjuk och återfuktad efteråt. Ärligt talat är det ett smart val till ett lågt pris, jag köper den absolut igen. 😍❤️\"</p>",
+            "author": "Daniela B.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_sv_01",
+        "review_sv_02",
+        "review_sv_03",
+        "review_sv_04",
+        "review_sv_05",
+        "review_sv_06",
+        "review_sv_07",
+        "review_sv_08",
+        "review_sv_09",
+        "review_sv_10",
+        "review_sv_11",
+        "review_sv_12",
+        "review_sv_13",
+        "review_sv_14",
+        "review_sv_15",
+        "review_sv_16",
+        "review_sv_17",
+        "review_sv_18",
+        "review_sv_19",
+        "review_sv_20",
+        "review_sv_21",
+        "review_sv_22",
+        "review_sv_23",
+        "review_sv_24",
+        "review_sv_25",
+        "review_sv_26",
+        "review_sv_27",
+        "review_sv_28",
+        "review_sv_29",
+        "review_sv_30",
+        "review_sv_31",
+        "review_sv_32",
+        "review_sv_33",
+        "review_sv_34",
+        "review_sv_35",
+        "review_sv_36"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Älskad av över 10 000 doftälskare",
+        "review_text": "Över 10 000 verifierade doftälskare",
+        "rating_value": "",
+        "verified_text": "Verifierad köpare",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "button_text": "Visa fler recensioner",
+        "loading_text": "Laddar recensioner...",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "fmx_product_rail",
+    "fmx_faq",
+    "fmx_scent_notes",
+    "fmx_stacks_up",
+    "fmx_image_and_text",
+    "fmx_reviews",
+    "floating-atc"
+  ]
+}

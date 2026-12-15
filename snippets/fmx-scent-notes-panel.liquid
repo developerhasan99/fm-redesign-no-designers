@@ -61,6 +61,11 @@
 
         <hr class="border-0 border-b border-solid border-gray-200 my-4">
 
+        {%- assign fmx_panel_show_ingredients = true -%}
+        {%- if product.metafields.custom.ingredients.value == blank and product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
+            {%- assign fmx_panel_show_ingredients = false -%}
+        {%- endif -%}
+        {%- if fmx_panel_show_ingredients -%}
         <p class="text-xs leading-relaxed text-gray-700 mb-4 m-0">
             <strong class="font-bold">{{ 'ts_l10n.ingredients_label' | t }}:</strong>
             {% if product.metafields.custom.ingredients.value != blank %}
@@ -69,6 +74,7 @@
                 Denaturerad alkohol, parfym (doft), vatten, limonen, linalool, citronellol, geraniol, citral, bensylsalicylat, kumarin, alfa-isometyljonon, hexylcinnamal, bensylbensoat.
             {% endif %}
         </p>
+        {%- endif -%}
         
         <div class="flex flex-wrap gap-2 mt-4">
             <span class="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-solid border-gray-200 text-xs text-gray-800">

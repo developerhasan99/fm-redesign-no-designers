@@ -23,8 +23,8 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 {% liquid
-  # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery'
+  # Products tagged 'own_gallery' (and the shower gel template) show only their own images, no marketing images
+  unless product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign marketing_images = shop.metaobjects['marketing_images']['swedish'].images.value
     assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
     assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
@@ -70,6 +70,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
+    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -82,6 +83,7 @@
         {{ 'ts_l10n.baserat_pa_verifierade_kundbetyg_av_doft' | t }}
       </span>
     </div>
+    {%- endunless -%}
     <div id="productSwiper-{{ gid }}" class="swiper">
       <div class="swiper-wrapper">
         {%- for fm_media in fm_images -%}

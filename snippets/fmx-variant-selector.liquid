@@ -306,7 +306,9 @@
   </product-form>{% endunless %}
 
 {%- comment -%} FUEL_06 product page entry (2026-09-30), see snippets/fuel06-pdp-link.liquid. {%- endcomment -%}
+{%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
 {%- render 'fuel06-pdp-link' -%}
+{%- endunless -%}
 
 {%- comment -%}
   fmx (FM product page test): the grayscale payment-badge.png and the plain "Levereras till ... inom 5
