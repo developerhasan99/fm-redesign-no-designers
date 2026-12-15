@@ -633,6 +633,7 @@
         "heading_1",
         "text_2"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "video": "shopify://files/videos/MAGYX-SITE02.mp4",
