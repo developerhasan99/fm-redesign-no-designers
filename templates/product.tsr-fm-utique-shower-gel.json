@@ -291,7 +291,8 @@
           "settings": {
             "show_quantity_breaker": false,
             "size_order": "200",
-            "default_size": "200"
+            "default_size": "200",
+            "hide_sizes": ""
           }
         },
         "fuel03_pair_1": {
@@ -424,6 +425,7 @@
       "blocks": {
         "scent_notes": {
           "type": "scent_notes",
+          "disabled": true,
           "settings": {
             "heading": "Så Doftar Den"
           }
