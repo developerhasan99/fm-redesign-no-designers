@@ -93,6 +93,15 @@
 .premium .pk-badge__value { font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: 18px; line-height: 1.05; font-weight: 900; }
 .premium .pk-badge__label { margin-top: 2px; font-size: 10.5px; line-height: 1.2; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 
+
+/* Hero with a full-width background image (bg_image setting): on phones the photo sits above
+   the copy and fades into the cream; from 990px it fills the hero behind the copy, with a cream
+   fade on the left so the text stays readable. */
+.premium .pk-hero__stage { position: relative; }
+.premium .pk-hero--bg .pk-hero__bg { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.premium .pk-hero__bg-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pk-bg-x, 75%) 50%; }
+.premium .pk-hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(248, 244, 238, 0) 55%, var(--pk-cream) 100%); }
+.premium .pk-hero--bg .pk-hero__wrap { position: relative; z-index: 1; margin-top: calc(-1 * var(--pm-s-6)); padding-top: 0; }
 .premium .pk-hero__rating { display: inline-flex; align-items: center; gap: var(--pm-s-2); color: var(--pm-ink); text-decoration: none; }
 .premium .pk-hero__rating span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(35, 35, 35, 0.35); }
 .premium .pk-hero__eyebrow { margin-top: var(--pm-s-5); color: var(--pm-muted); }
@@ -104,6 +113,7 @@
   font-weight: 900;
   letter-spacing: 0;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--pm-ink);
 }
 .premium .pk-hero__intro { margin-top: var(--pm-s-4); max-width: 520px; color: #4a4a4a; }
@@ -303,6 +313,18 @@
   .premium .pk-hero__wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--pm-s-12); align-items: center; padding-top: var(--pm-s-12); padding-bottom: var(--pm-s-16); }
   .premium .pk-hero__media { order: 0; }
   .premium .pk-hero__img { aspect-ratio: 1 / 0.92; }
+  .premium .pk-hero__title { font-size: clamp(38px, 3.2vw, 46px); }
+  .premium .pk-hero--bg .pk-hero__stage { min-height: clamp(560px, 46vw, 720px); display: flex; align-items: center; }
+  .premium .pk-hero--bg .pk-hero__bg { position: absolute; inset: 0; aspect-ratio: auto; }
+  .premium .pk-hero--bg .pk-hero__shade {
+    background: linear-gradient(90deg,
+      var(--pk-cream) 0%,
+      var(--pk-cream) 24%,
+      rgba(248, 244, 238, 0.92) 36%,
+      rgba(248, 244, 238, 0.55) 48%,
+      rgba(248, 244, 238, 0) 60%);
+  }
+  .premium .pk-hero--bg .pk-hero__wrap { width: 100%; margin-top: 0; grid-template-columns: minmax(0, 560px); padding-top: var(--pm-s-12); padding-bottom: var(--pm-s-12); }
   .premium .pk-badge { left: -40px; right: auto; bottom: 40px; width: 140px; height: 140px; }
   .premium .pk-badge__value { font-size: 24px; }
   .premium .pk-story__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pm-s-16); }

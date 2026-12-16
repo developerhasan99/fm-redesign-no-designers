@@ -16,6 +16,8 @@
         "button_label": "",
         "point_1": "10 × 3 ml",
         "point_2": "Julklapp som alltid blir rätt",
+        "bg_image": "shopify://shop_images/provkit-hero-winter.png",
+        "bg_focus_x": 75,
         "badge_value": "169,99 kr",
         "badge_label": "tillbaka på nästa köp",
         "show_sticky": true,

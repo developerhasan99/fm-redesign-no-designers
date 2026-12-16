@@ -3,6 +3,7 @@
   Copy on the left (rating, eyebrow, heading, intro, "Det här ingår" list, note card, buy row),
   the kit photo on the right, a strip of facts under it (fact blocks) and a sticky buy bar that
   shows once the hero's button has scrolled out of view.
+  With the bg_image setting the photo fills the hero instead (cream fade on the left, photo above the copy on phones).
   It also sets the page fonts (--fmx-font-body / --fmx-font-heading on .premium) for the other
   fmx-provkit sections, loads product-form.js for the buy buttons and prints the product's
   structured data, because this template has no main product section.
@@ -25,6 +26,9 @@
   endif
   assign pk_image = section.settings.image | default: product.featured_image
   assign pk_image_alt = pk_image.alt | default: product.title
+  assign pk_bg = section.settings.bg_image
+  assign pk_bg_alt = pk_bg.alt | default: product.title
+  assign pk_bg_pos_x = section.settings.bg_focus_x | append: '%'
 -%}
 {%- style -%}
   {{ pk_font_body | font_face: font_display: 'swap' }}
@@ -43,7 +47,14 @@
 {%- endif -%}
 
 <div class="premium">
-  <section class="pk pk-hero" aria-labelledby="PkHeroHeading-{{ section.id }}">
+  <section class="pk pk-hero{% if pk_bg != blank %} pk-hero--bg{% endif %}" aria-labelledby="PkHeroHeading-{{ section.id }}">
+    <div class="pk-hero__stage">
+    {%- if pk_bg != blank -%}
+      <div class="pk-hero__bg" style="--pk-bg-x: {{ pk_bg_pos_x }};">
+        {{ pk_bg | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1280, 1600, 2000, 2400', sizes: '100vw', alt: pk_bg_alt, class: 'pk-hero__bg-img' }}
+        <span class="pk-hero__shade" aria-hidden="true"></span>
+      </div>
+    {%- endif -%}
     <div class="pk-hero__wrap pm-container">
       <div class="pk-hero__copy">
         {%- if section.settings.rating_text != blank -%}
@@ -135,6 +146,7 @@
         {%- endif -%}
       </div>
 
+      {%- if pk_bg == blank -%}
       <div class="pk-hero__media">
         {%- if pk_image != blank -%}
           {{ pk_image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 56vw, 100vw', alt: pk_image_alt, class: 'pk-hero__img' }}
@@ -146,6 +158,8 @@
           </p>
         {%- endif -%}
       </div>
+      {%- endif -%}
+    </div>
     </div>
 
     {%- assign pk_facts = section.blocks | where: 'type', 'fact' -%}
@@ -242,7 +256,9 @@
     { "type": "text", "id": "point_1", "label": "Point under the button 1" },
     { "type": "text", "id": "point_2", "label": "Point under the button 2" },
     { "type": "header", "content": "Image" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's first image." },
+    { "type": "image_picker", "id": "bg_image", "label": "Full-width background image", "info": "When set, the image fills the hero behind the text with a light fade on the left, and the image and badge below are not shown. Keep the left side of the photo calm. On phones the image sits above the text." },
+    { "type": "range", "id": "bg_focus_x", "label": "Background focus (left to right)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 75 },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Used when no background image is set. Defaults to the product's first image." },
     { "type": "text", "id": "badge_value", "label": "Round badge value" },
     { "type": "text", "id": "badge_label", "label": "Round badge label" },
     { "type": "header", "content": "Sticky buy bar" },
