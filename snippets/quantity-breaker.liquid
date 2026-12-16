@@ -1,6 +1,7 @@
 
 {% comment %}
   Optional params:
+  - picker_collection: collection for bundle picks; blank uses best-sellers except for shower gel (current product only).
   - default_size: size preselected, matched against the variant title (default '50')
   - largest_first: true lists sizes 100 ml → 30 ml instead of 30 ml → 100 ml
     (in practice it keeps the admin variant order, so it depends on the product)
@@ -38,7 +39,14 @@
     endif
   endfor
 
-  assign bonus_collection = collections['best-sellers']
+  assign shower_gel = false
+  if product.template_suffix == 'tsr-fm-utique-shower-gel'
+    assign shower_gel = true
+  endif
+  assign bonus_collection = picker_collection
+  if bonus_collection == blank and shower_gel == false
+    assign bonus_collection = collections['best-sellers']
+  endif
   assign selected_size_key = selected_variant.title | downcase | remove: ' '
 %}
 
@@ -188,7 +196,9 @@
           {% for value in option_values %}
             {% liquid
               assign value_ml_key = '0'
-              if value contains '100'
+              if value contains '200'
+                assign value_ml_key = '200'
+              elsif value contains '100'
                 assign value_ml_key = '100'
               elsif value contains '50'
                 assign value_ml_key = '50'
@@ -255,7 +265,9 @@
       {% for variant in size_variants %}
         {% liquid
           assign variant_ml = 0
-          if variant.title contains '100'
+          if variant.title contains '200'
+            assign variant_ml = 200
+          elsif variant.title contains '100'
             assign variant_ml = 100
           elsif variant.title contains '50'
             assign variant_ml = 50
@@ -284,6 +296,8 @@
         <button
           type="button"
           @click="$store.qb.selectSize('{{ size_key }}')"
+          {% unless variant.available %}disabled{% endunless %}
+          :aria-pressed="$store.qb.selectedSize === '{{ size_key }}'"
           class="variant-button rounded-lg px-3 py-2.5 bg-white border-2 border-solid cursor-pointer relative"
           :class="$store.qb.selectedSize === '{{ size_key }}' ? 'mgx-selected' : 'border-gray-200'"
           data-variant-id="{{ variant.id }}"
@@ -334,9 +348,11 @@
         class="qb-tier-card rounded-xl border-2 border-solid relative transition-colors duration-200"
         :class="$store.qb.selectedTierKey === tier.key ? 'mgx-selected mgx-bg-silver-tint shadow-sm' : 'border-gray-200 bg-white'">
 
-        <div
+        <button
+          type="button"
           @click="$store.qb.selectTier(tier.key)"
-          class="px-3 py-2.5 cursor-pointer flex items-center gap-2.5">
+          :aria-pressed="$store.qb.selectedTierKey === tier.key"
+          class="qb-tier-trigger w-full text-left bg-transparent border-0 px-3 py-2.5 cursor-pointer flex items-center gap-2.5">
 
           <span
             class="qb-tier-radio"
@@ -384,7 +400,7 @@
               x-text="$store.qb.money($store.qb.tierCompare(tier))">
             </span>
           </span>
-        </div>
+        </button>
 
         <span
           x-show="tier.badge"
@@ -537,7 +553,7 @@
         type="submit"
         name="add"
         value="1"
-        class="atc-button shimmer-btn cta_product_from_submit_btn flex gap-2 flex-wrap items-center !mb-0 !py-4 !px-3 rounded-lg button bg-[#22613a] hover:bg-[#368856] transition-colors shadow-xl tracking-normal button--full-width button--primary"
+        class="{% if fmx_trust %}atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc{% else %}atc-button shimmer-btn cta_product_from_submit_btn flex gap-2 flex-wrap items-center !mb-0 !py-4 !px-3 rounded-lg button bg-[#22613a] hover:bg-[#368856] transition-colors shadow-xl tracking-normal button--full-width button--primary{% endif %}"
         aria-label="{{ 'products.product.add_to_cart' | t }}"
         {% if product.metafields.custom.bundle_size != blank %}
         disabled="disabled"
@@ -547,7 +563,7 @@
         {%- else %}
         disabled="disabled"
         data-sold-out{% endif %}>
-        <span class="text-[20px] md:text-[24px]">
+        <span class="{% if fmx_trust %}fmx-atc__label{% else %}text-[20px] md:text-[24px]{% endif %}">
           {% if selected_variant.available %}
             {{ 'products.product.add_to_cart' | t }}
           {% else %}
@@ -563,7 +579,11 @@
     <div
       x-show="$store.qb.showModal"
       x-cloak
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-end md:items-center justify-center z-[9999]">
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'ts_l10n.valj_doft' | t | escape }}"
+      @keydown.escape.window="$store.qb.showModal = false"
+      class="{% if fmx_trust %}premium fmx-qb-modal {% endif %}fixed inset-0 bg-black bg-opacity-50 flex items-end md:items-center justify-center z-[9999]">
 
       <div
         class="bg-white rounded-3xl pb-3 max-w-xl w-full h-[80vh] md:h-[90vh] flex flex-col relative"
@@ -837,6 +857,7 @@
 
       availableProducts: [
         {% for bonus_product in bonus_collection.products %}
+          {% if shower_gel and bonus_product.template_suffix != product.template_suffix %}{% continue %}{% endif %}
           {
             id: {{ bonus_product.id }},
             name: {{ bonus_product.title | json }},
@@ -933,7 +954,7 @@
       },
 
       selectSize: function (key) {
-        if (!this.variants[key]) return;
+        if (!this.variants[key] || !this.variants[key].available) return;
 
         this.selectedSize = key;
         this.selectedVariantId = this.variants[key].id;
@@ -947,9 +968,7 @@
         var self = this;
         this.picks = this.picks.map(function (p) {
           var v = p && self.matchVariant(p);
-          if (!v) return p;
-
-          return v.available ?
+          return v && v.available ?
             Object.assign({}, p, { variant: v }) :
             null;
         });
@@ -996,8 +1015,7 @@
       },
 
       variantFor: function (product) {
-        return this.matchVariant(product) ||
-          Object.values(product.variants)[0];
+        return this.matchVariant(product);
       },
 
       withVariant: function (product) {
@@ -1082,7 +1100,9 @@
 {% endunless %}
 
 {%- if fmx_trust -%}
-  {%- render 'fuel06-pdp-link' -%}
+  {%- unless shower_gel -%}
+    {%- render 'fuel06-pdp-link' -%}
+  {%- endunless -%}
 
   {% render 'fmx-payment-icons' %}
 

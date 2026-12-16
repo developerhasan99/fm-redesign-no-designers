@@ -352,6 +352,7 @@
                 {%- if block.settings.show_quantity_breaker -%}
                   <div class="fmx-quantity-breaker" {{ block.shopify_attributes }}>
                     {% render 'quantity-breaker',
+                      picker_collection: block.settings.picker_collection,
                       size_order: block.settings.size_order,
                       default_size: block.settings.default_size,
                       fmx_trust: true
@@ -2360,6 +2361,12 @@
           "label": "Show quantity breaker",
           "info": "On: sizes plus the 4+2 / 2+1 / 1 flaska cards. Off: the standard size picker and buy button.",
           "default": true
+        },
+        {
+          "type": "collection",
+          "id": "picker_collection",
+          "label": "Bundle product collection",
+          "info": "Choose the products available in the bundle picker. Shower gels must use the same product template. Leave blank for the current shower gel only; other templates fall back to best-sellers."
         },
         {
           "type": "text",

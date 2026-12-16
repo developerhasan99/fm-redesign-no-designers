@@ -635,6 +635,62 @@
   color: #e5a00d;
 }
 
+/* Quantity breaker: use the same compact cards and type as the FM size selector. */
+.premium .fmx-quantity-breaker .qb-tier-card,
+.premium .fmx-quantity-breaker .variant-button,
+.premium .fmx-quantity-breaker .option-button {
+  border-width: 1px;
+  border-radius: var(--pm-radius-sm);
+  border-color: var(--pm-line);
+  box-shadow: none;
+}
+
+.premium .fmx-quantity-breaker .mgx-selected {
+  border-color: var(--qb-active);
+}
+
+.premium .fmx-quantity-breaker .qb-tier-trigger {
+  min-height: 68px;
+  padding: 16px 12px;
+  border-radius: var(--pm-radius-sm);
+  color: var(--pm-ink);
+  font-family: inherit;
+}
+
+.premium .fmx-quantity-breaker .qb-tier-trigger:focus-visible,
+.premium .fmx-quantity-breaker .variant-button:focus-visible,
+.premium .fmx-quantity-breaker .option-button:focus-visible {
+  outline: 2px solid var(--pm-ink);
+  outline-offset: 2px;
+}
+
+.premium .fmx-quantity-breaker .variant-button:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.premium .fmx-quantity-breaker .qb-tier-card > span {
+  border-radius: 2px;
+  box-shadow: none;
+  letter-spacing: 0.05em;
+}
+
+.premium .fmx-quantity-breaker .qb-tier-card img,
+.premium .fmx-quantity-breaker .qb-tier-card button:not(.qb-tier-trigger) {
+  border-radius: var(--pm-radius-sm);
+}
+
+.premium.fmx-qb-modal > div,
+.premium.fmx-qb-modal input {
+  border-radius: var(--pm-radius-md);
+}
+
+.premium.fmx-qb-modal button,
+.premium.fmx-qb-modal input {
+  font-family: inherit;
+}
+
 /* 3. Subtotal + add to cart (FM pm-subtotal / pm-atc): "Delsumma 547,96 kr 289,99 kr" above the ink button */
 .premium .product-form.fmx-product-form {
   margin: 0;
