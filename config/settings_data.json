@@ -240,18 +240,6 @@
         "disabled": false,
         "settings": {}
       },
-      "5537102726230261467": {
-        "type": "shopify://apps/revenuehunt-recommender-quiz/blocks/v2-link-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
-        "disabled": false,
-        "settings": {
-          "quiz_width": "100",
-          "quiz_height": "100",
-          "quiz_z_index": 100,
-          "popup_close_color": "#777777",
-          "show_list": true,
-          "quiz_id": ""
-        }
-      },
       "16803653808412383594": {
         "type": "shopify://apps/ysms-sms-marketing/blocks/back_in_stock/100124b5-2f57-4ba4-97a3-a4d223780a62",
         "disabled": false,
@@ -359,6 +347,20 @@
         "type": "shopify://apps/compass/blocks/compass-embed/01a256b4-22aa-707a-9954-762d8a47923e",
         "disabled": false,
         "settings": {}
+      },
+      "5537102726230261467": {
+        "type": "shopify://apps/rh-product-quiz-builder/blocks/v2-link-quiz/672f3d48-fd3b-4227-8778-c6e58c4f8a98",
+        "disabled": true,
+        "settings": {
+          "quiz_width": "100",
+          "quiz_height": "100",
+          "quiz_width_mobile": "same",
+          "quiz_height_mobile": "same",
+          "quiz_z_index": 100,
+          "popup_close_color": "#777777",
+          "show_list": true,
+          "quiz_id": ""
+        }
       }
     },
     "color_schemes": {
