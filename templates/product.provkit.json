@@ -67,8 +67,8 @@
         "ls_him_1": {
           "type": "scent",
           "settings": {
-            "number": "No. 388",
-            "name": ""
+            "number": "No. 338",
+            "name": "Peppar Vanilj"
           }
         },
         "ls_him_2": {
@@ -197,7 +197,7 @@
         "chip_5": {
           "type": "chip",
           "settings": {
-            "text": "No. 388"
+            "text": "Peppar Vanilj"
           }
         },
         "chip_6": {
@@ -402,12 +402,13 @@
         "him_1": {
           "type": "scent",
           "settings": {
-            "number": "No. 388",
-            "name": "",
-            "occasion": "Kväll",
-            "tagline": "Varm och mjuk. Träiga toner, amber och vanilj för kvällen.",
-            "notes": "träiga toner, amber, vanilj",
-            "inspired": "Scandal Pour Homme"
+            "product": "magic-perfume-no-338m",
+            "number": "No. 338",
+            "name": "Peppar Vanilj",
+            "occasion": "Vardag",
+            "tagline": "Frisk och kraftfull. Bergamott, peppar och vanilj för vardagen.",
+            "notes": "bergamott, peppar, vanilj",
+            "inspired": ""
           }
         },
         "him_2": {

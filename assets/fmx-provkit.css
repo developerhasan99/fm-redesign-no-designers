@@ -247,7 +247,7 @@
 .premium .pk-card__body { display: flex; flex-direction: column; min-width: 0; }
 .premium .pk-card__name { margin: 0; font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-h3); line-height: var(--pm-lh-h3); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--pm-ink); }
 .premium .pk-card__num { margin-right: 0.35em; color: var(--pm-muted); font-weight: 500; }
-.premium .pk-card__insp { margin-top: 2px; color: var(--pm-muted); }
+.premium .pk-card__insp { margin-top: 2px; color: var(--pm-muted); font-style: italic; }
 .premium .pk-card__tagline { margin-top: var(--pm-s-2); }
 .premium .pk-card__notes { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--pm-s-3) 0 0; padding: 0; list-style: none; }
 .premium .pk-card__notes li { margin: 0; padding: 2px 10px; font-size: var(--pm-fs-small); line-height: var(--pm-lh-small); background: var(--pk-cream); border-radius: var(--pm-radius-pill); }
