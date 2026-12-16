@@ -410,17 +410,6 @@
         "padding_bottom": 8
       }
     },
-    "fmx_product_rail": {
-      "type": "fmx-product-rail",
-      "settings": {
-        "heading": "Upptäck våra nya dofter",
-        "collection": "new",
-        "products_count": 10,
-        "color_scheme": "scheme-1",
-        "padding_top": 8,
-        "padding_bottom": 8
-      }
-    },
     "fmx_faq": {
       "type": "fmx-faq",
       "blocks": {
@@ -502,8 +491,20 @@
         "padding_bottom": 36
       }
     },
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Upptäck våra nya dofter",
+        "collection": "new",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    },
     "fmx_scent_notes": {
       "type": "fmx-scent-notes",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "band_background": "#000000",
@@ -1115,8 +1116,8 @@
   },
   "order": [
     "main",
-    "fmx_product_rail",
     "fmx_faq",
+    "fmx_product_rail",
     "fmx_scent_notes",
     "fmx_stacks_up",
     "fmx_image_and_text",
