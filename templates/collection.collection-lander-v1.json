@@ -547,6 +547,18 @@
         "padding_top": 60,
         "padding_bottom": 60
       }
+    },
+    "all_copy_top": {
+      "type": "all-parfym-copy",
+      "settings": {
+        "part": "top"
+      }
+    },
+    "all_copy_bottom": {
+      "type": "all-parfym-copy",
+      "settings": {
+        "part": "bottom"
+      }
     }
   },
   "order": [
@@ -556,7 +568,9 @@
     "custom_liquid_LrbhXt",
     "social_proof_reviews_YP4iz4",
     "popular_products_AmFHN4",
+    "all_copy_top",
     "product-grid",
+    "all_copy_bottom",
     "rich_text_fnCgkL"
   ]
 }
