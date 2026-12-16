@@ -1,0 +1,163 @@
+{%- comment -%}
+  fmx-provkit-scents: the scents in the Provkit, for templates/product.provkit.json.
+  Blocks: group (a heading such as "För henne") and scent (product picker + occasion, tagline, notes).
+  A scent with a product shows that product's image, its brand-free inspiration name
+  (snippets/pm-designer-short.liquid, NO-DESIGNERS rule) and a link to the full size;
+  without a product it shows the number and the fallback texts.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .premium .pk-scents--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .premium .pk-scents--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="premium">
+  <section id="ingar" class="pk pk-scents pk-scents--{{ section.id }} color-{{ section.settings.color_scheme }} gradient" aria-labelledby="PkScentsHeading-{{ section.id }}">
+    <div class="pm-container">
+      <div class="pk__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="PkScentsHeading-{{ section.id }}" class="pk__title pm-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.intro != blank -%}
+          <div class="pk__intro pm-body-lg">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </div>
+      {%- liquid
+        assign pk_open = false
+      -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'group' -%}
+            {%- if pk_open -%}</ul>{%- assign pk_open = false -%}{%- endif -%}
+            <div class="pk-group" {{ block.shopify_attributes }}>
+              <h3 class="pk-group__title pm-h2">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.count != blank -%}
+                <p class="pk-group__count pm-small">{{ block.settings.count | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- when 'scent' -%}
+            {%- unless pk_open -%}<ul class="pk-scents__grid" role="list">{%- assign pk_open = true -%}{%- endunless -%}
+            {%- liquid
+              assign pk_p = block.settings.product
+              assign pk_insp = ''
+              if pk_p != blank
+                capture pk_insp
+                  render 'pm-designer-short', product: pk_p
+                endcapture
+                assign pk_insp = pk_insp | strip
+              endif
+              if pk_insp == blank and block.settings.inspired != blank
+                capture pk_insp
+                  render 'pm-designer-short', text: block.settings.inspired
+                endcapture
+                assign pk_insp = pk_insp | strip
+              endif
+              assign pk_notes = block.settings.notes | split: ','
+              assign pk_alt = block.settings.number | append: ' ' | append: block.settings.name | append: ', parfymprov 3 ml' | strip
+            -%}
+            <li class="pk-scent" {{ block.shopify_attributes }}>
+              <div class="pk-scent__media">
+                {%- if pk_p != blank and pk_p.featured_image != blank -%}
+                  {{ pk_p.featured_image | image_url: width: 320 | image_tag: width: 128, height: 128, loading: 'lazy', alt: pk_alt, widths: '128, 192, 256, 320', sizes: '(min-width: 750px) 128px, 96px' }}
+                {%- else -%}
+                  <span class="pk-scent__ph" aria-hidden="true">{{ block.settings.number | remove: 'No.' | strip }}</span>
+                {%- endif -%}
+              </div>
+              <div class="pk-scent__body">
+                {%- if block.settings.occasion != blank -%}
+                  <p class="pk-scent__occasion pm-eyebrow">{{ block.settings.occasion | escape }}</p>
+                {%- endif -%}
+                <h4 class="pk-scent__name">
+                  {%- if block.settings.number != blank -%}<span class="pk-scent__num">{{ block.settings.number | escape }}</span> {% endif -%}
+                  {{- block.settings.name | escape -}}
+                </h4>
+                {%- if block.settings.tagline != blank -%}
+                  <p class="pk-scent__tagline pm-body">{{ block.settings.tagline | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.notes != blank -%}
+                  <ul class="pk-scent__notes" aria-label="Doftnoter">
+                    {%- for note in pk_notes -%}
+                      {%- assign pk_note = note | strip -%}
+                      {%- if pk_note != blank -%}<li>{{ pk_note | escape }}</li>{%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                {%- if pk_insp != blank or pk_p != blank -%}
+                  <div class="pk-scent__meta">
+                    {%- if pk_insp != blank -%}
+                      <p class="pk-scent__insp pm-small">Inspirerad av {{ pk_insp }}</p>
+                    {%- endif -%}
+                    {%- if pk_p != blank and section.settings.link_label != blank -%}
+                      <a class="pk-scent__link pm-small" href="{{ pk_p.url }}">
+                        {{- section.settings.link_label | escape -}}
+                        <span class="visually-hidden">: {{ block.settings.name | escape }}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </li>
+        {%- endcase -%}
+      {%- endfor -%}
+      {%- if pk_open -%}</ul>{%- endif -%}
+      {%- if section.settings.footnote != blank -%}
+        <div class="pk-scents__foot pm-small">{{ section.settings.footnote }}</div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Provkit: dofterna",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Ingår i provkitet" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Tio bästsäljare. Tio stämningar." },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "link_label", "label": "Link to full size", "default": "Se fullstorlek", "info": "Shown on scents with a product picked." },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "info": "Half of this value below 990px.", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "För henne" },
+        { "type": "text", "id": "count", "label": "Count", "default": "4 dofter" }
+      ]
+    },
+    {
+      "type": "scent",
+      "name": "Scent",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Full-size product", "info": "Image, inspiration and link come from this product." },
+        { "type": "text", "id": "number", "label": "Number", "default": "No. 000" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Doftnamn" },
+        { "type": "text", "id": "occasion", "label": "Occasion", "default": "Dagtid" },
+        { "type": "text", "id": "tagline", "label": "Short description" },
+        { "type": "text", "id": "notes", "label": "Notes", "info": "Comma separated." },
+        { "type": "text", "id": "inspired", "label": "Inspired by (fallback)", "info": "Used only when no product is picked or the product has no inspiration." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Provkit: dofterna", "blocks": [ { "type": "group" }, { "type": "scent" }, { "type": "scent" } ] }
+  ]
+}
+{% endschema %}

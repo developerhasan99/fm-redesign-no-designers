@@ -1,0 +1,97 @@
+/* fmx-provkit: sections for the Provkit (discovery set) template, templates/product.provkit.json.
+   Uses the FM tokens from fmx-base.css; scoped to .premium .pk. */
+.premium .pk { color: var(--pm-ink); }
+.premium .pk *, .premium .pk *::before, .premium .pk *::after { box-sizing: border-box; }
+.premium .pk__head { max-width: 680px; margin: 0 auto var(--pm-s-10); text-align: center; }
+.premium .pk__eyebrow { margin: 0 0 var(--pm-s-3); color: var(--pm-muted); }
+.premium .pk__title { margin: 0; color: inherit; }
+.premium .pk__intro { margin: var(--pm-s-4) 0 0; color: var(--pm-muted); }
+.premium .pk__intro p { margin: 0; }
+.premium .pk__intro p + p { margin-top: var(--pm-s-3); }
+
+/* How it works */
+.premium .pk-steps__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pm-s-4); margin: 0; padding: 0; list-style: none; }
+.premium .pk-step { margin: 0; padding: var(--pm-s-8) var(--pm-s-6); background: var(--pm-tint); border-radius: var(--pm-radius-sm, 2px); }
+.premium .pk-step__num { display: block; margin: 0 0 var(--pm-s-4); font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-title); line-height: var(--pm-lh-title); font-weight: 800; color: var(--pm-ink); }
+.premium .pk-step__title { margin: 0 0 var(--pm-s-2); }
+.premium .pk-step__text { margin: 0; color: var(--pm-muted); }
+
+/* Included scents */
+.premium .pk-group { display: flex; align-items: baseline; justify-content: space-between; gap: var(--pm-s-3); margin: var(--pm-s-10) 0 var(--pm-s-4); padding-bottom: var(--pm-s-3); border-bottom: 1px solid var(--pm-line); }
+.premium .pk-group:first-child { margin-top: 0; }
+.premium .pk-group__title { margin: 0; }
+.premium .pk-group__count { margin: 0; color: var(--pm-muted); }
+.premium .pk-scents__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pm-s-4); margin: 0; padding: 0; list-style: none; }
+.premium .pk-scent { display: flex; gap: var(--pm-s-5); align-items: flex-start; margin: 0; padding: var(--pm-s-4); background: var(--pm-white); border: 1px solid var(--pm-line); border-radius: var(--pm-radius-sm, 2px); }
+.premium .pk-scent__media { position: relative; flex: 0 0 128px; aspect-ratio: 1 / 1; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--pm-surface); border-radius: var(--pm-radius-sm, 2px); }
+.premium .pk-scent__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.premium .pk-scent__ph { font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-h2); line-height: var(--pm-lh-h2); font-weight: 800; color: var(--pm-muted); }
+.premium .pk-scent__body { flex: 1 1 auto; min-width: 0; }
+.premium .pk-scent__occasion { margin: 0 0 var(--pm-s-1); color: var(--pm-muted); }
+.premium .pk-scent__name { margin: 0; font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-h3); line-height: var(--pm-lh-h3); font-weight: 700; }
+.premium .pk-scent__num { color: var(--pm-muted); font-weight: 500; }
+.premium .pk-scent__tagline { margin: var(--pm-s-2) 0 0; }
+.premium .pk-scent__notes { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--pm-s-3) 0 0; padding: 0; list-style: none; }
+.premium .pk-scent__notes li { margin: 0; padding: 2px 10px; font-size: var(--pm-fs-small); line-height: var(--pm-lh-small); background: var(--pm-surface); border-radius: var(--pm-radius-pill, 999px); }
+.premium .pk-scent__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--pm-s-2) var(--pm-s-4); margin: var(--pm-s-3) 0 0; }
+.premium .pk-scent__insp { margin: 0; color: var(--pm-muted); }
+.premium .pk-scent__link { color: var(--pm-ink); text-decoration: underline; text-underline-offset: 3px; }
+.premium .pk-scent__link:hover { text-decoration-thickness: 2px; }
+.premium .pk-scents__foot { margin: var(--pm-s-8) 0 0; text-align: center; color: var(--pm-muted); }
+
+/* Value + second buy box */
+.premium .pk-offer--dark { background: var(--pm-ink); color: var(--pm-white); }
+.premium .pk-offer__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--pm-s-12); align-items: center; }
+.premium .pk-offer .pk__head { margin: 0; max-width: none; text-align: left; }
+.premium .pk-offer--dark .pk__eyebrow, .premium .pk-offer--dark .pk__intro { color: var(--pm-on-dark-muted); }
+.premium .pk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: var(--pm-s-8) 0 0; padding: 0; list-style: none; background: var(--pm-line); border: 1px solid var(--pm-line); }
+.premium .pk-offer--dark .pk-stats { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.18); }
+.premium .pk-stat { margin: 0; padding: var(--pm-s-5) var(--pm-s-4); background: var(--pm-white); }
+.premium .pk-offer--dark .pk-stat { background: var(--pm-ink); }
+.premium .pk-stat__value { display: block; font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-h1); line-height: var(--pm-lh-h1); font-weight: 800; white-space: nowrap; }
+.premium .pk-stat__label { display: block; margin-top: var(--pm-s-1); color: var(--pm-muted); }
+.premium .pk-offer--dark .pk-stat__label { color: var(--pm-on-dark-muted); }
+.premium .pk-buy { padding: var(--pm-s-8); background: var(--pm-white); color: var(--pm-ink); border: 1px solid var(--pm-line); border-radius: var(--pm-radius-sm, 2px); }
+.premium .pk-buy__media { margin: 0 0 var(--pm-s-6); background: var(--pm-surface); }
+.premium .pk-buy__media img { display: block; width: 100%; height: auto; }
+.premium .pk-buy__eyebrow { margin: 0 0 var(--pm-s-2); color: var(--pm-muted); }
+.premium .pk-buy__title { margin: 0; }
+.premium .pk-buy__price { display: flex; align-items: baseline; gap: var(--pm-s-3); margin: var(--pm-s-3) 0 var(--pm-s-5); }
+.premium .pk-buy__price-now { font-family: var(--fmx-font-heading, var(--font-heading-family)), sans-serif; font-size: var(--pm-fs-title); line-height: var(--pm-lh-title); font-weight: 800; }
+.premium .pk-buy__price-was { color: var(--pm-muted); text-decoration: line-through; }
+.premium .pk-buy__atc { width: 100%; }
+.premium .pk-buy__atc .loading__spinner { position: absolute; }
+.premium .pk-buy__note { margin: var(--pm-s-3) 0 0; color: var(--pm-muted); text-align: center; }
+.premium .pk-buy .product-form__error-message-wrapper:not([hidden]) { display: flex; gap: 8px; margin-top: var(--pm-s-3); color: var(--pm-error); font-size: var(--pm-fs-small); }
+
+@media screen and (max-width: 989px) {
+  .premium .pk-offer__inner { grid-template-columns: minmax(0, 1fr); gap: var(--pm-s-8); }
+}
+@media screen and (max-width: 749px) {
+  .premium .pk__head { margin-bottom: var(--pm-s-8); }
+  .premium .pk-steps__grid { grid-template-columns: minmax(0, 1fr); gap: var(--pm-s-3); }
+  .premium .pk-step { padding: var(--pm-s-5); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--pm-s-4); }
+  .premium .pk-step__num { grid-row: span 2; margin: 0; }
+  .premium .pk-scents__grid { grid-template-columns: minmax(0, 1fr); gap: var(--pm-s-3); }
+  .premium .pk-scent { gap: var(--pm-s-4); padding: var(--pm-s-3); }
+  .premium .pk-scent__media { flex-basis: 96px; }
+  .premium .pk-group { margin-top: var(--pm-s-8); }
+  .premium .pk-stats { grid-template-columns: minmax(0, 1fr); }
+  .premium .pk-stat { display: flex; align-items: baseline; gap: var(--pm-s-4); padding: var(--pm-s-4); }
+  .premium .pk-stat__value { flex: 0 0 auto; min-width: 104px; }
+  .premium .pk-stat__label { margin: 0; }
+  .premium .pk-buy { padding: var(--pm-s-5); }
+}
+
+/* Provkit page only (this file loads only with the Provkit sections): the kit has no single
+   scent, so the gallery's "≈95% doftlikhet" badge does not apply here. */
+.premium .pm-gallery .doftmatch-tooltip { display: none; }
+/* The kit has one photo: drop the 1 / 1 counter, arrows and the lone thumbnail, and let the
+   photo use the full width on phones (no thumbnail column). */
+.premium .pm-gallery:has(.pm-gallery__thumbs .swiper-slide:only-child) {
+  display: block;
+  padding-right: 0;
+}
+.premium .pm-gallery:has(.pm-gallery__thumbs .swiper-slide:only-child) .pm-gallery__bar,
+.premium .pm-gallery:has(.pm-gallery__thumbs .swiper-slide:only-child) .pm-gallery__side,
+.premium .pm-gallery:has(.pm-gallery__thumbs .swiper-slide:only-child) .pm-gallery__thumbs { display: none; }

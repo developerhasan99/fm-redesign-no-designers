@@ -1,41 +1,63 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "fmx-main-product",
       "blocks": {
+        "rating": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "Över 10 000 verifierade doftälskare",
+            "rating": ""
+          }
+        },
         "title": {
           "type": "title",
           "settings": {}
         },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "subtitle": {
+          "type": "text",
           "settings": {
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false
+            "text": "Tio av våra bästsäljare i 3 ml-flaskor, fyra för henne och sex för honom. Testa hemma och hitta din doft innan du köper flaskan.",
+            "text_style": "body"
+          }
+        },
+        "selling_points": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "10 dofter × 3 ml att testa hemma",
+            "benefit_2": "169,99 kr tillbaka på nästa köp över 599 kr",
+            "benefit_3": "Rabattkoden gäller i 30 dagar"
+          }
+        },
+        "buy_box": {
+          "type": "quantity_breaker",
+          "settings": {
+            "show_quantity_breaker": false,
+            "size_order": "",
+            "default_size": ""
+          }
+        },
+        "gift": {
+          "type": "money_back",
+          "settings": {
+            "title": "Julklapp som alltid blir rätt",
+            "text": "Osäker på vilken doft någon gillar? Ge bort tio att välja mellan."
           }
         }
       },
       "block_order": [
+        "rating",
         "title",
-        "price",
-        "buy_buttons"
+        "subtitle",
+        "selling_points",
+        "buy_box",
+        "gift"
       ],
       "settings": {
+        "fmx_font_body": "figtree_n4",
+        "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -46,21 +68,895 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 8
       }
     },
-    "kit_body": {
-      "type": "custom-liquid",
+    "pk_steps": {
+      "type": "fmx-provkit-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Prova hemma",
+            "text": "Tio dofter i 3 ml-flaskor. Testa en per dag, på hud och kläder, och känn hur de utvecklas."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Hitta din favorit",
+            "text": "Du vet direkt när en doft är din. Ingen chansning på en hel flaska i blindo."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Få 169,99 kr tillbaka",
+            "text": "Handlar du för 599 kr eller mer vid nästa köp får du hela 169,99 kr tillbaka. Koden gäller i 30 dagar."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
       "settings": {
-        "custom_liquid": "{{ product.description }}",
-        "color_scheme": "scheme-2",
-        "padding_top": 16,
+        "eyebrow": "Så funkar det",
+        "heading": "Hitta din doft innan du köper flaskan",
+        "intro": "<p>Att köpa en hel flaska parfym utan att ha känt doften är en chansning. Med provkitet testar du tio av våra bästsäljare hemma, i lugn och ro.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 40
+      }
+    },
+    "pk_scents": {
+      "type": "fmx-provkit-scents",
+      "blocks": {
+        "g_her": {
+          "type": "group",
+          "settings": {
+            "title": "För henne",
+            "count": "4 dofter"
+          }
+        },
+        "s_437": {
+          "type": "scent",
+          "settings": {
+            "product": "tryscent-no-437",
+            "number": "No. 437",
+            "name": "Blommig Amber",
+            "occasion": "Dagtid",
+            "tagline": "Mjuk och blommig. Päron och neroli för dagen.",
+            "notes": "neroli, päron, bergamott",
+            "inspired": ""
+          }
+        },
+        "s_469": {
+          "type": "scent",
+          "settings": {
+            "product": "magic-perfume-no-469w",
+            "number": "No. 469",
+            "name": "Rosa Hägring",
+            "occasion": "Kväll",
+            "tagline": "Söt och lekfull. Svarta vinbär och rosépeppar för kvällen.",
+            "notes": "svarta vinbär, rosépeppar, bergamott",
+            "inspired": ""
+          }
+        },
+        "s_034": {
+          "type": "scent",
+          "settings": {
+            "product": "magyx-no-034",
+            "number": "No. 034",
+            "name": "Blommig Lavendel",
+            "occasion": "Vardag",
+            "tagline": "Ren och lugn. Lavendel och mandarin för vardagen.",
+            "notes": "lavendel, mandarin, petitgrain",
+            "inspired": ""
+          }
+        },
+        "s_132": {
+          "type": "scent",
+          "settings": {
+            "product": "magic-perfume-no-132w",
+            "number": "No. 132",
+            "name": "Bär Vanilj",
+            "occasion": "Kväll",
+            "tagline": "Elegant och varm. Rosépeppar, päron och pomeransblom för kvällen.",
+            "notes": "rosépeppar, pomeransblom, päron",
+            "inspired": ""
+          }
+        },
+        "g_him": {
+          "type": "group",
+          "settings": {
+            "title": "För honom",
+            "count": "6 dofter"
+          }
+        },
+        "s_388": {
+          "type": "scent",
+          "settings": {
+            "number": "No. 388",
+            "name": "",
+            "occasion": "Kväll",
+            "tagline": "Varm och mjuk. Träiga toner, amber och vanilj för kvällen.",
+            "notes": "träiga toner, amber, vanilj",
+            "inspired": "Scandal Pour Homme"
+          }
+        },
+        "s_275": {
+          "type": "scent",
+          "settings": {
+            "product": "tryscent-no-275m",
+            "number": "No. 275",
+            "name": "Kanel Läder",
+            "occasion": "Utekväll",
+            "tagline": "Frisk och het. Mandarin, grapefrukt och mynta för utekvällen.",
+            "notes": "mandarin, grapefrukt, mynta",
+            "inspired": ""
+          }
+        },
+        "s_366": {
+          "type": "scent",
+          "settings": {
+            "product": "magic-perfume-no-366m-2",
+            "number": "No. 366",
+            "name": "Kryddigt Trä",
+            "occasion": "Formellt",
+            "tagline": "Kryddig och stilren. Grapefrukt, kanel och muskot till fina tillfällen.",
+            "notes": "grapefrukt, kanel, muskot",
+            "inspired": ""
+          }
+        },
+        "s_247": {
+          "type": "scent",
+          "settings": {
+            "product": "tryscent-no-247m",
+            "number": "No. 247",
+            "name": "Lavendel Mynta",
+            "occasion": "Dejtkväll",
+            "tagline": "Frisk och rak. Mynta och kardemumma för dejtkvällen.",
+            "notes": "mynta, artemisia, kardemumma",
+            "inspired": ""
+          }
+        },
+        "s_228": {
+          "type": "scent",
+          "settings": {
+            "product": "magic-perfume-no-228m",
+            "number": "No. 228",
+            "name": "Marin Grapefrukt",
+            "occasion": "Dagtid",
+            "tagline": "Ren och mjuk. Mysk och lavendel för dagen.",
+            "notes": "mysk, träiga toner, lavendel",
+            "inspired": ""
+          }
+        },
+        "s_288": {
+          "type": "scent",
+          "settings": {
+            "product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "number": "No. 288",
+            "name": "Ananas Björk",
+            "occasion": "Alla tillfällen",
+            "tagline": "Fruktig och lekfull. Ananas och svarta vinbär, passar överallt.",
+            "notes": "bergamott, svarta vinbär, ananas",
+            "inspired": ""
+          }
+        }
+      },
+      "block_order": [
+        "g_her",
+        "s_437",
+        "s_469",
+        "s_034",
+        "s_132",
+        "g_him",
+        "s_388",
+        "s_275",
+        "s_366",
+        "s_247",
+        "s_228",
+        "s_288"
+      ],
+      "settings": {
+        "eyebrow": "Ingår i provkitet",
+        "heading": "Tio bästsäljare. Tio stämningar.",
+        "intro": "<p>På kartongen står noterna och rätt tillfälle för varje doft, från dagdoft till utekväll.</p>",
+        "link_label": "Se fullstorlek",
+        "footnote": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "pk_offer": {
+      "type": "fmx-provkit-offer",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "10 dofter",
+            "label": "fyra för henne, sex för honom"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "3 ml",
+            "label": "per flaska, räcker flera dagar"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "169,99 kr",
+            "label": "tillbaka på nästa köp över 599 kr"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "settings": {
+        "eyebrow": "Därför ett provkit",
+        "heading": "Det kostar dig ingenting i slutändan.",
+        "text": "<p>En hel flaska parfym är svår att köpa i blindo, och ännu svårare att köpa åt någon annan. Med provkitet väljer du själv, eller mottagaren, den doft som blir ens egen.</p><p>I orderbekräftelsen får du en rabattkod. Handlar du för 599 kr eller mer vid ditt nästa köp drar koden av hela 169,99 kr. Den gäller i 30 dagar och kan användas en gång per kund.</p>",
+        "dark": true,
+        "color_scheme": "scheme-1",
+        "show_buy_box": true,
+        "show_image": true,
+        "buy_eyebrow": "Prova dig fram",
+        "button_label": "",
+        "buy_note": "Hela beloppet tillbaka på nästa köp över 599 kr.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "pk_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur stora är provflaskorna?",
+            "row_content": "<p>Varje doft kommer i en 3 ml-flaska. Det räcker för att testa doften flera dagar i rad, på hud och kläder, och se hur den håller över dagen.</p>"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur får jag 169,99 kr tillbaka?",
+            "row_content": "<p>Du betalar 169,99 kr för provkitet. I orderbekräftelsen får du en rabattkod. Handlar du för 599 kr eller mer vid ditt nästa köp drar koden av hela 169,99 kr. Koden gäller i 30 dagar och kan användas en gång per kund. Provkitet i sig är inte rabatterat.</p>"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad händer om jag inte hittar någon favorit?",
+            "row_content": "<p>Då har du testat tio dofter hemma för 169,99 kr och sluppit chansa på en hel flaska.</p>"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag välja vilka dofter som ingår?",
+            "row_content": "<p>Nej, provkitet innehåller de tio dofter som listas ovan, fyra för henne och sex för honom. På kartongen står noterna och tillfället för varje doft.</p>"
+          }
+        },
+        "q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag få pengarna tillbaka i stället?",
+            "row_content": "<p>Beloppet dras av på ditt nästa köp över 599 kr. Det är det som gör att provkitet i praktiken kostar dig ingenting när du hittar din doft.</p>"
+          }
+        },
+        "q6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag ge bort provkitet som julklapp?",
+            "row_content": "<p>Ja. Beställ provkitet och ge det vidare. Rabattkoden finns i orderbekräftelsen, och du kan ge den till mottagaren. Varje kod kan användas en gång per kund.</p>"
+          }
+        },
+        "q7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur lång tid tar leveransen?",
+            "row_content": "<p>Provkitet skickas som en vanlig order. Leveranstid och frakt ser du i kassan.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Bra att veta",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "pk_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Hittat din favorit? Här är våra bästsäljare",
+        "collection": "bestseller-singles",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 8,
         "padding_bottom": 48
       }
+    },
+    "fmx_reviews": {
+      "type": "fmx-reviews",
+      "blocks": {
+        "review_sv_01": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ärligt talat blev jag förvånad över hur bra den här är. Kvaliteten är imponerande, doften sitter i flera timmar och den ligger otroligt nära originalet. Hade ingen sagt något hade jag aldrig märkt skillnad. Det som gör det ännu bättre är priset. Att få så här bra parfym utan att betala för lyxmärket känns helt rimligt. Klart värt det, och jag kommer att beställa igen.\"</p>",
+            "author": "Luciana R.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_02": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev positivt överraskad av kvaliteten på dofterna. De håller mycket längre än jag trodde och flaskorna är snygga också. Jag har redan fått flera komplimanger när jag haft dem på mig. Beställningen gick smidigt och jag är jättenöjd med köpet. Jag kommer absolut att testa fler dofter framöver!\"</p>",
+            "author": "Alina M.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_03": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag köpte och testade Jean Paul Gaultier-doften. Jag är otroligt imponerad!! Doften är helt klockren och den håller hela dagen. Jag har 55 olika originaldofter i min samling, men ingen av dem kan mäta sig med den här. Wow.\"</p>",
+            "author": "Steen J.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_04": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag blev förvånad över hur länge parfymerna håller, det hade jag inte väntat mig för det priset. Jag tar på mig den på morgonen och när jag drar av mig skjortan på kvällen känner jag fortfarande doften. Rekommenderas om du letar efter alternativ till lyxparfymer.\"</p>",
+            "author": "Maria F.",
+            "date": "för 5 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_05": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev riktigt förvånad över hur bra parfymen är, och den håller bra. Jag har handlat två gånger hittills och kommer tillbaka när förrådet tar slut 😀\"</p>",
+            "author": "Pernille O.",
+            "date": "för 5 månader sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_06": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Kvaliteten på doften överraskade mig positivt. Den luktar väldigt likt lyxparfymer men kostar mycket mindre. Den håller länge och känns elegant, jag tycker verkligen om att använda den varje dag. Ett riktigt bra alternativ om du älskar exklusiva dofter men inte vill betala de höga priserna.\"</p>",
+            "author": "Tetiana H.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_07": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har använt Acqua di Giò i flera år och den här fångar exakt samma fräscha havskänsla. Krispig citrus, salta marina toner och en träig botten, ärligt talat kan jag inte känna någon skillnad. Bäst av allt? Priset. Nu kan jag äntligen spraya hur mycket jag vill utan att oroa mig.\"</p>",
+            "author": "Michael D.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_08": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag blev faktiskt riktigt överraskad av hur bra den här parfymen är. Doften är välbalanserad, mjuk och långvarig utan att bli för stark. Den har en ren och elegant känsla som funkar både till vardags och till finare tillfällen. Jag märkte också att den utvecklas fint efter ett tag, vilket gör den ännu roligare att ha på sig. Allt som allt är jag jättenöjd och rekommenderar den gärna till alla som letar efter något unikt och av hög kvalitet.\"</p>",
+            "author": "Zein H.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_09": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Min dejt trodde på allvar att det var Tom Ford. Den håller dessutom kanske en timme eller två längre, vilket är otroligt, särskilt för det här priset.\"</p>",
+            "author": "Nick D.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_10": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Håller längre än jag trodde. Den sitter i stabila 6 till 7 timmar på mig, vilket är bättre än originalet för min del. Den märks lagom mycket, varken för stark eller för svag.\"</p>",
+            "author": "Peter S.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_11": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag älskade verkligen min doft! Jag testade den som är inspirerad av YSL Libre, och jag gillade den faktiskt mycket mer än originalet från YSL!\"</p>",
+            "author": "A'Miracle F.",
+            "date": "för 9 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_12": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ett riktigt fynd! Har du jämfört med Imagination sida vid sida är det knappt någon skillnad, och alla andra säger bara ”fan vad gott du luktar”. Önskar att jag hade hittat den här tidigare!!!\"</p>",
+            "author": "Eric M.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_13": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag är såååå nöjd med allt, dofterna är fantastiska och väldigt lika originalen. De håller riktigt länge!\"</p>",
+            "author": "Lena A.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_14": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag letade efter en viss parfym och fick hjälp att hitta den. Den var precis vad jag ville ha och sitter i över 12 timmar! Jag får bara komplimanger. Tack!\"</p>",
+            "author": "Rozhin D.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_15": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Lite räcker långt. Första gången sprayade jag alldeles för mycket, den här är stark! Nu kör jag max två sprut och den håller hela dagen. Kanel och amber gör den mysig men ändå vuxen.\"</p>",
+            "author": "Kevin O.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_16": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har älskat Black Opium i flera år och den här är faktiskt nästan identisk. Älskar de varma tonerna av vanilj och kaffe. Den är mysig men känns ändå sofistikerad.\"</p>",
+            "author": "Emily C.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_17": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har köpt parfym till både mig själv och min fru och de luktar riktigt gott. Precis som de dofter de är inspirerade av. Rekommenderas.\"</p>",
+            "author": "Mattias E.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_18": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Den luktar exakt som originalet. Rosen känns fräsch och naturlig, och hållbarheten är fantastisk, lätt över 12 timmar.\"</p>",
+            "author": "Kiara B.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_19": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Underbart och ärligt företag. REKOMMENDERAS 10/10, riktigt fina parfymer som luktar precis som originalet, och verkligen ärliga priser. Har beställt två gånger.\"</p>",
+            "author": "Ayham A.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_20": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Ett bra val för oudälskare. Gillar du djupa, träiga dofter med kryddighet och värme så träffar den här rätt. Inte exakt som Alexandria II, men ett riktigt bra alternativ.\"</p>",
+            "author": "Jason C.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_21": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Parfymer av riktigt bra kvalitet till lågt pris!! Jag kommer absolut att beställa mer. Jag sprayade en gång på armen bara för att testa och kunde känna doften i flera timmar!!!! Riktigt bra service. Rekommenderar!!\"</p>",
+            "author": "Julia P.",
+            "date": "för 3 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_22": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Luktar otroligt likt originalet, L'Immensité från Louis Vuitton. Fräsch citrus och ingefära blandas perfekt med diskreta örttoner. Rekommenderas varmt.\"</p>",
+            "author": "John M.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_23": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Inte bara för män. Jag är tjej och var orolig att den skulle vara för maskulin, men den är faktiskt perfekt. Ambern mjukar upp lädret och kanelen gör den intressant.\"</p>",
+            "author": "Priya S.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_24": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har handlat flera gånger och är supernöjd! Bra kvalitet, tillverkad så att man vet vad den innehåller, och doften håller i många timmar!\"</p>",
+            "author": "René V.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_25": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Det är den jag tar på mig de kvällar jag stannar hemma och bara vill skämma bort mig själv. Värmen och sötman gör den så mysig.\"</p>",
+            "author": "Emily S.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_26": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag beställde två parfymer och är riktigt imponerad. Dofterna är väldigt lika originalen och kvaliteten överträffade mina förväntningar. Dessutom var servicen snabb och proffsig. Jag är jättenöjd med köpet och kan varmt rekommendera er till andra. Tack för en fantastisk upplevelse.\"</p>",
+            "author": "Amran T.",
+            "date": "för 3 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_27": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag har haft L'Eau d'Issey tidigare och den här träffar helt rätt. De träiga tonerna och citrusen sitter perfekt, och den håller lika länge.\"</p>",
+            "author": "Brian O.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_28": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Det här är andra gången jag beställer! Bra parfymer som luktar gott och håller länge. Min favorit är körsbärsparfymen, den luktar supergott!\"</p>",
+            "author": "Tina H.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_29": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Klockrent. Är det här ens lagligt? Så nära originalet man kan komma. Doften håller länge och det svider knappt i plånboken att beställa. Rekommenderas varmt! 👍🏻\"</p>",
+            "author": "Håcan A.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_30": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag jobbar sena kvällar och behövde något att fräscha upp mig med innan jag går ut. Den här gör susen: ren, inte påträngande och den håller.\"</p>",
+            "author": "Malik J.",
+            "date": "för 1 år sedan",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_31": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Älskar parfymerna, de luktar som originalen och håller länge 😍 Jag har beställt 10 parfymer och älskar alla.\"</p>",
+            "author": "Christina T.",
+            "date": "för 4 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_32": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Blev faktiskt förvånad över hur lyxigt den här luktar. Den håller längre än de flesta designerdofter jag testat, och jag har sparat massor av pengar.\"</p>",
+            "author": "Adam G.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_33": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Parfymerna är riktigt bra! Det är nästan ingen skillnad mot originalen och jag är faktiskt jättenöjd med köpet. Bra pris.\"</p>",
+            "author": "Rimuska B.",
+            "date": "för 2 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_34": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Till skillnad från en del andra alternativ luktar den här inte billigt eller kemiskt. Jag gillar blandningen och den sitter kvar länge i kläderna.\"</p>",
+            "author": "Claire H.",
+            "date": "för 1 år sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_35": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Doften överraskade mig verkligen, den är helt enastående! Jag älskar den, och förpackningen är också väldigt elegant.\"</p>",
+            "author": "Silvana R.",
+            "date": "för 6 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_sv_36": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Jag älskade den här parfymen, doften är otrolig och den sitter i länge. Ärligt talat är det ett smart val till ett lågt pris, jag köper den absolut igen. Jag blev helt förtjust 😍❤️\"</p>",
+            "author": "Daniela B.",
+            "date": "för 7 månader sedan",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_sv_01",
+        "review_sv_02",
+        "review_sv_03",
+        "review_sv_04",
+        "review_sv_05",
+        "review_sv_06",
+        "review_sv_07",
+        "review_sv_08",
+        "review_sv_09",
+        "review_sv_10",
+        "review_sv_11",
+        "review_sv_12",
+        "review_sv_13",
+        "review_sv_14",
+        "review_sv_15",
+        "review_sv_16",
+        "review_sv_17",
+        "review_sv_18",
+        "review_sv_19",
+        "review_sv_20",
+        "review_sv_21",
+        "review_sv_22",
+        "review_sv_23",
+        "review_sv_24",
+        "review_sv_25",
+        "review_sv_26",
+        "review_sv_27",
+        "review_sv_28",
+        "review_sv_29",
+        "review_sv_30",
+        "review_sv_31",
+        "review_sv_32",
+        "review_sv_33",
+        "review_sv_34",
+        "review_sv_35",
+        "review_sv_36"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Älskad av över 10 000 doftälskare",
+        "review_text": "Över 10 000 verifierade doftälskare",
+        "rating_value": "",
+        "verified_text": "Verifierad köpare",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "button_text": "Visa fler recensioner",
+        "loading_text": "Laddar recensioner...",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
+      "blocks": {
+        "stack_bYEPRF": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Doftkoncentration",
+            "stack_subheading": "Mer olja = längre hållbarhet",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_6Lb6R6": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Håller 12+ timmar på huden",
+            "stack_subheading": "Håller längre än de flesta designer-EDT",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_CD4imb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "90% billigare än designerpriset",
+            "stack_subheading": "Utan att kompromissa med kvaliteten",
+            "dupes_mark": "yes"
+          }
+        },
+        "stack_ERHc6h": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "95% doftlikhet med originalet",
+            "stack_subheading": "Skapad med samma doftackord",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_RUmWyb": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Skickas inom 24 timmar",
+            "stack_subheading": "Inget väntande i butik",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_MD4Nma": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Djurförsöksfri formel",
+            "stack_subheading": "Rena ingredienser, säkra för huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_P8fdyi": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "60 dagars pengarna-tillbaka-garanti",
+            "stack_subheading": "Älska den eller få pengarna tillbaka, inga frågor",
+            "dupes_mark": "no"
+          }
+        }
+      },
+      "block_order": [
+        "stack_bYEPRF",
+        "stack_6Lb6R6",
+        "stack_CD4imb",
+        "stack_ERHc6h",
+        "stack_RUmWyb",
+        "stack_MD4Nma",
+        "stack_P8fdyi"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "MAGYX vs. original",
+        "title": "Så står sig MAGYX",
+        "ours_label": "MAGYX",
+        "ours_note": "20% koncentration",
+        "theirs_label": "Designer­märken",
+        "dupes_enable": true,
+        "dupes_label": "Andra alternativ",
+        "btn_text": "Bläddra bland bästsäljare",
+        "btn_url": "/collections/best-sellers",
+        "proof_1": "Håller 12+ timmar",
+        "proof_2": "Älskad av 10 000+",
+        "yes_label": "Ja",
+        "no_label": "Nej",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {}
     }
   },
   "order": [
     "main",
-    "kit_body"
+    "pk_steps",
+    "pk_scents",
+    "pk_offer",
+    "fmx_reviews",
+    "fmx_stacks_up",
+    "pk_faq",
+    "pk_rail",
+    "floating-atc"
   ]
 }
