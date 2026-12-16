@@ -1,0 +1,81 @@
+{%- comment -%}
+  fmx-provkit-reviews: a short row of customer quotes for the Provkit landing page
+  (templates/product.provkit.json). Review blocks: quote, name, stars.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .premium .pk-reviews--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .premium .pk-reviews--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="premium">
+  <section id="pk-reviews" class="pk pk-reviews pk-reviews--{{ section.id }} pk-bg--{{ section.settings.background }}" aria-labelledby="PkReviewsHeading-{{ section.id }}">
+    <div class="pm-container">
+      <div class="pk__head">
+        {%- render 'fmx-stars', size: 18, class: 'pk-stars' -%}
+        <h2 id="PkReviewsHeading-{{ section.id }}" class="pk__h2 pk-em">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="pk__text pm-body-lg">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+      <ul class="pk-quotes" role="list">
+        {%- for block in section.blocks -%}
+          <li class="pk-quote" {{ block.shopify_attributes }}>
+            {%- render 'fmx-stars', rating: block.settings.rating, size: 14, class: 'pk-stars' -%}
+            <blockquote class="pk-quote__text pm-body-lg">{{ block.settings.quote | escape }}</blockquote>
+            <p class="pk-quote__author pm-small">
+              <strong>{{ block.settings.author | escape }}</strong>
+              {%- if section.settings.verified_text != blank -%}
+                <span class="pk-quote__verified">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+                  {{ section.settings.verified_text | escape }}
+                </span>
+              {%- endif -%}
+            </p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Provkit: omdömen",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "select", "id": "background", "label": "Background", "default": "cream",
+      "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" } ]
+    },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Älskad av över 10 000 doftälskare" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "verified_text", "label": "Verified label", "default": "Verifierad köpare" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 6,
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "author", "label": "Name" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Provkit: omdömen", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,278 @@
+{%- comment -%}
+  fmx-provkit-hero: landing-page hero for the Provkit (templates/product.provkit.json).
+  Copy on the left (rating, eyebrow, heading, intro, "Det här ingår" list, note card, buy row),
+  the kit photo on the right, a strip of facts under it (fact blocks) and a sticky buy bar that
+  shows once the hero's button has scrolled out of view.
+  It also sets the page fonts (--fmx-font-body / --fmx-font-heading on .premium) for the other
+  fmx-provkit sections, loads product-form.js for the buy buttons and prints the product's
+  structured data, because this template has no main product section.
+  Add to cart posts the first available variant through <product-form> and opens the cart drawer.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign pk_font_body = section.settings.font_body
+  assign pk_font_heading = section.settings.font_heading
+  assign pk_font_body_500 = pk_font_body | font_modify: 'weight', '500'
+  assign pk_font_body_600 = pk_font_body | font_modify: 'weight', '600'
+  assign pk_font_body_bold = pk_font_body | font_modify: 'weight', 'bold'
+  assign pk_font_heading_900 = pk_font_heading | font_modify: 'weight', '900'
+  assign pk_variant = product.selected_or_first_available_variant
+  assign pk_label = section.settings.button_label
+  if pk_label == blank
+    assign pk_label = 'products.product.add_to_cart' | t
+  endif
+  assign pk_image = section.settings.image | default: product.featured_image
+  assign pk_image_alt = pk_image.alt | default: product.title
+-%}
+{%- style -%}
+  {{ pk_font_body | font_face: font_display: 'swap' }}
+  {%- if pk_font_body_500 -%}{{ pk_font_body_500 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if pk_font_body_600 -%}{{ pk_font_body_600 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if pk_font_body_bold -%}{{ pk_font_body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {{ pk_font_heading | font_face: font_display: 'swap' }}
+  {%- if pk_font_heading_900 -%}{{ pk_font_heading_900 | font_face: font_display: 'swap' }}{%- endif -%}
+  .premium {
+    --fmx-font-body: {{ pk_font_body.family }}, {{ pk_font_body.fallback_families }};
+    --fmx-font-heading: {{ pk_font_heading.family }}, {{ pk_font_heading.fallback_families }};
+  }
+{%- endstyle -%}
+{%- if product != blank -%}
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+{%- endif -%}
+
+<div class="premium">
+  <section class="pk pk-hero" aria-labelledby="PkHeroHeading-{{ section.id }}">
+    <div class="pk-hero__wrap pm-container">
+      <div class="pk-hero__copy">
+        {%- if section.settings.rating_text != blank -%}
+          <a class="pk-hero__rating" href="#pk-reviews">
+            {%- render 'fmx-stars', size: 14, class: 'pk-stars' -%}
+            <span class="pm-small">{{ section.settings.rating_text | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="pk-hero__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 id="PkHeroHeading-{{ section.id }}" class="pk-hero__title pk-em">{{ section.settings.heading | default: product.title }}</h1>
+        {%- if section.settings.intro != blank -%}
+          <div class="pk-hero__intro pm-body-lg">{{ section.settings.intro }}</div>
+        {%- endif -%}
+
+        {%- assign pk_has_list = false -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'scent' -%}{%- assign pk_has_list = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- if pk_has_list -%}
+          <details class="pk-inside">
+            <summary class="pk-inside__summary">
+              <span class="pk-dot" aria-hidden="true"></span>
+              <span class="pk-inside__label">{{ section.settings.list_label | escape }}</span>
+              <svg class="pk-inside__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="pk-inside__body">
+              {%- assign pk_open = false -%}
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'list_group' -%}
+                    {%- if pk_open -%}</ul></div>{%- assign pk_open = false -%}{%- endif -%}
+                    <div class="pk-inside__group" {{ block.shopify_attributes }}>
+                      <p class="pk-inside__group-title pm-eyebrow">{{ block.settings.title | escape }}</p>
+                      <ul class="pk-inside__list" role="list">
+                      {%- assign pk_open = true -%}
+                  {%- when 'scent' -%}
+                    {%- unless pk_open -%}<div class="pk-inside__group"><ul class="pk-inside__list" role="list">{%- assign pk_open = true -%}{%- endunless -%}
+                    <li {{ block.shopify_attributes }}><span class="pk-inside__num">{{ block.settings.number | escape }}</span> {{ block.settings.name | escape }}</li>
+                {%- endcase -%}
+              {%- endfor -%}
+              {%- if pk_open -%}</ul></div>{%- endif -%}
+              {%- if section.settings.list_link_label != blank -%}
+                <a class="pk-inside__more pm-small" href="#ingar">{{ section.settings.list_link_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if section.settings.note_title != blank or section.settings.note_text != blank -%}
+          <div class="pk-note">
+            <span class="pk-note__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            </span>
+            <p class="pk-note__text pm-body">
+              {%- if section.settings.note_title != blank -%}<strong>{{ section.settings.note_title | escape }}</strong> {% endif -%}
+              {{- section.settings.note_text | escape -}}
+            </p>
+          </div>
+        {%- endif -%}
+
+        {%- if product != blank -%}
+          <div class="pk-buyrow" data-pk-hero-buy>
+            <product-form class="product-form pk-buyrow__form" data-section-id="{{ section.id }}">
+              {%- form 'product', product, id: 'pk-hero-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ pk_variant.id }}">
+                <button type="submit" name="add" class="pm-btn pm-btn--primary pk-atc" {% unless pk_variant.available %}disabled="disabled"{% endunless %}>
+                  <span>{%- if pk_variant.available -%}{{ pk_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                  {%- render 'loading-spinner' -%}
+                </button>
+                <div class="product-form__error-message-wrapper pk-error" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+              {%- endform -%}
+            </product-form>
+            <p class="pk-price">
+              {%- if pk_variant.compare_at_price > pk_variant.price -%}
+                <s class="pk-price__was"><span class="visually-hidden">Ordinarie pris </span>{{ pk_variant.compare_at_price | money }}</s>
+              {%- endif -%}
+              <span class="pk-price__now">{{ pk_variant.price | money }}</span>
+            </p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.point_1 != blank or section.settings.point_2 != blank -%}
+          <ul class="pk-points" role="list">
+            {%- if section.settings.point_1 != blank -%}<li><span class="pk-dot" aria-hidden="true"></span>{{ section.settings.point_1 | escape }}</li>{%- endif -%}
+            {%- if section.settings.point_2 != blank -%}<li><span class="pk-dot" aria-hidden="true"></span>{{ section.settings.point_2 | escape }}</li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="pk-hero__media">
+        {%- if pk_image != blank -%}
+          {{ pk_image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 56vw, 100vw', alt: pk_image_alt, class: 'pk-hero__img' }}
+        {%- endif -%}
+        {%- if section.settings.badge_value != blank -%}
+          <p class="pk-badge" aria-hidden="true">
+            <span class="pk-badge__value">{{ section.settings.badge_value | escape }}</span>
+            <span class="pk-badge__label">{{ section.settings.badge_label | escape }}</span>
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- assign pk_facts = section.blocks | where: 'type', 'fact' -%}
+    {%- if pk_facts.size > 0 -%}
+      <div class="pk-facts">
+        <ul class="pk-facts__list pm-container" role="list">
+          {%- for block in pk_facts -%}
+            <li class="pk-facts__item" {{ block.shopify_attributes }}>
+              <span class="pk-facts__value">{{ block.settings.value | escape }}</span>
+              <span class="pk-facts__label pm-small">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </section>
+
+  {%- if product != blank and section.settings.show_sticky -%}
+    <div class="pk-sticky" data-pk-sticky aria-hidden="true">
+      <div class="pk-sticky__inner pm-container">
+        <div class="pk-sticky__info">
+          {%- if product.featured_image != blank -%}
+            {{ product.featured_image | image_url: width: 120 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '', class: 'pk-sticky__img' }}
+          {%- endif -%}
+          <div class="pk-sticky__text">
+            <p class="pk-sticky__title">{{ product.title | escape }}</p>
+            <p class="pk-sticky__meta pm-small">{{ pk_variant.price | money }}{% if section.settings.sticky_meta != blank %} · {{ section.settings.sticky_meta | escape }}{% endif %}</p>
+          </div>
+        </div>
+        <product-form class="product-form pk-sticky__form" data-section-id="{{ section.id }}">
+          {%- form 'product', product, id: 'pk-sticky-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ pk_variant.id }}">
+            <button type="submit" name="add" class="pm-btn pm-btn--primary pk-atc" tabindex="-1" {% unless pk_variant.available %}disabled="disabled"{% endunless %}>
+              <span>{%- if pk_variant.available -%}{{ pk_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+              {%- render 'loading-spinner' -%}
+            </button>
+            <div class="product-form__error-message-wrapper pk-error" role="alert" hidden>
+              <span class="product-form__error-message"></span>
+            </div>
+          {%- endform -%}
+        </product-form>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var bar = document.querySelector('[data-pk-sticky]');
+        if (!bar || !('IntersectionObserver' in window)) return;
+        var watched = Array.prototype.slice.call(document.querySelectorAll('[data-pk-hero-buy], [data-pk-final-buy]'));
+        if (!watched.length) return;
+        var seen = new Map();
+        var btn = bar.querySelector('button[name="add"]');
+        var update = function () {
+          var anyVisible = false;
+          var heroAbove = false;
+          seen.forEach(function (entry, el) {
+            if (entry.isIntersecting) anyVisible = true;
+            if (el.hasAttribute('data-pk-hero-buy') && !entry.isIntersecting && entry.boundingClientRect.top < 0) heroAbove = true;
+          });
+          var show = heroAbove && !anyVisible;
+          bar.classList.toggle('is-visible', show);
+          bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+          if (btn) btn.tabIndex = show ? 0 : -1;
+        };
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { seen.set(e.target, e); });
+          update();
+        });
+        watched.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Provkit: hero",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "header", "content": "Fonts" },
+    { "type": "font_picker", "id": "font_body", "label": "Body font", "default": "figtree_n4" },
+    { "type": "font_picker", "id": "font_heading", "label": "Heading font", "default": "figtree_n8" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "Över 10 000 verifierade doftälskare" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text is shown with a gold underline. Leave empty for the product title." },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "list_label", "label": "Contents dropdown label", "default": "Det här ingår" },
+    { "type": "text", "id": "list_link_label", "label": "Contents dropdown link", "info": "Links to the scents section." },
+    { "type": "text", "id": "note_title", "label": "Note card title" },
+    { "type": "textarea", "id": "note_text", "label": "Note card text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for the store's standard add to cart text." },
+    { "type": "text", "id": "point_1", "label": "Point under the button 1" },
+    { "type": "text", "id": "point_2", "label": "Point under the button 2" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's first image." },
+    { "type": "text", "id": "badge_value", "label": "Round badge value" },
+    { "type": "text", "id": "badge_label", "label": "Round badge label" },
+    { "type": "header", "content": "Sticky buy bar" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky buy bar", "default": true },
+    { "type": "text", "id": "sticky_meta", "label": "Text after the price" }
+  ],
+  "blocks": [
+    {
+      "type": "list_group",
+      "name": "Contents: group",
+      "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "För henne" } ]
+    },
+    {
+      "type": "scent",
+      "name": "Contents: scent",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "No. 000" },
+        { "type": "text", "id": "name", "label": "Name" }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Fact in the strip",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "10" },
+        { "type": "text", "id": "label", "label": "Label", "default": "bästsäljare" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Provkit: hero" } ]
+}
+{% endschema %}

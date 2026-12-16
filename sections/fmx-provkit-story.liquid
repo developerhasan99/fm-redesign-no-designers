@@ -1,0 +1,131 @@
+{%- comment -%}
+  fmx-provkit-story: a story band for the Provkit landing page (templates/product.provkit.json).
+  Layouts: "split" puts a graphic next to the copy (a mosaic of the picked products' photos, or one
+  image), "center" sets the copy in the middle with pills under it. Blocks: chip (a small tag under
+  the text), stat (value + label), pill (centered layout). Background: white, cream or charcoal.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .premium .pk-story--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .premium .pk-story--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+{%- liquid
+  assign pk_chips = section.blocks | where: 'type', 'chip'
+  assign pk_stats = section.blocks | where: 'type', 'stat'
+  assign pk_pills = section.blocks | where: 'type', 'pill'
+  assign pk_layout = section.settings.layout
+-%}
+<div class="premium">
+  <section class="pk pk-story pk-story--{{ section.id }} pk-bg--{{ section.settings.background }} pk-story--{{ pk_layout }}{% if section.settings.media_right %} pk-story--media-right{% endif %}" aria-labelledby="PkStoryHeading-{{ section.id }}">
+    <div class="pm-container">
+      <div class="pk-story__inner">
+        {%- if pk_layout == 'split' -%}
+          <div class="pk-story__media">
+            {%- if section.settings.products != blank and section.settings.products.size > 0 -%}
+              <ul class="pk-mosaic" role="list">
+                {%- for p in section.settings.products limit: 6 -%}
+                  {%- if p.featured_image != blank -%}
+                    {%- assign pk_m_alt = p.featured_image.alt | default: p.title -%}
+                    <li class="pk-mosaic__item">
+                      {{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '240, 360, 500', sizes: '(min-width: 990px) 16vw, 30vw', alt: pk_m_alt }}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- elsif section.settings.image != blank -%}
+              <div class="pk-story__img">
+                {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.image.alt }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="pk-story__copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 id="PkStoryHeading-{{ section.id }}" class="pk__h2 pk-em">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <div class="pk__text pm-body-lg">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if pk_chips.size > 0 -%}
+            <ul class="pk-chips" role="list">
+              {%- for block in pk_chips -%}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if pk_pills.size > 0 -%}
+            <ul class="pk-pills" role="list">
+              {%- for block in pk_pills -%}
+                <li class="pk-pill" {{ block.shopify_attributes }}><span class="pk-dot" aria-hidden="true"></span>{{ block.settings.text | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if pk_stats.size > 0 -%}
+            <ul class="pk-stats" role="list">
+              {%- for block in pk_stats -%}
+                <li class="pk-stat" {{ block.shopify_attributes }}>
+                  <span class="pk-stat__value">{{ block.settings.value | escape }}</span>
+                  <span class="pk-stat__label pm-small">{{ block.settings.label | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if section.settings.footnote != blank -%}
+            <p class="pk-story__foot pm-small">{{ section.settings.footnote | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Provkit: berättelse",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "split",
+      "options": [ { "value": "split", "label": "Graphic and text" }, { "value": "center", "label": "Centered text" } ]
+    },
+    { "type": "checkbox", "id": "media_right", "label": "Graphic on the right", "default": false },
+    {
+      "type": "select", "id": "background", "label": "Background", "default": "white",
+      "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "dark", "label": "Charcoal" } ]
+    },
+    { "type": "product_list", "id": "products", "label": "Products for the photo mosaic", "limit": 6, "info": "Shows up to 6 product photos. Leave empty to use the image below." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Rubrik", "info": "Italic text is shown with a gold underline." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "footnote", "label": "Small text at the end" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Chip", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Tagg" } ] },
+    { "type": "pill", "name": "Pill", "limit": 4, "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Fördel" } ] },
+    {
+      "type": "stat", "name": "Fact", "limit": 3,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "10" },
+        { "type": "text", "id": "label", "label": "Label", "default": "dofter" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Provkit: berättelse" } ]
+}
+{% endschema %}

@@ -1,13 +1,13 @@
 {%- comment -%}
-  fmx-provkit-steps: "how it works" for the Provkit template (templates/product.provkit.json).
-  Header (eyebrow, heading, intro) and one card per step block. FM tokens from fmx-base.css.
+  fmx-provkit-steps: "Så funkar det" for the Provkit landing page (templates/product.provkit.json).
+  Numbered steps joined by a line, each with a short title and text (step blocks).
 {%- endcomment -%}
 {{ 'fmx-base.css' | asset_url | stylesheet_tag }}
 {{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   .premium .pk-steps--{{ section.id }} {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
   }
   @media screen and (min-width: 990px) {
     .premium .pk-steps--{{ section.id }} {
@@ -17,28 +17,26 @@
   }
 {%- endstyle -%}
 <div class="premium">
-  <section class="pk pk-steps pk-steps--{{ section.id }} color-{{ section.settings.color_scheme }} gradient" aria-labelledby="PkStepsHeading-{{ section.id }}">
+  <section class="pk pk-steps pk-steps--{{ section.id }} pk-bg--{{ section.settings.background }}" aria-labelledby="PkStepsHeading-{{ section.id }}">
     <div class="pm-container">
       <div class="pk__head">
         {%- if section.settings.eyebrow != blank -%}
           <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
-        <h2 id="PkStepsHeading-{{ section.id }}" class="pk__title pm-title">{{ section.settings.heading }}</h2>
+        <h2 id="PkStepsHeading-{{ section.id }}" class="pk__h2 pk-em">{{ section.settings.heading }}</h2>
         {%- if section.settings.intro != blank -%}
-          <div class="pk__intro pm-body-lg">{{ section.settings.intro }}</div>
+          <div class="pk__text pm-body-lg">{{ section.settings.intro }}</div>
         {%- endif -%}
       </div>
-      {%- if section.blocks.size > 0 -%}
-        <ol class="pk-steps__grid">
-          {%- for block in section.blocks -%}
-            <li class="pk-step" {{ block.shopify_attributes }}>
-              <span class="pk-step__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-              <h3 class="pk-step__title pm-h3">{{ block.settings.title | escape }}</h3>
-              <p class="pk-step__text pm-body">{{ block.settings.text }}</p>
-            </li>
-          {%- endfor -%}
-        </ol>
-      {%- endif -%}
+      <ol class="pk-steps__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="pk-step" {{ block.shopify_attributes }}>
+            <span class="pk-step__num" aria-hidden="true">{{ forloop.index }}</span>
+            <h3 class="pk-step__title">{{ block.settings.title | escape }}</h3>
+            <p class="pk-step__text pm-body">{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
     </div>
   </section>
 </div>
@@ -50,27 +48,28 @@
   "class": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
+    {
+      "type": "select", "id": "background", "label": "Background", "default": "white",
+      "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "dark", "label": "Charcoal" } ]
+    },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Så funkar det" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hitta din doft innan du köper flaskan" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hitta din doft innan du köper flaskan", "info": "Italic text is shown with a gold underline." },
     { "type": "richtext", "id": "intro", "label": "Intro" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
-    { "type": "header", "content": "Section padding" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "info": "Half of this value below 990px.", "default": 80 },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 80 }
+    { "type": "range", "id": "padding_top", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
   ],
   "blocks": [
     {
       "type": "step",
       "name": "Step",
-      "limit": 6,
+      "limit": 4,
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Steg" },
-        { "type": "inline_richtext", "id": "text", "label": "Text" }
+        { "type": "textarea", "id": "text", "label": "Text" }
       ]
     }
   ],
-  "presets": [
-    { "name": "Provkit: så funkar det", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] }
+  "presets": [ { "name": "Provkit: så funkar det", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] }
   ]
 }
 {% endschema %}

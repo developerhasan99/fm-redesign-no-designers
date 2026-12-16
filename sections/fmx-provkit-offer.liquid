@@ -1,17 +1,18 @@
 {%- comment -%}
-  fmx-provkit-offer: why the Provkit pays off (stat blocks) plus a second buy box, for templates/product.provkit.json.
-  The buy box posts this product's first available variant through <product-form> (assets/product-form.js),
-  so it opens the cart drawer like the main add to cart button.
+  fmx-provkit-offer: closing call to action for the Provkit landing page (templates/product.provkit.json).
+  A photo of the kit next to the final pitch, price and add to cart button.
+  The button posts this product's first available variant through <product-form> (assets/product-form.js,
+  loaded by fmx-provkit-hero), so it opens the cart drawer like the hero button.
 {%- endcomment -%}
 {{ 'fmx-base.css' | asset_url | stylesheet_tag }}
 {{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
 {%- style -%}
-  .premium .pk-offer--{{ section.id }} {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  .premium .pk-final--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
   }
   @media screen and (min-width: 990px) {
-    .premium .pk-offer--{{ section.id }} {
+    .premium .pk-final--{{ section.id }} {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
@@ -19,80 +20,57 @@
 {%- endstyle -%}
 {%- liquid
   assign pk_variant = product.selected_or_first_available_variant
-  assign pk_form_id = 'pk-offer-form-' | append: section.id
+  assign pk_form_id = 'pk-final-form-' | append: section.id
   assign pk_label = section.settings.button_label
   if pk_label == blank
     assign pk_label = 'products.product.add_to_cart' | t
   endif
   assign pk_image = section.settings.image | default: product.featured_image
+  assign pk_image_alt = pk_image.alt | default: product.title
 -%}
 <div class="premium">
-  <section class="pk pk-offer pk-offer--{{ section.id }}{% if section.settings.dark %} pk-offer--dark{% else %} color-{{ section.settings.color_scheme }} gradient{% endif %}" aria-labelledby="PkOfferHeading-{{ section.id }}">
+  <section class="pk pk-final pk-final--{{ section.id }} pk-bg--{{ section.settings.background }}" aria-labelledby="PkFinalHeading-{{ section.id }}">
     <div class="pm-container">
-      <div class="pk-offer__inner">
-        <div class="pk-offer__copy">
-          <div class="pk__head">
-            {%- if section.settings.eyebrow != blank -%}
-              <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-            {%- endif -%}
-            <h2 id="PkOfferHeading-{{ section.id }}" class="pk__title pm-title">{{ section.settings.heading }}</h2>
-            {%- if section.settings.text != blank -%}
-              <div class="pk__intro pm-body-lg">{{ section.settings.text }}</div>
-            {%- endif -%}
-          </div>
-          {%- if section.blocks.size > 0 -%}
-            <ul class="pk-stats" role="list">
-              {%- for block in section.blocks -%}
-                <li class="pk-stat" {{ block.shopify_attributes }}>
-                  <span class="pk-stat__value">{{ block.settings.value | escape }}</span>
-                  <span class="pk-stat__label pm-small">{{ block.settings.label | escape }}</span>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </div>
-
-        {%- if product != blank and section.settings.show_buy_box -%}
-          <div class="pk-buy">
-            {%- if section.settings.show_image and pk_image != blank -%}
-              <div class="pk-buy__media">
-                {{ pk_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 480px, calc(100vw - 80px)', alt: pk_image.alt | default: product.title }}
-              </div>
-            {%- endif -%}
-            {%- if section.settings.buy_eyebrow != blank -%}
-              <p class="pk-buy__eyebrow pm-eyebrow">{{ section.settings.buy_eyebrow | escape }}</p>
-            {%- endif -%}
-            <p class="pk-buy__title pm-h3">{{ product.title | escape }}</p>
-            <div class="pk-buy__price">
-              <span class="pk-buy__price-now">{{ pk_variant.price | money }}</span>
-              {%- if pk_variant.compare_at_price > pk_variant.price -%}
-                <s class="pk-buy__price-was pm-body"><span class="visually-hidden">Ordinarie pris </span>{{ pk_variant.compare_at_price | money }}</s>
-              {%- endif -%}
-            </div>
-            <product-form class="product-form pk-buy__form" data-section-id="{{ section.id }}">
-              {%- form 'product', product, id: pk_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-                <input type="hidden" name="id" value="{{ pk_variant.id }}">
-                <button
-                  type="submit"
-                  name="add"
-                  class="pm-btn pm-btn--primary pk-buy__atc"
-                  {% unless pk_variant.available %}disabled="disabled"{% endunless %}
-                >
-                  <span>
-                    {%- if pk_variant.available -%}{{ pk_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
-                  </span>
-                  {%- render 'loading-spinner' -%}
-                </button>
-                <div class="product-form__error-message-wrapper" role="alert" hidden>
-                  <span class="product-form__error-message"></span>
-                </div>
-              {%- endform -%}
-            </product-form>
-            {%- if section.settings.buy_note != blank -%}
-              <p class="pk-buy__note pm-small">{{ section.settings.buy_note | escape }}</p>
-            {%- endif -%}
+      <div class="pk-final__inner">
+        {%- if pk_image != blank -%}
+          <div class="pk-final__media">
+            {{ pk_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: pk_image_alt }}
           </div>
         {%- endif -%}
+        <div class="pk-final__copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 id="PkFinalHeading-{{ section.id }}" class="pk__h2 pk__h2--lg pk-em">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <div class="pk__text pm-body-lg">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if product != blank -%}
+            <div class="pk-buyrow" data-pk-final-buy>
+              <product-form class="product-form pk-buyrow__form" data-section-id="{{ section.id }}">
+                {%- form 'product', product, id: pk_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ pk_variant.id }}">
+                  <button type="submit" name="add" class="pm-btn {% if section.settings.background == 'dark' %}pm-btn--light{% else %}pm-btn--primary{% endif %} pk-atc" {% unless pk_variant.available %}disabled="disabled"{% endunless %}>
+                    <span>{%- if pk_variant.available -%}{{ pk_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                  <div class="product-form__error-message-wrapper pk-error" role="alert" hidden>
+                    <span class="product-form__error-message"></span>
+                  </div>
+                {%- endform -%}
+              </product-form>
+              <p class="pk-price">
+                {%- if pk_variant.compare_at_price > pk_variant.price -%}
+                  <s class="pk-price__was"><span class="visually-hidden">Ordinarie pris </span>{{ pk_variant.compare_at_price | money }}</s>
+                {%- endif -%}
+                <span class="pk-price__now">{{ pk_variant.price | money }}</span>
+              </p>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.note != blank -%}
+            <p class="pk-final__note pm-small">{{ section.settings.note | escape }}</p>
+          {%- endif -%}
+        </div>
       </div>
     </div>
   </section>
@@ -100,40 +78,24 @@
 
 {% schema %}
 {
-  "name": "Provkit: erbjudande",
+  "name": "Provkit: avslutning",
   "tag": "div",
   "class": "section",
   "enabled_on": { "templates": ["product"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Därför ett provkit" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Det kostar dig ingenting i slutändan." },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "checkbox", "id": "dark", "label": "Dark background", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "info": "Used when the dark background is off.", "default": "scheme-1" },
-    { "type": "header", "content": "Buy box" },
-    { "type": "checkbox", "id": "show_buy_box", "label": "Show buy box", "default": true },
-    { "type": "checkbox", "id": "show_image", "label": "Show image", "default": true },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's first image." },
-    { "type": "text", "id": "buy_eyebrow", "label": "Eyebrow", "default": "Prova dig fram" },
-    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for the store's standard add to cart text." },
-    { "type": "text", "id": "buy_note", "label": "Note under the button" },
-    { "type": "header", "content": "Section padding" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "info": "Half of this value below 990px.", "default": 80 },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 80 }
-  ],
-  "blocks": [
     {
-      "type": "stat",
-      "name": "Fact",
-      "limit": 3,
-      "settings": [
-        { "type": "text", "id": "value", "label": "Value", "default": "10" },
-        { "type": "text", "id": "label", "label": "Label", "default": "dofter" }
-      ]
-    }
+      "type": "select", "id": "background", "label": "Background", "default": "dark",
+      "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "dark", "label": "Charcoal" } ]
+    },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's first image." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Prova dig fram.", "info": "Italic text is shown with a gold underline." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for the store's standard add to cart text." },
+    { "type": "text", "id": "note", "label": "Small text under the button" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
   ],
-  "presets": [
-    { "name": "Provkit: erbjudande", "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ] }
-  ]
+  "presets": [ { "name": "Provkit: avslutning" } ]
 }
 {% endschema %}

@@ -1,0 +1,77 @@
+{%- comment -%}
+  fmx-provkit-faq: questions and answers for the Provkit landing page (templates/product.provkit.json).
+  Heading on the left, questions as native <details> rows on the right (question blocks).
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .premium .pk-faq--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
+  }
+  @media screen and (min-width: 990px) {
+    .premium .pk-faq--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="premium">
+  <section class="pk pk-faq pk-faq--{{ section.id }} pk-bg--{{ section.settings.background }}" aria-labelledby="PkFaqHeading-{{ section.id }}">
+    <div class="pm-container">
+      <div class="pk-faq__inner">
+        <div class="pk-faq__head">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="pk__eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 id="PkFaqHeading-{{ section.id }}" class="pk__h2 pk-em">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <div class="pk__text pm-body-lg">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+        <div class="pk-faq__list">
+          {%- for block in section.blocks -%}
+            <details class="pk-qa" {{ block.shopify_attributes }}>
+              <summary class="pk-qa__q">
+                <span>{{ block.settings.question | escape }}</span>
+                <span class="pk-qa__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="pk-qa__a pm-body">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Provkit: frågor",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "select", "id": "background", "label": "Background", "default": "white",
+      "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" } ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Bra att veta" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Fråga" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Provkit: frågor", "blocks": [ { "type": "question" }, { "type": "question" } ] } ]
+}
+{% endschema %}
