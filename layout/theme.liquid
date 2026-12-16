@@ -14,6 +14,7 @@
     {%- comment -%}B-016: test/non-target market folders stay live but out of search{%- endcomment -%}
     {%- if localization.country.iso_code == 'KE' -%}<meta name="robots" content="noindex, follow">{%- endif -%}
     {% render 'seo-hreflang' %}
+    {%- assign mgx_cl = request.locale.iso_code | downcase -%}{%- if request.path contains '/sv-ke' -%}<meta http-equiv="content-language" content="sv-KE">{%- elsif mgx_cl == 'da' -%}<meta http-equiv="content-language" content="da-DK">{%- elsif mgx_cl == 'fi' -%}<meta http-equiv="content-language" content="fi-FI">{%- elsif mgx_cl == 'sv' -%}<meta http-equiv="content-language" content="sv-SE">{%- endif -%}
 
     {%- if settings.favicon != blank -%}
       <link
