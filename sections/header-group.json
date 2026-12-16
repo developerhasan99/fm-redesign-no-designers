@@ -311,6 +311,13 @@
             "url": "shopify://collections/unisex"
           }
         },
+        "menu_item_dLfQGR": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Utique Duschgel",
+            "url": "shopify://collections/utique-duschgel"
+          }
+        },
         "menu_item_8Yf436": {
           "type": "menu_item",
           "settings": {
@@ -339,13 +346,6 @@
             "label": "Gör vårt quiz",
             "url": "/#quiz"
           }
-        },
-        "menu_item_dLfQGR": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Utique Duschgel",
-            "url": "shopify://collections/utique-duschgel"
-          }
         }
       },
       "block_order": [
@@ -369,11 +369,11 @@
         "mega_menu_item_PtL8ng",
         "mega_menu_item_LAwC3B",
         "menu_item_6QUbXP",
+        "menu_item_dLfQGR",
         "menu_item_8Yf436",
         "menu_item_ValjSpara",
         "menu_item_JjXgCN",
-        "menu_item_xWyRaA",
-        "menu_item_dLfQGR"
+        "menu_item_xWyRaA"
       ],
       "settings": {
         "logo_position": "top-center",

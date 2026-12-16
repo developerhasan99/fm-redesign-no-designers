@@ -808,71 +808,6 @@
         "padding_bottom": 72
       }
     },
-    "home_occasions_BUcQ8i": {
-      "type": "home-occasions",
-      "blocks": {
-        "occasion_En4TzG": {
-          "type": "occasion",
-          "settings": {
-            "image": "shopify://shop_images/288.webp",
-            "eyebrow": "01 · Presence",
-            "title": "Attraction",
-            "description": "Leave a lasting impression.",
-            "link_text": "Find Your Scent",
-            "link": ""
-          }
-        },
-        "occasion_QEiwYC": {
-          "type": "occasion",
-          "settings": {
-            "image": "shopify://shop_images/520w_try.png",
-            "eyebrow": "02 · Composure",
-            "title": "Confidence",
-            "description": "Feel your best wherever the day takes you.",
-            "link_text": "Wear Confidence",
-            "link": ""
-          }
-        },
-        "occasion_tGyXzt": {
-          "type": "occasion",
-          "settings": {
-            "image": "shopify://shop_images/Best-Cologne-For-Older-Men.jpg",
-            "eyebrow": "03 · Occasion",
-            "title": "Special Occasions",
-            "description": "For the moments that deserve something extra.",
-            "link_text": "Make It Memorable",
-            "link": ""
-          }
-        },
-        "occasion_aMPdA4": {
-          "type": "occasion",
-          "settings": {
-            "image": "shopify://shop_images/How_do_you_find_new_fragrances.webp",
-            "eyebrow": "04 · Signature",
-            "title": "Everyday",
-            "description": "Your signature scent people will remember you by.",
-            "link_text": "Find Your Everyday",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "occasion_En4TzG",
-        "occasion_QEiwYC",
-        "occasion_tGyXzt",
-        "occasion_aMPdA4"
-      ],
-      "disabled": true,
-      "name": "Home Occasions",
-      "settings": {
-        "background_color": "#f5f2ec",
-        "eyebrow": "Build Your Collection",
-        "heading": "A fragrance for every occasion.",
-        "description": "<p>We are here to help you build a personalized and elite fragrance collection designed specifically for the most important occasions in life.</p>",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
     "massive_review_section": {
       "type": "pm-bs-massive-review",
       "blocks": {
@@ -1386,7 +1321,6 @@
     "popular_products_XDHbay",
     "image_and_text",
     "makes_different_pm",
-    "home_occasions_BUcQ8i",
     "massive_review_section",
     "people_are_lovin_VGanra"
   ]
