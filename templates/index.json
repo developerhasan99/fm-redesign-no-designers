@@ -318,6 +318,16 @@
     "fm_home_tabs": {
       "type": "fm-home-tabs",
       "blocks": {
+        "collection_x7CCr6": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "tab_title": "Intense-kollektionen",
+            "collection": "intense",
+            "description": "",
+            "button_text": "Visa alla"
+          }
+        },
         "tab_best": {
           "type": "collection",
           "settings": {
@@ -366,6 +376,7 @@
         }
       },
       "block_order": [
+        "collection_x7CCr6",
         "tab_best",
         "collection_xmzNMX",
         "tab_new",
