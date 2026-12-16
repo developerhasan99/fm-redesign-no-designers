@@ -342,10 +342,9 @@
         },
         "menu_item_dLfQGR": {
           "type": "menu_item",
-          "disabled": true,
           "settings": {
-            "label": "Om oss",
-            "url": "shopify://pages/about-us"
+            "label": "Utique Duschgel",
+            "url": "shopify://collections/utique-duschgel"
           }
         }
       },
