@@ -1,3 +1,19 @@
+{%- liquid
+  case request.locale.iso_code
+    when 'fi'
+      assign pk_t_insp = 'Inspiraationa'
+      assign pk_t_alt = ', tuoksunäyte 3 ml'
+      assign pk_t_notes = 'Tuoksunuotit'
+    when 'da'
+      assign pk_t_insp = 'Inspireret af'
+      assign pk_t_alt = ', duftprøve 3 ml'
+      assign pk_t_notes = 'Duftnoter'
+    else
+      assign pk_t_insp = 'Inspirerad av'
+      assign pk_t_alt = ', parfymprov 3 ml'
+      assign pk_t_notes = 'Doftnoter'
+  endcase
+-%}
 {%- comment -%}
   fmx-provkit-scents: the scents in the Provkit, for the landing page templates/product.provkit.json.
   A heading, an optional wide photo of the kit, then the scents as cards under group headings.
@@ -80,7 +96,7 @@
                 assign pk_insp = pk_insp | strip
               endif
               assign pk_notes = block.settings.notes | split: ','
-              assign pk_alt = block.settings.number | append: ' ' | append: block.settings.name | append: ', parfymprov 3 ml' | strip
+              assign pk_alt = block.settings.number | append: ' ' | append: block.settings.name | append: pk_t_alt | strip
             -%}
             <li class="pk-card" {{ block.shopify_attributes }}>
               <div class="pk-card__media{% if pk_p == blank or pk_p.featured_image == blank %} pk-card__media--ph{% endif %}">
@@ -99,13 +115,13 @@
                   {%- if block.settings.name != blank -%} {{ block.settings.name | escape }}{%- endif -%}
                 </h4>
                 {%- if pk_insp != blank -%}
-                  <p class="pk-card__insp pm-small">Inspirerad av {{ pk_insp }}</p>
+                  <p class="pk-card__insp pm-small">{{ pk_t_insp }} {{ pk_insp }}</p>
                 {%- endif -%}
                 {%- if block.settings.tagline != blank -%}
                   <p class="pk-card__tagline pm-body">{{ block.settings.tagline | escape }}</p>
                 {%- endif -%}
                 {%- if block.settings.notes != blank -%}
-                  <ul class="pk-card__notes" aria-label="Doftnoter">
+                  <ul class="pk-card__notes" aria-label="{{ pk_t_notes }}">
                     {%- for note in pk_notes -%}
                       {%- assign pk_note = note | strip -%}
                       {%- if pk_note != blank -%}<li>{{ pk_note | escape }}</li>{%- endif -%}
