@@ -284,6 +284,11 @@
 .premium .pk-final__media img { display: block; width: 100%; height: auto; border-radius: var(--pm-radius-md); }
 .premium .pk-final__note { margin-top: var(--pm-s-4); color: var(--pm-muted); }
 .premium .pk-bg--dark .pk-final__note { color: var(--pm-on-dark-muted); }
+.premium .pk-final--bg { position: relative; overflow: hidden; }
+.premium .pk-final__bg { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: var(--pm-s-2); }
+.premium .pk-final__bg-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pk-bg-x, 85%) 50%; }
+.premium .pk-final__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(248, 244, 238, 0) 60%, var(--pk-cream) 100%); }
+.premium .pk-final--bg .pm-container { position: relative; z-index: 1; }
 .premium .pk-bg--dark .pk-price__was { color: var(--pm-on-dark-muted); }
 
 /* ---------- 750+ ---------- */
@@ -341,6 +346,15 @@
   .premium .pk-faq__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--pm-s-16); align-items: start; }
   .premium .pk-faq__head { position: sticky; top: 120px; text-align: left; }
   .premium .pk-final__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pm-s-16); }
+  .premium .pk-final--bg { display: flex; align-items: center; min-height: clamp(540px, 44vw, 700px); }
+  .premium .pk-final--bg .pk-final__bg { position: absolute; top: 0; right: 0; bottom: 0; left: clamp(380px, 36%, 600px); aspect-ratio: auto; margin: 0; }
+  .premium .pk-final--bg .pk-final__shade { display: none; }
+  .premium .pk-final--bg .pk-final__bg-img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0.8) 28%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0.8) 28%, #000 42%);
+  }
+  .premium .pk-final--bg .pm-container { width: 100%; }
+  .premium .pk-final--bg .pk-final__inner { grid-template-columns: minmax(0, min(540px, 42vw)); }
 }
 
 /* ---------- 1200+ ---------- */

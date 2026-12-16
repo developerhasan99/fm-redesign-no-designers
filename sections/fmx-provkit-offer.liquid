@@ -8,7 +8,7 @@
 {{ 'fmx-provkit.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   .premium .pk-final--{{ section.id }} {
-    padding-top: {{ section.settings.padding_top | times: 0.6 | round: 0 }}px;
+    padding-top: {% if section.settings.bg_image != blank %}0{% else %}{{ section.settings.padding_top | times: 0.6 | round: 0 }}{% endif %}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.6 | round: 0 }}px;
   }
   @media screen and (min-width: 990px) {
@@ -27,9 +27,22 @@
   endif
   assign pk_image = section.settings.image | default: product.featured_image
   assign pk_image_alt = pk_image.alt | default: product.title
+  assign pk_bg = section.settings.background
+  assign pk_bg_image = section.settings.bg_image
+  if pk_bg_image != blank
+    assign pk_bg = 'cream'
+    assign pk_image = blank
+    assign pk_bg_alt = pk_bg_image.alt | default: product.title
+  endif
 -%}
 <div class="premium">
-  <section class="pk pk-final pk-final--{{ section.id }} pk-bg--{{ section.settings.background }}" aria-labelledby="PkFinalHeading-{{ section.id }}">
+  <section class="pk pk-final pk-final--{{ section.id }} pk-bg--{{ pk_bg }}{% if pk_bg_image != blank %} pk-final--bg{% endif %}" aria-labelledby="PkFinalHeading-{{ section.id }}"{% if pk_bg_image != blank %} style="--pk-bg-x: {{ section.settings.bg_focus_x }}%;"{% endif %}>
+    {%- if pk_bg_image != blank -%}
+      <div class="pk-final__bg">
+        {{ pk_bg_image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '100vw', alt: pk_bg_alt, class: 'pk-final__bg-img' }}
+        <div class="pk-final__shade" aria-hidden="true"></div>
+      </div>
+    {%- endif -%}
     <div class="pm-container">
       <div class="pk-final__inner">
         {%- if pk_image != blank -%}
@@ -50,7 +63,7 @@
               <product-form class="product-form pk-buyrow__form" data-section-id="{{ section.id }}">
                 {%- form 'product', product, id: pk_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input type="hidden" name="id" value="{{ pk_variant.id }}">
-                  <button type="submit" name="add" class="pm-btn {% if section.settings.background == 'dark' %}pm-btn--light{% else %}pm-btn--primary{% endif %} pk-atc" {% unless pk_variant.available %}disabled="disabled"{% endunless %}>
+                  <button type="submit" name="add" class="pm-btn {% if pk_bg == 'dark' %}pm-btn--light{% else %}pm-btn--primary{% endif %} pk-atc" {% unless pk_variant.available %}disabled="disabled"{% endunless %}>
                     <span>{%- if pk_variant.available -%}{{ pk_label | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
                     {%- render 'loading-spinner' -%}
                   </button>
@@ -88,6 +101,8 @@
       "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "dark", "label": "Charcoal" } ]
     },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the product's first image." },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image", "info": "Shown full width behind the text with a cream fade on the left. On phones it sits above the text. Replaces the image above." },
+    { "type": "range", "id": "bg_focus_x", "min": 0, "max": 100, "step": 5, "unit": "%", "label": "Background image focus (left to right)", "default": 85 },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Prova dig fram.", "info": "Italic text is shown with a gold underline." },
     { "type": "richtext", "id": "text", "label": "Text" },
