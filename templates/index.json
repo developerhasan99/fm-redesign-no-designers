@@ -75,7 +75,6 @@
     },
     "black_friday_hero": {
       "type": "black-friday-hero",
-      "disabled": true,
       "blocks": {
         "tier_1": {
           "type": "tier",
@@ -123,6 +122,7 @@
         "tier_3",
         "tier_4"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/geschenkguide-hero-desktop.webp",
         "mobile_image": "shopify://shop_images/geschenkguide-hero-mobile.webp",
@@ -152,8 +152,8 @@
         "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
         "image_position": "right",
         "mobile_height_vw": 120,
-        "mobile_height_add": 250,
         "mobile_image_position": "bottom",
+        "mobile_height_add": 250,
         "mobile_fit_screen": true,
         "overlay_style": "solid",
         "overlay_opacity": 0,
@@ -170,12 +170,13 @@
         "button_color": "#14502f",
         "button_text": "Hitta din favoritparfym",
         "button_link": "https://tryscent.co/#quiz",
-        "secondary_button_text": "Presentguide",
-        "secondary_button_link": "shopify://pages/presentguide",
+        "secondary_button_text": "Gör doftquizet",
+        "secondary_button_link": "#quiz",
         "padding_top": 0,
         "padding_bottom": 0,
         "mobile_padding_top": 0,
-        "mobile_padding_bottom": 0
+        "mobile_padding_bottom": 0,
+        "custom_css": ""
       }
     },
     "home_hero_banner_qmaB3G": {
