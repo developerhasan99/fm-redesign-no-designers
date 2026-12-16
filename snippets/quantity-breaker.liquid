@@ -40,8 +40,10 @@
   endfor
 
   assign shower_gel = false
+  assign popular_size = '50'
   if product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign shower_gel = true
+    assign popular_size = '200'
   endif
   assign bonus_collection = picker_collection
   if bonus_collection == blank and shower_gel == false
@@ -187,11 +189,13 @@
         <div class="flex justify-between items-center mb-3 {% if forloop.first %}!mt-6{% else %}!mt-4{% endif %}">
           <h2 class="m-0 text-sm md:text-base font-semibold">{{ option_heading }}:</h2>
           {% if option_kind == 'size' %}
+            {% unless shower_gel %}
             <div class="text-xs md:text-sm italic text-gray-500">{{ 'ts_l10n.qb_size_hint' | t }}</div>
+            {% endunless %}
           {% endif %}
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <div class="flex gap-3">
           {% for option_pass in option_passes %}
           {% for value in option_values %}
             {% liquid
@@ -226,14 +230,14 @@
             <button
               type="button"
               @click="$store.qb.selectOption({{ option_index }}, $el.dataset.value)"
-              class="option-button rounded-lg px-3 py-2.5 bg-white border-2 border-solid relative{% if value_available %} cursor-pointer{% else %} opacity-50 line-through cursor-not-allowed{% endif %}"
+              class="option-button flex-1 min-w-0 rounded-lg px-3 py-2.5 bg-white border-2 border-solid relative{% if value_available %} cursor-pointer{% else %} opacity-50 line-through cursor-not-allowed{% endif %}"
               :class="$store.qb.unit.options[{{ option_index }}] === $el.dataset.value ? 'mgx-selected' : 'border-gray-200'"
               data-value="{{ value | escape }}"
               {% unless value_available %}aria-disabled="true" title="{{ sold_out_label | escape }}"{% endunless %}>
               <div class="text-center leading-tight">
                 <div class="text-sm font-semibold">{{ value }}</div>
               </div>
-              {% if option_kind == 'size' and value_ml_key == '50' %}
+              {% if option_kind == 'size' and value_ml_key == popular_size %}
                 <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
                   {{ 'ts_l10n.mest_popular' | t }}
                 </span>
@@ -255,12 +259,14 @@
       <h2 class="m-0 text-sm md:text-base font-semibold">
         {{ 'ts_l10n.valj_storlek' | t }}:
       </h2>
+      {% unless shower_gel %}
       <div class="text-xs md:text-sm italic text-gray-500">
         {{ 'ts_l10n.qb_size_hint' | t }}
       </div>
+      {% endunless %}
     </div>
 
-    <div class="grid grid-cols-3 gap-3" id="variant-selector">
+    <div class="flex gap-3" id="variant-selector">
       {% for qb_pass in qb_passes %}
       {% for variant in size_variants %}
         {% liquid
@@ -298,7 +304,7 @@
           @click="$store.qb.selectSize('{{ size_key }}')"
           {% unless variant.available %}disabled{% endunless %}
           :aria-pressed="$store.qb.selectedSize === '{{ size_key }}'"
-          class="variant-button rounded-lg px-3 py-2.5 bg-white border-2 border-solid cursor-pointer relative"
+          class="variant-button flex-1 min-w-0 rounded-lg px-3 py-2.5 bg-white border-2 border-solid cursor-pointer relative"
           :class="$store.qb.selectedSize === '{{ size_key }}' ? 'mgx-selected' : 'border-gray-200'"
           data-variant-id="{{ variant.id }}"
           data-variant-title="{{ variant.title }}"
@@ -318,7 +324,7 @@
             {% endif %}
           </div>
 
-          {% if variant.title contains '50' %}
+          {% if qb_ml_key == popular_size %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">
               {{ 'ts_l10n.mest_popular' | t }}
             </span>
