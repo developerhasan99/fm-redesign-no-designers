@@ -289,7 +289,7 @@
         "quantity_breaker_fm": {
           "type": "quantity_breaker",
           "settings": {
-            "show_quantity_breaker": true,
+            "show_quantity_breaker": false,
             "picker_collection": "lyxduschgel",
             "size_order": "200",
             "default_size": "200",
