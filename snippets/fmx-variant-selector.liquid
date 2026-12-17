@@ -252,7 +252,7 @@
       -%}
       {%- capture cp_inner -%}
         {%- if cp_product.featured_image -%}
-          {{ cp_product.featured_image | image_url: width: 120 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '', style: 'width:44px;height:44px;object-fit:contain;flex:none;' }}
+          {{ cp_product.featured_image | image_url: width: 120 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '', style: 'width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;' }}
         {%- endif -%}
         <span class="pm-size__title">{% if cp_is_intense %}30% Intense{% else %}20%{% endif %}</span>
       {%- endcapture -%}
