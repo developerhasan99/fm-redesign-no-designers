@@ -224,6 +224,58 @@
   {% endif %}
 {% endif %}
 
+{% comment %}
+  Concentration swatch (20% <-> 30% Intense): not a variant. custom.concentration_pair points at the twin product
+  (set on both sides); the twin card links there and keeps the chosen size via ?variant=. The href stays server-rendered
+  so Weglot's language prefix survives; the click only swaps the query string.
+{% endcomment %}
+{%- assign cp_pair = product.metafields.custom.concentration_pair.value -%}
+{%- if cp_pair != blank and cp_pair.available and product.available -%}
+  {%- assign cp_self_intense = false -%}
+  {%- if product.tags contains 'Intense' -%}{%- assign cp_self_intense = true -%}{%- endif -%}
+  <div class="pm-size-head">
+    <h2 class="pm-eyebrow pm-size-head__label" id="fmx-conc-label-{{ section.id }}">{{ 'ts_l10n.opt_choose_option' | t: option: 'koncentration' }}</h2>
+  </div>
+  <div class="pm-sizes" id="concentration-swatch" role="group" aria-labelledby="fmx-conc-label-{{ section.id }}">
+    {%- for cp_side in (1..2) -%}
+      {%- liquid
+        assign cp_is_current = false
+        assign cp_is_intense = false
+        assign cp_product = cp_pair
+        if cp_side == 2
+          assign cp_is_intense = true
+        endif
+        if cp_is_intense == cp_self_intense
+          assign cp_product = product
+          assign cp_is_current = true
+        endif
+      -%}
+      {%- capture cp_inner -%}
+        {%- if cp_product.featured_image -%}
+          {{ cp_product.featured_image | image_url: width: 120 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '', style: 'width:44px;height:44px;object-fit:contain;flex:none;' }}
+        {%- endif -%}
+        <span class="pm-size__title">{% if cp_is_intense %}30% Intense{% else %}20%{% endif %}</span>
+      {%- endcapture -%}
+      {%- if cp_is_current -%}
+        <div class="pm-size is-selected" aria-current="true" style="flex-direction:row;gap:8px;">{{ cp_inner }}</div>
+      {%- else -%}
+        <a href="{{ cp_product.url }}" class="pm-size" style="flex-direction:row;gap:8px;text-decoration:none;color:inherit;"
+          onclick="var s=document.querySelector('#variant-selector .is-selected'),ml=s?(s.dataset.variantMl||s.dataset.value||'').replace(/\D/g,''):'';if(ml){event.preventDefault();location.href=this.href.split('#')[0]+'#cp-'+ml;}">{{ cp_inner }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- comment -%} Arriving from the twin's swatch (#cp-100): pick that size. Only these links carry #cp-, so ad links keep the default size. {%- endcomment -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var m = location.hash.match(/^#cp-(\d+)$/);
+      if (!m) return;
+      var b = document.querySelector('#variant-selector .variant-button[data-variant-ml="' + m[1] + '"]');
+      if (b && !b.classList.contains('is-selected')) b.click();
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  </script>
+{%- endif -%}
+
 {% unless product.available %}
   {% comment %} Sold out: notice and an in stock alternative instead of add to cart (snippets/sold-out-alternative.liquid) {% endcomment %}
   {% render 'sold-out-alternative'
