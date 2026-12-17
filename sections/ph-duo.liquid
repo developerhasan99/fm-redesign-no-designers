@@ -1,0 +1,115 @@
+{%- comment -%}
+  ph-duo: a full-width band (white, cream or green) with a photo on one side and the copy on the
+  other: eyebrow, heading, icon list and a short numbered how-to. Pheromone product template.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign split_image = section.settings.image
+  if split_image == blank and section.settings.use_product_image and product
+    assign split_image = product.featured_image
+  endif
+  assign items = section.blocks | where: 'type', 'item'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+<div class="premium">
+  <section class="ph ph-duo ph-band ph-bg--{{ section.settings.background }}{% if section.settings.media_right %} ph-duo--media-right{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhDuo-{{ section.id }}">
+    <div class="pm-container">
+      <div class="ph-duo__grid">
+        {%- if split_image != blank -%}
+          <div class="ph-duo__media">
+            {{ split_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: split_image.alt }}
+          </div>
+        {%- endif -%}
+        <div class="ph-duo__copy">
+          {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="PhDuo-{{ section.id }}" class="ph-h2">
+            {{- section.settings.heading_1 | escape -}}
+            {%- if section.settings.heading_2 != blank %} <em>{{ section.settings.heading_2 | escape }}</em>{%- endif -%}
+          </h2>
+          {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
+          {%- if items.size > 0 -%}
+            <ul class="ph-list" role="list">
+              {%- for block in items -%}
+                <li class="ph-list__item" {{ block.shopify_attributes }}>
+                  <span class="ph-list__icon">{%- render 'ph-icon', icon: block.settings.icon, size: 16, stroke: 1.8 -%}</span>
+                  <span>{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if steps.size > 0 -%}
+            <div class="ph-steps">
+              {%- if section.settings.steps_title != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.steps_title | escape }}</p>{%- endif -%}
+              <ol class="ph-steps__list">
+                {%- for block in steps -%}
+                  <li class="ph-steps__item" {{ block.shopify_attributes }}>
+                    <span>
+                      <span class="ph-steps__title">{{ block.settings.title | escape }}</span>
+                      {%- if block.settings.text != blank -%}<span class="ph-steps__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Feromon: bild och lista",
+  "tag": "div",
+  "class": "section ph-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "select", "id": "background", "label": "Bakgrund", "default": "white", "options": [ { "value": "white", "label": "Vit" }, { "value": "cream", "label": "Kräm" }, { "value": "green", "label": "Grön" } ] },
+    { "type": "checkbox", "id": "media_right", "label": "Bild till höger", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Liten rubrik" },
+    { "type": "text", "id": "heading_1", "label": "Rubrik rad 1", "default": "Sammetslent skum." },
+    { "type": "text", "id": "heading_2", "label": "Rubrik, markerad del", "default": "Silkeslen hud." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Bild", "info": "Skum eller textur, liggande." },
+    { "type": "checkbox", "id": "use_product_image", "label": "Visa produktbilden om ingen bild är vald", "default": true },
+    { "type": "text", "id": "steps_title", "label": "Rubrik för steg", "default": "Så använder du den" },
+    { "type": "range", "id": "padding_top", "label": "Luft ovanför", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Luft nedanför", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Punkt",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ikon", "default": "sparkle", "options": [
+          { "value": "sparkle", "label": "Gnista" }, { "value": "drop", "label": "Droppe" }, { "value": "leaf", "label": "Blad" },
+          { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "heart", "label": "Hjärta" }, { "value": "check", "label": "Bock" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Sammetslent skum" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Steg",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Löddra in." },
+        { "type": "text", "id": "text", "label": "Text", "default": "Massera in en liten mängd på blöt hud." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feromon: bild och lista",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "sparkle", "text": "Sammetslent skum" } },
+        { "type": "item", "settings": { "icon": "drop", "text": "Torkar inte ut huden" } },
+        { "type": "item", "settings": { "icon": "leaf", "text": "Vegansk & djurförsöksfri" } },
+        { "type": "step", "settings": { "title": "Löddra in.", "text": "Massera in en liten mängd på blöt hud." } },
+        { "type": "step", "settings": { "title": "Skölj och klappa torrt.", "text": "Gnid inte, så stannar doften kvar." } },
+        { "type": "step", "settings": { "title": "Avsluta med parfymen.", "text": "Samma doft i parfymform." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+{%- comment -%}
+  ph-layering: a full-width band about layering the shower gel with the matching perfume. Centred
+  heading and text, then a photo with an equation strip next to an illustrative timeline and a button.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign layer_image = section.settings.image
+  if layer_image == blank and section.settings.use_product_image and product
+    assign layer_image = product.featured_image
+  endif
+  assign bar_1 = section.settings.bar_1_value | at_least: 5 | at_most: 100
+  assign bar_2 = section.settings.bar_2_value | at_least: 5 | at_most: 100
+-%}
+<div class="premium">
+  <section class="ph ph-layer ph-band ph-bg--{{ section.settings.background }}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhLayer-{{ section.id }}">
+    <div class="pm-container">
+      <div class="ph-head">
+        {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="PhLayer-{{ section.id }}" class="ph-h2">
+          {{- section.settings.heading_1 | escape -}}
+          {%- if section.settings.heading_2 != blank %} {{ section.settings.heading_2 | escape }}{%- endif -%}
+          {%- if section.settings.heading_3 != blank %} <em>{{ section.settings.heading_3 | escape }}</em>{%- endif -%}
+        </h2>
+        {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      <div class="ph-layer__grid">
+        {%- if layer_image != blank -%}
+          <figure class="ph-layer__figure">
+            {{ layer_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: layer_image.alt }}
+          </figure>
+        {%- endif -%}
+        <div class="ph-layer__panel">
+          {%- if section.settings.eq_a != blank -%}
+            <p class="ph-equation">
+              <span class="ph-equation__part">{{ section.settings.eq_a | escape }}</span>
+              <span class="ph-equation__op" aria-hidden="true">+</span>
+              <span class="ph-equation__part">{{ section.settings.eq_b | escape }}</span>
+              <span class="ph-equation__op" aria-hidden="true">=</span>
+              <span class="ph-equation__result">{{ section.settings.eq_result | escape }}</span>
+            </p>
+          {%- endif -%}
+          {%- if section.settings.timeline_enable -%}
+            <div class="ph-timeline">
+              {%- if section.settings.timeline_title != blank -%}<p class="ph-timeline__title">{{ section.settings.timeline_title | escape }}</p>{%- endif -%}
+              <div class="ph-bar">
+                <div class="ph-bar__labels"><span class="ph-bar__label">{{ section.settings.bar_1_label | escape }}</span><span class="ph-bar__note">{{ section.settings.bar_1_note | escape }}</span></div>
+                <div class="ph-bar__track"><span class="ph-bar__fill" style="width: {{ bar_1 }}%;"></span></div>
+              </div>
+              <div class="ph-bar ph-bar--ours">
+                <div class="ph-bar__labels"><span class="ph-bar__label">{{ section.settings.bar_2_label | escape }}</span><span class="ph-bar__note">{{ section.settings.bar_2_note | escape }}</span></div>
+                <div class="ph-bar__track"><span class="ph-bar__fill" style="width: {{ bar_2 }}%;"></span></div>
+              </div>
+              {%- assign axis = section.settings.axis | split: ',' -%}
+              {%- if axis.size > 0 -%}
+                <div class="ph-timeline__axis" aria-hidden="true">{%- for a in axis -%}<span>{{ a | strip | escape }}</span>{%- endfor -%}</div>
+              {%- endif -%}
+              {%- if section.settings.footnote != blank -%}<p class="ph-timeline__foot">{{ section.settings.footnote | escape }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+            <div class="ph-layer__cta">
+              <a class="pm-btn pm-btn--primary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Feromon: doftlayering",
+  "tag": "div",
+  "class": "section ph-section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Bakgrund", "default": "cream", "options": [ { "value": "white", "label": "Vit" }, { "value": "cream", "label": "Kräm" }, { "value": "green", "label": "Grön" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Liten rubrik", "default": "Doftlayering" },
+    { "type": "text", "id": "heading_1", "label": "Rubrik rad 1", "default": "Duschgel först." },
+    { "type": "text", "id": "heading_2", "label": "Rubrik rad 2", "default": "Parfym ovanpå." },
+    { "type": "text", "id": "heading_3", "label": "Rubrik, markerad del" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Duschgelen har samma doftkomposition som UTIQUE-parfymen. Börja i duschen och avsluta med parfymen, så bygger du doften i två lager som håller i sig längre under dagen.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Bild", "info": "Duschgel och parfym tillsammans, 4:5." },
+    { "type": "checkbox", "id": "use_product_image", "label": "Visa produktbilden om ingen bild är vald", "default": true },
+    { "type": "text", "id": "eq_a", "label": "Ekvation del 1", "default": "Duschgel" },
+    { "type": "text", "id": "eq_b", "label": "Ekvation del 2", "default": "Parfym" },
+    { "type": "text", "id": "eq_result", "label": "Ekvation resultat", "default": "Doft i två lager" },
+    { "type": "header", "content": "Tidslinje" },
+    { "type": "checkbox", "id": "timeline_enable", "label": "Visa tidslinje", "default": true },
+    { "type": "text", "id": "timeline_title", "label": "Rubrik", "default": "Så bygger lagren doften" },
+    { "type": "text", "id": "bar_1_label", "label": "Stapel 1 namn", "default": "Parfym ensam" },
+    { "type": "text", "id": "bar_1_note", "label": "Stapel 1 notis", "default": "Bleknar under dagen" },
+    { "type": "range", "id": "bar_1_value", "label": "Stapel 1 längd", "min": 5, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "bar_2_label", "label": "Stapel 2 namn", "default": "Duschgel + parfym" },
+    { "type": "text", "id": "bar_2_note", "label": "Stapel 2 notis", "default": "Förstärkt och förlängd" },
+    { "type": "range", "id": "bar_2_value", "label": "Stapel 2 längd", "min": 5, "max": 100, "step": 5, "unit": "%", "default": 90 },
+    { "type": "text", "id": "axis", "label": "Tidsaxel", "info": "Separera med komma.", "default": "Morgon, Lunch, Eftermiddag, Kväll" },
+    { "type": "text", "id": "footnote", "label": "Fotnot", "default": "Illustration. Hur länge doften märks varierar med hudtyp och mängd." },
+    { "type": "header", "content": "Knapp" },
+    { "type": "text", "id": "button_label", "label": "Knapptext", "default": "Hitta parfymen" },
+    { "type": "url", "id": "button_link", "label": "Länk" },
+    { "type": "header", "content": "Avstånd" },
+    { "type": "range", "id": "padding_top", "label": "Luft ovanför", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Luft nedanför", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [ { "name": "Feromon: doftlayering" } ]
+}
+{% endschema %}

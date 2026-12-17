@@ -1,0 +1,75 @@
+{%- comment -%}
+  ph-steps: numbered how-to steps with icons. One step can be highlighted.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+<div class="premium">
+  <section class="ph ph-steps" style="padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;">
+    <div class="page-width">
+      <div class="ph-steps__head">
+        <h2 class="ph-display">
+          {%- if section.settings.heading_1 != blank -%}<span>{{ section.settings.heading_1 | escape }}</span>{%- endif -%}
+          {%- if section.settings.heading_2 != blank -%}<span class="ph-accent">{{ section.settings.heading_2 | escape }}</span>{%- endif -%}
+        </h2>
+        {%- if section.settings.intro != blank -%}<p class="ph-steps__intro">{{ section.settings.intro | escape }}</p>{%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ol class="ph-steps__list">
+          {%- for block in section.blocks -%}
+            <li class="ph-step{% if block.settings.highlight %} ph-step--highlight{% endif %}" {{ block.shopify_attributes }}>
+              <span class="ph-step__circle">{%- render 'ph-icon', icon: block.settings.icon, size: 30, stroke: 1.4 -%}</span>
+              {%- if block.settings.title != blank -%}<span class="ph-step__title">{{ block.settings.title | escape }}</span>{%- endif -%}
+              {%- if block.settings.text != blank -%}<span class="ph-step__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Feromon: steg",
+  "tag": "div",
+  "class": "section ph-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading_1", "label": "Rubrik rad 1", "default": "Duscha in." },
+    { "type": "text", "id": "heading_2", "label": "Rubrik rad 2 (guld)", "default": "Gå ut doftande." },
+    { "type": "text", "id": "intro", "label": "Ingress" },
+    { "type": "range", "id": "padding_top", "label": "Luft ovanför", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Luft nedanför", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Steg",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ikon", "default": "shower", "options": [
+          { "value": "shower", "label": "Dusch" },
+          { "value": "hand", "label": "Hand" },
+          { "value": "drop", "label": "Droppe" },
+          { "value": "sparkle", "label": "Gnista" },
+          { "value": "flame", "label": "Låga" },
+          { "value": "layers", "label": "Lager" },
+          { "value": "clock", "label": "Klocka" }
+        ] },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Blöt huden" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Ljummet vatten över hela kroppen." },
+        { "type": "checkbox", "id": "highlight", "label": "Markera steget", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feromon: steg",
+      "blocks": [
+        { "type": "step", "settings": { "icon": "shower" } },
+        { "type": "step", "settings": { "icon": "hand", "title": "Löddra in", "text": "Massera in en liten mängd." } },
+        { "type": "step", "settings": { "icon": "drop", "title": "Skölj & torka", "text": "Klappa huden torr, gnid inte." } },
+        { "type": "step", "settings": { "icon": "sparkle", "title": "Lägg på parfym", "text": "Avsluta med samma doft i parfymform.", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

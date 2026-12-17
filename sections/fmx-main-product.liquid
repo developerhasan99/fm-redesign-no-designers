@@ -448,6 +448,16 @@
                     <ul class="pm-benefits">{{ fmx_benefits }}</ul>
                   </div>
                 {%- endif -%}
+              {%- when 'ph_badges' -%}
+                {%- comment -%} Pheromone chips under the title: up to 3 short labels with icons. {%- endcomment -%}
+                {%- if block.settings.chip_1 != blank or block.settings.chip_2 != blank or block.settings.chip_3 != blank -%}
+                  {{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+                  <ul class="ph-chips" role="list" {{ block.shopify_attributes }}>
+                    {%- if block.settings.chip_1 != blank -%}<li class="ph-chip ph-chip--first">{%- render 'ph-icon', icon: block.settings.icon_1, size: 15, stroke: 1.7 -%}{{ block.settings.chip_1 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_2 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_2, size: 15, stroke: 1.7 -%}{{ block.settings.chip_2 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_3 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_3, size: 15, stroke: 1.7 -%}{{ block.settings.chip_3 | escape }}</li>{%- endif -%}
+                  </ul>
+                {%- endif -%}
               {%- when 'money_back' -%}
                 <div class="fmx-guarantee" {{ block.shopify_attributes }}>
                   <div class="fmx-guarantee__row">
@@ -1700,6 +1710,19 @@
       "type": "bundle_builder_2",
       "name": "Bundle builder 2",
       "limit": 1
+    },
+    {
+      "type": "ph_badges",
+      "name": "Feromon-märken",
+      "limit": 1,
+      "settings": [
+        { "type": "select", "id": "icon_1", "label": "Ikon 1", "default": "flame", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "text", "id": "chip_1", "label": "Märke 1", "default": "Feromoninfunderad" },
+        { "type": "select", "id": "icon_2", "label": "Ikon 2", "default": "layers", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "text", "id": "chip_2", "label": "Märke 2", "default": "Matchar UTIQUE-parfymen" },
+        { "type": "select", "id": "icon_3", "label": "Ikon 3", "default": "leaf", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "text", "id": "chip_3", "label": "Märke 3", "default": "Vegansk" }
+      ]
     },
     {
       "type": "money_back",
