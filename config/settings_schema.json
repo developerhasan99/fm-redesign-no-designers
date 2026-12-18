@@ -2054,7 +2054,7 @@
         "id": "pm_home_description",
         "label": "Homepage description for Google",
         "info": "Replaces the homepage description from Online Store > Preferences on this theme (that one names Creed and YSL). Empty = use the Preferences text.",
-        "default": "Parfym dupes inspirerade av världens mest älskade dofter. Eau de parfum med 19–21 % parfymolja, upp till 12 timmar. Från 169,99 kr. 60 dagars garanti."
+        "default": "Parfym dupes inspirerade av världens mest älskade dofter. Eau de parfum med 20 % parfymolja, upp till 12 timmar. Från 169,99 kr. 60 dagars garanti."
       },
       {
         "type": "text",

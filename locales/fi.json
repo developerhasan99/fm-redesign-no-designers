@@ -3731,6 +3731,8 @@
     "gg_save": "Säästät [amount]",
     "vip_join": "Liity VIP-jäseneksi",
     "vip_select": "Valitse ostoskorissa ’Liity VIP-jäseneksi’, niin pääset jäseneksi hintaan {{ price }}. Voit keskeyttää tai lopettaa jäsenyyden milloin tahansa.",
-    "f62_rabatt": "Alennus"
+    "f62_rabatt": "Alennus",
+    "rating_aria": "Arvio {{ rating }}/5",
+    "rating_aria_none": "Asiakasarvio"
   }
 }
