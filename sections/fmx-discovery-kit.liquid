@@ -1,0 +1,358 @@
+{%- comment -%}
+  fmx-discovery-kit: Swedish landing page for the Provkit (templates/page.discovery-kit.json only).
+  Port of the approved English page (local preview v25, 18.12.2026). Copy is Translator's Swedish
+  (built in by _work/dk-sv-2026-12-18/build.py), store data is live:
+  - kit price and add to cart: the "Kit product" setting (Provkit, first available variant);
+  - rating: Judge.me shop totals (judgeme.all_reviews_rating / all_reviews_count);
+  - table rows: the "Scents" setting, in kit order. Name = title before " – ", gender from the Woman / Man tag,
+    designer name from snippets/pm-designer-short (brand-free, prints nothing for never-show names),
+    designer price from custom.original_retail_price (shopper's currency; no value = no price, adds 0),
+    notes from custom.top_notes / middle_notes / base_notes;
+  - designer total = sum of those designer prices; MagyX total = 10 x the 50 ml price of the "Intense product".
+  Trust row under the buy button: the store's own snippets fmx-payment-icons and fmx-shipping-badges.
+{%- endcomment -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign dk_font_body = section.settings.font_body
+  assign dk_font_heading = section.settings.font_heading
+  assign dk_font_body_500 = dk_font_body | font_modify: 'weight', '500'
+  assign dk_font_body_600 = dk_font_body | font_modify: 'weight', '600'
+  assign dk_font_body_bold = dk_font_body | font_modify: 'weight', 'bold'
+  assign dk_font_heading_900 = dk_font_heading | font_modify: 'weight', '900'
+
+  assign dk_kit_product = section.settings.kit_product
+  assign dk_kit_v = dk_kit_product.selected_or_first_available_variant
+  assign dk_kit = dk_kit_v.price | money
+
+  assign dk_scents = section.settings.scents
+  assign dk_designer_cents = 0
+  for p in dk_scents
+    if p.metafields.custom.original_retail_price != blank
+      assign dk_c = p.metafields.custom.original_retail_price.value | append: '' | plus: 0
+      assign dk_designer_cents = dk_designer_cents | plus: dk_c
+    endif
+  endfor
+  assign dk_designer_total = dk_designer_cents | money
+
+  assign dk_unit_cents = 0
+  for v in section.settings.intense_product.variants
+    assign dk_vt = v.title | downcase | remove: ' '
+    if dk_vt contains '50ml'
+      assign dk_unit_cents = v.price
+      break
+    endif
+  endfor
+  assign dk_unit = dk_unit_cents | money
+  assign dk_magyx_total = dk_unit_cents | times: dk_scents.size | money
+
+  assign dk_rnum = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0
+  assign dk_cnt = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0
+  assign dk_r100 = dk_rnum | times: 100 | round
+  assign dk_rw = dk_r100 | divided_by: 100
+  assign dk_rd = dk_r100 | modulo: 100 | prepend: '0' | slice: -2, 2
+  assign dk_rd_last = dk_rd | slice: 1, 1
+  if dk_rd_last == '0'
+    assign dk_rd = dk_rd | slice: 0, 1
+  endif
+  assign dk_score = dk_rw | append: ',' | append: dk_rd
+  if dk_rd == '0'
+    assign dk_score = dk_rw | append: ''
+  endif
+  assign dk_count = dk_cnt | append: ''
+  if dk_cnt >= 1000
+    assign dk_th = dk_cnt | divided_by: 1000
+    assign dk_rest = dk_cnt | modulo: 1000 | prepend: '00' | slice: -3, 3
+    assign dk_count = dk_th | append: ' ' | append: dk_rest
+  endif
+-%}
+{%- style -%}
+  {{ dk_font_body | font_face: font_display: 'swap' }}
+  {%- if dk_font_body_500 -%}{{ dk_font_body_500 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if dk_font_body_600 -%}{{ dk_font_body_600 | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if dk_font_body_bold -%}{{ dk_font_body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {{ dk_font_heading | font_face: font_display: 'swap' }}
+  {%- if dk_font_heading_900 -%}{{ dk_font_heading_900 | font_face: font_display: 'swap' }}{%- endif -%}
+  .dk {
+    --dk-head: {{ dk_font_heading.family }}, {{ dk_font_heading.fallback_families }};
+    --dk-body: {{ dk_font_body.family }}, {{ dk_font_body.fallback_families }};
+  }
+{%- endstyle -%}
+{{ 'fmx-discovery-kit.css' | asset_url | stylesheet_tag }}
+
+{%- capture dk_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>{%- endcapture -%}
+{%- capture dk_x -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- capture dk_rating -%}
+  {%- if dk_cnt > 0 and dk_rnum > 0 -%}
+    <div class="dk-rating"><span class="dk-rating__stars" aria-hidden="true">★★★★★</span><span>{{ dk_score }} baserat på {{ dk_count }} omdömen</span></div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="dk">
+
+  <section class="dk-sec dk-hero">
+    <div class="dk-wrap">
+      <div class="dk-hero__visual">
+        <img src="{{ 'dk-kit-open-sunlit.jpg' | asset_url }}" width="1600" height="1200" alt="MagyX Discovery Kit, öppen ask med provflaskorna" fetchpriority="high">
+      </div>
+      <div class="dk-hero__copy">
+        {{ dk_rating }}
+        <h1>Upptäck varför riktig parfym doftar bättre</h1>
+        <p class="dk-lead">Testa 10 MagyX-dofter i ren 30% Eau de Parfum, gjorda på samma oljor som designermärkena använder.<br>Skapade av personer bakom några av världens mest kända parfymmärken.</p>
+        <p class="dk-giftline"><strong>Få tillbaka {{ dk_kit }} som rabattkod på nästa köp från 599 kr</strong><br>I orderbekräftelsen får du en rabattkod värd hela provkitets pris, {{ dk_kit }}. Koden gäller i 30 dagar på ditt nästa köp.</p>
+        <div class="dk-cta-row"><a class="dk-btn" href="#dk-buy">Beställ provkitet</a></div>
+        <ul class="dk-trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>30% EDP som håller 12+ timmar</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>Fransk kvalitetsstandard</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg>Vegansk &amp; djurförsöksfri</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Inga skadliga kemikalier</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp mp--cream2">
+    <div class="dk-wrap dk-center">
+      <h2>Det här säger verifierade köpare</h2>
+      <div class="mp-testi" data-dk-testi>
+        <button class="mp-testi__btn mp-testi__btn--prev" type="button" data-dir="-1" aria-label="Föregående omdöme">&#8249;</button>
+        <div class="mp-testi__track" tabindex="0">
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Har nu fyllt upp mitt lager med 14 flaskor blandade dofter.Doften håller LÄNGE. Har jämnfört den mot  originalet. Det är näst intill 100%  slående lika.
+Tack nu klarar jag mig ett tag.”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Mikael Larsson</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Dofterna är EXTREMT lik originalen. Köpte tre herrdofter till en kompis, en var hans favorit, en tycker jag om, han var imponerad över sin favorit och den jag gillar var nära inpå exakt som original vad jag känner, varar länge! Älskar!”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Rebecka Jansson</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Luktade precis som orginalet och parfymen höll hela dagen. Rekomenderar stark dessa parfymer👌🏽”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Sanna Viola Eriksson</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Beställt för 2a gången nu. Doftar precis som dom mer dyrare märkena,  sitter kvar länge på huden och jag har fått fina komentarer. Mycket nöjd. Nu har jag beställt herr parfym och ska testa till sonen och mannen :)”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Linda E</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Ääääälskarr! Så bra parfymer och jag vågar testa nytt, som annars hade blivit VÄLDIGT dyrt. Fina rabatter, bra kvalité, doftar som orginal. Helt fantastiskt! ”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Ramona Eklund</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Jätte nöjd, luktar som orginalet”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Elin Sjöberg</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Jag va otroligt skeptiskt när en vän rekommenderade kopior på mina favorit parfymer. Men jag måste nu säga att jag känner ingen skillnad mot originalet!! Kommer fortsätta va kund här! ”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">ribbon Körning</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+          <figure class="mp-review"><span class="mp-review__label">Trustpilot</span><span class="mp-stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</span><blockquote>”Dessa dupes luktar faktiskt precis som originalet super har flera och jämfört ”</blockquote><figcaption class="mp-review__who"><div class="mp-review__name">Camilla Lindahl</div><div class="mp-review__ver">Omdöme på Trustpilot</div></figcaption></figure>
+        </div>
+        <button class="mp-testi__btn mp-testi__btn--next" type="button" data-dir="1" aria-label="Nästa omdöme">&#8250;</button>
+        <div class="mp-testi__dots" data-goto="Gå till omdöme"></div>
+      </div>
+      {{ dk_rating }}
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">Beställ provkitet <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp">
+    <div class="dk-wrap dk-center">
+      <h2>Det de flesta parfymetiketter inte berättar</h2>
+      <div class="mp-problem__grid">
+        <div class="mp-problem__visual"><img src="{{ 'dk-mp-boutique.jpg' | asset_url }}" alt="Parfymdisk i en designerbutik" width="861" height="861" loading="lazy"></div>
+        <ul class="mp-xcard">
+          <li>{{ dk_x }}<div><h3>De är fullproppade med okända kemikalier</h3><p>De flesta parfymer innehåller dussintals syntetiska ämnen som ofta för med sig dolda risker. Du får aldrig veta vad du andas in.</p></div></li>
+          <li>{{ dk_x }}<div><h3>De ger huvudvärk, allergier och hudirritation</h3><p>Starka lösningsmedel och allergener kan ge reaktioner, från nysningar till utslag, varje gång du använder dem.</p></div></li>
+          <li>{{ dk_x }}<div><h3>”Clean” på etiketten betyder inte alltid säkert</h3><p>Många märken kallar sig ”clean” men fyller ändå sina dofter med ohälsosamma, syntetiska ingredienser.</p></div></li>
+        </ul>
+      </div>
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">Beställ provkitet <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec mp mp--cream">
+    <div class="dk-wrap dk-center">
+      <h2>Det här betalar du faktiskt för hos MagyX</h2>
+      <p class="mp-sub">Allt vi påstår kan du kontrollera innan du köper.</p>
+      <div class="mp-story__grid">
+        <div class="mp-problem__visual"><img src="{{ 'dk-mp-bottles.jpg' | asset_url }}" alt="MagyX-parfymflaskor" width="615" height="1092" loading="lazy"></div>
+        <ul class="mp-pillars">
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div class="mp-pillars__txt"><h3>30% Eau de Parfum och inga billiga utfyllnadsämnen.</h3><p>Mer än i de flesta designerparfymer, och anledningen till att en MagyX-doft håller i 12+ timmar.</p></div></li>
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4c-8.5 0-14 4.5-14 12 0 1.6.3 3 .9 4.2C9.4 14.3 13.6 9.8 20 4z"/><path d="M6.9 20.2c2.8-4.9 6.4-8.6 11.1-11.4"/></svg></span><div class="mp-pillars__txt"><h3>Inga starka kemikalier och ingen alkohollukt.</h3><p>Bara själva premiumdoften.</p></div></li>
+          <li><span class="mp-pillars__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div class="mp-pillars__txt"><h3>Tillverkad i EU enligt fransk kvalitetsstandard.</h3><p>Vegansk och djurförsöksfri.</p></div></li>
+        </ul>
+      </div>
+      <div class="mp-cta"><a class="mp-btn" href="#dk-buy">Beställ provkitet <span class="mp-btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-kit" id="dk-kit">
+    <div class="dk-wrap">
+      <div class="dk-center dk-narrow">
+        <h2>MagyX Discovery Kit</h2>
+        <p class="dk-muted"><strong>Betala {{ dk_kit }} i stället för {{ dk_designer_total }}</strong><br>Och hitta din favorit helt utan risk!</p>
+      </div>
+      <div class="dk-prices">
+        <div class="dk-center dk-narrow">
+          <h3 class="dk-prices__title">Jämför doften, jämför sedan notan</h3>
+          <p class="dk-muted">Doftnoterna på varje produktsida berättar vad du känner. Tabellen visar vad originalet kostar bredvid MagyX-doften det har inspirerat.</p>
+        </div>
+        <div class="dk-table-scroll">
+          <table class="dk-table">
+            <thead><tr><th>I ditt provkit</th></tr></thead>
+            <tbody>
+              {%- for p in dk_scents -%}
+                {%- liquid
+                  assign dk_name = p.title | split: ' – ' | first | strip
+                  capture dk_designer
+                    render 'pm-designer-short', product: p
+                  endcapture
+                  assign dk_designer = dk_designer | strip
+                  assign dk_dprice = ''
+                  if p.metafields.custom.original_retail_price != blank
+                    assign dk_dprice = p.metafields.custom.original_retail_price.value | money
+                  endif
+                  assign dk_her = false
+                  if p.tags contains 'Woman'
+                    assign dk_her = true
+                  endif
+                  assign dk_top = p.metafields.custom.top_notes.value.heading
+                  assign dk_mid = p.metafields.custom.middle_notes.value.heading
+                  assign dk_base = p.metafields.custom.base_notes.value.heading
+                -%}
+                <tr><td>
+                  <div class="dk-scent">
+                    {%- if p.featured_image -%}
+                      {{ p.featured_image | image_url: width: 160 | image_tag: width: 56, height: 56, loading: 'lazy', alt: '' }}
+                    {%- endif -%}
+                    <div class="dk-scent__body">
+                      <div class="dk-scent__name">
+                        {%- if dk_her -%}<em class="dk-badge dk-badge--her">För henne</em>{%- else -%}<em class="dk-badge dk-badge--him">För honom</em>{%- endif -%}
+                        <strong>{{ dk_name | escape }}</strong>{%- if dk_unit_cents > 0 -%}<b class="dk-scent__p">{{ dk_unit }}</b>{%- endif -%}
+                      </div>
+                      {%- if dk_designer != blank or dk_dprice != blank -%}
+                        <div class="dk-scent__insp">
+                          {%- if dk_designer != blank -%}<span>inspirerad av {{ dk_designer }}</span>{%- else -%}<span>Designerpris</span>{%- endif -%}
+                          {%- if dk_dprice != blank -%}<span class="dk-scent__p dk-scent__p--d">{{ dk_dprice }}</span>{%- endif -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if dk_top != blank or dk_mid != blank or dk_base != blank -%}
+                        <details class="dk-notes"><summary>Doftnoter</summary><dl>
+                          {%- if dk_top != blank -%}<dt>Toppnoter:</dt><dd>{{ dk_top | escape }}</dd>{%- endif -%}
+                          {%- if dk_mid != blank -%}<dt>Hjärtnoter:</dt><dd>{{ dk_mid | escape }}</dd>{%- endif -%}
+                          {%- if dk_base != blank -%}<dt>Basnoter:</dt><dd>{{ dk_base | escape }}</dd>{%- endif -%}
+                        </dl></details>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        <p class="dk-footnote">Summa: Designerparfymer: {{ dk_designer_total }}<br>MagyX Discovery Kit: {{ dk_kit }}</p>
+      </div>
+
+      <div class="dk-buybox" id="dk-buy">
+        <img class="dk-buybox__img" src="{{ 'dk-kit-closed-sunlit.jpg' | asset_url }}" width="1344" height="600" alt="MagyX Discovery Kit, stängd ask" loading="lazy">
+        <div class="dk-buybox__body">
+          <ul class="dk-points">
+            <li>{{ dk_check }}10 × 3 ml provflaskor med 30% EDP av högsta kvalitet</li>
+            <li>{{ dk_check }}Inga fixativ eller skadliga kemikalier.</li>
+            <li>{{ dk_check }}95% doftlikhet. Parfymolja från Grasse i Frankrike och från Schweiz</li>
+          </ul>
+          <ul class="dk-sums">
+            <li>Du betalar inte {{ dk_designer_total }}</li>
+            <li>Du betalar inte {{ dk_magyx_total }}</li>
+            <li class="dk-sums__pay">Du betalar bara {{ dk_kit }} och får tillbaka {{ dk_kit }} på ditt nästa köp från 599 kr!</li>
+          </ul>
+          {%- if dk_kit_product != blank -%}
+            <product-form class="product-form dk-form" data-section-id="{{ section.id }}">
+              {%- form 'product', dk_kit_product, id: 'dk-buy-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ dk_kit_v.id }}">
+                <button type="submit" name="add" class="dk-btn dk-btn--full" {% unless dk_kit_v.available %}disabled="disabled"{% endunless %}>
+                  <span>{%- if dk_kit_v.available -%}Beställ provkitet{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                  {%- render 'loading-spinner' -%}
+                </button>
+                <div class="product-form__error-message-wrapper dk-error" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+              {%- endform -%}
+            </product-form>
+          {%- endif -%}
+          <div class="dk-pdp-trust">
+            {% render 'fmx-payment-icons' %}
+            {% render 'fmx-shipping-badges', product: dk_kit_product %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-faq">
+    <div class="dk-wrap">
+      <h2 class="dk-center">Vanliga frågor</h2>
+      <details open><summary>Vad ingår i provkitet?</summary><p>10 MagyX-parfymer i 3 ml provflaskor. Var och en är inspirerad av en känd designerdoft, och alla doftnoter står på produktsidan.</p></details>
+      <details><summary>Hur fungerar rabattkoden?</summary><p>Du får koden i orderbekräftelsen. Den är värd hela provkitets pris, {{ dk_kit }}, och dras av på hela ditt nästa köp, inte bara på en flaska. Koden gäller när du handlar för 599 kr eller mer, i 30 dagar, och kan användas en gång per kund.</p></details>
+      <details><summary>Är det samma dofter som designerparfymerna?</summary><p>Nej, och det påstår vi aldrig. Varje MagyX-parfym är en egen komposition, inspirerad av den namngivna doften och gjord med samma parfymoljor som designermärkena använder. Namnet på inspirationen står på varje produktsida.</p></details>
+      <details><summary>Hur länge håller de?</summary><p>12+ timmar, tack vare 30% Eau de Parfum. Designermärkenas Eau de Parfum ligger oftast på 10–15%.</p></details>
+      <details><summary>Doftar första sprayen starkt?</summary><p>Ja, som de flesta parfymer med hög koncentration, men utan alkohollukt i bakgrunden. Ge den några minuter på huden så tar hjärtnoterna över. Det är den doften som sedan håller i 12+ timmar.</p></details>
+      <details><summary>Vad händer om jag inte gillar någon av dofterna?</summary><p>Då har du vår 60 dagars pengarna-tillbaka-garanti. Testa provkitet, och om ingen doft faller dig i smaken får du pengarna tillbaka.</p></details>
+      <details><summary>Hur snabb är leveransen?</summary><p>Provkitet skickas som en vanlig order. Leveranstid och frakt ser du i kassan.</p></details>
+      <details><summary>Är MagyX-parfymerna veganska och djurförsöksfria?</summary><p>Ja, båda delarna. Alla parfymer tillverkas i EU.</p></details>
+      <div class="dk-cta-row dk-center"><a class="dk-btn" href="#dk-buy">Beställ provkitet</a></div>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-how">
+    <div class="dk-wrap dk-center">
+      <h2>Hitta din doft innan du satsar på en hel flaska</h2>
+      <p class="dk-muted">Testa 10 av våra mest älskade dofter.</p>
+      <ol class="dk-steps">
+        <li><strong>Beställ ditt provkit.</strong>10 dofter i 3 ml provflaskor kommer hem till dig.</li>
+        <li><strong>Spraya på huden, inte på papper.</strong>En parfym visar sin riktiga karaktär först på din hud.</li>
+        <li><strong>Låt doften sätta sig.</strong>Öppningen är intensiv. Doftens hjärta kommer fram efter några minuter.</li>
+        <li><strong>Bär dina favoriter hela dagar.</strong>Se vilken du fortfarande inte kan sluta dofta på efter tolv timmar.</li>
+        <li><strong>Använd din rabattkod.</strong>Koden är värd hela provkitets pris, {{ dk_kit }}, och gäller i 30 dagar på ditt nästa köp från 599 kr. Välj din favorit i full storlek, så dras provkitets pris av från notan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dk-sec dk-quality">
+    <div class="dk-wrap dk-center">
+      <h2>Tillverkad enligt fransk kvalitetsstandard</h2>
+      <p class="dk-muted">Varje MagyX-parfym tillverkas i EU enligt fransk kvalitetsstandard, med samma parfymoljor som designermärkena använder. Vi betalar inte för kändiskampanjer, reklamskyltar på flygplatser eller parfymdiskar på varuhus, så det gör inte du heller.</p>
+      <p class="dk-muted">Hur nära originalet kommer den? Det är just därför provkitet finns. Varje doft anger vilken designerparfym som inspirerat den, och du bedömer likheten där det verkligen räknas: på din egen hud, under en hel dag.</p>
+      <div class="dk-cta-row"><a class="dk-btn" href="#dk-buy">Beställ provkitet</a></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // reviews carousel: arrows (900px+) scroll one card, dots follow the scroll
+  document.querySelectorAll('[data-dk-testi]').forEach(function (c) {
+    var track = c.querySelector('.mp-testi__track');
+    var cards = track.querySelectorAll('.mp-review');
+    var dotsBox = c.querySelector('.mp-testi__dots');
+    var label = dotsBox.getAttribute('data-goto');
+    var dots = [];
+    if (!cards.length) return;
+    function step() { return cards[0].offsetWidth + 16; }
+    function pages() { return Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / step()) + 1); }
+    function update() {
+      var i = Math.round(track.scrollLeft / step());
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    }
+    function build() {
+      dotsBox.innerHTML = ''; dots = [];
+      for (var i = 0; i < pages(); i++) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.setAttribute('aria-label', label + ' ' + (i + 1));
+        (function (i) { d.addEventListener('click', function () { track.scrollTo({ left: i * step(), behavior: 'smooth' }); }); })(i);
+        dotsBox.appendChild(d); dots.push(d);
+      }
+      dotsBox.hidden = dots.length < 2;
+      update();
+    }
+    c.querySelectorAll('.mp-testi__btn').forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', build);
+    build();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Discovery Kit (SV)",
+  "tag": "div",
+  "class": "section-fmx-discovery-kit",
+  "settings": [
+    { "type": "product", "id": "kit_product", "label": "Kit product (add to cart)" },
+    { "type": "product_list", "id": "scents", "label": "Scents in the kit (table order)", "limit": 10 },
+    { "type": "product", "id": "intense_product", "label": "Intense product (its 50 ml price x scents = MagyX total)" },
+    { "type": "font_picker", "id": "font_body", "label": "Body font", "default": "figtree_n4" },
+    { "type": "font_picker", "id": "font_heading", "label": "Heading font", "default": "figtree_n8" }
+  ]
+}
+{% endschema %}

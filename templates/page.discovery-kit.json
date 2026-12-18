@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "dk": {
+      "type": "fmx-discovery-kit",
+      "settings": {
+        "kit_product": "provkit-10-dofter",
+        "scents": [
+          "magic-perfume-no-228m",
+          "tryscent-no-247m",
+          "magic-perfume-no-366m-2",
+          "tryscent-no-275m",
+          "magic-perfume-no-132w",
+          "tryscent-no-437",
+          "magic-perfume-no-469w",
+          "magyx-no-034",
+          "magic-perfume-no-338m",
+          "pineapple-smoke-vanilla-50-ml-1-7-fl-oz"
+        ],
+        "intense_product": "tryscent-intense-30-edp-no-034",
+        "font_body": "figtree_n4",
+        "font_heading": "figtree_n8"
+      }
+    }
+  },
+  "order": ["dk"]
+}
