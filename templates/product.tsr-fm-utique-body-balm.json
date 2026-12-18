@@ -1,0 +1,865 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "fmx-main-product",
+      "blocks": {
+        "custom_rating_text_6nA37B": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "Över 10 000 verifierade doftälskare",
+            "rating": ""
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "inspired_by_CYaPpm": {
+          "type": "inspired_by",
+          "settings": {}
+        },
+        "fmx_selling_points": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": ""
+          }
+        },
+        "custom_liquid_eKzwKK": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+          }
+        },
+        "subscribfy_block_product_page_vip_widget_yWfexG": {
+          "type": "shopify://apps/subscribfy/blocks/block-product-page-Vip-widget/92b2aa79-0e8b-44a2-8415-48904e56b61e",
+          "settings": {
+            "join_title": "10 % rabatt med Tryscent+",
+            "join_you_save_label": "Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp",
+            "join_body_text": "<p>Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp</p>",
+            "non-member_title": "Handla till ordinarie pris",
+            "active_member_title": "10 % rabatt med Tryscent+",
+            "active_member_you_save_label": "Du sparar",
+            "active_member_body_text": "<p>Köp mer, spara mer • Månatlig butikskredit • Tidig tillgång till släpp</p>",
+            "custom_form_id": "product-form-[section.id]",
+            "color_member_price": "#000000",
+            "default_join": false,
+            "widget_template": "3",
+            "template3_control_style": "checkbox",
+            "member_badge_image": "shopify://shop_images/MAGYX_VIP_Membership.webp",
+            "always_show_widget": true,
+            "hide_discount_badge": true,
+            "hide_price": true,
+            "cart_item_title": "",
+            "cart_item_text": ""
+          }
+        },
+        "fuel09_box_a": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "a",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "REKOMMENDERAS",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 3,
+            "card_3_free": 3,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 4,
+            "card_4_free": 4,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": true,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "1PLUS1",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "fuel09_box_b": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "b",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "BÄST VÄRDE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 4,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": true,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "fuel09_box_c": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "c",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Specialerbjudande",
+            "subheading": "Endast under begränsad tid",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 3,
+            "card_2_mystery": 0,
+            "card_2_badge": "BÄST VÄRDE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 6,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "KÖP [paid], FÅ [free] GRATIS",
+            "total_text": "[total] flaskor totalt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY SCENT",
+            "shipping_pill_text": "FRI FRAKT",
+            "per_bottle_text": "[price]/flaska",
+            "shipping_note": "inkl. frakt",
+            "size_heading": "Välj storlek:",
+            "size_badge": "BÄST VÄRDE",
+            "benefit_1_title": "Gratis mystery scent",
+            "benefit_1_text": "Vid köp över 500 kr",
+            "benefit_2_title": "Fri frakt",
+            "benefit_2_text": "Vid köp över 600 kr",
+            "benefit_3_title": "Gratis flaska nr 2",
+            "benefit_3_text": "Vid köp över 700 kr",
+            "mystery_item_id": "",
+            "mystery_code": "",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "2PLUS3",
+            "card_3_code": "4PLUS6",
+            "card_4_code": "",
+            "picks_heading": "[total] dofter i paketet – välj dina favoriter",
+            "picks_left_text": "[n] kvar att välja",
+            "picks_done_text": "Alla dofter valda",
+            "pick_empty_label": "Välj doft",
+            "pick_added_label": "Tillagd",
+            "pick_remove_label": "Ta bort [name]",
+            "picker_title": "Välj doft",
+            "picker_search": "Sök doft",
+            "picker_loading": "Laddar dofter…",
+            "picker_none": "Inga dofter hittades",
+            "picker_error": "Dofterna kunde inte laddas. Försök igen.",
+            "picker_close": "Stäng"
+          }
+        },
+        "atc_bundle_builder_aLJUaV": {
+          "type": "atc_bundle_builder",
+          "disabled": true,
+          "settings": {
+            "collection_handles": "best-sellers,new",
+            "skip_atc_button": true,
+            "open_checkout": false
+          }
+        },
+        "quantity_breaker_fm": {
+          "type": "quantity_breaker",
+          "settings": {
+            "show_quantity_breaker": false,
+            "picker_collection": "",
+            "size_order": "200,50",
+            "default_size": "200",
+            "hide_sizes": ""
+          }
+        },
+        "fuel03_pair_1": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Komplettera din doftgarderob med en fräsch och självsäker vardagsdoft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_2": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "pink-mirage",
+            "pair_product": "black-berry-vanilla-musk",
+            "pair_name": "Berry Vanilla — No. 132",
+            "reason": "Gillar du den här blommiga doften? Lägg till något varmare och fylligare för kvällen.",
+            "inspired_name": "YSL Black Opium"
+          }
+        },
+        "fuel03_pair_3": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-349m",
+            "pair_product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Pineapple Smoke — No. 288",
+            "reason": "Balansera den här varma, kraftfulla doften med något fräscht och mångsidigt för dagen.",
+            "inspired_name": "Creed"
+          }
+        },
+        "fuel03_pair_4": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-206m",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Komplettera Fahrenheits varma, kryddiga karaktär med en fräsch och mångsidig doft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_5": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-360m",
+            "pair_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Lavender Mint — No. 247",
+            "reason": "Komplettera din doftgarderob med en varmare, mer förförisk doft för kvällen.",
+            "inspired_name": "Jean Paul Gaultier Le Male"
+          }
+        },
+        "tsr_block_CWYfba": {
+          "type": "tsr_block",
+          "disabled": true,
+          "settings": {
+            "product": "bundle-and-save"
+          }
+        },
+        "fuel04_offer_banner_1": {
+          "type": "fuel04_offer_banner",
+          "disabled": true,
+          "settings": {
+            "heading": "Köp fler, *spara mer!* 🎉",
+            "sub_text": "Dina gåvor låses upp automatiskt.",
+            "unit_label": "× 200 ml",
+            "tier_1_count": 3,
+            "tier_1_text": "Välj en 30 ml GRATIS",
+            "tier_2_count": 5,
+            "tier_2_text": "Gratis mysteriedoft på 100 ml"
+          }
+        },
+        "fuel03_pair_v2": {
+          "type": "fuel03_pair_scent_v2",
+          "settings": {}
+        },
+        "ph_badges_1": {
+          "type": "ph_badges",
+          "settings": {
+            "icon_1": "flame",
+            "chip_1": "Feromoninfunderad",
+            "icon_2": "layers",
+            "chip_2": "Matchar UTIQUE-parfymen",
+            "icon_3": "drop",
+            "chip_3": "Återfuktande"
+          }
+        }
+      },
+      "block_order": [
+        "custom_rating_text_6nA37B",
+        "title",
+        "ph_badges_1",
+        "inspired_by_CYaPpm",
+        "fmx_selling_points",
+        "custom_liquid_eKzwKK",
+        "subscribfy_block_product_page_vip_widget_yWfexG",
+        "fuel09_box_a",
+        "fuel09_box_b",
+        "fuel09_box_c",
+        "atc_bundle_builder_aLJUaV",
+        "quantity_breaker_fm",
+        "fuel03_pair_1",
+        "fuel03_pair_2",
+        "fuel03_pair_3",
+        "fuel03_pair_4",
+        "fuel03_pair_5",
+        "tsr_block_CWYfba",
+        "fuel04_offer_banner_1",
+        "fuel03_pair_v2"
+      ],
+      "custom_css": [],
+      "settings": {
+        "fmx_font_body": "figtree_n4",
+        "fmx_font_heading": "figtree_n8",
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 56
+      }
+    },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "scent_notes": {
+          "type": "scent_notes",
+          "disabled": true,
+          "settings": {
+            "heading": "Så Doftar Den"
+          }
+        },
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad gör UTIQUE-kroppsbalsamet speciellt?",
+            "row_content": "<p>UTIQUE-kroppsbalsamet har en rik, smältande textur som återfuktar, mjukgör och slätar ut huden. Det doftar som UTIQUE-parfymen med samma namn, så du bär din favoritdoft direkt på huden.</p>"
+          }
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur använder jag kroppsbalsamet?",
+            "row_content": "<p>Värm en liten mängd mellan händerna och massera in på ren, torr hud. Bäst blir det direkt efter duschen, när huden fortfarande är lite varm.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag använda det tillsammans med min parfym?",
+            "row_content": "<p>Ja! Smörj in balsamet först och spraya parfymen ovanpå, så bygger du doften i två lager. Vill du gå hela vägen börjar du med en UTIQUE-duschgel.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur länge håller doften?",
+            "row_content": "<p>Hur länge doften sitter kvar varierar med hudtyp och hur mycket du använder. För bästa resultat smörjer du in balsamet på nyduschad hud och kompletterar gärna med parfymen.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vilken storlek ska jag välja?",
+            "row_content": "<p>MINI på 50 ml är perfekt i väskan eller på resan. Använder du balsamet varje dag är 200 ml det bättre valet.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag returnera om jag inte gillar doften?",
+            "row_content": "<p>Ja. Vi erbjuder 60 dagars pengarna-tillbaka-garanti. Är du inte helt nöjd lämnar du tillbaka produkten inom 60 dagar och får pengarna tillbaka.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur lång är leveranstiden?",
+            "row_content": "<p>Din beställning levereras inom 2–4 arbetsdagar.</p>"
+          }
+        },
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad betyder feromoninfunderad?",
+            "row_content": "<p>Formulan innehåller feromoner som en del av doftupplevelsen. Du smörjer in balsamet precis som vanligt, och doften följer med dig på huden.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kommer andra att märka skillnad?",
+            "row_content": "<p>Det första som märks är doften. Hur den upplevs varierar från person till person, så vi lovar ingen särskild effekt. Vill du att doften ska hålla längre, avsluta med UTIQUE-parfymen i samma doft.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "scent_notes",
+        "ph_faq_1",
+        "ph_faq_2",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Vanliga frågor",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 96,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Upptäck våra nya dofter",
+        "collection": "new",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4",
+        "band_background": "#000000",
+        "heading": "Doftnoter",
+        "label_top": "Topp",
+        "label_heart": "Hjärta",
+        "label_base": "Bas",
+        "show_attributes": true,
+        "label_family": "Doftfamilj",
+        "label_occasion": "Tillfälle",
+        "label_season": "Säsong",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
+      "blocks": {
+        "ph_stack_1": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Feromoninfunderad",
+            "stack_subheading": "Feromoner i formulan",
+            "dupes_mark": "no"
+          }
+        },
+        "balm_stack_2": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Doftar som parfymen",
+            "stack_subheading": "Samma doft som UTIQUE-parfymen",
+            "dupes_mark": "no"
+          }
+        },
+        "balm_stack_3": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Rik, smältande textur",
+            "stack_subheading": "Lyxig känsla på huden",
+            "dupes_mark": "no"
+          }
+        },
+        "balm_stack_4": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Återfuktar och mjukgör",
+            "stack_subheading": "Slätar ut torr hud",
+            "dupes_mark": "yes"
+          }
+        },
+        "balm_stack_5": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Förförande doft",
+            "stack_subheading": "Stannar nära huden",
+            "dupes_mark": "no"
+          }
+        },
+        "stack_P8fdyi": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "60 dagars pengarna-tillbaka-garanti",
+            "stack_subheading": "Älska den eller få pengarna tillbaka, inga frågor",
+            "dupes_mark": "no"
+          }
+        }
+      },
+      "block_order": [
+        "ph_stack_1",
+        "balm_stack_2",
+        "balm_stack_3",
+        "balm_stack_4",
+        "balm_stack_5",
+        "stack_P8fdyi"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "kicker": "UTIQUE vs. vanliga kroppslotioner",
+        "title": "Så står sig UTIQUE",
+        "ours_label": "UTIQUE",
+        "ours_note": "Lyxkroppsbalsam",
+        "theirs_label": "Kroppslotioner",
+        "dupes_enable": true,
+        "dupes_label": "Andra alternativ",
+        "btn_text": "",
+        "btn_url": "",
+        "proof_1": "Skickas inom 24 timmar",
+        "proof_2": "Älskad av 10 000+",
+        "yes_label": "Ja",
+        "no_label": "Nej",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "content": "Inga billiga importer. Tillverkade utan hårda kemikalier.",
+            "heading_type": "h2",
+            "font_size": 32,
+            "mobile_font_size": 24,
+            "text_color": "#000000"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "content": "<p>Tillverkad i anläggningar inom EU med ingredienser och sammansättningar som uppfyller IFRA:s krav.</p><ul><li>Ftalatfri</li><li>Utan parabener</li><li>Vegansk</li><li>Djurförsöksfritt</li><li>IFRA-godkänd</li><li>Utvecklad enligt EU-standarder</li><li>Inga kända hormonstörande ämnen</li></ul><p>Vi tillverkar våra kroppsbalsam enligt strikta europeiska kosmetikstandarder</p>",
+            "mobile_content": "",
+            "font_size": 18,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
+        "video_start": 70,
+        "rounded_image": true,
+        "eyebrow": "Tillverkade utan hårda kemikalier",
+        "layout": "split",
+        "image_placement": "1",
+        "mobile_image_placement": "under_heading",
+        "button_text": "Upptäck mer",
+        "button_url": "/pages/about-us",
+        "content_alignment": "center",
+        "blocks_gap": 24,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40
+      }
+    },
+    "fmx_reviews": {
+      "type": "fmx-reviews",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Älskad av över 10 000 doftälskare",
+        "review_text": "Över 10 000 verifierade doftälskare",
+        "rating_value": "",
+        "verified_text": "Verifierad köpare",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "button_text": "Visa fler recensioner",
+        "loading_text": "Laddar recensioner...",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {}
+    },
+    "ph_benefits": {
+      "type": "ph-benefits",
+      "blocks": {
+        "ph_benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flame",
+            "title": "Feromoninfunderad",
+            "text": "Feromoner i formulan ger doften en extra dimension."
+          }
+        },
+        "ph_benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "layers",
+            "title": "Doftar som parfymen",
+            "text": "Samma doft som UTIQUE-parfymen med samma namn."
+          }
+        },
+        "ph_benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Återfuktar och mjukgör",
+            "text": "Mjukgör och slätar ut torr hud."
+          }
+        },
+        "ph_benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Silkeslen finish",
+            "text": "Smälter in och lämnar huden silkeslen."
+          }
+        }
+      },
+      "block_order": [
+        "ph_benefit_1",
+        "ph_benefit_2",
+        "ph_benefit_3",
+        "ph_benefit_4"
+      ],
+      "settings": {
+        "eyebrow": "Feromoninfunderat kroppsbalsam",
+        "heading_1": "Feromoner i formulan.",
+        "heading_2": "Doften stannar nära huden.",
+        "image": "shopify://shop_images/utique-body-balm-mood-2.png",
+        "badge_top": "Med",
+        "badge_main": "Feromoner",
+        "badge_bottom": "i formulan",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "ph_duo": {
+      "type": "ph-duo",
+      "blocks": {
+        "ph_item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Rik, smältande textur"
+          }
+        },
+        "ph_item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "Återfuktar och mjukgör"
+          }
+        },
+        "ph_item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "flame",
+            "text": "Feromoninfunderad"
+          }
+        },
+        "ph_step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Värm i handen.",
+            "text": "Ta en liten mängd och värm den mellan händerna."
+          }
+        },
+        "ph_step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Massera in.",
+            "text": "På ren, torr hud, gärna direkt efter duschen."
+          }
+        },
+        "ph_step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Avsluta med parfymen.",
+            "text": "Samma doft i parfymform."
+          }
+        }
+      },
+      "block_order": [
+        "ph_item_1",
+        "ph_item_2",
+        "ph_item_3",
+        "ph_step_1",
+        "ph_step_2",
+        "ph_step_3"
+      ],
+      "settings": {
+        "background": "white",
+        "media_right": false,
+        "eyebrow": "Känslan på huden",
+        "heading_1": "Rikt balsam.",
+        "heading_2": "Silkeslen hud.",
+        "image": "shopify://shop_images/utique-body-balm-texture-2.png",
+        "use_product_image": true,
+        "steps_title": "Så använder du det",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "ph_layering": {
+      "type": "ph-layering",
+      "settings": {
+        "background": "cream",
+        "eyebrow": "Doftlayering",
+        "heading_1": "Balsam först, parfym ovanpå.",
+        "heading_2": "",
+        "heading_3": "Doften håller längre.",
+        "text": "<p>Kroppsbalsamet doftar som UTIQUE-parfymen med samma namn. Smörj in balsamet och avsluta med parfymen, så bygger du doften i två lager som håller i sig längre under dagen.</p>",
+        "use_product_image": true,
+        "eq_a": "Kroppsbalsam",
+        "eq_b": "Parfym",
+        "eq_result": "Doft i två lager",
+        "timeline_enable": true,
+        "timeline_title": "Så bygger lagren doften",
+        "bar_1_label": "Parfym ensam",
+        "bar_1_note": "Bleknar under dagen",
+        "bar_1_value": 50,
+        "bar_2_label": "Balsam + parfym",
+        "bar_2_note": "Förstärkt och förlängd",
+        "bar_2_value": 90,
+        "axis": "Morgon, Lunch, Eftermiddag, Kväll",
+        "footnote": "Illustration. Hur länge doften märks varierar med hudtyp och mängd.",
+        "button_label": "Hitta parfymen",
+        "button_link": "shopify://collections/all",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ph_benefits",
+    "ph_duo",
+    "ph_layering",
+    "fmx_stacks_up",
+    "fmx_reviews",
+    "fmx_faq",
+    "fmx_product_rail",
+    "fmx_scent_notes",
+    "fmx_image_and_text",
+    "floating-atc"
+  ]
+}

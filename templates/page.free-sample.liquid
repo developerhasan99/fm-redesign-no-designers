@@ -1,4 +1,14 @@
 {% layout 'theme' %}
+{%- liquid
+  # Our prices: a standard perfume (30 ml / 100 ml) in the shopper's market. Designer figures: SEK, converted below.
+  assign fs_std = all_products['magic-perfume-no-360m']
+  assign fs_min = fs_std.price_min | money_without_trailing_zeros
+  assign fs_max = fs_std.price_max | money_without_trailing_zeros
+  assign fs_base = false
+  if cart.currency.iso_code == shop.currency
+    assign fs_base = true
+  endif
+-%}
 
 <div id="shopify-section-template--19610512916550__homepage_hero_GDeBtq" class="shopify-section homepage-hero">
   <style data-shopify>
@@ -83,7 +93,7 @@
             <div class="flex items-center">
               <span class="shrink-0 w-8 h-8 rounded-full bg-[#137c44] text-white flex items-center justify-center font-black italic mr-4">2</span>
               <p class="font-medium text-gray-800 my-0">
-                Free shipping orders $49+ | Free gifts available
+                Free shipping<span data-fs-ship hidden> orders <span data-fs-amt></span>+</span> | Free gifts available
               </p>
             </div>
 
@@ -132,7 +142,7 @@
       <h2 class="text-4xl md:text-5xl font-serif mt-0 mb-6 leading-tight">
         <span class="bg-[#F9F3F0] px-4 py-1 italic font-light inline-block">
           Save Up To
-          <span class="font-serif italic">$300</span>
+          <span class="font-serif italic"><span data-fs-sek="2659">{% if fs_base %}{{ 265900 | money_without_trailing_zeros }}{% endif %}</span></span>
         </span>
         <br>
         On Your Fragrance Budget
@@ -166,13 +176,13 @@
 
           <div class="text-center mb-6">
             <div class="inline-flex items-baseline">
-              <span class="text-4xl font-black text-gray-700">$280</span>
+              <span class="text-4xl font-black text-gray-700"><span data-fs-sek="999">{% if fs_base %}{{ 99900 | money_without_trailing_zeros }}{% endif %}</span></span>
               <span class="text-2xl font-bold text-gray-500 mx-1">-</span>
-              <span class="text-4xl font-black text-gray-700">$450</span>
+              <span class="text-4xl font-black text-gray-700"><span data-fs-sek="1765">{% if fs_base %}{{ 176500 | money_without_trailing_zeros }}{% endif %}</span></span>
             </div>
           </div>
           <div class="text-center">
-            Fragrance enthusiasts typically spend $300+ on a single luxury bottle.
+            Fragrance enthusiasts typically spend <span data-fs-sek="1379">{% if fs_base %}{{ 137900 | money_without_trailing_zeros }}{% endif %}</span>+ on a single luxury bottle.
           </div>
         </div>
 
@@ -195,13 +205,13 @@
           </div>
           <div class="text-center mb-6">
             <div class="inline-flex items-baseline">
-              <span class="text-4xl font-black text-[#137c44]">$24</span>
+              <span class="text-4xl font-black text-[#137c44]">{{ fs_min }}</span>
               <span class="text-2xl font-bold text-[#137c44]/70 mx-1">-</span>
-              <span class="text-4xl font-black text-[#137c44]">$49</span>
+              <span class="text-4xl font-black text-[#137c44]">{{ fs_max }}</span>
             </div>
           </div>
           <div class="text-center">
-            Achieve an elite collection for only $24-$49 and save the rest for your future.
+            Achieve an elite collection for only {{ fs_min }} - {{ fs_max }} and save the rest for your future.
           </div>
         </div>
       </div>
@@ -412,3 +422,36 @@
     </div>
   </div>
 </section>
+
+<script>
+  /* Designer figures (SEK) in the shopper's currency at Shopify's market rate; free shipping from Ribbon's tier. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var cur = (window.Shopify && Shopify.currency && Shopify.currency.active) || 'SEK';
+    var rate = parseFloat(window.Shopify && Shopify.currency && Shopify.currency.rate) || 1;
+    var loc = document.documentElement.lang || undefined;
+    function money(units, frac) {
+      try {
+        return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, minimumFractionDigits: frac, maximumFractionDigits: frac }).format(units);
+      } catch (e) { return units.toFixed(frac) + ' ' + cur; }
+    }
+    document.querySelectorAll('[data-fs-sek]').forEach(function (el) {
+      if (!el.textContent.trim()) el.textContent = money(Math.round(Number(el.getAttribute('data-fs-sek')) * rate), 0);
+    });
+    var rb = null;
+    try { rb = JSON.parse((document.getElementById('ribbon-config') || {}).textContent || 'null'); } catch (e) { rb = null; }
+    if (!rb || rb.enabled === false || rb.progress === 'quantity' || !Array.isArray(rb.tiers)) return;
+    var ctx = window.RibbonContext || {};
+    var c = ctx.currency || cur, r = Number(ctx.rate) || rate, ship = null;
+    rb.tiers.forEach(function (t) {
+      if (!t || !t.reward || t.reward.type !== 'free_shipping') return;
+      var pin = t.thresholds && t.thresholds[c];
+      var cents = Math.round((pin != null ? Number(pin) : Number(t.threshold) * r) * 100);
+      if (cents > 0 && (ship === null || cents < ship)) ship = cents;
+    });
+    if (ship === null) return;
+    document.querySelectorAll('[data-fs-ship]').forEach(function (el) {
+      el.querySelector('[data-fs-amt]').textContent = money(ship / 100, ship % 100 ? 2 : 0);
+      el.hidden = false;
+    });
+  });
+</script>

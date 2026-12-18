@@ -80,10 +80,10 @@
         "eyebrow": "Bara under julen",
         "title": "Julrea",
         "subtitle": "30 % RABATT PÅ HELA VARUKORGEN",
-        "note": "<p><strong>Handla för 600 kr så får du en mysteriedoft på köpet, och en till när du handlar för 710 kr.</strong></p>",
+        "note": "<p><strong>Handla för [gift_1] så får du en mysteriedoft på köpet, och en till när du handlar för [gift_2].</strong></p>",
         "button_text": "",
         "button_link": "",
-        "shipping_text": "Fri frakt över 650 kr"
+        "shipping_text": "Fri frakt över [shipping]"
       }
     },
     "custom_liquid_K7nAnN": {

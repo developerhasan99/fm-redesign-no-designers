@@ -1,0 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "utique_hero": {
+      "type": "utique-line-hero",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Matchar UTIQUE-parfymen",
+            "text": "Samma UTIQUE-doftkomposition – lägg lager på lager så håller den längre."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Biohydration Plus™",
+            "text": "Motverkar vattenförlust när den rengör, så huden torkar inte ut."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Sammetslent skum, len hud",
+            "text": "Whitesense™ – extrakt av ros, jasmin och tusensköna gör huden silkeslen."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Feromoner i formulan",
+            "text": "Doftlösa molekyler under doften som förstärker hur den märks."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "eyebrow": "UTIQUE LYXDUSCHGEL",
+        "heading": "Feromoninfunderad. Gjord för att märkas.",
+        "text": "<p>Förvandlar din duschritual till en fascinerande upplevelse – med samma doftkomposition som UTIQUE-parfymerna. Börja doften i duschen, toppa med parfymen och få blickarna hela dagen.</p>",
+        "button_label": "",
+        "note": "Vegansk · 60 dagars pengarna-tillbaka-garanti",
+        "image": "",
+        "background_color": "#faf9f6",
+        "accent_color": "#121212"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "featured_product_WYiyqw": {
+          "type": "featured_product",
+          "disabled": true,
+          "settings": {
+            "position": 1,
+            "product": "3-x-100ml-parfymflaskor"
+          }
+        },
+        "quiz_promo_card_hA4E9G": {
+          "type": "quiz_promo_card",
+          "disabled": true,
+          "settings": {
+            "position": 3,
+            "heading": "Find Your Perfect Scent In 2 Minutes",
+            "image": "shopify://shop_images/ugc-bg.webp",
+            "url": "/#quiz",
+            "button_text": "Gör vårt quiz"
+          }
+        }
+      },
+      "block_order": [
+        "featured_product_WYiyqw",
+        "quiz_promo_card_hA4E9G"
+      ],
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "card_atc": false,
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "toolbar_style": "pills",
+        "filters_clear_label": "Ta bort alla",
+        "filters_apply_label": "Visa",
+        "enable_search": true,
+        "search_placeholder": "Skriv in märke, tillfälle eller doftfamilj",
+        "search_results_text": "[count] träffar för ”[query]”",
+        "search_result_text": "1 träff för ”[query]”",
+        "search_empty_text": "Ingen träff för ”[query]”. Prova med märket eller originalets namn.",
+        "search_loading_text": "Söker bland alla dofter…",
+        "search_clear_label": "Rensa sökningen",
+        "cart_goals": false,
+        "goals_msg_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goals_msg_ship": "Bara [x] kvar till gratis frakt!",
+        "goals_msg_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goals_gift_label": "Gratis 50 ml Mystery-doft",
+        "goals_ship_label": "Gratis frakt",
+        "padding_top": 36,
+        "padding_bottom": 40,
+        "fuel04_cards": true,
+        "fuel04_cards_every": 5,
+        "fuel04_card_url": "",
+        "fuel04_card_heading": "Köp fler, spara mer!",
+        "fuel04_card_sub_text": "",
+        "fuel04_card_tier_1_count": "Köp 3",
+        "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
+        "fuel04_card_tier_2_count": "KÖP 5",
+        "fuel04_card_tier_2_text": "Få en mysteriedoft på 100 ml på köpet",
+        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR",
+        "combo_msg_bottles": "Lägg till [count] till för [reward]",
+        "combo_msg_gift": "Handla för [amount] till för en gratis gåva",
+        "combo_msg_ship": "Handla för [amount] till för gratis frakt",
+        "combo_msg_done": "Grattis! Du har låst upp alla belöningar",
+        "combo_label_gift": "Gratis gåva",
+        "combo_texts_da": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker",
+        "combo_texts_fi": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa"
+      }
+    }
+  },
+  "order": [
+    "utique_hero",
+    "product-grid"
+  ]
+}

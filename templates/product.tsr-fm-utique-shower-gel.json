@@ -38,7 +38,7 @@
         "custom_liquid_eKzwKK": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}{%- if product.metafields.custom.scent_description == blank -%}{%- assign ut_sdesc = product.description | split: '</p>' | first | strip_html | strip -%}{%- if ut_sdesc != blank -%}<p class=\"pm-sdesc\">{{ ut_sdesc }}</p>{%- endif -%}{%- endif -%}"
           }
         },
         "subscribfy_block_product_page_vip_widget_yWfexG": {
@@ -376,16 +376,21 @@
             "chip_1": "Feromoninfunderad",
             "icon_2": "layers",
             "chip_2": "Matchar UTIQUE-parfymen",
-            "icon_3": "leaf",
-            "chip_3": "Vegansk"
+            "icon_3": "drop",
+            "chip_3": "Biohydration Plus™",
+            "icon_4": "sparkle",
+            "chip_4": "Sammetslent skum, len hud",
+            "icon_5": "leaf",
+            "chip_5": "Vegansk",
+            "layout": "list"
           }
         }
       },
       "block_order": [
         "custom_rating_text_6nA37B",
         "title",
-        "ph_badges_1",
         "inspired_by_CYaPpm",
+        "ph_badges_1",
         "fmx_selling_points",
         "custom_liquid_eKzwKK",
         "subscribfy_block_product_page_vip_widget_yWfexG",
@@ -515,7 +520,7 @@
         "closing_text": "",
         "color_scheme": "scheme-1",
         "open_first_collapsible_row": false,
-        "padding_top": 96,
+        "padding_top": 36,
         "padding_bottom": 80
       }
     },
@@ -523,11 +528,11 @@
       "type": "fmx-product-rail",
       "settings": {
         "heading": "Upptäck våra nya dofter",
-        "collection": "new",
+        "collection": "utique-duschgel",
         "products_count": 10,
         "color_scheme": "scheme-1",
-        "padding_top": 16,
-        "padding_bottom": 80
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
     "fmx_scent_notes": {
@@ -1303,13 +1308,13 @@
   },
   "order": [
     "main",
+    "fmx_product_rail",
+    "fmx_faq",
     "ph_benefits",
     "ph_duo",
     "ph_layering",
     "fmx_stacks_up",
     "fmx_reviews",
-    "fmx_faq",
-    "fmx_product_rail",
     "fmx_scent_notes",
     "fmx_image_and_text",
     "floating-atc"

@@ -30,8 +30,8 @@
         "fmx_selling_points": {
           "type": "selling_points",
           "settings": {
-            "benefit_1": "20 % parfymolja för 12+ timmars hållbarhet",
-            "benefit_2": "95% doftlikhet med originalet",
+            "benefit_1": "",
+            "benefit_2": "",
             "benefit_3": "Utan ftalater och parabener"
           }
         },
@@ -395,6 +395,7 @@
         "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
+        "hide_media": true,
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -412,7 +413,7 @@
       "type": "fmx-product-rail",
       "settings": {
         "heading": "Upptäck våra nya dofter",
-        "collection": "new",
+        "collection": "utique-duschgel",
         "products_count": 10,
         "color_scheme": "scheme-1",
         "padding_top": 8,
@@ -430,6 +431,7 @@
         },
         "collapsible_row_1": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Är det parfymerat vatten?",
             "row_content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. Hos TryScent får du högkvalitativ Eau de Parfum (EDP) med en parfymoljakoncentration på 20%, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i 12 timmar och längre. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>"
@@ -437,6 +439,7 @@
         },
         "collapsible_row_2": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Vad betyder 20 % parfymolja?",
             "row_content": "<p>Procentandelen anger koncentrationen av rena doftoljor i produkten. I vårt fall betyder 20% parfymkoncentration:</p><p>✔️ Den klassificeras som Eau de Parfum (EDP), en av de mest intensiva parfymtyperna för dagligt bruk.</p><p>✔️ Det höga innehållet av doftoljor ger utmärkt hållbarhet. Doften är märkbar på huden i 12 timmar och längre.</p><p>✔️ Stark projektion och djup. Doften utvecklas i lager och behåller en rik, bestående karaktär.</p><p>Som jämförelse innehåller en vanlig Eau de Toilette ofta 5–15 % doftoljor. Med 20% får du en intensiv, långvarig och högkvalitativ doftupplevelse till ett överkomligt pris.</p>"
@@ -444,6 +447,7 @@
         },
         "collapsible_row_3": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Luktar dofterna som designerdoften de är inspirerade av?",
             "row_content": "<p>Våra dofter är skapade för att fånga karaktären hos populära designerdofter. De är inspirerade tolkningar med 95% doftlikhet med originalet.</p>"
@@ -451,6 +455,7 @@
         },
         "collapsible_row_4": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Hur länge håller doften?",
             "row_content": "<p>Med 20 % parfymolja håller doften i 12 timmar och längre på huden. Hållbarheten varierar med hudtyp och hur du applicerar den. För bäst resultat sprayar du på pulspunkterna på ren, fuktad hud.</p>"
@@ -458,6 +463,7 @@
         },
         "collapsible_row_5": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Är era parfymer veganska och djurförsöksfria?",
             "row_content": "<p>Ja. Våra parfymer är <strong>veganska</strong> och <strong>djurförsöksfria</strong>.</p>"
@@ -590,7 +596,7 @@
         "kicker": "MAGYX vs. original",
         "title": "Så står sig MAGYX",
         "ours_label": "MAGYX",
-        "ours_note": "20% koncentration",
+        "ours_note": "",
         "theirs_label": "Designer­märken",
         "dupes_enable": true,
         "dupes_label": "Andra alternativ",

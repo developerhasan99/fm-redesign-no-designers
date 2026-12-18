@@ -183,7 +183,7 @@
       "type": "scent-bundle-builder",
       "name": "Scent bundle builder",
       "settings": {
-        "grid_collection": "bestseller-singles",
+        "grid_collection": "all",
         "variant_ml": "100",
         "tier_1_label": "3 flaskor",
         "tier_1_badge": "Mest populär",

@@ -290,6 +290,7 @@
           "type": "quantity_breaker",
           "settings": {
             "show_quantity_breaker": false,
+            "picker_collection": "",
             "size_order": "100,50,30",
             "default_size": "50",
             "hide_sizes": ""
@@ -601,7 +602,7 @@
         "yes_label": "Ja",
         "no_label": "Nej",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 32
       }
     },
     "fmx_image_and_text": {

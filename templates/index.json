@@ -318,18 +318,8 @@
     "fm_home_tabs": {
       "type": "fm-home-tabs",
       "blocks": {
-        "collection_x7CCr6": {
-          "type": "collection",
-          "settings": {
-            "tab_title": "Intense-kollektionen",
-            "collection": "intense",
-            "description": "",
-            "button_text": "Visa alla"
-          }
-        },
         "collection_bed8qm": {
           "type": "collection",
-          "disabled": true,
           "settings": {
             "tab_title": "30% EDP",
             "collection": "intense",
@@ -385,7 +375,6 @@
         }
       },
       "block_order": [
-        "collection_x7CCr6",
         "collection_bed8qm",
         "tab_best",
         "collection_xmzNMX",

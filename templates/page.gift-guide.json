@@ -391,7 +391,7 @@
         "discount_collections": "lagerforsaljning,black-utique",
         "image": "shopify://shop_images/gg-julset-3x50ml-v2.jpg",
         "image_product": "3-x-50ml-doftgarderob-429",
-        "pool_collection": "best-sellers",
+        "pool_collection": "all",
         "pool_limit": 200,
         "bottle_size": "50ml",
         "pool_extra": "black-utique:100ml",
