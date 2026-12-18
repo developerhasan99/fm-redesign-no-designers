@@ -84,7 +84,7 @@
 .dk .mp-problem__grid, .dk .mp-story__grid { display: grid; gap: 24px; margin-top: 24px; align-items: center; }
 .dk .mp-problem__visual { display: flex; justify-content: center; }
 .dk .mp-problem__visual img { width: 100%; max-width: 480px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; box-shadow: var(--dk-shadow); }
-.dk .mp-xcard { padding: 8px 22px; background: #fff; border: 1.5px solid var(--dk-x); border-radius: 16px; text-align: left; }
+.dk .mp .mp-xcard { padding: 8px 22px; background: #fff; border: 1.5px solid var(--dk-x); border-radius: 16px; text-align: left; }
 .dk .mp-xcard li { display: flex; align-items: flex-start; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--dk-line); }
 .dk .mp-xcard li:last-child { border-bottom: 0; }
 .dk .mp-xcard svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px; color: var(--dk-x); }
