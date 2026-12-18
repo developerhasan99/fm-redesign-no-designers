@@ -17,6 +17,10 @@
     assign bundle_collection_handles = bundle_collection_handles | append: entry_handle | append: ','
   endfor
   assign bundle_collection_handles = bundle_collection_handles | split: ',' | uniq
+  # Pool collection set: only its products are offered, the entries above only filter
+  if block.settings.pool_collection != blank
+    assign bundle_collection_handles = block.settings.pool_collection.handle | split: ','
+  endif
 %}
 {% assign product_count = product.metafields.custom.bundle_size %}
 {% assign dropdown_ml = product.metafields.custom.select_bundle_dropdown_ml | default: "50" %}

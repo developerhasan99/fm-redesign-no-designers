@@ -316,6 +316,8 @@
               {%- assign bb_m = bb_meta | split: '~|~' -%}
               {%- liquid
                 assign bb_n = bb_m[0] | default: '' | strip
+                # Tile image: the scent's designer compare image (custom.compare_image), else the product photo
+                assign bb_pimg = p.metafields.custom.compare_image.value | default: p.featured_image
                 assign bb_t = p.title
                 assign bb_s = ''
                 unless bb_main
@@ -350,7 +352,7 @@
                 endfor
               -%}
               {%- if bb_count > 0 -%},{%- endif -%}
-              {"v":"{{ v.id }}","pid":{{ p.id }},"n":{{ bb_n | json }},"t":{{ bb_t | json }},"s":{{ bb_s | json }},"i":{{ bb_m[1] | default: '' | strip | json }},"o":{{ bb_m[2] | default: '' | strip | json }},"f":{{ p_fam | json }},"k":{{ bb_k | strip | json }},"g":"{{ p_g }}","b":{{ p_best }},"w":{{ p_new }},"p":{{ v.price }},"img":{%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 400 | json }}{%- else -%}""{%- endif -%},"c":{{ bb_m[4] | default: p.title | strip | json }}}
+              {"v":"{{ v.id }}","pid":{{ p.id }},"n":{{ bb_n | json }},"t":{{ bb_t | json }},"s":{{ bb_s | json }},"i":{{ bb_m[1] | default: '' | strip | json }},"o":{{ bb_m[2] | default: '' | strip | json }},"f":{{ p_fam | json }},"k":{{ bb_k | strip | json }},"g":"{{ p_g }}","b":{{ p_best }},"w":{{ p_new }},"p":{{ v.price }},"img":{%- if bb_pimg != blank -%}{{ bb_pimg | image_url: width: 400 | json }}{%- else -%}""{%- endif -%},"c":{{ bb_m[4] | default: p.title | strip | json }}}
               {%- assign bb_count = bb_count | plus: 1 -%}
             {%- endunless -%}
           {%- endfor -%}

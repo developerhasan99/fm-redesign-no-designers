@@ -6,7 +6,7 @@
   - bottle discount steps from the top bar's goal line (snippets/tb-goal-line.liquid): read at runtime from the
     data-steps attribute the top bar renders, so the steps are set in one place only (the top bar section). No goal
     line on the page (market off) = no bottle steps.
-  - Kite gift / free shipping goals (cart value), read from window.gfg.settings like snippets/ts-cart-goals.liquid.
+  - Ribbon gift / free shipping goals (cart value), read from #ribbon-config like snippets/ts-cart-goals.liquid.
   Kite amounts sit on the bottle scale at the cart's price per bottle (cart value / bottles); empty cart = unit_price.
   Logic in assets/ts-goal-combo.js, look in assets/ts-goal-combo.css.
 
@@ -39,7 +39,7 @@
   <script type="application/json" data-gc-cart>
     {"total_price":{{ cart.total_price | json }},"items":[
       {%- for item in cart.items -%}
-        {"quantity":{{ item.quantity }},"title":{{ item.title | json }},"variant_title":{{ item.variant.title | json }},"product_title":{{ item.product.title | json }},"properties":{"_free_product":{{ item.properties['_free_product'] | json }},"_bundle_items":{{ item.properties['_bundle_items'] | json }}},"handle":{{ item.product.handle | json }},"final_line_price":{{ item.final_line_price }}}
+        {"quantity":{{ item.quantity }},"title":{{ item.title | json }},"variant_title":{{ item.variant.title | json }},"product_title":{{ item.product.title | json }},"properties":{"_free_product":{{ item.properties['_free_product'] | json }},"_ribbon_gift":{{ item.properties['_ribbon_gift'] | json }},"_bundle_items":{{ item.properties['_bundle_items'] | json }}},"handle":{{ item.product.handle | json }},"final_line_price":{{ item.final_line_price }}}
         {%- unless forloop.last -%},{%- endunless -%}
       {%- endfor -%}
     ]}

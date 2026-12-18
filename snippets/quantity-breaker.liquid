@@ -41,9 +41,13 @@
 
   assign shower_gel = false
   assign popular_size = '50'
-  if product.template_suffix == 'tsr-fm-utique-shower-gel'
+  if product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
     assign shower_gel = true
     assign popular_size = '200'
+  endif
+  if product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
+    assign shower_gel = true
+    assign popular_size = '180'
   endif
   assign bonus_collection = picker_collection
   if bonus_collection == blank and shower_gel == false

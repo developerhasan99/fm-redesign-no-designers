@@ -347,7 +347,7 @@
 </div>
 
 {% liquid
-  assign bundle_collection = collections['top-sellers']
+  assign bundle_collection = collections['all']
   unless bundle_collection
     assign bundle_collection = collections.first
   endunless
@@ -387,7 +387,7 @@
       addingToCart: false,
       selectedProducts: [],
       availableProducts: [
-        {% for bundle_product in bundle_collection.products %}
+        {% paginate bundle_collection.products by 250 %}{% for bundle_product in bundle_collection.products %}
           {%- comment -%} nuta = designer perfume name without the brand (custom.nuta only when the product has no inspiration), see NO-DESIGNERS.md. {%- endcomment -%}
           {%- capture alp_short -%}{%- render 'pm-designer-short', product: bundle_product -%}{%- endcapture %}
           {
@@ -406,7 +406,7 @@
               {% endfor %}
             }
           },
-        {% endfor %}
+        {% endfor %}{% endpaginate %}
       ],
       getBundlePrice(bundleType) {
         return packagePrices[this.selectedVariant].bundle[bundleType];

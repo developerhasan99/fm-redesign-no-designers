@@ -3,7 +3,7 @@
   Snippet do wywołania przez Custom Liquid w sekcji main-product
 {% endcomment %}
 
-{% assign bundle_collection = collections['smells-like'] %}
+{% assign bundle_collection = collections['all'] %}
 {% unless bundle_collection %}
   {% assign bundle_collection = collections.first %}
 {% endunless %}
@@ -213,7 +213,7 @@
         </div>
         <!-- Products Grid -->
         <div class="bundler-products" id="productsGrid">
-          {% for product in bundle_collection.products %}
+          {% paginate bundle_collection.products by 250 %}{% for product in bundle_collection.products %}
             {% assign default_variant = product.variants | where: "title", "100ML" | first %}
             {% unless default_variant %}
               {% assign default_variant = product.variants.first %}
@@ -302,7 +302,7 @@
                 <div class="check-icon">✓</div>
               </div>
             </div>
-          {% endfor %}
+          {% endfor %}{% endpaginate %}
         </div>
       </div>
       <!-- MOBILE STICKY FOOTER -->

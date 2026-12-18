@@ -73,7 +73,7 @@
     assign fuel04_count = 0
     for line_item in cart.items
       assign line_vid = line_item.variant_id | append: ''
-      if line_vid == fuel04_gift_id or line_item.properties._free_product == 'true'
+      if line_vid == fuel04_gift_id or line_item.properties._free_product == 'true' or line_item.properties._ribbon_gift != blank
         continue
       endif
       assign line_is_gift = false

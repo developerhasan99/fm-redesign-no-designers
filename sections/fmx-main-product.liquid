@@ -120,7 +120,7 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="pm-pdp">
+  <div class="pm-pdp{% if section.settings.hide_media %} pm-pdp--main-only{% endif %}">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
         {% render 'fmx-media-gallery', variant_images: variant_images %}
@@ -449,13 +449,31 @@
                   </div>
                 {%- endif -%}
               {%- when 'ph_badges' -%}
-                {%- comment -%} Pheromone chips under the title: up to 3 short labels with icons. {%- endcomment -%}
-                {%- if block.settings.chip_1 != blank or block.settings.chip_2 != blank or block.settings.chip_3 != blank -%}
+                {%- comment -%} Pheromone chips under the title: up to 5 short labels with icons. {%- endcomment -%}
+                {%- if block.settings.layout == 'list' -%}
+                  {%- comment -%} Same chip texts as the claim-line list of the selling_points block (filled check). {%- endcomment -%}
+                  {%- capture ph_check -%}<svg class="pm-benefits__icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.6 11.4l2.9 2.9 5.9-5.9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+                  {%- capture ph_items -%}
+                    {%- if block.settings.chip_1 != blank -%}<li class="pm-benefits__item">{{ ph_check }}<span>{{ block.settings.chip_1 | escape }}</span></li>{%- endif -%}
+                    {%- if block.settings.chip_2 != blank -%}<li class="pm-benefits__item">{{ ph_check }}<span>{{ block.settings.chip_2 | escape }}</span></li>{%- endif -%}
+                    {%- if block.settings.chip_3 != blank -%}<li class="pm-benefits__item">{{ ph_check }}<span>{{ block.settings.chip_3 | escape }}</span></li>{%- endif -%}
+                    {%- if block.settings.chip_4 != blank -%}<li class="pm-benefits__item">{{ ph_check }}<span>{{ block.settings.chip_4 | escape }}</span></li>{%- endif -%}
+                    {%- if block.settings.chip_5 != blank -%}<li class="pm-benefits__item">{{ ph_check }}<span>{{ block.settings.chip_5 | escape }}</span></li>{%- endif -%}
+                  {%- endcapture -%}
+                  {%- comment -%} One list per page: a product with its own custom.selling_points (UTIQUE MINIs) shows only those. {%- endcomment -%}
+                  {%- if ph_items != blank and product.metafields.custom.selling_points.value == blank -%}
+                    <div {{ block.shopify_attributes }}>
+                      <ul class="pm-benefits">{{ ph_items }}</ul>
+                    </div>
+                  {%- endif -%}
+                {%- elsif block.settings.chip_1 != blank or block.settings.chip_2 != blank or block.settings.chip_3 != blank or block.settings.chip_4 != blank or block.settings.chip_5 != blank -%}
                   {{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
                   <ul class="ph-chips" role="list" {{ block.shopify_attributes }}>
                     {%- if block.settings.chip_1 != blank -%}<li class="ph-chip ph-chip--first">{%- render 'ph-icon', icon: block.settings.icon_1, size: 15, stroke: 1.7 -%}{{ block.settings.chip_1 | escape }}</li>{%- endif -%}
                     {%- if block.settings.chip_2 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_2, size: 15, stroke: 1.7 -%}{{ block.settings.chip_2 | escape }}</li>{%- endif -%}
                     {%- if block.settings.chip_3 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_3, size: 15, stroke: 1.7 -%}{{ block.settings.chip_3 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_4 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_4, size: 15, stroke: 1.7 -%}{{ block.settings.chip_4 | escape }}</li>{%- endif -%}
+                    {%- if block.settings.chip_5 != blank -%}<li class="ph-chip">{%- render 'ph-icon', icon: block.settings.icon_5, size: 15, stroke: 1.7 -%}{{ block.settings.chip_5 | escape }}</li>{%- endif -%}
                   </ul>
                 {%- endif -%}
               {%- when 'money_back' -%}
@@ -1645,6 +1663,12 @@
           "default": "best-sellers,new"
         },
         {
+          "type": "collection",
+          "id": "pool_collection",
+          "label": "Pool collection",
+          "info": "When set, the picker offers only this collection's products and the handles above only filter."
+        },
+        {
           "type": "checkbox",
           "id": "skip_atc_button",
           "label": "Skip add to cart button",
@@ -1721,7 +1745,12 @@
         { "type": "select", "id": "icon_2", "label": "Ikon 2", "default": "layers", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
         { "type": "text", "id": "chip_2", "label": "Märke 2", "default": "Matchar UTIQUE-parfymen" },
         { "type": "select", "id": "icon_3", "label": "Ikon 3", "default": "leaf", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
-        { "type": "text", "id": "chip_3", "label": "Märke 3", "default": "Vegansk" }
+        { "type": "text", "id": "chip_3", "label": "Märke 3", "default": "Vegansk" },
+        { "type": "select", "id": "icon_4", "label": "Ikon 4", "default": "drop", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "text", "id": "chip_4", "label": "Märke 4" },
+        { "type": "select", "id": "icon_5", "label": "Ikon 5", "default": "sparkle", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "text", "id": "chip_5", "label": "Märke 5" },
+        { "type": "select", "id": "layout", "label": "Utseende", "default": "chips", "options": [ { "value": "chips", "label": "Märken" }, { "value": "list", "label": "Punktlista (som parfymsidan)" } ] }
       ]
     },
     {
@@ -4199,6 +4228,13 @@
     {
       "type": "header",
       "content": "t:sections.main-product.settings.header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_media",
+      "label": "Hide image gallery",
+      "info": "Shows only the main image: no other images, thumbnails or arrows.",
+      "default": false
     },
     {
       "type": "select",

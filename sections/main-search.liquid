@@ -391,6 +391,9 @@
                     {%- endif -%}
                     {%- unless pm_frag_keep -%}{%- continue -%}{%- endunless -%}
                   {%- endif -%}
+                  {%- comment -%} Blog articles stay out of search (the forms and the search overlay ask for products and pages only;
+                    this covers /search links without that). {%- endcomment -%}
+                  {%- if item.object_type == 'article' -%}{%- continue -%}{%- endif -%}
                   {%- if item.object_type == 'article' or item.object_type == 'page' -%}
                     {%- assign pm_x = item.title | downcase -%}{%- assign pm_hide = false -%}{%- for pm_term in pm_masked_terms -%}{%- assign pm_term_clean = pm_term | strip | downcase -%}{%- if pm_term_clean != blank and pm_x contains pm_term_clean -%}{%- assign pm_hide = true -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if pm_hide -%}{%- continue -%}{%- endif -%}
                   {%- endif -%}

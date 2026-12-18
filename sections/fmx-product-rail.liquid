@@ -94,7 +94,11 @@
           }
           // Under 750 the rail runs to the screen edges (assets/fmx-product-rail.css) and the page gutter becomes
           // the offset before the first card and after the last, so the first card lines up with the heading.
-          var gutter = parseFloat(getComputedStyle(this.querySelector('.page-width')).paddingLeft) || 16;
+          // Read again on every resize: Swiper keeps the phone offset from start-up, so a window opened wide and
+          // narrowed later pushed the first card in by the desktop gutter.
+          var pageWidth = this.querySelector('.page-width');
+          var readGutter = function () { return parseFloat(getComputedStyle(pageWidth).paddingLeft) || 16; };
+          var gutter = readGutter();
           this.swiper = new Swiper(this.querySelector('.fmx-rail__swiper'), {
             slidesPerView: 2.2,
             spaceBetween: 12,
@@ -108,6 +112,17 @@
             breakpoints: {
               750: { slidesPerView: 3.2, spaceBetween: 16, slidesOffsetBefore: 0, slidesOffsetAfter: 0 },
               990: { slidesPerView: 4, spaceBetween: 20, slidesOffsetBefore: 0, slidesOffsetAfter: 0 }
+            },
+            on: {
+              beforeResize: function (swiper) {
+                var g = readGutter();
+                swiper.originalParams.slidesOffsetBefore = g;
+                swiper.originalParams.slidesOffsetAfter = g;
+                if (window.innerWidth < 750) {
+                  swiper.params.slidesOffsetBefore = g;
+                  swiper.params.slidesOffsetAfter = g;
+                }
+              }
             }
           });
         }

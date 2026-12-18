@@ -187,7 +187,8 @@
             "emoji": "🪵",
             "label": "Träig",
             "url": "/collections/all/scent-woody"
-          }
+          },
+          "disabled": true
         },
         "nav_family_floral": {
           "type": "nav_family",
@@ -195,7 +196,8 @@
             "emoji": "🌸",
             "label": "Blommig",
             "url": "/collections/all/scent-floral"
-          }
+          },
+          "disabled": true
         },
         "nav_family_fresh": {
           "type": "nav_family",
@@ -203,7 +205,8 @@
             "emoji": "🌊",
             "label": "Fräsch",
             "url": "/collections/all/scent-fresh"
-          }
+          },
+          "disabled": true
         },
         "nav_family_oriental": {
           "type": "nav_family",
@@ -211,7 +214,8 @@
             "emoji": "🌙",
             "label": "Orientalisk",
             "url": "/collections/all/scent-oriental"
-          }
+          },
+          "disabled": true
         },
         "nav_family_fruity": {
           "type": "nav_family",
@@ -219,7 +223,8 @@
             "emoji": "🍑",
             "label": "Fruktig",
             "url": "/collections/all/scent-fruity"
-          }
+          },
+          "disabled": true
         },
         "nav_family_spicy": {
           "type": "nav_family",
@@ -227,7 +232,8 @@
             "emoji": "🌶️",
             "label": "Kryddig",
             "url": "/collections/all/scent-spicy"
-          }
+          },
+          "disabled": true
         },
         "nav_deal_3x50": {
           "type": "nav_deal",

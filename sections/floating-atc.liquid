@@ -53,6 +53,21 @@
 
         if(!atcBtn || !floatingAtc || !floatingAtcBtn) return;
 
+        // Bar price mirrors the buy box price (the selected size), at load and on every size switch
+        const buyBox = atcBtn.closest('.shopify-section') || document;
+        const mainPrice = Array.from(buyBox.querySelectorAll('.current-price')).find((el) => !floatingAtc.contains(el));
+        const syncBarPrice = () => {
+            const text = mainPrice.textContent.trim();
+            if (!text) return;
+            floatingAtc.querySelectorAll('.current-price').forEach((el) => {
+                if (el.textContent.trim() !== text) el.textContent = text;
+            });
+        };
+        if (mainPrice) {
+            syncBarPrice();
+            new MutationObserver(syncBarPrice).observe(mainPrice, { childList: true, characterData: true, subtree: true });
+        }
+
         // Observe the scrollToTarget's bottom crossing the viewport top
         const observer = new IntersectionObserver(
             (entries) => {

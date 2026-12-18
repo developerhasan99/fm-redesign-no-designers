@@ -48,8 +48,9 @@
         assign pm_pages_count = pm_pages_count | plus: 1
       endunless
     endfor
+    # Blog articles stay out of search: never counted, never listed
     assign pm_articles_count = 0
-    for pm_r in predictive_search.resources.articles
+    for pm_r in predictive_search.resources.articles limit: 0
       assign pm_x = pm_r.title | downcase
       assign pm_hide = false
       for pm_term in pm_masked_terms
@@ -158,7 +159,7 @@
               </a>
             </li>
           {%- endfor -%}
-          {%- for article in predictive_search.resources.articles -%}
+          {%- for article in predictive_search.resources.articles limit: 0 -%}
             {%- assign pm_x = article.title | downcase -%}{%- assign pm_hide = false -%}{%- for pm_term in pm_masked_terms -%}{%- assign pm_term_clean = pm_term | strip | downcase -%}{%- if pm_term_clean != blank and pm_x contains pm_term_clean -%}{%- assign pm_hide = true -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if pm_hide -%}{%- continue -%}{%- endif -%}
             <li
               id="predictive-search-option-article-desktop-{{ forloop.index }}"
@@ -263,7 +264,7 @@
                   </a>
                 </li>
               {%- endfor -%}
-              {%- for article in predictive_search.resources.articles -%}
+              {%- for article in predictive_search.resources.articles limit: 0 -%}
                 {%- assign pm_x = article.title | downcase -%}{%- assign pm_hide = false -%}{%- for pm_term in pm_masked_terms -%}{%- assign pm_term_clean = pm_term | strip | downcase -%}{%- if pm_term_clean != blank and pm_x contains pm_term_clean -%}{%- assign pm_hide = true -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if pm_hide -%}{%- continue -%}{%- endif -%}
                 <li
                   id="predictive-search-option-article-mobile-{{ forloop.index }}"

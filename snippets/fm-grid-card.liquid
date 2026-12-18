@@ -48,6 +48,10 @@
   if pm_tags contains ',bestseller,'
     assign pm_is_best = true
   endif
+  assign pm_is_phero = false
+  if pm_tags contains ',pheromone,'
+    assign pm_is_phero = true
+  endif
 
   assign pm_insp = product.metafields.custom.inspiration.value
 -%}
@@ -85,7 +89,7 @@
     -%}
     {%- comment -%} With an oil badge both sit in one top row (fm-card-top): side by side when they fit, oil badge drops to the next line (right) when not {%- endcomment -%}
     {%- if pm_oil != blank -%}<div class="fm-card-top">{%- endif -%}
-    {%- if product.available == false or pm_is_new or pm_is_best -%}
+    {%- if product.available == false or pm_is_new or pm_is_best or pm_is_phero -%}
       <div class="pm-card__badges">
         {%- if product.available == false -%}
           <span class="pm-badge pm-badge--ink">{{ 'products.product.sold_out' | t }}</span>
@@ -95,6 +99,9 @@
         {%- endif -%}
         {%- if pm_is_best -%}
           <span class="pm-badge pm-badge--ink">{{ 'ts_l10n.bastsaljare' | t }}</span>
+        {%- endif -%}
+        {%- if pm_is_phero -%}
+          <span class="pm-badge pm-badge--ink">Pheromone+</span>
         {%- endif -%}
       </div>
     {%- endif -%}

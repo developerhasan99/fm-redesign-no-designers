@@ -17,13 +17,20 @@
   if ggr_list != blank and ggr_expected > ggr_list.size
     assign ggr_labels = blank
   endif
+  # Designer compare image (custom.compare_image) per scent: thumb column only when at least one scent has one
+  assign ggr_has_img = false
+  for v in ggr_list
+    if v.product.metafields.custom.compare_image.value != blank
+      assign ggr_has_img = true
+    endif
+  endfor
 -%}
 {%- if ggr_list != blank -%}
   <div class="gg-rows">
     {%- if heading != blank -%}
       <h4 class="gg-rows__heading">{{ heading | escape }}</h4>
     {%- endif -%}
-    <ul class="gg-rows__list" role="list">
+    <ul class="gg-rows__list{% if ggr_has_img %} gg-rows__list--img{% endif %}" role="list">
       {%- for v in ggr_list -%}
         {%- capture ggr_meta -%}{% render 'gg-scent-meta', product: v.product, variant: v, inspired_word: ggr_word %}{%- endcapture -%}
         {%- liquid
@@ -41,6 +48,14 @@
           endif
         -%}
         <li class="gg-rows__row">
+          {%- if ggr_has_img -%}
+            {%- assign ggr_ci = v.product.metafields.custom.compare_image.value -%}
+            <span class="gg-rows__img" aria-hidden="true">
+              {%- if ggr_ci != blank -%}
+                <img src="{{ ggr_ci | image_url: width: 160 }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+              {%- endif -%}
+            </span>
+          {%- endif -%}
           <div class="gg-rows__left">
             <a class="gg-rows__num" href="{{ v.product.url }}">
               {%- if ggr_num != blank -%}Nr. {{ ggr_num | escape }}{%- else -%}{{ v.product.title | escape }}{%- endif -%}

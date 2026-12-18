@@ -22,6 +22,7 @@
   endif
 
   assign eligible_handles = ''
+  paginate grid_pool.products by 250
   for p in grid_pool.products
     assign has_ml = false
     for v in p.variants
@@ -35,6 +36,7 @@
       assign eligible_handles = eligible_handles | append: '|' | append: p.handle | append: '|'
     endif
   endfor
+  endpaginate
 
   assign start_counter = st.counter_text | replace: '[selected]', 0 | replace: '[total]', t1_total
   assign start_hint = st.hint_text | replace: '[remaining]', t1_total
@@ -324,7 +326,7 @@
           { total: {{ t2_total }}, free: {{ t2_free }}, ribbon: {{ t2_image_text | json }}, label: {{ st.tier_2_label | json }} }
         ],
         products: [
-          {%- for p in grid_pool.products -%}
+          {%- paginate grid_pool.products by 250 -%}{%- for p in grid_pool.products -%}
             {%- assign handle_token = '|' | append: p.handle | append: '|' -%}
             {%- unless eligible_handles contains handle_token -%}{%- continue -%}{%- endunless -%}
             {%- assign match = blank -%}
@@ -347,7 +349,7 @@
               brand: {{ sbb_brand | json }},
               gender: {{ p.metafields.custom.gender.value | join: '||' | json }}
             },
-          {%- endfor -%}
+          {%- endfor -%}{%- endpaginate -%}
         ],
         init() {
           var self = this;
