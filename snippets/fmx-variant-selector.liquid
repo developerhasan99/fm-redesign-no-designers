@@ -93,7 +93,7 @@
       %}
       <div class="pm-size-head">
         <h2 class="pm-eyebrow pm-size-head__label" id="{{ option_label_id }}">{{ option_heading }}</h2>
-        {% if option_kind == 'size' %}
+        {% if option_kind == 'size' and template.suffix != 'tsr-fm-utique-candle' and product.template_suffix != 'tsr-fm-utique-candle' %}
           <span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>
         {% endif %}
       </div>
@@ -160,7 +160,7 @@
   {% comment %} Variant Selector {% endcomment %}
   <div class="pm-size-head">
     <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
-    <span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>
+    {% unless template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle' %}<span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>{% endunless %}
   </div>
 
   <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
@@ -358,7 +358,7 @@
   </product-form>{% endunless %}
 
 {%- comment -%} FUEL_06 product page entry (2026-09-30), see snippets/fuel06-pdp-link.liquid. {%- endcomment -%}
-{%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
+{%- unless product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
 {%- render 'fuel06-pdp-link' -%}
 {%- endunless -%}
 

@@ -174,7 +174,7 @@
   // ---------- rendering ----------
   const viewAllUrl = (shown) => {
     const base = (ui && ui.root.dataset.searchUrl) || '/search';
-    return `${base}?q=${encodeURIComponent(shown)}`;
+    return `${base}?q=${encodeURIComponent(shown)}&type=product,page`; // no blog articles in search
   };
 
   const setStatus = (line) => {

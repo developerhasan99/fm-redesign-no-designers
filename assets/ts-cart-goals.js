@@ -1,6 +1,6 @@
 /* ts-cart-goals.js: cart goals bar on collection grids (snippets/ts-cart-goals.liquid). Display only.
-   Goals = Kite's progress bar goals (cart subtotal thresholds) for this market, read from window.gfg.settings the
-   same way as the Bundle & Save builder (sections/pm-bundle-save.liquid readGoals): Kite empties #kite-app-data after
+   Goals = Ribbon's tiers (gifts + free shipping, cart value) for this currency, read from #ribbon-config the
+   same way as the Bundle & Save builder (sections/pm-bundle-save.liquid readGoals): the old Kite note follows,
    reading it, so the settings object is the source; it is there ~1-3 s after load, so the bar retries for ~12 s.
    Fill = cart total (/cart.js total_price), refreshed on every cart update (Dawn pubsub: card add to cart, drawer). */
 (function () {
@@ -8,27 +8,27 @@
   window.tsCartGoalsReady = true;
 
   function readGoals(market) {
-    var data = window.gfg && window.gfg.settings && window.gfg.settings.consolidatedCombinedDiscount ? window.gfg.settings : null;
-    if (!data) {
-      var el = document.getElementById('kite-app-data');
-      try { data = el && el.textContent ? JSON.parse(el.textContent) : null; } catch (e) { data = null; }
-    }
-    if (!data) return [];
-    var rate = parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
+    // Ribbon's tiers (its app embed prints #ribbon-config on every page): amount as Ribbon counts it in the cart,
+    // the tier's pinned price for this currency, else base x Shopify's rate. Gifts and free shipping only.
+    // shortcut: Ribbon's login / customer-tag eligibility is not mirrored; mirror it if a tier ever uses it.
+    var rb = null;
+    try { rb = JSON.parse((document.getElementById('ribbon-config') || {}).textContent || 'null'); } catch (e) { rb = null; }
+    var ctx = window.RibbonContext || {};
+    var elig = (rb && rb.eligibility) || {};
+    var codes = (elig.countries && elig.countries.codes) || [];
+    var now = Date.now();
+    if (!rb || rb.enabled === false || rb.progress === 'quantity' || !Array.isArray(rb.tiers)) return [];
+    if ((rb.startsAt && now < Date.parse(rb.startsAt)) || (rb.endsAt && now >= Date.parse(rb.endsAt))) return [];
+    if (codes.length && ctx.country && (elig.countries.mode === 'exclude') === (codes.indexOf(ctx.country) >= 0)) return [];
+    var cur = ctx.currency || (window.Shopify && window.Shopify.currency && window.Shopify.currency.active);
+    var rate = Number(ctx.rate) || parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
     var out = [];
-    (data.consolidatedCombinedDiscount || []).forEach(function (c) {
-      if (!c || c.isEnabled === false || c.discountFunctionType !== 'CONSOLIDATED_PROGRESS_BAR') return;
-      ((c.segmentsData && c.segmentsData.segmentsList) || []).forEach(function (s) {
-        var r = ((s.buyXRulesData && s.buyXRulesData.rulesList) || [])[0];
-        if (!r || !/subtotal/i.test(r.ruleType || '')) return;
-        var rv = r.ruleValue || {};
-        var amount = parseFloat(rv.qualifierValue) * rate;
-        (rv.marketValues || []).forEach(function (m) {
-          if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
-        });
-        if (!(amount > 0)) return;
-        out.push({ amount: Math.round(amount * 100), ship: s.goalType !== 'FREE_GIFT' });
-      });
+    rb.tiers.forEach(function (t) {
+      var type = t && t.reward && t.reward.type;
+      if (type !== 'gift' && type !== 'free_shipping') return;
+      var pin = t.thresholds && t.thresholds[cur];
+      var amount = pin != null ? Number(pin) : Number(t.threshold) * rate;
+      if (amount > 0) out.push({ amount: Math.round(amount * 100), ship: type === 'free_shipping' });
     });
     return out.sort(function (a, b) { return a.amount - b.amount; });
   }

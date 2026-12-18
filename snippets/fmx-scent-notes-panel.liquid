@@ -62,7 +62,7 @@
         <hr class="border-0 border-b border-solid border-gray-200 my-4">
 
         {%- assign fmx_panel_show_ingredients = true -%}
-        {%- if product.metafields.custom.ingredients.value == blank and product.template_suffix == 'tsr-fm-utique-shower-gel' -%}
+        {%- if product.metafields.custom.ingredients.value == blank and product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
             {%- assign fmx_panel_show_ingredients = false -%}
         {%- endif -%}
         {%- if fmx_panel_show_ingredients -%}

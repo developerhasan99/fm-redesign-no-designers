@@ -323,7 +323,7 @@
     }
 
     /* ---------- Kite cart goals (gifts + free shipping), the same goals as the cart drawer bar ---------- */
-    /* Kite loads after this element: its config lands in window.gfg.settings once its script ran. Retry ~10 s, then no goal row. */
+    /* Ribbon's #ribbon-config is printed by its app embed at the end of the page. Retry ~10 s, then no goal row. */
     startGoals(tries) {
       var self = this;
       if (!this.$.goals) return;
@@ -349,28 +349,27 @@
 
     /* Kite progress bar goals (cart subtotal thresholds), this market's value, sorted by amount (same as pm-bundle-save) */
     readGoals() {
-      var data = window.gfg && window.gfg.settings && window.gfg.settings.consolidatedCombinedDiscount ? window.gfg.settings : null;
-      if (!data) {
-        var tag = document.getElementById('kite-app-data');
-        try { data = tag && tag.textContent ? JSON.parse(tag.textContent) : null; } catch (e) { data = null; }
-      }
-      if (!data) return [];
-      var market = this.cfg.market || '';
-      var rate = parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
+      // Ribbon's tiers (its app embed prints #ribbon-config on every page): amount as Ribbon counts it in the cart,
+      // the tier's pinned price for this currency, else base x Shopify's rate. Gifts and free shipping only.
+      // shortcut: Ribbon's login / customer-tag eligibility is not mirrored; mirror it if a tier ever uses it.
+      var rb = null;
+      try { rb = JSON.parse((document.getElementById('ribbon-config') || {}).textContent || 'null'); } catch (e) { rb = null; }
+      var ctx = window.RibbonContext || {};
+      var elig = (rb && rb.eligibility) || {};
+      var codes = (elig.countries && elig.countries.codes) || [];
+      var now = Date.now();
+      if (!rb || rb.enabled === false || rb.progress === 'quantity' || !Array.isArray(rb.tiers)) return [];
+      if ((rb.startsAt && now < Date.parse(rb.startsAt)) || (rb.endsAt && now >= Date.parse(rb.endsAt))) return [];
+      if (codes.length && ctx.country && (elig.countries.mode === 'exclude') === (codes.indexOf(ctx.country) >= 0)) return [];
+      var cur = ctx.currency || (window.Shopify && window.Shopify.currency && window.Shopify.currency.active);
+      var rate = Number(ctx.rate) || parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
       var out = [];
-      (data.consolidatedCombinedDiscount || []).forEach(function (c) {
-        if (!c || c.isEnabled === false || c.discountFunctionType !== 'CONSOLIDATED_PROGRESS_BAR') return;
-        ((c.segmentsData && c.segmentsData.segmentsList) || []).forEach(function (s) {
-          var r = ((s.buyXRulesData && s.buyXRulesData.rulesList) || [])[0];
-          if (!r || !/subtotal/i.test(r.ruleType || '')) return;
-          var rv = r.ruleValue || {};
-          var amount = parseFloat(rv.qualifierValue) * rate;
-          (rv.marketValues || []).forEach(function (m) {
-            if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
-          });
-          if (!(amount > 0)) return;
-          out.push({ amount: Math.round(amount * 100), ship: s.goalType !== 'FREE_GIFT' });
-        });
+      rb.tiers.forEach(function (t) {
+        var type = t && t.reward && t.reward.type;
+        if (type !== 'gift' && type !== 'free_shipping') return;
+        var pin = t.thresholds && t.thresholds[cur];
+        var amount = pin != null ? Number(pin) : Number(t.threshold) * rate;
+        if (amount > 0) out.push({ amount: Math.round(amount * 100), ship: type === 'free_shipping' });
       });
       return out.sort(function (a, b) { return a.amount - b.amount; });
     }
@@ -475,7 +474,7 @@
     /* A bottle that counts toward the quantity discount (see header) */
     counts(it) {
       var p = it.properties || {};
-      if (p._bundle_items || p._free_product) return false;
+      if (p._bundle_items || p._free_product || p._ribbon_gift) return false;
       if (this.cfg.wrap && String(it.variant_id) === String(this.cfg.wrap.variantId)) return false;
       if (this.qualify[String(it.product_id)] === true) return true;
       return !!(it.line_level_discount_allocations && it.line_level_discount_allocations.length);
@@ -515,7 +514,7 @@
       var self = this;
       var hit = null;
       (this.cart.items || []).forEach(function (it) {
-        if (!hit && String(it.variant_id) === v && !self.isSetLine(it) && !(it.properties && it.properties._free_product)) hit = it;
+        if (!hit && String(it.variant_id) === v && !self.isSetLine(it) && !(it.properties && (it.properties._free_product || it.properties._ribbon_gift))) hit = it;
       });
       return hit;
     }

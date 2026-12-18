@@ -216,6 +216,25 @@
   overflow-wrap: break-word;
 }
 
+/* Designer compare image thumb (custom.compare_image) in front of each scent row */
+.gg-rows__list--img .gg-rows__row {
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr);
+}
+
+.gg-rows__img {
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gg-rows__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Narrow cards (phones): two side-by-side columns squeeze long notes into "Inspiriert von".
    Stack instead: number + occasion on the first line, inspiration, then notes, each full width. */
 .gg-rows__list { container-type: inline-size; }
@@ -234,6 +253,13 @@
   .gg-rows__left .gg-rows__muted { grid-area: insp; }
   .gg-rows__label { grid-area: label; justify-self: end; }
   .gg-rows__right .gg-rows__muted { grid-area: notes; text-align: left; }
+
+  .gg-rows__list--img .gg-rows__row {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas: "img num label" "img insp insp" "img notes notes";
+  }
+
+  .gg-rows__img { grid-area: img; }
 }
 
 /* ---------- Discovery tile (grid item, same height as the cards) ---------- */

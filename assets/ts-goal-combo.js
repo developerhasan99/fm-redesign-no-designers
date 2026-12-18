@@ -3,7 +3,7 @@
    One track with every reward in the order it unlocks:
    - bottle discount steps: the top bar's goal line (snippets/tb-goal-line.liquid) renders them as data-steps
      ("5:40" = 5 bottles, 40% off); read from that element, never duplicated. No goal line = no bottle steps.
-   - Kite goals (gift / free shipping, cart value thresholds per market): window.gfg.settings, read like
+   - Ribbon goals (gift / free shipping, cart value thresholds per currency): #ribbon-config, read like
      assets/ts-cart-goals.js; Kite fills it ~1-3 s after load, so it is retried for ~12 s.
    Scale = bottles. Kite amounts are placed at amount / (cart value / bottles); an empty cart uses data-unit-price;
    without either they sit evenly after the bottle steps. Markers keep a minimum distance so labels never collide,
@@ -33,7 +33,7 @@
     var count = 0;
     (items || []).forEach(function (it) {
       var p = it.properties || {};
-      var gift = p._free_product;
+      var gift = p._free_product || p._ribbon_gift;
       if (gift !== undefined && gift !== null && gift !== '' && String(gift) !== 'false') return;
       var q = Number(it.quantity) || 0;
       if (p._bundle_items) {
@@ -127,27 +127,27 @@
 
   // Kite goals for this market (as assets/ts-cart-goals.js readGoals; any CONSOLIDATED_* bar type).
   function readKite(market) {
-    var data = window.gfg && window.gfg.settings && window.gfg.settings.consolidatedCombinedDiscount ? window.gfg.settings : null;
-    if (!data) {
-      var el = document.getElementById('kite-app-data');
-      try { data = el && el.textContent ? JSON.parse(el.textContent) : null; } catch (e) { data = null; }
-    }
-    if (!data) return [];
-    var rate = parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
+    // Ribbon's tiers (its app embed prints #ribbon-config on every page): amount as Ribbon counts it in the cart,
+    // the tier's pinned price for this currency, else base x Shopify's rate. Gifts and free shipping only.
+    // shortcut: Ribbon's login / customer-tag eligibility is not mirrored; mirror it if a tier ever uses it.
+    var rb = null;
+    try { rb = JSON.parse((document.getElementById('ribbon-config') || {}).textContent || 'null'); } catch (e) { rb = null; }
+    var ctx = window.RibbonContext || {};
+    var elig = (rb && rb.eligibility) || {};
+    var codes = (elig.countries && elig.countries.codes) || [];
+    var now = Date.now();
+    if (!rb || rb.enabled === false || rb.progress === 'quantity' || !Array.isArray(rb.tiers)) return [];
+    if ((rb.startsAt && now < Date.parse(rb.startsAt)) || (rb.endsAt && now >= Date.parse(rb.endsAt))) return [];
+    if (codes.length && ctx.country && (elig.countries.mode === 'exclude') === (codes.indexOf(ctx.country) >= 0)) return [];
+    var cur = ctx.currency || (window.Shopify && window.Shopify.currency && window.Shopify.currency.active);
+    var rate = Number(ctx.rate) || parseFloat(window.Shopify && window.Shopify.currency && window.Shopify.currency.rate) || 1;
     var out = [];
-    (data.consolidatedCombinedDiscount || []).forEach(function (c) {
-      if (!c || c.isEnabled === false || !/^CONSOLIDATED_/.test(c.discountFunctionType || '')) return;
-      ((c.segmentsData && c.segmentsData.segmentsList) || []).forEach(function (s) {
-        var r = ((s.buyXRulesData && s.buyXRulesData.rulesList) || [])[0];
-        if (!r || !/subtotal/i.test(r.ruleType || '')) return;
-        var rv = r.ruleValue || {};
-        var amount = parseFloat(rv.qualifierValue) * rate;
-        (rv.marketValues || []).forEach(function (m) {
-          if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
-        });
-        if (!(amount > 0)) return;
-        out.push({ kind: s.goalType === 'FREE_GIFT' ? 'gift' : 'ship', amount: Math.round(amount * 100) });
-      });
+    rb.tiers.forEach(function (t) {
+      var type = t && t.reward && t.reward.type;
+      if (type !== 'gift' && type !== 'free_shipping') return;
+      var pin = t.thresholds && t.thresholds[cur];
+      var amount = pin != null ? Number(pin) : Number(t.threshold) * rate;
+      if (amount > 0) out.push({ kind: type === 'gift' ? 'gift' : 'ship', amount: Math.round(amount * 100) });
     });
     return out;
   }

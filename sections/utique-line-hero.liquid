@@ -1,0 +1,222 @@
+{%- comment -%}
+  Utique line hero: explains the Utique shower gel line above the collection grid.
+  All copy comes from section settings and blocks, so the copywriter's text can be pasted in the theme editor.
+  With no image set, it shows the first 4 product photos of the collection.
+{%- endcomment -%}
+
+{%- style -%}
+  #utq-{{ section.id }}{
+    background: {{ section.settings.background_color }};
+    color: #121212;
+    padding: 56px 0;
+  }
+  #utq-{{ section.id }} .utq-hero__inner{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  #utq-{{ section.id }} .utq-hero__eyebrow{
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+  }
+  #utq-{{ section.id }} .utq-hero__heading{
+    margin: 0 0 18px;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.8px;
+    color: #121212;
+  }
+  #utq-{{ section.id }} .utq-hero__text{
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(18, 18, 18, .72);
+  }
+  #utq-{{ section.id }} .utq-hero__text p{ margin: 0 0 12px; }
+  #utq-{{ section.id }} .utq-hero__points{
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  #utq-{{ section.id }} .utq-hero__point{
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  #utq-{{ section.id }} .utq-hero__tick{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: {{ section.settings.accent_color }};
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  #utq-{{ section.id }} .utq-hero__point-title{
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  #utq-{{ section.id }} .utq-hero__point-text{
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(18, 18, 18, .65);
+  }
+  #utq-{{ section.id }} .utq-hero__cta{
+    display: inline-block;
+    margin-top: 28px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: #121212;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  #utq-{{ section.id }} .utq-hero__note{
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: rgba(18, 18, 18, .55);
+  }
+  #utq-{{ section.id }} .utq-hero__media img{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+  #utq-{{ section.id }} .utq-hero__grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #utq-{{ section.id }} .utq-hero__grid img{
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #fff;
+  }
+
+  @media (max-width: 749px){
+    #utq-{{ section.id }}{ padding: 32px 0 36px; }
+    #utq-{{ section.id }} .utq-hero__inner{
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    #utq-{{ section.id }} .utq-hero__heading{ font-size: 30px; }
+    #utq-{{ section.id }} .utq-hero__text{ font-size: 15px; }
+    #utq-{{ section.id }} .utq-hero__cta{
+      display: block;
+      text-align: center;
+    }
+    #utq-{{ section.id }} .utq-hero__grid{
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #utq-{{ section.id }} .utq-hero__media img{ border-radius: 10px; }
+  }
+{%- endstyle -%}
+
+<section id="utq-{{ section.id }}" class="utq-hero">
+  <div class="page-width utq-hero__inner">
+    <div class="utq-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="utq-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="utq-hero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="utq-hero__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="utq-hero__points">
+          {%- for block in section.blocks -%}
+            <li class="utq-hero__point" {{ block.shopify_attributes }}>
+              <span class="utq-hero__tick" aria-hidden="true">&#10003;</span>
+              <span>
+                <span class="utq-hero__point-title">{{ block.settings.title }}</span>
+                {%- if block.settings.text != blank -%}
+                  <span class="utq-hero__point-text">{{ block.settings.text }}</span>
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a class="utq-hero__cta" href="#ProductGridContainer">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <p class="utq-hero__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="utq-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt }}
+      {%- else -%}
+        <div class="utq-hero__grid">
+          {%- for product in collection.products limit: 4 -%}
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 25vw, 25vw', alt: product.featured_image.alt }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Utique hero",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Scrolls down to the products." },
+    { "type": "text", "id": "note", "label": "Small note under the button" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty = first 4 product photos of the collection." },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#faf9f6" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#121212" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Utique hero",
+      "blocks": [ { "type": "point" }, { "type": "point" }, { "type": "point" } ]
+    }
+  ]
+}
+{% endschema %}

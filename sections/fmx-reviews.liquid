@@ -24,7 +24,7 @@
 <span id="reviews" class="pm-anchor"></span>
 <div
   id="{{ section.id }}"
-class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-bundle-fm' or template.suffix == 'tsr-bundle-fm' or template.suffix == 'tsr-fm-utique-shower-gel' %} pm-reviews--bundle-aligned{% endif %} color-{{ section.settings.color_scheme }} gradient">
+class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-bundle-fm' or template.suffix == 'tsr-bundle-fm' or template.suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-body-balm' %} pm-reviews--bundle-aligned{% endif %} color-{{ section.settings.color_scheme }} gradient">
   {%- comment -%} Copy theme, 15.11: page-width gives the reviews the same side margins as every other product page
     section (20px on phones); without it the heading and cards ran edge to edge below 1080px. {%- endcomment -%}
   <div class="page-width">
@@ -87,7 +87,7 @@ class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-b
                 </div>
               </div>
               <div class="pm-review__rating">
-                <span class="pm-review__stars" role="img" aria-label="{{ 'Betyg ' | append: rating | append: ' av 5' }}">
+                <span class="pm-review__stars" role="img" aria-label="{{ 'ts_l10n.rating_aria' | t: rating: rating }}">
                   {%- for i in (1..5) -%}
                     <svg{% if i > rating %} class="is-empty"{% endif %} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href="#pm-star-{{ section.id }}"/></svg>
                   {%- endfor -%}

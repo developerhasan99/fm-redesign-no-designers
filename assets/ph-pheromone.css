@@ -160,3 +160,19 @@
 @media screen and (min-width: 990px) {
   .premium .ph-benefits__grid { gap: 28px 24px; }
 }
+/* Light "sun" variant, used by the candle page */
+.premium .ph-bg--sun { background: #fff3d6; color: var(--ph-green); }
+.premium .ph-bg--sun .ph-eyebrow { color: #b8740a; }
+.premium .ph-bg--sun .ph-h2 em { background: #ffffff; }
+.premium .ph-bg--sun .ph-text { color: rgba(15, 61, 39, 0.78); }
+.premium .ph-benefits--light .ph-benefits__grid { border-top-color: rgba(15, 61, 39, 0.14); }
+.premium .ph-benefits--light .ph-benefit__icon { background: #ffffff; border-color: rgba(229, 160, 13, 0.6); color: #c27c06; }
+.premium .ph-benefits--light .ph-benefit__text { color: rgba(15, 61, 39, 0.72); }
+.premium .ph-bg--sun .ph-steps { border-top-color: rgba(15, 61, 39, 0.14); }
+.premium .ph-bg--sun .ph-timeline { background: #ffffff; border-color: transparent; }
+/* Layering: one-column layout */
+.premium .ph-layer--stacked .ph-layer__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 980px; margin: 0 auto; }
+.premium .ph-layer--stacked .ph-layer__figure img { aspect-ratio: 3 / 2; }
+.premium .ph-layer--stacked .ph-layer__panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.premium .ph-layer--stacked .ph-layer__panel .ph-equation { justify-content: center; margin: 0 0 4px; }
+.premium .ph-layer--stacked .ph-layer__cta { margin-top: 16px; }

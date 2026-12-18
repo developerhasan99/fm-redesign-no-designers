@@ -7,7 +7,7 @@
 {%- assign has_media = false -%}
 {%- if section.settings.image != blank -%}{%- assign has_media = true -%}{%- endif -%}
 <div class="premium">
-  <section class="ph ph-benefits ph-on-dark{% if has_media %} ph-benefits--media{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhBenefits-{{ section.id }}">
+  <section class="ph ph-benefits {% if section.settings.background == 'sun' %}ph-bg--sun ph-benefits--light{% else %}ph-on-dark{% endif %}{% if has_media %} ph-benefits--media{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhBenefits-{{ section.id }}">
     <div class="ph-benefits__inner">
       <div class="ph-benefits__copy">
         <div class="ph-benefits__copy-in">
@@ -54,6 +54,7 @@
   "class": "section ph-section",
   "max_blocks": 6,
   "settings": [
+    { "type": "select", "id": "background", "label": "Bakgrund", "default": "green", "options": [ { "value": "green", "label": "Grön" }, { "value": "sun", "label": "Solgul" } ] },
     { "type": "text", "id": "eyebrow", "label": "Liten rubrik" },
     { "type": "text", "id": "heading_1", "label": "Rubrik rad 1", "default": "Feromoner i formulan." },
     { "type": "text", "id": "heading_2", "label": "Rubrik, markerad del", "default": "Gjord för att märkas." },

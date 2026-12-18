@@ -239,6 +239,21 @@
   grid-column: 1 / -1;
 }
 
+/* Section setting "Hide image gallery" (hide_media): only the main image shows; the other slides,
+   the thumbnails and the counter + arrows bar are hidden (Swiper skips hidden slides). */
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__row .swiper-slide:not(:first-child),
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__bar,
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__side {
+  display: none;
+}
+
+@media (max-width: 989px) {
+  .premium .pm-pdp.pm-pdp--main-only .pm-gallery:has(.pm-gallery__thumbs .productThumbnail) {
+    display: block;
+    padding-right: 0;
+  }
+}
+
 /* 3. Buy box: rating row, badges, title, subtitle, benefits, quick links ---------------------- */
 .premium .pm-pdp .pm-rating {
   display: flex;
@@ -529,7 +544,7 @@
   min-width: 0;
   min-height: 51px;
   margin: 0;
-  padding: 8px 12px;
+  padding: 14px 12px 8px;
   border: 1px solid var(--pm-line);
   border-radius: var(--pm-radius-sm);
   background: var(--pm-white);
