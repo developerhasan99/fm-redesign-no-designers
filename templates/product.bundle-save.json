@@ -172,7 +172,7 @@
         "rating_text": "Över 10 000 verifierade doftälskare",
         "headline": "Köp fler, <em>spara mer</em>",
         "subheading": "Sätt ihop ett paket och köp dina favoritdofter, inspirerade av designerparfymer, för 90% MINDRE. Känn dig lyxig utan att betala överpris för loggan. Spara mer för varje flaska du lägger till!",
-        "show_timer": true,
+        "show_timer": false,
         "timer_label": "Erbjudandet går ut om",
         "timer_eyebrow": "Julrea · upp till [max]% rabatt · bara idag",
         "timer_title": "Rea i 24 timmar",

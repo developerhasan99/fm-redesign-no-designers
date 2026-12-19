@@ -1,13 +1,14 @@
 {%- comment -%}
   Top bar, magicperfume.co design (port of its offer-timebar, 13.11.2026): the offer on Primary colour,
   the countdown on Timer background. Phones stack them (offer above, timer below); from 768px they share
-  one row with a slanted join. The countdown is plain JS (no flip library): HH:MM:SS to midnight, or to
-  "End Date and Time" with days.
+  one row with a slanted join. The countdown is plain JS (no flip library): it counts to "End Date and Time"
+  with days, only while that date is ahead. No date, a bad date or a passed date keeps the timer (label,
+  separator and digits) hidden; the bar itself still shows.
 
   tryscent.co additions kept from the previous bar:
   - Bundle & Save page (product template bundle-save): own texts and colours from the "Bundle & Save page"
-    settings, "UPP TILL [max]%" from the bundle's compare-at prices, countdown to the visitor's midnight,
-    link to the buy box. Shown with the countdown even when the countdown is switched off elsewhere.
+    settings, "UPP TILL [max]%" from the bundle's compare-at prices, link to the buy box. It has no end
+    date, so its countdown stays hidden.
   - Badge blocks (Snabb / EU-frakt / Direkt / Flexibel): inside the bar from 1100px (next to the
     countdown), as a strip under the bar below that.
   - FUEL_04 multi-buy row (snippets/fuel04-announcement.liquid): still rendered, hidden unless its
@@ -338,8 +339,8 @@
   endif
 -%}
       {%- if tb_timer -%}
-            {%- if tb_top != blank or tb_prepend != blank -%}<span class="pm-timebar__sep" aria-hidden="true">&middot;</span>{%- endif -%}
-            <span class="pm-timebar__ends">{%- if request.locale.iso_code == 'sv' -%}går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%} <span class="pm-timebar__clock" data-pm-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">00:00:00</span></span>
+            {%- if tb_top != blank or tb_prepend != blank -%}<span class="pm-timebar__sep" data-tb-timer style="display: none" aria-hidden="true">&middot;</span>{%- endif -%}
+            <span class="pm-timebar__ends" data-tb-timer style="display: none">{%- if request.locale.iso_code == 'sv' -%}går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%} <span class="pm-timebar__clock" data-pm-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">00:00:00</span></span>
           {%- endif -%}
         </span>
         {%- if tb_append != blank -%}
@@ -376,8 +377,8 @@
 
       {%- if tb_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">{%- if request.locale.iso_code == 'sv' -%}går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%}</span>
-          <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
+          <span class="mgx-tb__ends" data-tb-timer style="display: none">{%- if request.locale.iso_code == 'sv' -%}går ut om{%- else -%}{{ 'premium.announcement.ends_in' | t }}{%- endif -%}</span>
+          <span class="mgx-tb__clock" data-tb-timer style="display: none" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
               <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>{{ tb_c0 }}</span></span>
               <i class="mgx-tb__sep" aria-hidden="true" data-mgx-days>:</i>
@@ -446,20 +447,23 @@
       var root = document.getElementById('shopify-section-{{ section.id }}');
       var clock = root && root.querySelector('[data-pm-countdown]');
       if (!clock) return;
-      // "End Date and Time" when it parses and lies ahead, else the next local midnight (same rule as the classic bar)
-      var set = Date.parse((clock.dataset.deadline || '').replace(/\//g, '-').replace(' ', 'T'));
-      if (isNaN(set)) set = Date.parse(clock.dataset.deadline || '');
-      var fixed = !isNaN(set) && set > Date.now();
-      function deadline() { if (fixed) return set; var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
-      var end = deadline();
+      // Only an "End Date and Time" still ahead on the visitor's clock shows the timer. No date, a bad date or a
+      // passed date leaves it hidden (display: none in the markup); at zero on an open page it hides again.
+      var end = Date.parse((clock.dataset.deadline || '').replace(/\//g, '-').replace(' ', 'T'));
+      if (isNaN(end)) end = Date.parse(clock.dataset.deadline || '');
+      if (isNaN(end) || end <= Date.now()) return;
+      var parts = root.querySelectorAll('[data-tb-timer]');
+      function show(on) { parts.forEach(function (el) { el.style.display = on ? '' : 'none'; }); }
       function pad(n) { return (n < 10 ? '0' : '') + n; }
+      var timer;
       function tick() {
-        var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
-        if (left === 0 && !fixed) { end = deadline(); left = Math.floor((end - Date.now()) / 1000); }
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { clearInterval(timer); show(false); return false; }
         clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
       }
-      tick();
-      setInterval(tick, 1000);
+      if (tick() === false) return;
+      show(true);
+      timer = setInterval(tick, 1000);
     })();
   </script>
 {%- endif -%}
@@ -473,25 +477,18 @@
       var cells = {};
       clock.querySelectorAll('[data-unit]').forEach(function (el) { cells[el.dataset.unit] = el; });
 
-      // "End Date and Time" when it parses and lies ahead, else the next local midnight (rolls over every day)
-      var set = Date.parse((clock.dataset.deadline || '').replace(/\//g, '-').replace(' ', 'T'));
-      if (isNaN(set)) set = Date.parse(clock.dataset.deadline || '');
-      var fixed = !isNaN(set) && set > Date.now();
-      if (!fixed) {
-        clock.querySelectorAll('[data-mgx-days]').forEach(function (el) { el.remove(); });
-        delete cells.d;
-      }
-      function deadline() {
-        if (fixed) return set;
-        var midnight = new Date();
-        midnight.setHours(24, 0, 0, 0);
-        return midnight.getTime();
-      }
-      var end = deadline();
+      // Only an "End Date and Time" still ahead on the visitor's clock shows the timer. No date, a bad date or a
+      // passed date leaves it hidden (display: none in the markup); at zero on an open page it hides again.
+      var end = Date.parse((clock.dataset.deadline || '').replace(/\//g, '-').replace(' ', 'T'));
+      if (isNaN(end)) end = Date.parse(clock.dataset.deadline || '');
+      if (isNaN(end) || end <= Date.now()) return;
+      var parts = root.querySelectorAll('[data-tb-timer]');
+      function show(on) { parts.forEach(function (el) { el.style.display = on ? '' : 'none'; }); }
       function pad(n) { return (n < 10 ? '0' : '') + n; }
+      var timer;
       function tick() {
-        var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
-        if (left === 0 && !fixed) { end = deadline(); left = Math.floor((end - Date.now()) / 1000); }
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { clearInterval(timer); show(false); return false; }
         var d = Math.floor(left / 86400);
         var h = Math.floor(left / 3600) - (cells.d ? d * 24 : 0);
         var values = { d: d, h: h, m: Math.floor(left / 60) % 60, s: left % 60 };
@@ -500,8 +497,9 @@
           if (cells[k].textContent !== text) cells[k].textContent = text;
         }
       }
-      tick();
-      setInterval(tick, 1000);
+      if (tick() === false) return;
+      show(true);
+      timer = setInterval(tick, 1000);
 
       // Labels under the numbers per Weglot language (as the old flip clock); falls back to Swedish
       var caps = {
@@ -556,7 +554,7 @@
         "type": "checkbox",
         "id": "enable_timer",
         "label": "Show countdown",
-        "info": "Off: no timer and no \"Slutar om\", the offer sits on its own, centred. The Bundle & Save page always shows its countdown.",
+        "info": "Off: no timer and no \"Slutar om\", the offer sits on its own, centred. On: the timer shows only while End Date and Time is ahead.",
         "default": true
       },
       {
@@ -608,7 +606,7 @@
         "type": "text",
         "id": "countdown_date",
         "label": "End Date and Time",
-        "info": "Format: YYYY/MM/DD HH:MM:SS (e.g., 2026/12/25 23:59:59). Empty or passed: counts to the visitor's midnight."
+        "info": "Format: YYYY/MM/DD HH:MM:SS (e.g., 2026/12/25 23:59:59). Empty or passed: the timer stays hidden."
       },
       {
         "type": "text",
@@ -668,7 +666,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Only on the product page with template bundle-save. Counts to the visitor's midnight, like the offer timer in the buy box. Links to the buy box."
+        "content": "Only on the product page with template bundle-save. No end date, so no countdown shows. Links to the buy box."
       },
       {
         "type": "color",
