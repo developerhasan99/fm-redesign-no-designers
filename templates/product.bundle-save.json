@@ -163,6 +163,12 @@
         "mf3"
       ],
       "settings": {
+        "goal_gift_label": "Gratis 50 ml Mystery-doft",
+        "goal_ship_label": "Gratis frakt",
+        "goal_msg_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goal_msg_ship": "Bara [x] kvar till gratis frakt!",
+        "goal_msg_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goal_tier_ship": "Gratis frakt",
         "goal_unlock_gift": "🎉 Upplåst: gratis 50 ml Mystery-doft!",
         "goal_unlock_ship": "🎉 Upplåst: gratis frakt!",
         "sum_designer_label": "Designervärde",
