@@ -4077,6 +4077,16 @@
     }
   },
   "ts_l10n": {
+    "pm_bs_add_aria": "Lägg till",
+    "pm_bs_remove_aria": "Ta bort",
+    "trust_c1_title": "Tillverkad i Europa",
+    "trust_c1_text": "Producerad enligt strikta europeiska standarder, utan hårda kemikalier.",
+    "trust_c2_title": "20% doftkoncentration",
+    "trust_c2_text": "Parfymolja från Frankrike. Doftar bättre än designerparfymer.",
+    "trust_c3_title": "60 dagars garanti",
+    "trust_c3_text": "Upplev skillnaden själv eller få pengarna tillbaka.",
+    "trust_c4_title": "Långvarig doft",
+    "trust_c4_text": "Skapad för att hålla sig märkbar i upp till 12 timmar.",
     "rating_aria": "Betyg {{ rating }} av 5",
     "rating_aria_none": "Kundbetyg",
     "sq_close_aria": "Stäng doftquiz",

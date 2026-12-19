@@ -4152,6 +4152,17 @@
     }
   },
   "ts_l10n": {
+    "pm_bs_add_aria": "Tilføj",
+    "pm_bs_remove_aria": "Fjern",
+    "trust_c1_title": "Fremstillet i Europa",
+    "trust_c1_text": "Produceret efter strenge europæiske standarder, uden hårde kemikalier.",
+    "trust_c2_title": "20% duftkoncentration",
+    "trust_c2_text": "Parfumeolie fra Frankrig. Dufter bedre end designerparfumer.",
+    "trust_c3_title": "60 dages garanti",
+    "trust_c3_text": "Oplev forskellen selv, eller få pengene tilbage.",
+    "trust_c4_title": "Langvarig duft",
+    "trust_c4_text": "Skabt til at kunne mærkes i op til 12 timer.",
+    "spr_rating_of_5": "{{ rating }} ud af 5 stjerner",
     "ggc_inspired": "Inspireret af",
     "ggc_bottle": "Flaske",
     "ggc_added": "Lagt i kurven",

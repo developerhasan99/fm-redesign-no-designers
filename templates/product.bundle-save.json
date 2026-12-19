@@ -163,6 +163,11 @@
         "mf3"
       ],
       "settings": {
+        "goal_unlock_gift": "🎉 Upplåst: gratis 50 ml Mystery-doft!",
+        "goal_unlock_ship": "🎉 Upplåst: gratis frakt!",
+        "sum_designer_label": "Designervärde",
+        "sum_regular_label": "Vårt ordinarie pris",
+        "sum_save_bundle_label": "Du sparar med paketet",
         "bundle_handle": "bundle-and-save",
         "bottle_size": "50ml",
         "pricing_mode": "bundle_product",
@@ -552,6 +557,8 @@
         "r_6"
       ],
       "settings": {
+        "prev_label": "Föregående recensioner",
+        "next_label": "Nästa recensioner",
         "color_scheme": "scheme-1",
         "heading": "Doften som blir märkt",
         "subheading": "Kunderna om vad som hände efter första sprayen",
