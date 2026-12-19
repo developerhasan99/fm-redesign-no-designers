@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "denmark"
+  },
+  "parent": "product.json",
+  "sections": {
+    "main": {
+      "blocks": {
+        "videos_iXPFhh": {
+          "settings": {
+            "video1": "shopify://files/videos/dk_NannaEriksen_No232.mp4",
+            "video_poster_1": "",
+            "video2": "shopify://files/videos/dk_Tobiasschou_No349.mp4",
+            "video_poster_2": "",
+            "video3": "shopify://files/videos/dk_NatasjaMalou_No469.mp4",
+            "video_poster_3": ""
+          }
+        }
+      }
+    }
+  }
+}

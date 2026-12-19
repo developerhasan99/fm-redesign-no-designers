@@ -16,6 +16,32 @@
     "main": {
       "settings": {},
       "blocks": {
+        "fuel05_vid_1": {
+          "settings": {
+            "video": "shopify://files/videos/dk_NannaEriksen_No232.mp4"
+          }
+        },
+        "fuel05_vid_2": {
+          "settings": {
+            "video": "shopify://files/videos/dk_Tobiasschou_No349.mp4"
+          }
+        },
+        "fuel05_vid_3": {
+          "settings": {
+            "video": "shopify://files/videos/dk_NatasjaMalou_No469.mp4"
+          }
+        },
+        "fuel05_vid_4": {
+          "settings": {
+            "video": "shopify://files/videos/brand_DannieN_4e6dc2b2.mp4"
+          }
+        },
+        "fuel05_vid_5": {
+          "disabled": true
+        },
+        "fuel05_vid_6": {
+          "disabled": true
+        },
         "custom_rating_text_6nA37B": {
           "settings": {
             "text": "4,9/5 baserat på över 10.000 recensioner"

@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "denmark"
+  },
+  "parent": "product.bundle-save.json",
+  "sections": {
+    "pm_bs_ugc_grid": {
+      "blocks": {
+        "video_1": {
+          "settings": {
+            "video": "shopify://files/videos/dk_NannaEriksen_No232.mp4",
+            "video_url": "",
+            "poster_url": "",
+            "product": "232m-tom-ford-fucking-fabulous-unisex-ersatz"
+          }
+        },
+        "video_2": {
+          "settings": {
+            "video": "shopify://files/videos/dk_Tobiasschou_No349.mp4",
+            "video_url": "",
+            "poster_url": "",
+            "product": "magic-perfume-no-349m"
+          }
+        },
+        "video_3": {
+          "settings": {
+            "video": "shopify://files/videos/dk_NatasjaMalou_No469.mp4",
+            "video_url": "",
+            "poster_url": "",
+            "product": "magic-perfume-no-469w"
+          }
+        },
+        "video_4": {
+          "settings": {
+            "video": "shopify://files/videos/brand_DannieN_4e6dc2b2.mp4",
+            "video_url": "",
+            "poster_url": "",
+            "product": ""
+          }
+        },
+        "video_5": {
+          "disabled": true
+        }
+      }
+    }
+  }
+}
