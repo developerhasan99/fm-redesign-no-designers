@@ -50,7 +50,8 @@
       assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
     when 'FI'
       assign badge_delivery = 'ts_l10n.delivery_html' | t: country: badge_country
-      assign badge_carrier = 'ts_l10n.snabb_leverans_med_postnord' | t
+      assign badge_carrier = 'Nopea toimitus Postilla'
+      assign badge_carrier_name = 'Posti'
   endcase
 
   if delivery_text != blank
@@ -97,7 +98,11 @@
     <div class="fmx-shipping-badges__item">
       <span class="fmx-shipping-badges__media">
         <span class="fmx-shipping-badges__carrier">
-          <img src="{{ 'fmx-logo-postnord.svg' | asset_url }}" alt="PostNord" width="104" height="20" loading="lazy">
+          {%- if badge_carrier_name == 'Posti' -%}
+            <span style="font-size:17px;font-weight:800;letter-spacing:.2px;line-height:20px;">Posti</span>
+          {%- else -%}
+            <img src="{{ 'fmx-logo-postnord.svg' | asset_url }}" alt="PostNord" width="104" height="20" loading="lazy">
+          {%- endif -%}
         </span>
       </span>
       <span class="fmx-shipping-badges__text">{{ badge_carrier }}</span>
