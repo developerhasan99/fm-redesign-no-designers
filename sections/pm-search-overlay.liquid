@@ -13,7 +13,7 @@
   Before typing: three step cards; the category / scent family / set pills only with the setting
   "show_start_pills". The scent family blocks also feed the "explore alternatives by note" pills in step B.
 
-  Every text the scripts show sits in this file (the [data-pm-search-text] divs), so Weglot translates it
+  Every text the scripts show sits in this file (the [data-pm-search-text] divs), so it gets translated
   with the page. Colours / dim come in as --pm-s-dim on #PmSearch.
   The input has no name attribute, so search apps that bind to name="q" (Searchanise) leave it alone.
 {%- endcomment -%}
@@ -272,7 +272,7 @@
     {%- endfor -%}
   </div>
 
-  {%- comment -%} Texts for the scripts, one element each so Weglot translates them one by one. {%- endcomment -%}
+  {%- comment -%} Texts for the scripts, one element each. {%- endcomment -%}
   <div class="pm-search__texts" hidden>
     <div data-pm-search-text="shop">{{ shop.name | escape }}</div>
     <div data-pm-search-text="group">{{ section.settings.group_scents | escape }}</div>

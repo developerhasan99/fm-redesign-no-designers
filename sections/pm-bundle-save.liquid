@@ -4,8 +4,8 @@
   Prices come from the bundle product's variants ("2 flaskor", "6 Bottles"..., mapped by the leading number); a count
   without a variant is not sold (tryscent.co sells 2 / 4 / 6 / 8-20, like Whop). Scent rows from the collection
   setting, filtered by search and the gender pills. Picks live in the Alpine component `pmBundleSave` below.
-  Weglot (DK / FI / NO) only translates text that is in the page HTML, so no shopper-facing text is built in JS:
-  every message is rendered here, one element per text part, numbers in their own element, and switched by x-show.
+  No shopper-facing text is built in JS: every message is rendered here, one element per text part, numbers in
+  their own element, and switched by x-show.
   Cart: mode bundle_product = one line (bundle variant for k bottles + "Bottle n" properties + _bundle_items),
   mode per_line = one line per scent (prices then need an automatic discount in admin).
   Bundle product: picker setting, else the handle setting, else the page's own product when this template is
@@ -696,7 +696,7 @@
                 {%- comment -%}
                   Vertical list (Adrian 08.11): every card shows label, saving badge, price and compare-at;
                   only the selected card opens the rest (caption, per bottle, extra-bottle price, perks).
-                  Text parts are <div>s so Weglot keeps them as separate strings.
+                  Text parts are <div>s, one per string.
                 {%- endcomment -%}
                 {%- if t_flag != blank -%}
                   <div class="pm-bs-tier__flag">{{ t_flag | escape }}</div>
@@ -891,7 +891,7 @@
         {%- endif -%}
       </div>
 
-      {%- comment -%} 6. CTA: every state rendered here (Weglot), the component only switches them {%- endcomment -%}
+      {%- comment -%} 6. CTA: every state rendered here, the component only switches them {%- endcomment -%}
       <div class="pm-bs-cta">
         {%- comment -%}
           Price breakdown of the picks (FM setup, Adrian 07.11): designer value (sum of original_retail_price; picks
@@ -1472,7 +1472,7 @@
               .catch(function (err) {
                 done = true;
                 clearTimeout(hardStop);
-                /* The message itself is the error text rendered in the section (Weglot); keep Shopify's for the console */
+                /* The message itself is the error text rendered in the section; keep Shopify's for the console */
                 var d = (err && err.data) || {};
                 if (window.console) console.warn('pm-bundle-save cart/add', d.description || d.message || err);
                 self.error = 'cart';

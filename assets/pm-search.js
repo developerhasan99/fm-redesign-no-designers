@@ -18,7 +18,7 @@
  *   to step A with the query kept. A scent row opens the product page. Closing always resets to step A.
  * - An add to cart from step B (pm:frag:added) closes the overlay so the cart drawer shows.
  * - Fires pm:search:open / pm:search:close on document and sets html.pm-search-open while open. Every text comes from
- *   the [data-pm-search-text] elements in the section (Weglot translates them with the page).
+ *   the [data-pm-search-text] elements in the section (translated with the page).
  *
  * window.pmSearch = { open(opener?, query?), close(), loadIndex(), rank(list, query, keepAll?) }
  */
@@ -206,15 +206,11 @@
     return String(value == null ? '' : value).trim();
   };
 
-  // pmFrag's lang() check: the scent family is Swedish store data that Weglot does not translate when inserted by
+  // pmFrag's lang() check: the scent family is Swedish store data inserted by
   // script, so the DA / FI / NO pages print the scent row without it, as pmFrag's hero does.
   const swedishPage = () => {
     if (window.pmFrag && typeof window.pmFrag.lang === 'function') return window.pmFrag.lang() === 'sv';
-    let code = '';
-    try {
-      if (window.Weglot && typeof window.Weglot.getCurrentLang === 'function') code = window.Weglot.getCurrentLang() || '';
-    } catch (e) {}
-    if (!code) code = document.documentElement.getAttribute('lang') || 'sv';
+    const code = document.documentElement.getAttribute('lang') || 'sv';
     return String(code).toLowerCase().startsWith('sv');
   };
 

@@ -252,7 +252,7 @@
     rebuilt on this builder's own product list (Alpine, no page reload). From 990px a centred row of pill
     dropdowns (Sortera, Tillfälle, Märke, Kön) and a "Rensa alla" pill (greyed out until something is picked); below 990px one "Filtrera och sortera"
     pill that opens a full-screen drawer. Every tick applies at once. Search pill under the bar.
-    Every UI label is page text (Weglot translates it); only store data (brand, occasion) and numbers
+    Every UI label is page text; only store data (brand, occasion) and numbers
     come from Alpine.
   {%- endcomment -%}
   {%- capture fmx_fc_chev -%}
@@ -747,7 +747,7 @@
           this.q = '';
           this.fcOpen = '';
         },
-        // Labels for the drawer summary come from the page text (data-*-label), so Weglot's translation shows
+        // Labels for the drawer summary come from the page text (data-*-label), so the translated label shows
         labelFor(attr, value) {
           var el = this.$root.querySelector('[' + attr + '="' + value + '"]');
           return el ? el.textContent.trim() : value;

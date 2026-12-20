@@ -163,19 +163,11 @@
     if (root.dataset.started) return;
     root.dataset.started = '1';
 
-    // Texts: Swedish settings; Weglot pages (da / fi) use their textarea, one line each in NAMES order. Copied from
+    // Texts: the Swedish settings, one line each in NAMES order. Copied from
     // tb-goal-line.js. Without all lines: no bar.
     var all = {};
     try { all = JSON.parse(root.querySelector('[data-gc-i18n]').textContent); } catch (e) { all = {}; }
     var lines = (all.sv || []).map(function (s) { return String(s || '').trim(); });
-    var lang = (document.documentElement.getAttribute('data-wg-translated') || '').slice(0, 2).toLowerCase();
-    if (lang && lang !== 'sv') {
-      lines = String(all[lang] || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      if (lines.length < NAMES.length) {
-        root.remove();
-        return;
-      }
-    }
     var t = {};
     NAMES.forEach(function (n, i) { t[n] = lines[i] || ''; });
 

@@ -1532,7 +1532,7 @@
 }
 
 /* tryscent.co (Whop port) ---------------------------------------------------------------- */
-/* Live text parts (snippets/pm-bs-text): block elements for Weglot, shown as one line of text */
+/* Live text parts (snippets/pm-bs-text): block elements, shown as one line of text */
 .premium .pm-bs-t,
 .premium .pm-bs-inline > div {
   display: inline;

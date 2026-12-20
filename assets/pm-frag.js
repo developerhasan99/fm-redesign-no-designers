@@ -16,8 +16,8 @@
  *
  * API:
  *   fold(str)                         folded text, same folding as pm-search-core ("Lancôme" -> "lancome")
- *   lang()                            'sv' | 'en' (Weglot language)
- *   texts()                           settings texts (hidden page text from snippets/pm-frag-texts.liquid, Weglot-translated)
+ *   lang()                            'sv' | 'en' (page language)
+ *   texts()                           settings texts (hidden page text from snippets/pm-frag-texts.liquid)
  *   familyKey(family)                 folded scent family used for "same family" (Vedartad = Träig, Akvatisk/Marin = Fräsch)
  *   detect(items, query, get)         { mode, hero, heroId, close, related, priceIds }
  *                                     get(item) -> { id, title, name, brand, family, scents }
@@ -198,11 +198,7 @@
   const BRAND_PRICE_CANDIDATES = 20;
 
   const lang = () => {
-    let code = '';
-    try {
-      if (window.Weglot && typeof window.Weglot.getCurrentLang === 'function') code = window.Weglot.getCurrentLang() || '';
-    } catch (e) {}
-    if (!code) code = document.documentElement.getAttribute('lang') || 'sv';
+    const code = document.documentElement.getAttribute('lang') || 'sv';
     return String(code).toLowerCase().startsWith('sv') ? 'sv' : 'en';
   };
 
@@ -248,7 +244,7 @@
       if (value) how.push(value);
     });
     const result = { ...DEFAULT_TEXTS, ...found, how };
-    // Cache once the page texts exist (Weglot may still be translating them before that).
+    // Cache once the page texts exist.
     if (Object.keys(found).length) textCache = result;
     return result;
   };
@@ -440,8 +436,8 @@
 
   const heroHtml = (entry) => {
     const text = texts();
-    // Family and note names are Swedish store data that Weglot does not translate when inserted by script, so the
-    // Weglot DA / FI / NO pages (which never show the price list either) get the card without them.
+    // Family and note names are Swedish store data, so the
+    // DA / FI / NO pages (which never show the price list either) get the card without them.
     const swedish = lang() === 'sv';
     const family = swedish ? entry.fam || '' : '';
     const label = family ? fill(text.closeHeading, { family }) : '';
@@ -763,23 +759,6 @@
     const group = select.closest('[data-pm-price-group]');
     if (group) applyGroup(group);
   });
-
-  let weglotHooked = false;
-  const hookWeglot = () => {
-    if (weglotHooked || !window.Weglot || typeof window.Weglot.on !== 'function') return;
-    weglotHooked = true;
-    try {
-      window.Weglot.on('initialized', () => {
-        textCache = null;
-      });
-      window.Weglot.on('languageChanged', () => {
-        textCache = null;
-      });
-    } catch (e) {}
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookWeglot);
-  else hookWeglot();
-  window.addEventListener('load', hookWeglot);
 
   const noHtml = () => '';
   window.pmFrag = {

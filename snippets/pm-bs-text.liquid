@@ -1,7 +1,5 @@
 {% comment %}
-  Setting text with up to two number tokens, for live text in an Alpine component that Weglot must still translate.
-  Weglot only translates text that is in the page HTML and joins neighbouring inline tags (span, strong...) into one
-  sentence, so a sentence whose number changes would be a new, untranslated string. Here every text part is its own
+  Setting text with up to two number tokens, for live text in an Alpine component. Every text part is its own
   block element (div, shown inline by .pm-bs-t) and each number is its own element, updated by x-text.
 
   Accepts:

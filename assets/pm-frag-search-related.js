@@ -52,7 +52,7 @@
   // Looked up every time: sorting and filtering put a new list in its place.
   const gridEl = () => document.querySelector('#ProductGridContainer ul.product-grid');
 
-  // Weglot serves DK / FI / NO under its own folder; index URLs already carry the shopper's folder, so this
+  // DK / FI / NO pages live under their own language folder; index URLs already carry the shopper's folder, so this
   // only puts a missing language folder back in front (otherwise the card would come back untranslated).
   const localUrl = (url) => {
     const folder = window.location.pathname.match(/^\/[a-z]{2}(?=\/[a-z]{2}-[a-z]{2}\/)/);

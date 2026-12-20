@@ -16,7 +16,7 @@
  * (pmFrag.priceAllowed: SEK + Swedish page); otherwise our rows + fine print only.
  * Events: 'pm:compare:back' (bubbles) on el from "Sök igen"; 'pm:frag:added' (detail { id }) on document after an
  * add to cart, like pmFrag's size buttons (pm-search.js closes the panel so the cart drawer shows).
- * Texts: #PmSearch [data-pm-search-text="<key>"] (Weglot-translated page text), Swedish fallbacks below.
+ * Texts: #PmSearch [data-pm-search-text="<key>"] (page text), Swedish fallbacks below.
  * Safe to load twice.
  */
 (() => {
@@ -181,7 +181,7 @@
       : '';
     const number = scentNumber(entry.t);
     const name = number ? fill(text.oursName, { number }) : entry.t;
-    // Swedish month names: only on Swedish pages (Weglot can't translate text built here).
+    // Swedish month names: only on Swedish pages (text built here stays Swedish).
     const date = dateFormat && frag.lang() === 'sv' ? dateFormat.format(new Date()) : '';
     // The feed price is in the page currency; the per 100 ml unit text says "kr", so only next to a kr price.
     const perMlExact = variant ? toNumber(variant.price) / variant.ml || variant.unit : 0;
@@ -318,7 +318,7 @@
       `<h3 class="pm-cmp__title"><span>${escapeHtml(text.cmpTitle)}</span> ${genderHtml(opts.gender, text)}</h3>` +
       `<button type="button" class="pm-cmp__back" data-pm-cmp-back>${ICON_BACK}<span>${escapeHtml(text.cmpBack)}</span></button>` +
       `</div>`;
-    // Notes are Swedish store data (not translated by Weglot when inserted by script): Swedish page only.
+    // Notes are Swedish store data (inserted by script, so not translated): Swedish page only.
     let info = '';
     if (gated && frag.lang() === 'sv') {
       const withNotes = state.ours.find((entry) => Array.isArray(entry.nt) && entry.nt.length);

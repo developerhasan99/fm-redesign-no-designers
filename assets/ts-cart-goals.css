@@ -39,7 +39,7 @@
   display: none;
 }
 
-/* Every text part is its own block for Weglot; shown inline */
+/* Every text part is its own block; shown inline */
 .ts-goals__t {
   display: inline;
 }

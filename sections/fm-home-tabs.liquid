@@ -43,7 +43,7 @@
     {%- if section.settings.heading != blank -%}
       <h2 class="fm-tabs__heading">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
-    {%- comment -%} One line per tab: the tab's own description, or the section subheading when it is empty. Plain text so Weglot translates it; the tab script shows the open tab's line. {%- endcomment -%}
+    {%- comment -%} One line per tab: the tab's own description, or the section subheading when it is empty. Plain text; the tab script shows the open tab's line. {%- endcomment -%}
     {%- for block in section.blocks -%}
       {%- assign fm_desc = block.settings.description | strip | default: section.settings.subheading -%}
       {%- if fm_desc != blank -%}

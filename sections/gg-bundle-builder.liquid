@@ -11,7 +11,7 @@
   cart lines of products in the discount collections (setting) or lines Shopify already discounted, minus set lines,
   free gifts and the packaging. Saving = what Shopify actually took off those lines (cart.js), never estimated.
   Gift cards elsewhere on the page call GG.preset(ids) -> window 'gg:preset' -> those scents pin to the top of the grid.
-  tryscent.co (port of magicperfume.co c731249): Swedish copy, Weglot translates the page for da / fi / no but never
+  tryscent.co (port of magicperfume.co c731249): Swedish copy, translated for da / fi / no but never
   text written by JS, so every string the JS writes comes from the hidden [data-gg-texts] divs (one string per div),
   the config "t" is only the fallback. Totals use the drawer's money_with_currency look.
 {%- endcomment -%}
@@ -79,7 +79,7 @@
     endif
   endfor
 
-  # Every string the JS writes: printed once below as hidden page text (Weglot translates it) and once in the config
+  # Every string the JS writes: printed once below as hidden page text (so it gets translated) and once in the config
   assign tx_count_d = 'ts_l10n.gg_count' | t
   assign tx_count = st.count_label | default: tx_count_d
   assign tx_add_d = 'ts_l10n.lagg_till' | t
@@ -190,8 +190,8 @@
         }
       </script>
       {%- comment -%}
-        The same strings as page text for Weglot (da / fi / no): one string per div, never neighbouring inline
-        elements (Weglot merges those into one untranslated sentence). gg-builder.js reads these over the config.
+        The same strings as page text (da / fi / no): one string per div, never neighbouring inline
+        elements. gg-builder.js reads these over the config.
       {%- endcomment -%}
       <div hidden data-gg-texts>
         <div data-k="number">{{ tx_number | escape }}</div>
@@ -360,7 +360,7 @@
         {%- endfor -%}
         ]
       </script>
-      {%- comment -%} Scent family names as page text, so Weglot translates the filter pills (data-f = filter key) {%- endcomment -%}
+      {%- comment -%} Scent family names as page text, so the filter pills get translated (data-f = filter key) {%- endcomment -%}
       {%- assign bb_fam_list = bb_fams | split: '|' -%}
       <div hidden data-gg-fams>
         {%- for f in bb_fam_list -%}

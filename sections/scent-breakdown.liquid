@@ -91,7 +91,7 @@
 
 <script>
   (function () {
-    // Scent breakdown image per Weglot language (falls back to "sv")
+    // Scent breakdown image per language (falls back to "sv")
     var localImages = {
       sv: [
         {% for item in sv_marketing_images limit: 1 %}
@@ -126,14 +126,8 @@
     }
 
     function initLocalImage() {
-      var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || (document.documentElement.lang || 'sv').slice(0, 2);
+      var currentLang = (document.documentElement.lang || 'sv').slice(0, 2);
       changeLocalImage(currentLang);
-
-      if (window.Weglot && typeof Weglot.on === 'function') {
-        Weglot.on('languageChanged', function (newLang) {
-          changeLocalImage(newLang);
-        });
-      }
     }
 
     if (document.readyState === 'loading') {

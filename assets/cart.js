@@ -347,7 +347,7 @@ class CartItems extends HTMLElement {
   // retry once with the current key of the same product, only when exactly one paid line of it is in the cart and
   // it holds the quantity the stale row showed (same line, new key; not lines merged or split meanwhile).
   changeLine(key, body, shown) {
-    // Shopify.routes.root, not routes.cart_change_url: on Weglot markets the latter is /sv-dk/ and redirects,
+    // Shopify.routes.root, not routes.cart_change_url: on other markets the latter can carry a language folder and redirect,
     // dropping the POST body.
     const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || "/";
     const post = (payload) =>
