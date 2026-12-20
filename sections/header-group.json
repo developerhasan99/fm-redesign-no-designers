@@ -127,7 +127,7 @@
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
         "top_banner_text": "Julrean är här  |  30% RABATT PÅ HELA VARUKORGEN",
-        "prepend_text": "Leverans före jul kan inte längre garanteras",
+        "prepend_text": "",
         "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
         "link": "",
@@ -137,7 +137,7 @@
         "goal_line_markets": "",
         "bs_primary_color": "#ffffff",
         "bs_secondary_color": "#b3121f",
-        "bs_top_banner_text": "Leverans före jul kan inte längre garanteras",
+        "bs_top_banner_text": "",
         "bs_prepend_text": "UPP TILL [max]% RABATT",
         "bs_append_text": "BARA IDAG"
       }
