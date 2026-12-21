@@ -24,7 +24,7 @@
 <span id="reviews" class="pm-anchor"></span>
 <div
   id="{{ section.id }}"
-class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-bundle-fm' or template.suffix == 'tsr-bundle-fm' or template.suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-body-balm' %} pm-reviews--bundle-aligned{% endif %} color-{{ section.settings.color_scheme }} gradient">
+class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-bundle-fm' or template.suffix == 'tsr-bundle-fm' or template.suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-massage-oil' %} pm-reviews--bundle-aligned{% endif %} color-{{ section.settings.color_scheme }} gradient">
   {%- comment -%} Copy theme, 15.11: page-width gives the reviews the same side margins as every other product page
     section (20px on phones); without it the heading and cards ran edge to edge below 1080px. {%- endcomment -%}
   <div class="page-width">
