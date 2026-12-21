@@ -79,6 +79,33 @@
     endfor
   endif
 
+  # UTIQUE body balms: the first 2 product images whose alt is bundle_<country> (same alt system as
+  # local_image). Countries without their own images (Norway) get the Swedish bundle_se ones; balms
+  # with no bundle images show their first 2 images. Marketing images (body_balm_marketing_images) follow.
+  assign is_balm = false
+  if product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
+    assign is_balm = true
+    assign balm_mode = 'first'
+    assign balm_alt = localization.country.iso_code | prepend: 'bundle_' | downcase
+    for image in product.images
+      assign img_alt = image.alt | downcase
+      if img_alt == balm_alt
+        assign balm_mode = 'alt'
+        break
+      endif
+    endfor
+    if balm_mode == 'first'
+      for image in product.images
+        assign img_alt = image.alt | downcase
+        if img_alt == 'bundle_se'
+          assign balm_mode = 'alt'
+          assign balm_alt = 'bundle_se'
+          break
+        endif
+      endfor
+    endif
+  endif
+
   assign slide_class = 'productSwiperImage swiper-slide'
   assign thumb_class = 'productThumbnail swiper-slide'
   assign slide_sizes = '(min-width: 990px) 50vw, 100vw'
@@ -116,6 +143,7 @@
             {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
             class="{{ slide_class }}">
         {%- endfor -%}
+        {%- assign balm_count = 0 -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
@@ -126,6 +154,19 @@
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
               assign show_image = true
+            endif
+            assign pimg_alt = image.alt
+            if is_balm
+              assign show_image = false
+              if balm_count < 2
+                if balm_mode == 'first' or img_alt == balm_alt
+                  assign show_image = true
+                  assign balm_count = balm_count | plus: 1
+                endif
+              endif
+              if img_alt contains 'bundle_'
+                assign pimg_alt = product.title
+              endif
             endif
             assign img_file = image.src | downcase
             if img_file contains 'magyx_math_'
@@ -138,7 +179,7 @@
               src="{{ image | image_url: width: 1500 }}"
               srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
               sizes="{{ slide_sizes }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+              alt="{%- assign fmxg_alt = pimg_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
               height="{{ image.height }}"
               width="{{ image.width }}"
               {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
@@ -198,6 +239,7 @@
             loading="lazy"
             class="{{ thumb_class }}">
         {%- endfor -%}
+        {%- assign balm_count = 0 -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
@@ -209,6 +251,19 @@
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
               assign show_image = true
             endif
+            assign pimg_alt = image.alt
+            if is_balm
+              assign show_image = false
+              if balm_count < 2
+                if balm_mode == 'first' or img_alt == balm_alt
+                  assign show_image = true
+                  assign balm_count = balm_count | plus: 1
+                endif
+              endif
+              if img_alt contains 'bundle_'
+                assign pimg_alt = product.title
+              endif
+            endif
             assign img_file = image.src | downcase
             if img_file contains 'magyx_math_'
               assign show_image = false
@@ -218,7 +273,7 @@
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 200, height: 200 }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+              alt="{%- assign fmxg_alt = pimg_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
               height="150"
               width="150"
               loading="lazy"
