@@ -26,14 +26,14 @@
 
 {%- liquid
   # Setting "Toolbar style" = pills: centred pill dropdowns (Sort + every storefront filter from Search &
-  # Discovery) + search field + product count. Port of the tryscent.co redesign (tryscent-co-fm-theme
+  # Discovery) + search field + product count.Port of the tryscent.co redesign (tryscent-co-fm-theme
   # premium-redesign: snippets/facets.liquid filter_type 'pills', snippets/pm-collection-search.liquid,
   # assets/pm-collection-search.js, assets/pm-collection-grid-loader.js, assets/pm-collection-toolbar.css).
   # Default "classic" = the toolbar and infinite scroll this theme always had, unchanged.
   # "mgx" = the magyx.co collection filter bar instead of the pills (snippets/mgx-filters.liquid,
-  # assets/mgx-filters.{js,css}, copied from the magyx.co theme): sticky pill dropdowns from 990px, one
-  # "Filtrera och sortera" pill + full-screen drawer below. Search field, infinite scroll and the product
-  # <li> data are the same as in "pills" (pm_pills is true for both; pm_mgx only swaps the filter bar).
+  # assets/mgx-filters.{js, css}, copied from the magyx.co theme): sticky pill dropdowns from 990px, one
+  # "Filtrera och sortera" pill + full-screen drawer below.Search field, infinite scroll and the product
+  # < li > data are the same as in "pills" (pm_pills is true for both; pm_mgx only swaps the filter bar).
   assign pm_pills = false
   assign pm_mgx = false
   if section.settings.toolbar_style == 'pills'
@@ -80,8 +80,11 @@
   }
 
   {%- if pm_pills -%}
-    /* The pill toolbar CSS reads the redesign's --pm-* tokens; the live theme has no global token layer, so they
-       are declared here on this section (values of assets/fmx-base.css). */
+
+    /*
+   The pill toolbar CSS reads the redesign's --pm-* tokens; the live theme has no global token layer, so they 
+   are declared here on this section (values of assets/fmx-base.css).
+*/
     .section-{{ section.id }}-padding.premium {
       --pm-ink: #232323;
       --pm-muted: #707070;
@@ -90,13 +93,17 @@
       --pm-white: #ffffff;
       --pm-fs-small: 12px;
       --pm-lh-small: 18px;
-      /* = this theme's .page-width side padding (base.css: 1.5rem, 5rem from 750px). The pill row bleeds by
-         the gutter to the screen edge; the redesign's 20 / 40 / 60 would push it 5px past the screen. */
+
+      /*
+   = this theme's .page-width side padding (base.css: 1.5rem, 5rem from 750px). The pill row bleeds by 
+   the gutter to the screen edge; the redesign's 20 / 40 / 60 would push it 5px past the screen.
+*/
       --pm-gutter: 1.5rem;
       --pm-radius-sm: 4px;
       --pm-radius-md: 8px;
       --pm-radius-pill: 999px;
-      --pm-shadow-float: 0 4px 20px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.07);
+      --pm-shadow-float: 0 4px 20px rgba(0, 0, 0, 0.1)
+      , 0 1px 3px rgba(0, 0, 0, 0.07);
       --pm-dur: 0.3s;
       --pm-ease: ease;
     }
@@ -113,8 +120,11 @@
       }
     }
 
-    /* Retailer price list under the grid (collection search, PRICE-COMPARE.md): reading width, centred; narrower
-       screens keep the page gutter. The list itself is assets/pm-frag.css. */
+
+    /*
+   Retailer price list under the grid (collection search, PRICE-COMPARE.md): reading width, centred; narrower 
+   screens keep the page gutter. The list itself is assets/pm-frag.css.
+*/
     .section-{{ section.id }}-padding .pm-cs-price .pm-price {
       max-width: 720px;
       margin: 24px auto 8px;
@@ -128,7 +138,8 @@
       padding-bottom: 16px;
     }
 
-    .section-{{ section.id }}-padding.premium .pm-mgx-search .pm-csearch {
+    .section-{{ section.id }}
+    -padding.premium .pm-mgx-search .pm-csearch {
       margin-top: 0;
     }
 
@@ -143,9 +154,9 @@
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}{% if pm_pills %} premium{% endif %}">
   {%- paginate collection.products by section.settings.products_per_page -%}
     {%- if pm_mgx -%}
-      {%- comment -%}
+      {%- comment -%} 
         magyx.co filter bar (no facets.js: assets/mgx-filters.js re-renders this section itself and swaps
-        #ProductGridContainer, #MgxFiltersBar and #MgxFiltersDrawer), then the search field.
+        #ProductGridContainer, #MgxFiltersBar and #MgxFiltersDrawer), then the search field. 
       {%- endcomment -%}
       {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
         {% render 'mgx-filters'
@@ -159,13 +170,15 @@
       {%- endif -%}
       {%- if section.settings.enable_search -%}
         <div class="pm-mgx-search page-width">
-          {% render 'pm-collection-search', st: section.settings, section_id: section.id %}
+          {% render 'pm-collection-search'
+            , st: section.settings
+            , section_id: section.id %}
         </div>
       {%- endif -%}
     {%- elsif pm_pills -%}
-      {%- comment -%}
+      {%- comment -%} 
         Pill toolbar: Sort + one pill per storefront filter, the search field, then the product count.
-        #ProductCount is required by facets.js (it swaps its HTML after every filter and sort).
+        #ProductCount is required by facets.js (it swaps its HTML after every filter and sort). 
       {%- endcomment -%}
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
@@ -188,7 +201,9 @@
         {%- endif -%}
 
         {%- if section.settings.enable_search -%}
-          {% render 'pm-collection-search', st: section.settings, section_id: section.id %}
+          {% render 'pm-collection-search'
+            , st: section.settings
+            , section_id: section.id %}
         {%- endif -%}
 
         <p class="pm-ctoolbar__count" role="status">
@@ -198,9 +213,8 @@
             {%- elsif collection.products_count == collection.all_products_count -%}
               {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
             {%- else -%}
-              {{
-                'products.facets.product_count'
-                | t: product_count: collection.products_count, count: collection.all_products_count
+              {{ 'products.facets.product_count'
+ | t: product_count: collection.products_count, count: collection.all_products_count
               }}
             {%- endif -%}
           </span>
@@ -243,14 +257,12 @@
             <h2 class="product-count__text text-body">
               <span id="ProductCountDesktop">
                 {%- if collection.results_count -%}
-                  {{
-                    'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count
+                  {{ 'templates.search.results_with_count' | t: terms: collection.terms, count: collection.results_count
                   }}
                 {%- elsif collection.products_count == collection.all_products_count -%}
                   {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
                 {%- else -%}
-                  {{
-                    'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count
+                  {{ 'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count
                   }}
                 {%- endif -%}
               </span>
@@ -263,7 +275,8 @@
 
     {%- comment -%} Setting "Show cart goals bar": Kite's cart goals, display only (snippets/ts-cart-goals.liquid) {%- endcomment -%}
     {%- if section.settings.cart_goals -%}
-      {% render 'ts-cart-goals', st: section.settings %}
+      {% render 'ts-cart-goals'
+        , st: section.settings %}
     {%- endif -%}
 
     {%- comment -%} Setting "Show combined goals bar": top bar bottle steps + Kite goals on one track (snippets/ts-goal-combo.liquid); unit_price = cheapest product on this page, places Kite markers while the cart is empty {%- endcomment -%}
@@ -278,7 +291,9 @@
           endif
         endfor
       -%}
-      {% render 'ts-goal-combo', st: section.settings, unit_price: gc_unit %}
+      {% render 'ts-goal-combo'
+        , st: section.settings
+        , unit_price: gc_unit %}
     {%- endif -%}
 
     <div class="{% if section.settings.filter_type == 'vertical' and pm_pills == false %} facets-vertical page-width{% endif %}">
@@ -309,11 +324,11 @@
           {%- break -%}
         {%- endif -%}
       {%- endfor -%}
-      {%- comment -%}
+      {%- comment -%} 
         The asset tags sit outside #ProductGridContainer on purpose: facets.js replaces
         that container's innerHTML on every filter and sort, and a script tag inserted
         through innerHTML never runs. fuel05-ugc.js arms itself and re-scans on its own,
-        so it only has to load once, here.
+        so it only has to load once, here. 
       {%- endcomment -%}
       {%- if fuel05_has_tiles -%}
         {{ 'fuel05-ugc.css' | asset_url | stylesheet_tag }}
@@ -336,8 +351,7 @@
               <h2 class="title title--primary">
                 {{ 'sections.collection_template.empty' | t -}}
                 <br>
-                {{
-                  'sections.collection_template.use_fewer_filters_html' | t: link: collection.url, class: 'underlined-link link'
+                {{ 'sections.collection_template.use_fewer_filters_html' | t: link: collection.url, class: 'underlined-link link'
                 }}
               </h2>
             </div>
@@ -379,19 +393,19 @@
                         , block: block
                         , product_position: product_position %}
                     {% elsif block.type == 'fuel04_offer_card' %}
-                      {% comment %}
+                      {% comment %} 
                         Same seam as the promo card above: the snippet owns its own
                         grid cell. Its stylesheet is not emitted here. facets.js
                         replaces #ProductGridContainer's innerHTML on every filter
                         and sort and a tag inserted that way never runs, so every
                         FUEL_04 asset loads once from the head, in
-                        snippets/fuel04-global.liquid.
+                        snippets/fuel04-global.liquid. 
                       {% endcomment %}
                       {% render 'fuel04-offer-card'
                         , block: block
                         , product_position: product_position %}
                       {% elsif block.type == 'fuel05_ugc_video' %}
-                      {%- comment -%}
+                      {%- comment -%} 
                         Page one only. Desktop emits 16 products plus 7 visible tiles per
                         page and 23 does not divide by 4, so from page two the whole grid
                         would start mid row and the tiles would land a column off the drawn
@@ -399,7 +413,7 @@
                         changing the cell count per page or moving the tiles for desktop
                         only, which then breaks mobile, where 16 plus 7 is odd as well. The
                         design draws page one, so page one is what we ship.
-
+ 
                         No audience tag setting on this block, unlike the product page one. A
                         grid cell has no product of its own to test a tag against, and the
                         tiles are only placed on collection.collection-lander-v1, which is
@@ -407,7 +421,7 @@
                         off collection.title there is either a no op or it blanks every tile,
                         and a setting labelled for product tags that quietly tests a title
                         would mislead whoever fills it in. The client's rule names product
-                        pages, "mens also for mens pages", so the filter lives there.
+                        pages, "mens also for mens pages", so the filter lives there. 
                       {%- endcomment -%}
                       {%- if paginate.current_page == 1 -%}
                         <li
@@ -457,20 +471,20 @@
                   {%- assign lazy_load = true -%}
                 {%- endif -%}
                 {%- if pm_pills -%}
-                  {%- comment -%}
+                  {%- comment -%} 
                     Search haystack (assets/pm-collection-search.js): "title | inspiration | brand | notes | family |
-                    season | occasion"; tags (occasion:, säsong:) and the handle ride along.
+                    season | occasion"; tags (occasion:, säsong:) and the handle ride along. 
                   {%- endcomment -%}
                   {%- capture pm_hay -%}
                     {{- product.title | strip }} | {{ product.metafields.custom.famous_fragrance }} | {{ product.metafields.custom.brand }} | {{ product.metafields.custom.nuta }} | {{ product.metafields.custom.fragrance_family }} | {{ product.metafields.custom.season }} | {{ product.metafields.custom.occasion }} | {{ product.metafields.custom.inspiration.value.name -}}
                   {%- endcapture -%}
                   {%- assign pm_hay = pm_hay | strip_newlines -%}
                   {%- capture pm_masked -%}{%- render 'pm-designer-masked', product: product -%}{%- endcapture -%}
-                  {%- assign pm_dk = product.metafields.custom.brand.value | append: ' ' | append: product.metafields.custom.inspiration.value.name | append: ' ' | append: product.metafields.custom.famous_fragrance | downcase | strip_newlines -%}
-                  {%- comment -%}
+                {%- assign pm_dk = product.metafields.custom.brand.value | append: ' ' | append: product.metafields.custom.inspiration.value.name | append: ' ' | append: product.metafields.custom.famous_fragrance | downcase | strip_newlines -%}
+                  {%- comment -%} 
                     Search comparator (PRICE-COMPARE.md, assets/pm-frag.js detect()): designer perfume name and house
                     (match data only, never printed as text), scent family (custom.fragrance_family, first value) and
-                    the scent: tags joined with | (same family = most shared scent tags first).
+                    the scent: tags joined with | (same family = most shared scent tags first). 
                   {%- endcomment -%}
                   {%- assign pm_fn = product.metafields.custom.inspiration.value.name | strip_newlines | strip -%}
                   {%- assign pm_fb = product.metafields.custom.brand.value | strip_newlines | strip -%}
@@ -509,10 +523,18 @@
                   data-pm-masked
                   data-pm-dk="{{ pm_dk | escape }}"
                   {% endif %}
-                  {% if pm_fn != blank %}data-pm-fn="{{ pm_fn | escape }}"{% endif %}
-                  {% if pm_fb != blank %}data-pm-fb="{{ pm_fb | escape }}"{% endif %}
-                  {% if pm_ff != blank %}data-pm-ff="{{ pm_ff | escape }}"{% endif %}
-                  {% if pm_fs != blank %}data-pm-fs="{{ pm_fs | escape }}"{% endif %}
+                  {% if pm_fn != blank %}
+                  data-pm-fn="{{ pm_fn | escape }}"
+                  {% endif %}
+                  {% if pm_fb != blank %}
+                  data-pm-fb="{{ pm_fb | escape }}"
+                  {% endif %}
+                  {% if pm_ff != blank %}
+                  data-pm-ff="{{ pm_ff | escape }}"
+                  {% endif %}
+                  {% if pm_fs != blank %}
+                  data-pm-fs="{{ pm_fs | escape }}"
+                  {% endif %}
                   {% endif %}
                   {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -533,11 +555,11 @@
                   %}
                 </li>
                 {%- if fuel04_cards_every > 0 -%}
-                  {%- comment -%}
+                  {%- comment -%} 
                     Counted from the first product of the collection, not of the page,
                     so the rhythm and the turn of the three designs carry across the
                     pages the load more button appends. Per page the count restarts at
-                    one and the third design never comes up.
+                    one and the third design never comes up. 
                   {%- endcomment -%}
                   {%- assign fuel04_cards_nth = paginate.current_offset | plus: forloop.index -%}
                   {%- assign fuel04_cards_gap = fuel04_cards_nth | modulo: fuel04_cards_every -%}
@@ -555,11 +577,11 @@
             </ul>
             {%- if paginate.pages > 1 and pm_pills -%}
               {%- if paginate.next -%}
-                {%- comment -%}
+                {%- comment -%} 
                   Infinite scroll sentinel: #load-more-btn[data-next-url] and #loading-indicator are read by
                   assets/pm-collection-grid-loader.js; keep the ids. data-pm-pages lets it fetch the remaining
                   pages in parallel for the search; data-section-id is the section instance the pages are rendered
-                  with (not the file name, so page size and settings follow the template).
+                  with (not the file name, so page size and settings follow the template). 
                 {%- endcomment -%}
                 <div class="load-more-wrapper pm-loadmore">
                   <button
@@ -571,7 +593,10 @@
                     data-section-id="{{ section.id }}"
                     tabindex="-1"
                     aria-hidden="true">{{ 'ts_l10n.visa_fler_produkter' | t }}</button>
-                  <div id="loading-indicator" class="pm-loadmore__status" role="status">
+                  <div
+                    id="loading-indicator"
+                    class="pm-loadmore__status"
+                    role="status">
                     <span class="pm-loader" aria-hidden="true"></span>
                     {{ 'ts_l10n.mcg_loading_more' | t }}
                   </div>
@@ -606,14 +631,17 @@
         {%- endif -%}
       </div>
       {%- if pm_cs_price -%}
-        {%- comment -%}
+        {%- comment -%} 
           Retailer price list for a collection search that names a designer perfume (PRICE-COMPARE.md, bottom of the
           box, under the related scents): pmFrag.renderPrices from assets/pm-collection-search.js; empty and hidden
           otherwise. Outside #ProductGridContainer, so filters and sort (facets.js / mgx-filters.js swap that
-          container) never replace it.
+          container) never replace it. 
         {%- endcomment -%}
         <div class="page-width">
-          <div class="pm-cs-price" data-pm-cs-price="{{ section.id }}" hidden></div>
+          <div
+            class="pm-cs-price"
+            data-pm-cs-price="{{ section.id }}"
+            hidden></div>
         </div>
       {%- endif -%}
     </div>
@@ -625,26 +653,26 @@
 
 {%- comment -%} Classic toolbar only: with pills, assets/pm-collection-grid-loader.js does the infinite scroll {%- endcomment -%}
 {%- unless pm_pills -%}
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
+  <script>
+      document.addEventListener("DOMContentLoaded", function () {
     console.log("Infinite scroll script loaded");
     let loading = false;
-
+    
     async function loadMoreProducts() {
       if (loading) return;
-
+    
       const loadMoreBtn = document.querySelector("#load-more-btn");
       if (!loadMoreBtn) {
         console.log("No load more button found");
         return;
       }
-
+    
       const url = loadMoreBtn.dataset.nextUrl;
       if (!url) {
         console.log("No next URL found");
         return;
       }
-
+    
       console.log("Loading products from:", url);
       loading = true;
       const loadingIndicator = document.querySelector("#loading-indicator");
@@ -652,26 +680,26 @@
         loadingIndicator.style.display = "block";
         console.log("Showing loading indicator");
       }
-
+    
       try {
         // Use section rendering for faster load - only fetch the product grid section
         const sectionUrl = url + (url.includes('?') ? '&' : '?') + 'section_id=main-collection-product-grid';
         const res = await fetch(sectionUrl);
         const text = await res.text();
         console.log("Fetched response, length:", text.length);
-
+    
         const parser = new DOMParser();
         const doc = parser.parseFromString(text, "text/html");
-
+    
         const newProducts = doc.querySelectorAll("#product-grid .grid__item");
         console.log("Found new products:", newProducts.length);
         const grid = document.querySelector("#product-grid");
-
+    
         newProducts.forEach(item => grid.appendChild(item));
-
+    
         const newNextUrl = doc.querySelector("#load-more-btn")?.dataset.nextUrl;
         console.log("New next URL:", newNextUrl);
-
+    
         if (newNextUrl) {
           loadMoreBtn.dataset.nextUrl = newNextUrl;
         } else {
@@ -679,16 +707,16 @@
           if (loadingIndicator) loadingIndicator.remove();
           console.log("No more pages");
         }
-
+    
       } catch (err) {
         console.error("Error loading products:", err);
       }
-
+    
       loading = false;
       if (loadingIndicator) loadingIndicator.style.display = "none";
       console.log("Loading complete");
     }
-
+    
     // Use Intersection Observer for efficient scroll detection
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -701,7 +729,7 @@
     }, {
       rootMargin: '100px'
     });
-
+    
     const loadMoreBtn = document.querySelector("#load-more-btn");
     if (loadMoreBtn) {
       observer.observe(loadMoreBtn);
@@ -709,11 +737,11 @@
     } else {
       console.log("Load more button not found on page load");
     }
-  });
-</script>
+      });
+  </script>
 {%- endunless -%}
 
-{% render 'mgx-guide-links' %}
+{% comment %} {% render 'mgx-guide-links' %} {% endcomment %}
 {% schema %}
   {
     "name": "t:sections.main-collection-product-grid.name",
@@ -746,8 +774,7 @@
           {
             "value": "1",
             "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"
-          },
-          {
+          }, {
             "value": "2",
             "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"
           }
@@ -759,32 +786,27 @@
         "label": "t:sections.all.colors.label",
         "info": "t:sections.all.colors.has_cards_info",
         "default": "scheme-1"
-      },
-      {
+      }, {
         "type": "header",
         "content": "t:sections.main-collection-product-grid.settings.header__3.content"
-      },
-      {
+      }, {
         "type": "select",
         "id": "image_ratio",
         "options": [
           {
             "value": "adapt",
             "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
-          },
-          {
+          }, {
             "value": "portrait",
             "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
-          },
-          {
+          }, {
             "value": "square",
             "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
           }
         ],
         "default": "adapt",
         "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
-      },
-      {
+      }, {
         "type": "select",
         "id": "image_shape",
         "options": [
@@ -803,47 +825,39 @@
           {
             "value": "chevronleft",
             "label": "t:sections.all.image_shape.options__4.label"
-          },
-          {
+          }, {
             "value": "chevronright",
             "label": "t:sections.all.image_shape.options__5.label"
-          },
-          {
+          }, {
             "value": "diamond",
             "label": "t:sections.all.image_shape.options__6.label"
-          },
-          {
+          }, {
             "value": "parallelogram",
             "label": "t:sections.all.image_shape.options__7.label"
-          },
-          {
+          }, {
             "value": "round",
             "label": "t:sections.all.image_shape.options__8.label"
           }
         ],
         "default": "default",
         "label": "t:sections.all.image_shape.label"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "show_secondary_image",
         "default": false,
         "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "show_vendor",
         "default": false,
         "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "show_rating",
         "default": false,
         "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
         "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
-      },
-      {
+      }, {
         "type": "select",
         "id": "quick_add",
         "default": "none",
@@ -852,69 +866,58 @@
           {
             "value": "none",
             "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
-          },
-          {
+          }, {
             "value": "standard",
             "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
-          },
-          {
+          }, {
             "value": "bulk",
             "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
           }
         ]
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "card_atc",
         "default": false,
         "label": "Add to cart on product cards",
         "info": "Replaces the Se doften bar with size chips (100 / 50 / 30 ml, 50 ml first) and an add to cart button. The card still opens the product page; the button adds the chosen size and opens the cart drawer."
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "show_oil_badge",
         "default": false,
         "label": "Show % perfume oil badge on cards",
         "info": "Shows \"<n>% EDP\" top right on each card, from the product metafield custom.oil_concentration. Products without the value show no badge."
-      },
-      {
+      }, {
         "type": "header",
         "content": "t:sections.main-collection-product-grid.settings.header__1.content"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "enable_filtering",
         "default": true,
         "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
         "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
-      },
-      {
+      }, {
         "type": "select",
         "id": "filter_type",
         "options": [
           {
             "value": "horizontal",
             "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
-          },
-          {
+          }, {
             "value": "vertical",
             "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
-          },
-          {
+          }, {
             "value": "drawer",
             "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
           }
         ],
         "default": "horizontal",
         "label": "t:sections.main-collection-product-grid.settings.filter_type.label"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "enable_sorting",
         "default": true,
         "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
-      },
-      {
+      }, {
         "type": "select",
         "id": "toolbar_style",
         "label": "Toolbar style",
@@ -923,140 +926,176 @@
           {
             "value": "classic",
             "label": "Classic"
-          },
-          {
+          }, {
             "value": "pills",
             "label": "Pill dropdowns"
-          },
-          {
+          }, {
             "value": "mgx",
             "label": "magyx.co filter bar"
           }
         ],
         "default": "classic"
-      },
-      {
+      }, {
         "type": "text",
         "id": "filters_clear_label",
         "label": "Remove filters link",
         "default": "Ta bort alla"
-      },
-      {
+      }, {
         "type": "text",
         "id": "filters_apply_label",
         "label": "Phone filter panel button",
         "info": "magyx.co filter bar only. The product count follows, e.g. \"Visa (23)\".",
         "default": "Visa"
-      },
-      {
+      }, {
         "type": "header",
         "content": "Search (pill toolbar)"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "enable_search",
         "default": true,
         "label": "Show the search bar",
         "info": "Filters this grid by scent name, number, brand, inspiration, family, season, occasion and tags. Loads the whole collection on first use."
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_placeholder",
         "default": "Sök märke, doft eller nr",
         "label": "Placeholder"
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_results_text",
         "default": "[count] träffar för ”[query]”",
         "label": "Results text",
         "info": "[count] and [query] are replaced."
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_result_text",
         "default": "1 träff för ”[query]”",
         "label": "Single result text"
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_empty_text",
         "default": "Ingen träff för ”[query]”. Prova med märket eller originalets namn.",
         "label": "No results text"
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_loading_text",
         "default": "Söker bland alla dofter…",
         "label": "Loading text"
-      },
-      {
+      }, {
         "type": "text",
         "id": "search_clear_label",
         "default": "Rensa sökningen",
         "label": "Clear button label"
-      },
-      { "type": "header", "content": "Combined goals bar" },
-      { "type": "checkbox", "id": "combo_goals", "default": false, "label": "Show combined goals bar", "info": "Display only, above the products. One track with the top bar's bottle discount steps (top bar > Goal line > Discount steps) and the Kite gift / free shipping goals. Hidden when neither exists for the market." },
-      { "type": "text", "id": "combo_msg_bottles", "default": "Lägg till [count] till för [reward]", "label": "Message before a discount step", "info": "[count] = bottles left, [reward] = discount label, [pct] = percent only." },
-      { "type": "text", "id": "combo_msg_gift", "default": "Handla för [amount] till för en gratis gåva", "label": "Message before a gift goal", "info": "[amount] = amount left, [reward] = gift label." },
-      { "type": "text", "id": "combo_msg_ship", "default": "Handla för [amount] till för gratis frakt", "label": "Message before the shipping goal", "info": "[amount] = amount left, [reward] = shipping label." },
-      { "type": "text", "id": "combo_msg_done", "default": "Grattis! Du har låst upp alla belöningar", "label": "Message when every reward is reached" },
-      { "type": "text", "id": "combo_label_pct", "default": "[pct] rabatt", "label": "Label of a discount step", "info": "[pct] = the step's percent from the top bar." },
-      { "type": "text", "id": "combo_label_gift", "default": "Gratis gåva", "label": "Label of a gift goal" },
-      { "type": "text", "id": "combo_label_ship", "default": "Gratis frakt", "label": "Label of the shipping goal" },
-      { "type": "text", "id": "combo_word_one", "default": "flaska", "label": "Word for 1 bottle" },
-      { "type": "text", "id": "combo_word_many", "default": "flaskor", "label": "Word for several bottles" },
-      { "type": "textarea", "id": "combo_texts_da", "label": "Combined goals bar, Danish", "default": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker", "info": "Danish texts, not read by the bar at the moment. 9 lines in the order of the Swedish fields above. Missing lines = no bar." },
-      { "type": "textarea", "id": "combo_texts_fi", "label": "Combined goals bar, Finnish", "default": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa", "info": "Finnish texts, not read by the bar at the moment. 9 lines in the order of the Swedish fields above. Missing lines = no bar." },
-      {
+      }, {
+        "type": "header",
+        "content": "Combined goals bar"
+      }, {
+        "type": "checkbox",
+        "id": "combo_goals",
+        "default": false,
+        "label": "Show combined goals bar",
+        "info": "Display only, above the products. One track with the top bar's bottle discount steps (top bar > Goal line > Discount steps) and the Kite gift / free shipping goals. Hidden when neither exists for the market."
+      }, {
+        "type": "text",
+        "id": "combo_msg_bottles",
+        "default": "Lägg till [count] till för [reward]",
+        "label": "Message before a discount step",
+        "info": "[count] = bottles left, [reward] = discount label, [pct] = percent only."
+      }, {
+        "type": "text",
+        "id": "combo_msg_gift",
+        "default": "Handla för [amount] till för en gratis gåva",
+        "label": "Message before a gift goal",
+        "info": "[amount] = amount left, [reward] = gift label."
+      }, {
+        "type": "text",
+        "id": "combo_msg_ship",
+        "default": "Handla för [amount] till för gratis frakt",
+        "label": "Message before the shipping goal",
+        "info": "[amount] = amount left, [reward] = shipping label."
+      }, {
+        "type": "text",
+        "id": "combo_msg_done",
+        "default": "Grattis! Du har låst upp alla belöningar",
+        "label": "Message when every reward is reached"
+      }, {
+        "type": "text",
+        "id": "combo_label_pct",
+        "default": "[pct] rabatt",
+        "label": "Label of a discount step",
+        "info": "[pct] = the step's percent from the top bar."
+      }, {
+        "type": "text",
+        "id": "combo_label_gift",
+        "default": "Gratis gåva",
+        "label": "Label of a gift goal"
+      }, {
+        "type": "text",
+        "id": "combo_label_ship",
+        "default": "Gratis frakt",
+        "label": "Label of the shipping goal"
+      }, {
+        "type": "text",
+        "id": "combo_word_one",
+        "default": "flaska",
+        "label": "Word for 1 bottle"
+      }, {
+        "type": "text",
+        "id": "combo_word_many",
+        "default": "flaskor",
+        "label": "Word for several bottles"
+      }, {
+        "type": "textarea",
+        "id": "combo_texts_da",
+        "label": "Combined goals bar, Danish",
+        "default": "Tilføj [count] mere og få [reward]\nKøb for [amount] mere og få en gratis gave\nKøb for [amount] mere og få gratis fragt\nTillykke! Du har låst alle belønninger op\n[pct] rabat\nGratis gave\nGratis fragt\nflaske\nflasker",
+        "info": "Danish texts, not read by the bar at the moment. 9 lines in the order of the Swedish fields above. Missing lines = no bar."
+      }, {
+        "type": "textarea",
+        "id": "combo_texts_fi",
+        "label": "Combined goals bar, Finnish",
+        "default": "Lisää vielä [count] ja saat [pct] alennusta\nOsta vielä [amount] edestä ja saat ilmaisen lahjan\nOsta vielä [amount] edestä ja saat ilmaisen toimituksen\nOnneksi olkoon! Olet avannut kaikki edut\n[pct] alennus\nIlmainen lahja\nIlmainen toimitus\npullo\npulloa",
+        "info": "Finnish texts, not read by the bar at the moment. 9 lines in the order of the Swedish fields above. Missing lines = no bar."
+      }, {
         "type": "header",
         "content": "Cart goals bar"
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "cart_goals",
         "default": false,
         "label": "Show cart goals bar",
         "info": "Display only, above the products. Goals and amounts come from the Kite progress bar (the same goals as the cart, per market): change them in Kite. Fills with the shopper's cart. Hidden where Kite has no goals."
-      },
-      {
+      }, {
         "type": "text",
         "id": "goals_msg_gift",
         "default": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
         "label": "Message before a gift goal",
         "info": "[x] = amount left."
-      },
-      {
+      }, {
         "type": "text",
         "id": "goals_msg_ship",
         "default": "Bara [x] kvar till gratis frakt!",
         "label": "Message before the shipping goal",
         "info": "[x] = amount left."
-      },
-      {
+      }, {
         "type": "text",
         "id": "goals_msg_done",
         "default": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
         "label": "Message when every goal is reached"
-      },
-      {
+      }, {
         "type": "text",
         "id": "goals_gift_label",
         "default": "Gratis 50 ml Mystery-doft",
         "label": "Label under a gift goal"
-      },
-      {
+      }, {
         "type": "text",
         "id": "goals_ship_label",
         "default": "Gratis frakt",
         "label": "Label under the shipping goal"
-      },
-      {
+      }, {
         "type": "header",
         "content": "t:sections.all.padding.section_padding_heading"
-      },
-      {
+      }, {
         "type": "range",
         "id": "padding_top",
         "min": 0,
@@ -1065,8 +1104,7 @@
         "unit": "px",
         "label": "t:sections.all.padding.padding_top",
         "default": 36
-      },
-      {
+      }, {
         "type": "range",
         "id": "padding_bottom",
         "min": 0,
@@ -1075,22 +1113,18 @@
         "unit": "px",
         "label": "t:sections.all.padding.padding_bottom",
         "default": 36
-      },
-      {
+      }, {
         "type": "header",
         "content": "Multi-buy offer cards"
-      },
-      {
+      }, {
         "type": "paragraph",
         "content": "The multi-buy gift offer as cards down the product grid, on every collection page. Hidden while the offer is switched off, and on the Swedish market only. They state the offer, they do not grant the gift."
-      },
-      {
+      }, {
         "type": "checkbox",
         "id": "fuel04_cards",
         "label": "Repeat the offer card down the grid",
         "default": true
-      },
-      {
+      }, {
         "type": "range",
         "id": "fuel04_cards_every",
         "min": 3,
@@ -1099,55 +1133,46 @@
         "default": 5,
         "label": "One card after every N products",
         "info": "Five puts three cards in the first sixteen products, the way the desktop frame draws them. The three drawn cards take turns, and they carry on through every page the grid loads."
-      },
-      {
+      }, {
         "type": "url",
         "id": "fuel04_card_url",
         "label": "Card link",
         "info": "Empty sends the card to all products."
-      },
-      {
+      }, {
         "type": "image_picker",
         "id": "fuel04_card_image",
         "label": "Photograph",
         "info": "Replaces the three drawn photographs on every card."
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_heading",
         "label": "Heading",
         "default": "Köp fler, spara mer!"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_sub_text",
         "label": "Line under the heading"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_tier_1_count",
         "label": "Tier 1 count",
         "default": "Köp 3"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_tier_1_text",
         "label": "Tier 1 reward",
         "default": "Välj en 30 ml doft GRATIS"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_tier_2_count",
         "label": "Tier 2 count",
         "default": "KÖP 5"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_tier_2_text",
         "label": "Tier 2 reward",
         "default": "Få en mysteriedoft på 100 ml på köpet"
-      },
-      {
+      }, {
         "type": "text",
         "id": "fuel04_card_cta_text",
         "label": "Button text",
@@ -1179,15 +1204,13 @@
             "type": "url",
             "id": "url",
             "label": "Card URL"
-          },
-          {
+          }, {
             "type": "text",
             "id": "button_text",
             "label": "Button Text"
           }
         ]
-      },
-      {
+      }, {
         "type": "featured_product",
         "name": "Featured Product",
         "settings": [
@@ -1195,15 +1218,13 @@
             "type": "number",
             "id": "position",
             "label": "Position"
-          },
-          {
+          }, {
             "type": "product",
             "id": "product",
             "label": "Select Product"
           }
         ]
-      },
-      {
+      }, {
         "type": "fuel04_offer_card",
         "name": "Multi-buy offer card",
         "settings": [
@@ -1225,8 +1246,7 @@
               {
                 "value": "desktop",
                 "label": "Desktop"
-              },
-              {
+              }, {
                 "value": "mobile",
                 "label": "Mobile"
               }
@@ -1242,19 +1262,16 @@
               {
                 "value": "1",
                 "label": "Bottle on denim"
-              },
-              {
+              }, {
                 "value": "2",
                 "label": "Bottle on sand"
-              },
-              {
+              }, {
                 "value": "3",
                 "label": "Bottle on knit"
               }
             ],
             "default": "1"
-          },
-          {
+          }, {
             "type": "select",
             "id": "tiers_position",
             "label": "Tier stack position",
@@ -1262,19 +1279,16 @@
               {
                 "value": "top",
                 "label": "Under the heading"
-              },
-              {
+              }, {
                 "value": "middle",
                 "label": "Middle"
-              },
-              {
+              }, {
                 "value": "bottom",
                 "label": "Above the button"
               }
             ],
             "default": "middle"
-          },
-          {
+          }, {
             "type": "select",
             "id": "button_style",
             "label": "Button style",
@@ -1282,71 +1296,60 @@
               {
                 "value": "dark",
                 "label": "Black"
-              },
-              {
+              }, {
                 "value": "light",
                 "label": "White"
               }
             ],
             "default": "dark"
-          },
-          {
+          }, {
             "type": "image_picker",
             "id": "image",
             "label": "Background image",
             "info": "Overrides the photograph above. Left empty the card keeps the one chosen there."
-          },
-          {
+          }, {
             "type": "text",
             "id": "heading",
             "label": "Heading",
             "default": "Köp fler, spara mer!"
-          },
-          {
+          }, {
             "type": "text",
             "id": "sub_text",
             "label": "Line under the heading",
             "info": "Empty by default, because the card is drawn without one."
-          },
-          {
+          }, {
             "type": "text",
             "id": "tier_1_count",
             "label": "First tier label",
             "default": "Köp 3"
-          },
-          {
+          }, {
             "type": "text",
             "id": "tier_1_text",
             "label": "First tier reward",
             "default": "Välj en 30 ml doft GRATIS"
-          },
-          {
+          }, {
             "type": "text",
             "id": "tier_2_count",
             "label": "Second tier label",
             "default": "KÖP 5"
-          },
-          {
+          }, {
             "type": "text",
             "id": "tier_2_text",
             "label": "Second tier reward",
             "default": "Få en mysteriedoft på 100 ml på köpet"
-          },
-          {
+          }, {
             "type": "text",
             "id": "cta_text",
             "label": "Button text",
             "default": "LÅS UPP DINA GÅVOR"
-          },
-          {
+          }, {
             "type": "url",
             "id": "url",
             "label": "Card URL",
             "info": "Where the whole card links to. Left empty it falls back to the all products collection, never to a card that does nothing."
           }
         ]
-      },
-      {
+      }, {
         "type": "fuel05_ugc_video",
         "name": "UGC video",
         "settings": [
@@ -1363,8 +1366,7 @@
               {
                 "value": "desktop",
                 "label": "Desktop"
-              },
-              {
+              }, {
                 "value": "mobile",
                 "label": "Mobile"
               }
@@ -1381,13 +1383,11 @@
             "id": "video_url",
             "label": "Video URL",
             "info": "Used when no video is picked above"
-          },
-          {
+          }, {
             "type": "image_picker",
             "id": "video_poster",
             "label": "Poster image"
-          },
-          {
+          }, {
             "type": "product",
             "id": "product",
             "label": "Linked product"
