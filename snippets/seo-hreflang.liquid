@@ -18,7 +18,6 @@
     assign skip = true
   endif
 -%}
-{%- comment -%}2026-12-22: only on the Swedish storefront (self reference). On da/fi the path carries a translated handle that 301s; Shopify already emits hreflang="sv" with the real URL.{%- endcomment -%}
-{%- if request.locale.iso_code == 'sv' -%}{%- unless skip -%}
+{%- unless skip -%}
     <link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ rp }}">
-{%- endunless -%}{%- endif -%}
+{%- endunless -%}
