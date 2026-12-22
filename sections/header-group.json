@@ -324,6 +324,13 @@
             "url": "shopify://collections/utique-duschgel"
           }
         },
+        "menu_item_intense": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Intense",
+            "url": "shopify://collections/intense"
+          }
+        },
         "menu_item_8Yf436": {
           "type": "menu_item",
           "settings": {
@@ -376,6 +383,7 @@
         "mega_menu_item_LAwC3B",
         "menu_item_6QUbXP",
         "menu_item_dLfQGR",
+        "menu_item_intense",
         "menu_item_8Yf436",
         "menu_item_ValjSpara",
         "menu_item_JjXgCN",
