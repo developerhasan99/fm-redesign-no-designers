@@ -21,7 +21,7 @@
 {%- endcapture -%}
 {%- if shown >= 2 -%}
 <section class="ts-related-guides page-width" style="padding:32px 16px;max-width:900px;margin:0 auto;">
-  <h2 style="font-size:1.4rem;margin:0 0 12px;">Fler guider</h2>
+  <h2 style="font-size:1.4rem;margin:0 0 12px;">{% case request.locale.iso_code %}{% when 'da' %}Flere guider{% when 'fi' %}Lisää oppaita{% else %}Fler guider{% endcase %}</h2>
   <ul style="margin:0;padding-left:20px;line-height:1.8;">{{ ts_rg_items }}</ul>
 </section>
 {%- endif -%}
