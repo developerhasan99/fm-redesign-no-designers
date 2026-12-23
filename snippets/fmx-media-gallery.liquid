@@ -39,6 +39,12 @@
   if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
     assign mi_type = 'shower_gel_marketing_images'
   endif
+  # Intense: the shared bundle_usd image(s) + the visitor's bundle_<country> image, then intense_marketing_images.
+  assign is_intense = false
+  if product.template_suffix == 'intense-pdp' or template.suffix == 'intense-pdp'
+    assign is_intense = true
+    assign mi_type = 'intense_marketing_images'
+  endif
   unless product.tags contains 'own_gallery'
     assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
     assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
@@ -158,6 +164,11 @@
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
               assign show_image = true
             endif
+            if is_intense and img_alt == curr_currency
+              assign show_image = true
+            elsif is_intense and img_alt == 'bundle_usd'
+              assign show_image = true
+            endif
             assign pimg_alt = image.alt
             if utique_std
               assign show_image = false
@@ -252,6 +263,11 @@
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
+              assign show_image = true
+            endif
+            if is_intense and img_alt == curr_currency
+              assign show_image = true
+            elsif is_intense and img_alt == 'bundle_usd'
               assign show_image = true
             endif
             assign pimg_alt = image.alt
