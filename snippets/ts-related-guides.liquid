@@ -1,0 +1,27 @@
+{%- liquid
+    assign h1 = ''
+  if template.name == 'product'
+    assign nn = product.title | split: 'No. ' | last | split: ' ' | first
+    assign h1 = 'parfym-no-' | append: nn | append: '-sa-doftar-den'
+  endif
+  assign handles = h1 | append: ',hur-valjer-man-parfym,parfym-layering,basta-parfym-under-300-kr,doftnoter-och-doftfamiljer' | split: ','
+-%}
+{%- capture ts_rg_items -%}
+  {%- assign shown = 0 -%}
+  {%- for h in handles -%}
+    {%- if shown < 4 and h != blank -%}
+      {%- assign key = 'guider/' | append: h -%}
+      {%- assign art = articles[key] -%}
+      {%- if art != blank and art.id != blank -%}
+        <li><a href="{{ art.url }}">{{ art.title | escape }}</a></li>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown >= 2 -%}
+<section class="ts-related-guides page-width" style="padding:32px 16px;max-width:900px;margin:0 auto;">
+  <h2 style="font-size:1.4rem;margin:0 0 12px;">Fler guider</h2>
+  <ul style="margin:0;padding-left:20px;line-height:1.8;">{{ ts_rg_items }}</ul>
+</section>
+{%- endif -%}
