@@ -75,15 +75,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <title>
-      {{ nd_title }}
-      {%- if current_tags %}
-        &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %}
-        &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless nd_title contains shop.name %}
-        &ndash; {{ shop.name }}{% endunless -%}
-    </title>
+    {%- assign nd_page_word = 'Page' -%}{%- if request.locale.iso_code == 'sv' -%}{%- assign nd_page_word = 'sida' -%}{%- elsif request.locale.iso_code == 'da' -%}{%- assign nd_page_word = 'side' -%}{%- elsif request.locale.iso_code == 'fi' -%}{%- assign nd_page_word = 'sivu' -%}{%- endif -%}<title>{{ nd_title | strip_newlines | strip }}{%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}{%- if current_page != 1 %} &ndash; {{ nd_page_word }} {{ current_page }}{% endif -%}{%- unless nd_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}</title>
 
     {% if nd_description != blank %}
       <meta name="description" content="{{ nd_description | escape }}">
