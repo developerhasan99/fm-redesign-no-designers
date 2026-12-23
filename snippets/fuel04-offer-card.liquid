@@ -150,14 +150,6 @@
             sizes: '(min-width: 750px) 25vw, 50vw',
             alt: ''
         }}
-      {%- else -%}
-        <img
-          class="fuel04-card__media"
-          src="{{ fuel04_photo_asset | asset_url }}"
-          width="560"
-          height="{{ fuel04_photo_h }}"
-          loading="lazy"
-          alt="">
       {%- endif -%}
       <span class="fuel04-card__head">
         {%- if fuel04_heading != blank -%}
