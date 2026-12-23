@@ -321,6 +321,12 @@
     "collection_faq": {
       "type": "collection-faq",
       "settings": {}
+    },
+    "ts_related_guides": {
+      "type": "ts-related-guides",
+      "settings": {
+        "heading": "Fler guider"
+      }
     }
   },
   "order": [
@@ -331,6 +337,7 @@
     "popular_products_F6w4h9",
     "product-grid",
     "collection_faq",
+    "ts_related_guides",
     "rich_text_fnCgkL",
     "rich_text_xNhyE6"
   ]
