@@ -1,4 +1,4 @@
-{%- layout none -%}
+{%- layout none -%}<title>{% if page.handle contains '-da' %}TryScent Danmark: llms.txt til AI-søgning{% elsif page.handle contains '-fi' %}TryScent Suomi: llms.txt tekoälyhakuun{% else %}TryScent: llms.txt för AI-sök{% endif %}</title><meta name="robots" content="noindex, follow">
 {%- assign pp = all_products['pineapple-smoke-vanilla-50-ml-1-7-fl-oz'] -%}
 {%- for v in pp.variants -%}{%- assign vt = v.title | downcase -%}{%- if vt contains '50' -%}{%- assign p50 = v.price | money_without_trailing_zeros -%}{%- elsif vt contains '100' -%}{%- assign p100 = v.price | money_without_trailing_zeros -%}{%- elsif vt contains '30' -%}{%- assign p30 = v.price | money_without_trailing_zeros -%}{%- endif -%}{%- endfor -%}
 {%- assign pgift = all_products['presentset-3x50ml-bastsaljare-366-252-275'].price | money_without_trailing_zeros -%}
