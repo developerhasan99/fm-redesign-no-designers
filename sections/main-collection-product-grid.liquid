@@ -428,6 +428,20 @@
                         </li>
                       {%- endif -%}
                     {% else %}
+                      {%- liquid
+                        # Featured product: page one only, and only in the collection / country named on the block (blank = all).
+                        assign fp_show = true
+                        if paginate.current_page > 1 or block.settings.product == blank
+                          assign fp_show = false
+                        endif
+                        if block.settings.only_collection != blank and block.settings.only_collection != collection.handle
+                          assign fp_show = false
+                        endif
+                        if block.settings.only_country != blank and block.settings.only_country != localization.country.iso_code
+                          assign fp_show = false
+                        endif
+                      -%}
+                      {%- if fp_show -%}
                       <li
                         {{ block.shopify_attributes }}
                         class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -448,6 +462,7 @@
                           , section_id: section.id
                         %}
                       </li>
+                      {%- endif -%}
                     {% endif %}
                   {% endif %}
                 {% endfor %}
@@ -1199,6 +1214,18 @@
             "type": "product",
             "id": "product",
             "label": "Select Product"
+          },
+          {
+            "type": "text",
+            "id": "only_collection",
+            "label": "Only in this collection",
+            "info": "Collection handle, for example woman. Empty = every collection using this template."
+          },
+          {
+            "type": "text",
+            "id": "only_country",
+            "label": "Only in this country",
+            "info": "Country code, for example SE. Empty = every country."
           }
         ]
       },

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Pay price (in cents) of the gift card "MAGYX presentkort", blank for every other product.
+  Two automatic discounts take one third off in the cart: "Presentkort: 250 kr GRATIS" (750 -> 500)
+  and "Presentkort: 500 kr GRATIS" (1 500 -> 1 000). If they are switched off, remove this snippet
+  and its uses in gift-card-atc and fm-grid-card.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - price: {Number} Variant price in cents
+{%- endcomment -%}
+{%- if product.id == 10471096909894 -%}{{ price | times: 2 | divided_by: 3 }}{%- endif -%}

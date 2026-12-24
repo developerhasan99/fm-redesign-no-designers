@@ -236,6 +236,15 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "blocks": {
+        "gift_card": {
+          "type": "featured_product",
+          "settings": {
+            "position": 1,
+            "product": "presentkort",
+            "only_collection": "bestseller-singles",
+            "only_country": "SE"
+          }
+        },
         "fuel05_td_1": {
           "type": "fuel05_ugc_video",
           "settings": {
@@ -362,6 +371,7 @@
         }
       },
       "block_order": [
+        "gift_card",
         "fuel05_td_1",
         "fuel05_td_2",
         "fuel05_td_3",

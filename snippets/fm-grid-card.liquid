@@ -32,6 +32,19 @@
   assign pm_price = pm_variant.price | default: product.price
   assign pm_compare = pm_variant.compare_at_price | default: 0
 
+  # Gift card: the card shows what the customer pays; the credit is struck through, as in its buy box.
+  if product.gift_card?
+    capture pm_gc_pay
+      render 'gift-card-pay-price', product: product, price: pm_variant.price
+    endcapture
+    assign pm_gc_pay = pm_gc_pay | strip
+    if pm_gc_pay != blank
+      assign pm_price = pm_gc_pay | plus: 0
+      assign pm_compare = pm_variant.price
+    endif
+    assign button_label = button_label | default: 'Se presentkortet'
+  endif
+
   assign pm_image = product.featured_image | default: product.images.first
   assign pm_fm = product.metafields.custom.fm_images.value | first
   if pm_fm != blank

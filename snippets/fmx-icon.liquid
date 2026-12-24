@@ -5,7 +5,7 @@
   Usage: {% render 'fmx-icon', icon: 'check-circle', size: 16, stroke: 1.5, class: 'pm-trust__icon' %}
   Params: icon (required), size (px, default 16), stroke (default 1.5), class (extra classes).
   Icons: check-circle, check, plus, minus, chevron-down, chevron-right, arrow-right, close,
-         truck, shield, clock, leaf, drop, star, bag, search, menu, return, sparkle, globe, heart, shuffle, layers.
+         truck, mail, shield, clock, leaf, drop, star, bag, search, menu, return, sparkle, globe, heart, shuffle, layers.
   Unknown icon name renders a plain circle so a typo is visible, never a Liquid error.
 {% endcomment %}
 {%- liquid
@@ -36,6 +36,8 @@
       <path d="M18 6 6 18M6 6l12 12"/>
     {%- when 'truck' -%}
       <path d="M1 4h14v12H1z"/><path d="M15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+    {%- when 'mail' -%}
+      <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
     {%- when 'shield' -%}
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
     {%- when 'clock' -%}

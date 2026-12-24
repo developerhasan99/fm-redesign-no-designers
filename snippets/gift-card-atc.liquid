@@ -1,0 +1,92 @@
+{%- comment -%}
+  Gift card buy box (product.gift-card): same look as snippets/fmx-variant-selector.liquid on the perfume pages.
+  Prices shown = what the customer pays after the automatic discount (snippets/gift-card-pay-price.liquid).
+  Swedish only: the card is sold in kronor and shown on the Swedish market.
+{%- endcomment -%}
+{%- liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign selected_variant = product.selected_or_first_available_variant
+-%}
+<div class="pm-size-head">
+  <h2 class="pm-eyebrow pm-size-head__label" id="gc-amount-label">Välj belopp</h2>
+  <span class="pm-size-head__hint">Gratis saldo ingår redan</span>
+</div>
+<div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="gc-amount-label">
+  {%- for variant in product.variants -%}
+    {%- capture pay_price -%}{%- render 'gift-card-pay-price', product: product, price: variant.price -%}{%- endcapture -%}
+    {%- assign price_now = pay_price | default: variant.price | plus: 0 -%}
+    <button
+      type="button"
+      class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
+      aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
+      data-variant-id="{{ variant.id }}"
+      data-slide="{{ forloop.index0 }}"
+      data-price="{{ price_now | money | escape }}"
+      data-compare-price="{% if variant.price > price_now %}{{ variant.price | money | escape }}{% endif %}">
+      <span class="pm-size__title">{{ variant.title }}</span>
+      {%- if forloop.last -%}
+        <span class="pm-size__flag pm-size__flag--value">Mest gratis saldo</span>
+      {%- endif -%}
+      <span class="pm-size__meta">{{ variant.price | money_without_trailing_zeros }} i saldo</span>
+    </button>
+  {%- endfor -%}
+</div>
+
+{%- capture pay_price -%}{%- render 'gift-card-pay-price', product: product, price: selected_variant.price -%}{%- endcapture -%}
+{%- assign price_now = pay_price | default: selected_variant.price | plus: 0 -%}
+<product-form class="product-form fmx-product-form" data-section-id="{{ section.id }}">
+  {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+    <input type="hidden" name="id" id="product-variant-id" value="{{ selected_variant.id }}" class="product-variant-id">
+    <div class="pm-subtotal">
+      <span>{{ 'ts_l10n.f62_delsumma' | t }}</span>
+      <span class="fmx-subtotal__price" id="product-price" role="status">
+        <span class="compare-price pm-subtotal__compare"{% unless selected_variant.price > price_now %} hidden{% endunless %}>{{ selected_variant.price | money }}</span>
+        <span class="current-price pm-subtotal__value">{{ price_now | money }}</span>
+      </span>
+    </div>
+    <button
+      type="submit"
+      name="add"
+      value="1"
+      class="atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc">
+      <span class="fmx-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+      {%- render 'loading-spinner' -%}
+    </button>
+    <div class="product-form__error-message-wrapper fmx-atc__error" role="alert" hidden>
+      <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+      <span class="product-form__error-message"></span>
+    </div>
+  {%- endform -%}
+</product-form>
+
+{% render 'fmx-payment-icons' %}
+{% render 'fmx-shipping-badges', product: product %}
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('#variant-selector .variant-button');
+
+    // The floating bar copies .current-price from the buy box itself (sections/floating-atc.liquid)
+    function select(button) {
+      document.getElementById('product-variant-id').value = button.dataset.variantId;
+      buttons.forEach((b) => {
+        b.classList.toggle('is-selected', b === button);
+        b.setAttribute('aria-pressed', b === button);
+      });
+      const compare = document.querySelector('#product-price .compare-price');
+      compare.textContent = button.dataset.comparePrice;
+      compare.hidden = !button.dataset.comparePrice;
+      document.querySelector('#product-price .current-price').textContent = button.dataset.price;
+      // Photos are in the same order as the amounts
+      const gallery = document.getElementById('productSwiper-{{ section.id }}');
+      if (gallery && gallery.swiper) gallery.swiper.slideTo(Number(button.dataset.slide));
+    }
+
+    buttons.forEach((button) => button.addEventListener('click', () => select(button)));
+    // ?variant= links: match the photo once the gallery exists
+    window.addEventListener('load', () => {
+      const current = document.querySelector('#variant-selector .variant-button.is-selected');
+      if (current) select(current);
+    });
+  })();
+</script>

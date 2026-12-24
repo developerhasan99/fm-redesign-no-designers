@@ -192,6 +192,15 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "blocks": {
+        "gift_card": {
+          "type": "featured_product",
+          "settings": {
+            "position": 1,
+            "product": "presentkort",
+            "only_collection": "woman",
+            "only_country": "SE"
+          }
+        },
         "featured_product_WYiyqw": {
           "type": "featured_product",
           "disabled": true,
@@ -213,6 +222,7 @@
         }
       },
       "block_order": [
+        "gift_card",
         "featured_product_WYiyqw",
         "quiz_promo_card_hA4E9G"
       ],

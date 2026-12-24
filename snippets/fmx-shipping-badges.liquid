@@ -65,7 +65,7 @@
     assign badge_ships = false
   endif
 -%}
-{%- if badge_ships -%}
+{%- if badge_ships or product.gift_card? -%}
   <style>
     .fmx-shipping-badges { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 24px 0; color: var(--pm-ink, #232323); }
     .fmx-shipping-badges__item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 6px; text-align: center; }
@@ -87,6 +87,20 @@
       .fmx-shipping-badges__text { font-size: 13px; }
     }
   </style>
+{%- endif -%}
+{%- if product.gift_card? -%}
+  {%- comment -%} Gift card: nothing ships, so the three tiles are about e-mail delivery (product.gift-card, Swedish only) {%- endcomment -%}
+  <div class="fmx-shipping-badges">
+    {%- assign gc_badges = 'mail:Skickas via e-post|bag:Gäller alla dofter i butiken|sparkle:Upp till 500 kr gratis' | split: '|' -%}
+    {%- for gc_badge in gc_badges -%}
+      {%- assign gc_parts = gc_badge | split: ':' -%}
+      <div class="fmx-shipping-badges__item">
+        <span class="fmx-shipping-badges__media">{% render 'fmx-icon', icon: gc_parts[0], size: 28, stroke: 1.5 %}</span>
+        <span class="fmx-shipping-badges__text">{{ gc_parts[1] }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- elsif badge_ships -%}
   <div class="fmx-shipping-badges">
     <div class="fmx-shipping-badges__item">
       <span class="fmx-shipping-badges__media">

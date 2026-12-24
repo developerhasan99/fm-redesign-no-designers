@@ -68,6 +68,7 @@
     endcase
   endunless
 
+  # Gift card: all its own photos (one per amount); of the shared images only the review ones, the rest is about perfume.
   assign gid = section.id | default: product.id
 
   # New theme photos (custom.fm_images, list of files) go first; the product's own photos and the marketing
@@ -123,7 +124,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-body-balm' -%}
+    {%- unless product.gift_card? or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-body-balm' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -157,7 +158,9 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
+            if product.gift_card?
+              assign show_image = true
+            elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
@@ -203,7 +206,10 @@
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
             {%- assign img_file = image | image_url: width: 150 | downcase -%}
-            {%- unless img_file contains 'magyx_math_' -%}
+            {%- assign img_skip = false -%}
+            {%- if img_file contains 'magyx_math_' -%}{%- assign img_skip = true -%}{%- endif -%}
+            {%- if product.gift_card? -%}{%- unless img_file contains 'reviews' -%}{%- assign img_skip = true -%}{%- endunless -%}{%- endif -%}
+            {%- unless img_skip -%}
               {%- assign slide_index = slide_index | plus: 1 -%}
               <img
                 src="{{ image | image_url: width: 1500 }}"
@@ -258,7 +264,9 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
+            if product.gift_card?
+              assign show_image = true
+            elsif image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
@@ -302,7 +310,10 @@
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
             {%- assign img_file = image | image_url: width: 150 | downcase -%}
-            {%- unless img_file contains 'magyx_math_' -%}
+            {%- assign img_skip = false -%}
+            {%- if img_file contains 'magyx_math_' -%}{%- assign img_skip = true -%}{%- endif -%}
+            {%- if product.gift_card? -%}{%- unless img_file contains 'reviews' -%}{%- assign img_skip = true -%}{%- endunless -%}{%- endif -%}
+            {%- unless img_skip -%}
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 200, height: 200 }}"
