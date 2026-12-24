@@ -112,6 +112,13 @@
             "row_content": "<p>Alla dofter och produkter i butiken. Allt behöver inte användas på en gång: det som blir över ligger kvar på kortet till nästa beställning.</p>"
           }
         },
+        "gc_bonus": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Får jag gratis mysteriedofter när jag köper ett presentkort?",
+            "row_content": "<p>Nej, inte när du bara köper presentkort. För att få gratis gåvor i varukorgen, till exempel mysteriedofter, behöver beställningen innehålla minst en annan fysisk produkt, till exempel en parfym. Det gratis saldot på presentkortet får du alltid.</p>"
+          }
+        },
         "gc_who": {
           "type": "collapsible_row",
           "settings": {
@@ -125,6 +132,7 @@
         "gc_value",
         "gc_when",
         "gc_use",
+        "gc_bonus",
         "gc_who"
       ],
       "settings": {
