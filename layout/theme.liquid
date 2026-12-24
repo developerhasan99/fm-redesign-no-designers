@@ -75,7 +75,26 @@
       {%- endif -%}
     {%- endif -%}
 
-    {%- assign nd_page_word = 'Page' -%}{%- if request.locale.iso_code == 'sv' -%}{%- assign nd_page_word = 'sida' -%}{%- elsif request.locale.iso_code == 'da' -%}{%- assign nd_page_word = 'side' -%}{%- elsif request.locale.iso_code == 'fi' -%}{%- assign nd_page_word = 'sivu' -%}{%- endif -%}<title>{{ nd_title | strip_newlines | strip }}{%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}{%- if current_page != 1 %} &ndash; {{ nd_page_word }} {{ current_page }}{% endif -%}{%- unless nd_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}</title>
+    {%- assign nd_page_word = 'Page' -%}{%- if request.locale.iso_code == 'sv' -%}{%- assign nd_page_word = 'sida' -%}{%- elsif request.locale.iso_code == 'da' -%}{%- assign nd_page_word = 'side' -%}{%- elsif request.locale.iso_code == 'fi' -%}{%- assign nd_page_word = 'sivu' -%}{%- endif -%}
+    {%- comment -%} 24 Dec: fallback metas for policy pages and paginated blogs (DA crawl fix) {%- endcomment -%}
+    {%- if nd_description == blank and request.page_type == 'policy' -%}
+      {%- case request.locale.iso_code -%}
+        {%- when 'da' -%}{%- assign nd_description = page_title | append: ' hos TryScent: læs vores vilkår for køb, levering, returnering og 60 dages duftgaranti.' -%}
+        {%- when 'fi' -%}{%- assign nd_description = page_title | append: ' – TryScent: lue ostamisen, toimituksen, palautusten ja 60 päivän tuoksutakuun ehdot.' -%}
+        {%- else -%}{%- assign nd_description = page_title | append: ' hos TryScent: läs våra villkor för köp, leverans, retur och 60 dagars doftgaranti.' -%}
+      {%- endcase -%}
+    {%- endif -%}
+    {%- if request.page_type == 'blog' and current_page != 1 -%}
+      {%- if nd_description == blank -%}
+        {%- case request.locale.iso_code -%}
+          {%- when 'da' -%}{%- assign nd_description = 'Guider om parfume fra TryScent: dufte, noter og tips til at vælge den rigtige duft.' -%}
+          {%- when 'fi' -%}{%- assign nd_description = 'TryScentin hajuvesioppaat: tuoksut, nuotit ja vinkit oikean tuoksun valintaan.' -%}
+          {%- else -%}{%- assign nd_description = 'Guider om parfym från TryScent: dofter, noter och tips för att välja rätt doft.' -%}
+        {%- endcase -%}
+      {%- endif -%}
+      {%- capture nd_pg -%} – {{ nd_page_word | capitalize }} {{ current_page }}{%- endcapture -%}
+      {%- assign nd_description = nd_description | append: nd_pg -%}
+    {%- endif -%}<title>{{ nd_title | strip_newlines | strip }}{%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}{%- if current_page != 1 %} &ndash; {{ nd_page_word }} {{ current_page }}{% endif -%}{%- unless nd_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}</title>
 
     {% if nd_description != blank %}
       <meta name="description" content="{{ nd_description | escape }}">
