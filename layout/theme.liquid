@@ -92,8 +92,7 @@
           {%- else -%}{%- assign nd_description = 'Guider om parfym från TryScent: dofter, noter och tips för att välja rätt doft.' -%}
         {%- endcase -%}
       {%- endif -%}
-      {%- capture nd_pg -%} – {{ nd_page_word | capitalize }} {{ current_page }}{%- endcapture -%}
-      {%- assign nd_description = nd_description | append: nd_pg -%}
+      {%- assign nd_description = nd_description | append: ' – ' | append: nd_page_word | capitalize | append: ' ' | append: current_page -%}
     {%- endif -%}<title>{{ nd_title | strip_newlines | strip }}{%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}{%- if current_page != 1 %} &ndash; {{ nd_page_word }} {{ current_page }}{% endif -%}{%- unless nd_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}</title>
 
     {% if nd_description != blank %}
