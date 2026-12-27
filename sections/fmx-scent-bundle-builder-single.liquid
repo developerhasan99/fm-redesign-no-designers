@@ -49,6 +49,9 @@
   assign b_paid = b_total | minus: b_discount_qty
   assign b_percent = st.discount_percent | plus: 0
   assign b_ribbon = 'Köp ' | append: b_paid | append: ', få ' | append: b_discount_qty | append: ' till med ' | append: b_percent | append: '% rabatt'
+  if request.locale.iso_code == "da"
+    assign b_ribbon = 'Køb ' | append: b_paid | append: ', få ' | append: b_discount_qty | append: ' mere med ' | append: b_percent | append: '% rabat'
+  endif
 
   assign parent_variant = product.selected_or_first_available_variant
   assign parent_price = parent_variant.price | default: 0
@@ -260,6 +263,7 @@
   {%- endcapture -%}
   {%- capture fmx_fc_sort -%}
     {%- assign fmx_sorts = '|Bästsäljare;title-ascending|Alfabetiskt, A-Ö;title-descending|Alfabetiskt, Ö-A;price-ascending|Pris: lägst först;price-descending|Pris: högst först' | split: ';' -%}
+    {%- if request.locale.iso_code == "da" -%}{%- assign fmx_sorts = '|Bestsellere;title-ascending|Alfabetisk, A-Å;title-descending|Alfabetisk, Å-A;price-ascending|Pris: lavest først;price-descending|Pris: højest først' | split: ';' -%}{%- endif -%}
     {%- for s in fmx_sorts -%}
       {%- assign s_parts = s | split: '|' -%}
       {%- assign s_value = s_parts[0] | default: '' -%}
@@ -281,6 +285,7 @@
   {%- endcapture -%}
   {%- capture fmx_fc_gender -%}
     {%- assign fmx_genders = 'men|För män;women|För kvinnor;unisex|Unisex' | split: ';' -%}
+    {%- if request.locale.iso_code == "da" -%}{%- assign fmx_genders = 'men|Til mænd;women|Til kvinder;unisex|Unisex' | split: ';' -%}{%- endif -%}
     {%- for g in fmx_genders -%}
       {%- assign g_parts = g | split: '|' -%}
       <label class="fmx-fc__opt" x-show="genderOptions.indexOf('{{ g_parts[0] }}') > -1" :class="{ 'is-off': fcIsOff('gender', '{{ g_parts[0] }}') }">
@@ -291,6 +296,7 @@
     {%- endfor -%}
   {%- endcapture -%}
   {%- assign fmx_fc_groups = 'sort|Sortera;occasion|Tillfälle;gender|Kön' | split: ';' -%}
+  {%- if request.locale.iso_code == "da" -%}{%- assign fmx_fc_groups = 'sort|Sortér;occasion|Lejlighed;gender|Køn' | split: ';' -%}{%- endif -%}
 
   <div
     class="sbb-controls fmx-fc"
@@ -323,25 +329,25 @@
       {%- endfor -%}
       <button type="button" class="fmx-fc__pill fmx-fc__reset" :disabled="!fcActive" @click="clearAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        <span>Rensa alla</span>
+        <span>{%- if request.locale.iso_code == "da" -%}Ryd alle{%- else -%}Rensa alla{%- endif -%}</span>
       </button>
     </div>
 
     <div class="fmx-fc__mbar">
       <button type="button" class="fmx-fc__trigger" @click="fcDrawer = true">
-        <span>Filtrera och sortera</span>
+        <span>{%- if request.locale.iso_code == "da" -%}Filtrér og sortér{%- else -%}Filtrera och sortera{%- endif -%}</span>
         <span x-show="fcActiveCount" x-cloak x-text="'(' + fcActiveCount + ')'"></span>
       </button>
       <button type="button" class="fmx-fc__mreset" x-show="fcActive" x-cloak @click="clearAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        <span>Rensa alla</span>
+        <span>{%- if request.locale.iso_code == "da" -%}Ryd alle{%- else -%}Rensa alla{%- endif -%}</span>
       </button>
     </div>
 
-    <div class="fmx-fc__drawer" role="dialog" aria-modal="true" aria-label="Filtrera och sortera" x-show="fcDrawer" x-cloak>
+    <div class="fmx-fc__drawer" role="dialog" aria-modal="true" aria-label="{%- if request.locale.iso_code == "da" -%}Filtrér og sortér{%- else -%}Filtrera och sortera{%- endif -%}" x-show="fcDrawer" x-cloak>
       <div class="fmx-fc__head">
-        <span class="fmx-fc__title">Filtrera och sortera</span>
-        <button type="button" class="fmx-fc__x" aria-label="Stäng" @click="fcDrawer = false">
+        <span class="fmx-fc__title">{%- if request.locale.iso_code == "da" -%}Filtrér og sortér{%- else -%}Filtrera och sortera{%- endif -%}</span>
+        <button type="button" class="fmx-fc__x" aria-label="{%- if request.locale.iso_code == "da" -%}Luk{%- else -%}Stäng{%- endif -%}" @click="fcDrawer = false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
@@ -370,7 +376,7 @@
           <span>{{ 'ts_l10n.visa' | t }}</span>
           <span x-text="'(' + filtered.length + ')'"></span>
         </button>
-        <button type="button" class="fmx-fc__clearlink" x-show="fcActive" x-cloak @click="clearAll()">Rensa alla</button>
+        <button type="button" class="fmx-fc__clearlink" x-show="fcActive" x-cloak @click="clearAll()">{%- if request.locale.iso_code == "da" -%}Ryd alle{%- else -%}Rensa alla{%- endif -%}</button>
       </div>
     </div>
 
@@ -666,7 +672,7 @@
           return '';
         },
         genderLabel(key) {
-          return key === 'men' ? 'För män' : key === 'women' ? 'För kvinnor' : key === 'unisex' ? 'Unisex' : '';
+          return key === 'men' ? '{%- if request.locale.iso_code == "da" -%}Til mænd{%- else -%}För män{%- endif -%}' : key === 'women' ? '{%- if request.locale.iso_code == "da" -%}Til kvinder{%- else -%}För kvinnor{%- endif -%}' : key === 'unisex' ? 'Unisex' : '';
         },
         get genderOptions() {
           var self = this;
@@ -760,7 +766,7 @@
         get searchStatus() {
           var n = this.filtered.length;
           var q = this.q.trim();
-          return n + (n === 1 ? ' träff' : ' träffar') + ' för ”' + q + '”';
+          return n + (n === 1 ? '{%- if request.locale.iso_code == "da" -%} resultat{%- else -%} träff{%- endif -%}' : '{%- if request.locale.iso_code == "da" -%} resultater{%- else -%} träffar{%- endif -%}') + '{%- if request.locale.iso_code == "da" -%} for ”{%- else -%} för ”{%- endif -%}' + q + '”';
         },
         get visible() {
           var list = this.filtered;
