@@ -126,8 +126,8 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#14502f",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Mellandagsrean är här  |  30\u00a0% RABATT PÅ HELA VARUKORGEN",
-        "prepend_text": "",
+        "top_banner_text": "Mellandagsrean är här  |  30 % RABATT PÅ HELA VARUKORGEN",
+        "prepend_text": "Frakten återupptas den 28.12!",
         "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
         "link": "",
@@ -183,57 +183,57 @@
         },
         "nav_family_woody": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🪵",
             "label": "Träig",
             "url": "/collections/all/scent-woody"
-          },
-          "disabled": true
+          }
         },
         "nav_family_floral": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🌸",
             "label": "Blommig",
             "url": "/collections/all/scent-floral"
-          },
-          "disabled": true
+          }
         },
         "nav_family_fresh": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🌊",
             "label": "Fräsch",
             "url": "/collections/all/scent-fresh"
-          },
-          "disabled": true
+          }
         },
         "nav_family_oriental": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🌙",
             "label": "Orientalisk",
             "url": "/collections/all/scent-oriental"
-          },
-          "disabled": true
+          }
         },
         "nav_family_fruity": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🍑",
             "label": "Fruktig",
             "url": "/collections/all/scent-fruity"
-          },
-          "disabled": true
+          }
         },
         "nav_family_spicy": {
           "type": "nav_family",
+          "disabled": true,
           "settings": {
             "emoji": "🌶️",
             "label": "Kryddig",
             "url": "/collections/all/scent-spicy"
-          },
-          "disabled": true
+          }
         },
         "nav_deal_3x50": {
           "type": "nav_deal",
@@ -324,18 +324,18 @@
             "url": "shopify://collections/utique-duschgel"
           }
         },
-        "menu_item_intense": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Intense",
-            "url": "shopify://collections/intense"
-          }
-        },
         "menu_item_8Yf436": {
           "type": "menu_item",
           "settings": {
             "label": "Bästsäljare",
             "url": "shopify://collections/bestseller-singles"
+          }
+        },
+        "menu_item_intense": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Intense",
+            "url": "shopify://collections/intense"
           }
         },
         "menu_item_ValjSpara": {
