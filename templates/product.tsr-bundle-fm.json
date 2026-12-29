@@ -409,6 +409,16 @@
         "padding_bottom": 8
       }
     },
+    "fmx_product_faq": {
+      "type": "fmx-product-faq",
+      "disabled": true,
+      "settings": {
+        "heading": "Vanliga frågor om doften",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "fmx_product_rail": {
       "type": "fmx-product-rail",
       "settings": {
@@ -1112,6 +1122,7 @@
   },
   "order": [
     "main",
+    "fmx_product_faq",
     "fmx_product_rail",
     "fmx_faq",
     "fmx_scent_notes",
