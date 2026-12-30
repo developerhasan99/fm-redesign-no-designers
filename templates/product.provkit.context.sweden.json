@@ -15,7 +15,56 @@
   "sections": {
     "pk_hero": {
       "settings": {
-        "badge_value": "340 kr"
+        "badge_value": "340 kr",
+        "note_text": "Du får hela 340 kr tillbaka som rabattkod på ditt nästa köp över 599 kr."
+      }
+    },
+    "pk_steps": {
+      "blocks": {
+        "step_3": {
+          "settings": {
+            "title": "Få 340 kr tillbaka",
+            "text": "Handlar du för 599 kr eller mer vid nästa köp får du hela 340 kr tillbaka. Koden gäller i 30 dagar från köpet."
+          }
+        }
+      }
+    },
+    "pk_why": {
+      "settings": {
+        "heading": "Hela 340 kr <em>tillbaka</em> på ditt nästa köp",
+        "text": "<p>Du får en rabattkod via mejl när provkitet har skickats. Handlar du för 599 kr eller mer vid ditt nästa köp drar koden av hela 340 kr. Så när du hittat din doft har provkitet i praktiken kostat dig ingenting.</p>"
+      },
+      "blocks": {
+        "pill_1": {
+          "settings": {
+            "text": "Rabattkod via mejl"
+          }
+        }
+      }
+    },
+    "pk_faq": {
+      "blocks": {
+        "q_2": {
+          "settings": {
+            "question": "Hur får jag 340 kr tillbaka?",
+            "answer": "<p>Du betalar 340 kr för provkitet. Du får en rabattkod via mejl när provkitet har skickats. Handlar du för 599 kr eller mer vid ditt nästa köp drar koden av hela 340 kr. Koden gäller i 30 dagar från köpet och kan användas en gång per kund. Provkitet i sig är inte rabatterat.</p>"
+          }
+        },
+        "q_3": {
+          "settings": {
+            "answer": "<p>Då har du testat tio dofter hemma för 340 kr och sluppit chansa på en hel flaska.</p>"
+          }
+        },
+        "q_6": {
+          "settings": {
+            "answer": "<p>Ja. Beställ provkitet och ge det vidare. Rabattkoden mejlas till dig som beställer och gäller med samma mejladress som vid köpet. Varje kod kan användas en gång per kund.</p>"
+          }
+        }
+      }
+    },
+    "pk_final": {
+      "settings": {
+        "heading": "Hitta din doft. <em>Få tillbaka 340 kr.</em>"
       }
     }
   }
