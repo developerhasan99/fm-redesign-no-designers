@@ -130,6 +130,31 @@
   </div>
 
   <div class="pm-card__body">
+    {%- assign pm_rating = product.metafields.reviews.rating.value -%}
+    {%- assign pm_rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+    {%- if pm_rating != blank and pm_rating_count > 0 -%}
+      {%- liquid
+        # Thousands separator: comma in English, non-breaking space elsewhere (4,543 / 4 543)
+        assign pm_count_text = pm_rating_count
+        if pm_rating_count > 999
+          assign pm_count_sep = '&nbsp;'
+          if request.locale.iso_code contains 'en'
+            assign pm_count_sep = ','
+          endif
+          assign pm_count_rest = pm_rating_count | modulo: 1000 | prepend: '00' | slice: -3, 3
+          assign pm_count_text = pm_rating_count | divided_by: 1000 | append: pm_count_sep | append: pm_count_rest
+        endif
+      -%}
+      <div class="pm-card__rating">
+        <span
+          class="pm-card__stars"
+          role="img"
+          aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: pm_rating.rating, rating_max: pm_rating.scale_max }}"
+          style="--pm-rating-pct: {{ pm_rating.rating | times: 100.0 | divided_by: pm_rating.scale_max }}%"
+        ></span>
+        <span>({{ pm_count_text }})</span>
+      </div>
+    {%- endif -%}
     <h3 class="pm-card__title">{{ product.title | escape }}</h3>
     <span class="pm-card__rule" aria-hidden="true"></span>
     {%- if pm_show_insp -%}

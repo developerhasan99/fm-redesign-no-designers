@@ -540,14 +540,14 @@
   }
 }
 
-/* 10. Judge.me stars under the title (snippets/product-card.liquid, show_rating; port of the tryscent.eu
-       mgx-card-rating): five stars filled to the rating in ink on line, then the muted "(count)".
+/* 10. Review stars above the title (snippets/fm-grid-card.liquid, reviews.rating metafields; port of the tryscent.eu
+       mgx-card-rating): five stars filled to the rating in gold on line, then the muted "(count)".
        Scoped to --product so the megamenu card's own .pm-card__rating (pm-stars) is untouched. */
 .premium .pm-card--product .pm-card__rating {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 6px 0 0;
+  margin: 0 0 6px;
   font-size: 11px;
   line-height: 1;
   color: var(--pm-muted);
@@ -564,7 +564,7 @@
 
 .premium .pm-card--product .pm-card__stars::before {
   content: "\2605\2605\2605\2605\2605";
-  background: linear-gradient(90deg, var(--pm-ink) var(--pm-rating-pct), var(--pm-line) var(--pm-rating-pct));
+  background: linear-gradient(90deg, var(--pm-gold) var(--pm-rating-pct), var(--pm-line) var(--pm-rating-pct));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
