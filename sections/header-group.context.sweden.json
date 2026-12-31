@@ -12,5 +12,12 @@
     "market": "sweden"
   },
   "parent": "header-group.json",
-  "sections": {}
+  "sections": {
+    "offer_timebar_xLgmJd": {
+      "settings": {
+        "top_banner_text": "Mellandagsrea – 30 % på allt"
+      },
+      "blocks": {}
+    }
+  }
 }
