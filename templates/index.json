@@ -179,14 +179,28 @@
         "custom_css": ""
       }
     },
-    "home_hero_banner_qmaB3G": {
-      "type": "home-hero-banner",
+    "homepage_hero_rN7kza": {
+      "type": "homepage-hero",
       "disabled": true,
-      "name": "Home Hero Banner",
+      "name": "Homepage Hero",
       "settings": {
-        "image": "shopify://shop_images/desktop_offer.png",
-        "mobile_image": "shopify://shop_images/mobile_offer.png",
-        "link": "shopify://products/4-x-30ml-perfume-bottles"
+        "background_color": "#faf9f6",
+        "background_image": "shopify://shop_images/Twilight_Magyx_Perfume_on_Wet_Rocks.png",
+        "mobile_background_image": "shopify://shop_images/Midnight_Slate_Reflections_Perfume_Bottle.png",
+        "review_text": "Över 10 000 kunder har redan tagit reda på svaret.",
+        "title": "Dina favoritdofter för mindre",
+        "title_color": "#ffffff",
+        "subtitle": "Handla dina favoritdofter till ännu bättre priser! Och spara ännu mer med paketdeals!",
+        "subtitle_color": "#ebebeb",
+        "button_text": "Hitta din favoritparfym",
+        "button_link": "https://tryscent.co/#quiz",
+        "secondary_button_text": "Bästsäljare",
+        "secondary_button_link": "shopify://collections/bestseller-singles",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mobile_padding_top": 36,
+        "mobile_padding_bottom": 48,
+        "custom_css": "@media (max-width: 767px) {\n .hero__buttons {\n padding-top: 250px;\n}\n}"
       }
     },
     "marquee_labels_RLdqpN": {
@@ -1307,7 +1321,7 @@
     "insta_story",
     "black_friday_hero",
     "homepage_hero_GDeBtq",
-    "home_hero_banner_qmaB3G",
+    "homepage_hero_rN7kza",
     "marquee_labels_RLdqpN",
     "custom_liquid_tstrust",
     "feature_highlights_wfUacV",

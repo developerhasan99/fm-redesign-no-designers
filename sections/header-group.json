@@ -147,6 +147,7 @@
       "blocks": {
         "nav_category_gifts": {
           "type": "nav_category",
+          "disabled": true,
           "settings": {
             "label": "Presentguide",
             "collection": "",
@@ -261,6 +262,7 @@
         },
         "menu_item_Presenter": {
           "type": "menu_item",
+          "disabled": true,
           "settings": {
             "label": "Presenter",
             "url": "shopify://pages/presentguide"
