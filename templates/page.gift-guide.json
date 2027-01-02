@@ -23,9 +23,9 @@
         "mobile_focus": "bottom",
         "eyebrow": "Presentguiden 2026",
         "heading": "Doftpresenter som faktiskt används",
-        "text": "Svårt att hitta present till någon du älskar? Vi fixar det!\nVåra färdiga paket tar bort gissandet och ger dig våra bästsäljande dofter.\nDe är dessutom 33% billigare än ordinarie pris, vilket betyder att du får en doft gratis!\nOch vill du ha mer kan du skapa ditt eget paket och spara 30%!",
+        "text": "Svårt att hitta present till någon du älskar? Vi fixar det!\nVåra färdiga paket tar bort gissandet och ger dig våra bästsäljande dofter.\nDe är dessutom 33% billigare än ordinarie pris, vilket betyder att du får en doft gratis!\nOch vill du ha mer kan du skapa ditt eget paket och få 2+1 gratis!",
         "button_1_label": "Se presentseten",
-        "button_2_label": "Skapa ditt set, spara 30%",
+        "button_2_label": "Skapa ditt set, 2+1 gratis",
         "rating_text": "[rating]/5 baserat på [count] recensioner"
       }
     },
@@ -387,7 +387,7 @@
       "settings": {
         "anchor": "skapa-eget",
         "discount_steps": "2:30,5:40",
-        "flat_text": "30% rabatt på hela varukorgen",
+        "flat_text": "2+1 GRATIS! Obegränsat antal gånger!",
         "discount_collections": "lagerforsaljning,black-utique",
         "image": "shopify://shop_images/gg-julset-3x50ml-v2.jpg",
         "image_product": "3-x-50ml-doftgarderob-429",
@@ -397,7 +397,7 @@
         "pool_extra": "black-utique:100ml",
         "eyebrow": "Skapa eget",
         "heading": "Skapa ditt eget set",
-        "text": "Lägg så många 50 ml-dofter i varukorgen som du vill. Julrea: 30% rabatt på hela varukorgen.",
+        "text": "Lägg så många 50 ml-dofter i varukorgen som du vill. För var tredje doft får du den billigaste gratis.",
         "bottle_label": "Flaska",
         "inspired_word": "Inspirerad av",
         "presets_label": "Lägg till ett färdigt presentset",
