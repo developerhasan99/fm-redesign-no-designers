@@ -141,6 +141,7 @@
     },
     "homepage_hero_GDeBtq": {
       "type": "homepage-hero",
+      "disabled": true,
       "name": "Homepage Hero",
       "settings": {
         "layout": "overlay",
@@ -167,6 +168,7 @@
         "subtitle": "Spara ännu mer med våra paket.",
         "subtitle_color": "#3a3a3a",
         "star_color": "#d4a72c",
+        "button_color": "",
         "button_text": "Hitta din favoritparfym",
         "button_link": "https://tryscent.co/#quiz",
         "secondary_button_text": "Presentguide",
@@ -180,7 +182,6 @@
     },
     "homepage_hero_rN7kza": {
       "type": "homepage-hero",
-      "disabled": true,
       "name": "Homepage Hero",
       "settings": {
         "layout": "overlay",
@@ -206,6 +207,8 @@
         "title_color": "#ffffff",
         "subtitle": "Handla dina favoritdofter till ännu bättre priser! Och spara ännu mer med paketdeals!",
         "subtitle_color": "#ebebeb",
+        "star_color": "",
+        "button_color": "",
         "button_text": "Hitta din favoritparfym",
         "button_link": "https://tryscent.co/#quiz",
         "secondary_button_text": "Bästsäljare",
