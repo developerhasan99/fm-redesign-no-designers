@@ -1,0 +1,125 @@
+{%- comment -%}
+  Scent filter: pick who it is for, an occasion and / or a scent family; the product grid below shows what fits.
+  Look of federicomahora.co's "Lander: scent finder". Put it on a collection template above the product grid, with that grid's
+  toolbar style set to "Pill dropdowns" and its own filters off.
+  Family = custom.fragrance_family, occasion = custom.occasion, gender = custom.gender. A block groups one or more of those values.
+{%- endcomment -%}
+{{ 'pm-s-scent-filter.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pm-scent-filter.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign families = section.blocks | where: 'type', 'family'
+  assign occasions = section.blocks | where: 'type', 'occasion'
+  assign genders = section.blocks | where: 'type', 'gender'
+-%}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="gradient color-{{ section.settings.color_scheme }}">
+  <div class="pm-sf page-width section-{{ section.id }}-padding" data-pm-scent-filter data-one="{{ 'products.facets.product_count_simple' | t: count: 1 | escape }}">
+    <h2 class="pm-sf__title">{{ section.settings.heading }}</h2>
+
+    <div class="pm-sf__rows">
+      {%- if occasions.size > 0 -%}
+        <div>
+          <p class="pm-sf__label" id="pm-sf-occasion">{{ section.settings.occasion_label }}</p>
+          <div class="pm-sf__tabs" role="group" aria-labelledby="pm-sf-occasion">
+            <button type="button" class="pm-sf__tab" data-group="occasion" data-values="" aria-pressed="true">{{ section.settings.any_label }}</button>
+            {%- for block in occasions -%}
+              <button type="button" class="pm-sf__tab" data-group="occasion" data-values="{{ block.settings.values | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.name }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if genders.size > 0 -%}
+        <div>
+          <p class="pm-sf__label" id="pm-sf-gender">{{ section.settings.gender_label }}</p>
+          <div class="pm-sf__tabs" role="group" aria-labelledby="pm-sf-gender">
+            <button type="button" class="pm-sf__tab" data-group="gender" data-values="" aria-pressed="true">{{ section.settings.anyone_label }}</button>
+            {%- for block in genders -%}
+              <button type="button" class="pm-sf__tab" data-group="gender" data-values="{{ block.settings.values | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.name }}</button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if families.size > 0 -%}
+      <p class="pm-sf__label" id="pm-sf-family">{{ section.settings.family_label }}</p>
+      <div class="pm-sf__families" role="group" aria-labelledby="pm-sf-family">
+        {%- for block in families -%}
+          <button type="button" class="pm-sf__family" data-group="family" data-values="{{ block.settings.values | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="900" height="509" loading="lazy" style="object-position: {{ block.settings.position }}% 50%">
+            {%- endif -%}
+            <span class="pm-sf__family-text">
+              <strong>{{ block.settings.name }}</strong>
+              <span>{{ block.settings.text }}</span>
+              {%- if block.settings.best != blank -%}<span class="pm-sf__best">{{ block.settings.best }}</span>{%- endif -%}
+            </span>
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Scent filter",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Choose <em>your scent:</em>" },
+    { "type": "text", "id": "occasion_label", "label": "Occasion label", "default": "Where will you wear it?" },
+    { "type": "text", "id": "any_label", "label": "All occasions button", "default": "Any occasion" },
+    { "type": "text", "id": "gender_label", "label": "Gender label", "default": "Who is it for?" },
+    { "type": "text", "id": "anyone_label", "label": "Everyone button", "default": "Everyone" },
+    { "type": "text", "id": "family_label", "label": "Family label", "default": "Pick a scent family" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "family",
+      "name": "Scent family",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "text", "label": "Smells of" },
+        { "type": "text", "id": "best", "label": "Best for" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "range", "id": "position", "min": 0, "max": 100, "step": 5, "unit": "%", "label": "Photo position, left to right", "default": 50 },
+        { "type": "text", "id": "values", "label": "Product families", "info": "Values of the product field Fragrance family, separated by commas." }
+      ]
+    },
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "values", "label": "Product occasions", "info": "Values of the product field Occasion, separated by commas." }
+      ]
+    },
+    {
+      "type": "gender",
+      "name": "Gender",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "values", "label": "Product genders", "info": "Values of the product field Gender, separated by commas." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Scent filter" }]
+}
+{% endschema %}

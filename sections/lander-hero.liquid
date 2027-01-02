@@ -43,6 +43,17 @@
     letter-spacing:-.9px;
     color:#121212;
   }
+  .ts-hero-custom .ts-hero-bullets{
+    max-width:520px;
+    margin:0;
+    padding-left:20px;
+    font-size:17px;
+    font-weight:500;
+    line-height:1.5;
+    text-align:left;
+    color:#121212;
+  }
+  .ts-hero-custom .ts-hero-bullets li + li{margin-top:10px}
   .ts-hero-custom .ts-category-line{
     max-width:670px;
     margin-bottom:14px;
@@ -95,6 +106,7 @@
       font-size:30px;
       margin-bottom:18px;
     }
+    .ts-hero-custom .ts-hero-bullets{font-size:16px}
     .ts-hero-custom .ts-category-line,
     .ts-hero-custom .ts-expert-line{
       margin-inline:auto;
@@ -125,6 +137,16 @@
 
         {% if section.settings.title != blank %}
           <h1>{{ section.settings.title }}</h1>
+        {% endif %}
+
+        {%- assign bullets = section.settings.bullets | strip | newline_to_br | split: '<br />' -%}
+        {% if bullets.size > 0 %}
+          <ul class="ts-hero-bullets">
+            {%- for bullet in bullets -%}
+              {%- assign bullet = bullet | strip -%}
+              {%- if bullet != blank -%}<li>{{ bullet }}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
         {% endif %}
 
         {% if section.settings.category_line != blank %}
@@ -158,6 +180,12 @@
         "id": "title",
         "label": "Title",
         "default": "Hitta doften som får dem att tänka på dig."
+      },
+      {
+        "type": "textarea",
+        "id": "bullets",
+        "label": "Bullet points",
+        "info": "One per line. Empty hides the list."
       },
       {
         "type": "text",

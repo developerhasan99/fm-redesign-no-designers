@@ -1,0 +1,551 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": false,
+        "description_more_label": "Läs mer",
+        "description_less_label": "Läs mindre",
+        "show_collection_image": false,
+        "show_photo": false,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "custom_liquid_K7nAnN": {
+      "type": "lander-hero",
+      "settings": {
+        "rating_text": "Älskad av fler än 10 000 kunder i hela landet",
+        "title": "Äntligen en dupe som inte är som alla andra",
+        "category_line": "",
+        "expert_line": "",
+        "microcopy": "",
+        "background_color": "#faf9f6",
+        "bg_image": "shopify://shop_images/MAGYX_Site_Header.webp",
+        "bg_mobile_image": "shopify://shop_images/MAGYX_Site_Header_Mobile_A.webp",
+        "mobile_bg_position": "center top",
+        "mobile_bg_zoom": 100,
+        "mobile_background": "",
+        "custom_css": "@media (min-width:466px) and (max-width:700px){background-position:0 0,center bottom,0 0;.ts-hero-inner{padding-bottom:calc(77vw + 20px)} } h1{text-wrap:balance} @media (max-width:465px){.ts-hero-inner{padding-bottom:440px} }",
+        "bullets": "20% eller 30% äkta Eau de Parfum, gjord på parfymolja från Frankrike\nUtan parabener och ftalater, med MagyX Bonding Formula för maximal hållbarhet i över 12 timmar\nInspirerad av kända märken och gjord på samma olja av samma mästerparfymörer"
+      }
+    },
+    "social_proof_reviews_YP4iz4": {
+      "type": "social-proof-reviews",
+      "blocks": {
+        "review_9BLTYW": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Jag har redan fått flera komplimanger efter att ha använt dem.",
+            "text": "Det folk märker först är inte flaskan eller priset, utan hur doften förändrar din utstrålning.",
+            "result_line": "Samma komplimanger. Ett bättre pris.",
+            "name": "Elin Lundqvist",
+            "label": "Kundrecension"
+          }
+        },
+        "review_QJWydx": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Den doftar EXAKT som Dior Homme Intense … nästan skrämmande likt.",
+            "text": "Den mörka, krämiga och lyxiga karaktären man förväntar sig fanns där redan från första sprayen.",
+            "result_line": "Den välbekanta doftupplevelsen, utan designerpriset.",
+            "name": "Johan Bergström",
+            "label": "Kundrecension"
+          }
+        },
+        "review_9KWQa6": {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "title": "Bättre än några av de dyraste parfymerna du kan köpa.",
+            "text": "Doften överträffade förväntningarna och levererade den kvalitet man vanligtvis förknippar med ett betydligt högre pris.",
+            "result_line": "Exklusiv utstrålning. Oväntat pris.",
+            "name": "Moa",
+            "label": "Kundrecension"
+          }
+        },
+        "review_bDnfTJ": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Till en början var jag skeptisk …",
+            "text": "Men när jag gjorde min första beställning upptäckte jag att parfymerna är fantastiska och mycket lika originalparfymerna. Dessutom är priset verkligen riktigt bra. Jag kommer definitivt att fortsätta handla från TryScent i framtiden.",
+            "result_line": "",
+            "name": "Ahmad Ismail",
+            "label": "Kundrecension"
+          }
+        },
+        "review_WxbV9X": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Dofter som verkligen luktar som originalet.",
+            "text": "Sitter kvar så länge som det utlovas. Snabba leveranser och låga priser. Kan bara säga köp köp!",
+            "result_line": "",
+            "name": "Ingela",
+            "label": "Kundrecension"
+          }
+        },
+        "review_z9LdCz": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Parfymerna håller länge och väldigt identiska ❤️",
+            "text": "Fick min första beställning som var 6 olika parfymer, nu har jag beställt 8 stycken och ser fram emot när dem kommer.",
+            "result_line": "",
+            "name": "Samer Najmadin",
+            "label": "Kundrecension"
+          }
+        },
+        "review_wFcYDa": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Deras parfymer är som äkta.",
+            "text": "Try Scent gillar jag faktiskt, dom är fantastiskt. Jag har minst 20 flaskor TryScent-parfymer och använder bara dem 😘",
+            "result_line": "",
+            "name": "Nermina",
+            "label": "Kundrecension"
+          }
+        },
+        "review_AWEi3E": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Stämmer bra in på originaldoften 👍",
+            "text": "Dock håller den inte i hela dagen men kommer inte ihåg om originalet gjorde det heller. Har beställt 6 nya dofter och återkommer med betyg på dom 👍",
+            "result_line": "",
+            "name": "Dan Lindau",
+            "label": "Kundrecension"
+          }
+        },
+        "review_GgjpmR": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Väldigt bra service.",
+            "text": "Fick en flaska som läckte lite i kragen, påtalade detta, och utan tvekan skickades en ny flaska samt två överraskningsdofter som kompensation! Mkt tacksam!",
+            "result_line": "",
+            "name": "Viktor Matsenius",
+            "label": "Kundrecension"
+          }
+        },
+        "review_rMmM9n": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Mer tillmötesgående finns nog inte!",
+            "text": "Hörde av mig angående ett problem jag stötte på! Fick prata med nån som hette Eric! De hjälpte mig smidigt och var väldigt serviceminded! Rekommenderar Tryscent.co! Stort tack!",
+            "result_line": "",
+            "name": "Tomas Ternemar",
+            "label": "Kundrecension"
+          }
+        },
+        "review_QLcncJ": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Fantastisk respons.",
+            "text": "Det hade uppstått en liten olycka med en av parfymerna jag beställt och jag mejlade företaget. Jag fick ett snabbt svar från Ed och det löste sig på bästa sätt. Är så nöjd med hur dom hanterade saken.",
+            "result_line": "",
+            "name": "Teresa",
+            "label": "Kundrecension"
+          }
+        },
+        "review_4JiNVc": {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "title": "439 kr inklusive frakt för 330 ml parfym. Inte illa.",
+            "text": "Väldigt bra pris, 380 kr för 6 styck 50 ml parfymflaskor och fick även med en gratis mysteryflaska i 30 ml.",
+            "result_line": "",
+            "name": "Sadek Abduljalil",
+            "label": "Kundrecension"
+          }
+        },
+        "review_yVzWqV": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Mycket nöjd med hur de doftar.",
+            "text": "Har nu fått mina varor. Det var väl paketerat och fick bra information kring hur det gick med leveransen.",
+            "result_line": "",
+            "name": "Christian Edvardsson",
+            "label": "Kundrecension"
+          }
+        }
+      },
+      "block_order": [
+        "review_9BLTYW",
+        "review_QJWydx",
+        "review_9KWQa6",
+        "review_bDnfTJ",
+        "review_WxbV9X",
+        "review_z9LdCz",
+        "review_wFcYDa",
+        "review_AWEi3E",
+        "review_GgjpmR",
+        "review_rMmM9n",
+        "review_QLcncJ",
+        "review_4JiNVc",
+        "review_yVzWqV"
+      ],
+      "name": "Social Proof Reviews",
+      "settings": {
+        "kicker": "Därför fastnade de för TryScent",
+        "title": "De säger det bättre än vi någonsin skulle kunna.",
+        "hide_stars": true,
+        "custom_css": ""
+      }
+    },
+    "popular_products_AmFHN4": {
+      "type": "popular-products",
+      "disabled": true,
+      "name": "Popular Products",
+      "settings": {
+        "background_color": "#fcfbf9",
+        "title": "Köp mer och spara!",
+        "description": "",
+        "collection": "seasonal-bundles",
+        "button_text": "Kolla in mer!",
+        "button_link": "shopify://collections/seasonal-bundles",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "card_atc": false,
+        "enable_filtering": false,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "toolbar_style": "pills",
+        "filters_clear_label": "Ta bort alla",
+        "filters_apply_label": "Visa",
+        "enable_search": true,
+        "search_placeholder": "Skriv in märke, tillfälle eller doftfamilj",
+        "search_results_text": "[count] träffar för ”[query]”",
+        "search_result_text": "1 träff för ”[query]”",
+        "search_empty_text": "Ingen träff för ”[query]”. Prova med märket eller originalets namn.",
+        "search_loading_text": "Söker bland alla dofter…",
+        "search_clear_label": "Rensa sökningen",
+        "cart_goals": true,
+        "goals_msg_gift": "Bara [x] kvar till en gratis 50 ml Mystery-doft!",
+        "goals_msg_ship": "Bara [x] kvar till gratis frakt!",
+        "goals_msg_done": "Grattis! Gratis frakt och gratis Mystery-dofter upplåsta 🎉",
+        "goals_gift_label": "Gratis 50 ml Mystery-doft",
+        "goals_ship_label": "Gratis frakt",
+        "padding_top": 16,
+        "padding_bottom": 40,
+        "fuel04_cards": true,
+        "fuel04_cards_every": 5,
+        "fuel04_card_url": "",
+        "fuel04_card_heading": "Köp fler, spara mer!",
+        "fuel04_card_sub_text": "",
+        "fuel04_card_tier_1_count": "Köp 3",
+        "fuel04_card_tier_1_text": "Välj en 30 ml doft GRATIS",
+        "fuel04_card_tier_2_count": "KÖP 5",
+        "fuel04_card_tier_2_text": "Få en mysteriedoft på 100 ml på köpet",
+        "fuel04_card_cta_text": "LÅS UPP DINA GÅVOR"
+      }
+    },
+    "rich_text_fnCgkL": {
+      "type": "rich-text",
+      "blocks": {
+        "text_x4GrCN": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p>{{ collection.description }}"
+          }
+        }
+      },
+      "block_order": [
+        "text_x4GrCN"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".rich-text--full-width {background-color: #fcfbf9; border-top: #f3f3f3 2px solid;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "ugc_videos": {
+      "type": "pm-ugc-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/brand_NathalieE_d5888085.mov",
+            "quote": "Hon får frågan om doften varje dag"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/06_Amanda-Eklund_tryscent-co.mp4",
+            "quote": "Och den här luktar så himla gott"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/brand_JoacimE_fac7f432.mp4",
+            "quote": "Jag gick in och köpte en direkt"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Ebba_Wernlund_LeMale247.mp4",
+            "quote": "Luktar så otroligt gott och håller i 12 timmar"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/brand_EmelieS_e278788a.mov",
+            "quote": "Min son är lika nöjd med dupen"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/02_Andrea-Hansson_tryscent-co.mp4",
+            "quote": "Samma lyxiga doftnoter men kostar bara en bråkdel av priset"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/08_Joacim-Erickson_tryscent-co.mp4",
+            "quote": "Gillar du den där? Då kommer du garanterat gilla den här"
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/03_Nathalie-Erickson_tryscent-co.mp4",
+            "quote": "Nästan identisk doft som designerparfymerna"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "settings": {
+        "heading": "Folk märker det innan du säger ett ord",
+        "heading_accent": "Och de säger det till dig",
+        "subline": "Kliv in. Få alla att vända sig om. Hör vad de säger.",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 20
+      }
+    },
+    "choose_scent": {
+      "type": "pm-scent-filter",
+      "blocks": {
+        "f1": {
+          "type": "family",
+          "settings": {
+            "name": "Träig",
+            "text": "Cederträ, sandelträ, vetiver",
+            "best": "Vardag, jobb",
+            "image": "shopify://shop_images/note_woody-notes.webp",
+            "position": 85,
+            "values": "Träig,Vedartad"
+          }
+        },
+        "f2": {
+          "type": "family",
+          "settings": {
+            "name": "Orientalisk",
+            "text": "Amber, harts, varma kryddor",
+            "best": "Dejtkväll, finare tillfällen",
+            "image": "shopify://shop_images/note_amber.webp",
+            "position": 0,
+            "values": "Orientalisk"
+          }
+        },
+        "f3": {
+          "type": "family",
+          "settings": {
+            "name": "Blommig",
+            "text": "Ros, jasmin, vita blommor",
+            "best": "Vardag, finare tillfällen",
+            "image": "shopify://shop_images/note_peony.webp",
+            "position": 50,
+            "values": "Blommig"
+          }
+        },
+        "f4": {
+          "type": "family",
+          "settings": {
+            "name": "Fruktig",
+            "text": "Persika, bär, mogen frukt",
+            "best": "Vardag, utekväll",
+            "image": "shopify://shop_images/note_peach.webp",
+            "position": 90,
+            "values": "Fruktig"
+          }
+        },
+        "f5": {
+          "type": "family",
+          "settings": {
+            "name": "Fräsch & citrus",
+            "text": "Citrus, gröna blad, havsluft",
+            "best": "Vardag, jobb",
+            "image": "shopify://shop_images/note_citrus.webp",
+            "position": 0,
+            "values": "Fräsch,Akvatisk/Marin"
+          }
+        },
+        "f6": {
+          "type": "family",
+          "settings": {
+            "name": "Kryddig",
+            "text": "Kanel, peppar, läder",
+            "best": "Dejtkväll",
+            "image": "shopify://shop_images/note_cinnamon.webp",
+            "position": 0,
+            "values": "Kryddig,Läder"
+          }
+        },
+        "f7": {
+          "type": "family",
+          "settings": {
+            "name": "Gourmand",
+            "text": "Vanilj, pralin, kaffe",
+            "best": "Dejtkväll, utekväll",
+            "image": "shopify://shop_images/note_vanilla.webp",
+            "position": 90,
+            "values": "Gourmand,Söt,Vanilj"
+          }
+        },
+        "o1": {
+          "type": "occasion",
+          "settings": {
+            "name": "Jobb",
+            "values": "Jobb/Kontor"
+          }
+        },
+        "o2": {
+          "type": "occasion",
+          "settings": {
+            "name": "Vardag",
+            "values": "Vardag,Vardaglig,Dagtid,Sport/Aktiv"
+          }
+        },
+        "o3": {
+          "type": "occasion",
+          "settings": {
+            "name": "Dejtkväll",
+            "values": "Dejtkväll"
+          }
+        },
+        "o4": {
+          "type": "occasion",
+          "settings": {
+            "name": "Utekväll",
+            "values": "Kväll"
+          }
+        },
+        "o5": {
+          "type": "occasion",
+          "settings": {
+            "name": "Finare tillfällen",
+            "values": "Formell,Bröllop"
+          }
+        },
+        "g1": {
+          "type": "gender",
+          "settings": {
+            "name": "Kvinnor",
+            "values": "Kvinna"
+          }
+        },
+        "g2": {
+          "type": "gender",
+          "settings": {
+            "name": "Män",
+            "values": "Man"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "g1",
+        "g2"
+      ],
+      "settings": {
+        "heading": "Välj <em>din doft:</em>",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 0,
+        "occasion_label": "När ska du bära den?",
+        "any_label": "Alla tillfällen",
+        "gender_label": "Vem är den till?",
+        "anyone_label": "Alla",
+        "family_label": "Välj en doftfamilj"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "custom_liquid_K7nAnN",
+    "ugc_videos",
+    "social_proof_reviews_YP4iz4",
+    "popular_products_AmFHN4",
+    "choose_scent",
+    "product-grid",
+    "rich_text_fnCgkL"
+  ]
+}

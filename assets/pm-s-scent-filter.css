@@ -1,0 +1,192 @@
+/* pm-s-scent-filter.css: scent filter above a collection grid (sections/pm-scent-filter.liquid, assets/pm-scent-filter.js).
+   Look of federicomahora.co's "Lander: scent finder" (pm-ls), same sizes and colours. */
+.pm-sf {
+  --pm-ink: #232323;
+  --pm-white: #ffffff;
+  --pm-line: #e7e7e7;
+  --pm-gold: #e5a00d;
+  --pm-gold-soft: #fbebc6;
+  color: var(--pm-ink);
+}
+
+.pm-sf .pm-sf__title {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(22px, calc(22px + 8 * (100vw - 375px) / 1065), 30px);
+  line-height: clamp(28px, calc(28px + 10 * (100vw - 375px) / 1065), 38px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.pm-sf__title em {
+  color: var(--pm-gold);
+}
+
+.pm-sf__label {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+/* Phones: each row scrolls sideways to the screen edge (1.5rem = the .page-width side padding) */
+.pm-sf__tabs,
+.pm-sf__families {
+  display: flex;
+  margin: 10px -1.5rem 0 0;
+  padding-right: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pm-sf__tabs::-webkit-scrollbar,
+.pm-sf__families::-webkit-scrollbar {
+  display: none;
+}
+
+.pm-sf__tabs {
+  gap: 8px;
+}
+
+.pm-sf__families {
+  gap: 10px;
+}
+
+.pm-sf__tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--pm-line);
+  border-radius: 999px;
+  background: var(--pm-white);
+  color: var(--pm-ink);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.pm-sf__tab[aria-pressed='true'] {
+  border-color: var(--pm-ink);
+  background: var(--pm-ink);
+  color: var(--pm-white);
+}
+
+.pm-sf__family {
+  position: relative;
+  flex: 0 0 156px;
+  height: 212px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pm-ink);
+  color: var(--pm-white);
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.pm-sf__family img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pm-sf__family::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0) 75%);
+}
+
+.pm-sf__family[aria-pressed='true']::after {
+  box-shadow: inset 0 0 0 3px var(--pm-gold);
+}
+
+.pm-sf__tab:disabled,
+.pm-sf__family:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pm-sf__tab:focus-visible,
+.pm-sf__family:focus-visible {
+  outline: 2px solid var(--pm-ink);
+  outline-offset: 2px;
+}
+
+.pm-sf__family-text {
+  position: absolute;
+  z-index: 1;
+  inset: auto 14px 14px;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.pm-sf__family-text strong {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.pm-sf__best {
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--pm-gold-soft);
+}
+
+/* Cards the filter takes out of the grid. A class, not [hidden]: the grid search owns that attribute. */
+#product-grid > .pm-sf-out {
+  display: none;
+}
+
+#product-grid.pm-sf-loading {
+  opacity: 0.4;
+}
+
+@media (min-width: 750px) {
+  .pm-sf__tabs,
+  .pm-sf__families {
+    margin-right: -5rem;
+    padding-right: 5rem;
+  }
+}
+
+@media (min-width: 990px) {
+  .pm-sf__rows {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 48px;
+  }
+
+  .pm-sf__tabs {
+    flex-wrap: wrap;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .pm-sf__families {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-right: 0;
+    padding-right: 0;
+    overflow: visible;
+  }
+
+  .pm-sf__family {
+    height: 260px;
+  }
+}

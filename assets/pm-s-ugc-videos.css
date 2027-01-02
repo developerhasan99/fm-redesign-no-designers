@@ -1,0 +1,226 @@
+/* pm-s-ugc-videos.css: UGC video row (sections/pm-ugc-videos.liquid), sizes from magyx.co.
+   Tiles 150px wide on phones (row runs edge to edge), 200px from 750; 9:14, 14px gaps. */
+.premium .pm-ugc {
+  display: block;
+  box-sizing: border-box;
+}
+
+/* Phones: heading, subline and buttons centred under each other */
+.premium .pm-ugc__head {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.premium .pm-ugc__heading {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.premium .pm-ugc__heading em {
+  display: block;
+  font-style: italic;
+  color: var(--pm-ink);
+}
+
+.premium .pm-ugc__subline {
+  margin: 8px 0 0;
+  font-size: var(--pm-fs-body);
+  line-height: var(--pm-lh-body);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pm-ink);
+}
+
+.premium .pm-ugc__nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.premium .pm-ugc__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pm-line);
+  border-radius: 50%;
+  background: var(--pm-white);
+  color: var(--pm-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.premium .pm-ugc__btn:hover {
+  border-color: var(--pm-ink);
+}
+
+.premium .pm-ugc__resume,
+.premium .pm-ugc.is-paused .pm-ugc__pause {
+  display: none;
+}
+
+.premium .pm-ugc.is-paused .pm-ugc__resume {
+  display: block;
+}
+
+.premium .pm-ugc__row {
+  display: flex;
+  gap: 14px;
+  margin: 0 calc(-1 * var(--pm-gutter));
+  padding: 0 var(--pm-gutter) 10px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.premium .pm-ugc__item {
+  flex: 0 0 150px;
+  margin: 0;
+}
+
+.premium .pm-ugc__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pm-ink);
+  aspect-ratio: 9 / 14;
+  cursor: pointer;
+}
+
+.premium .pm-ugc__tile--empty {
+  display: grid;
+  place-items: center;
+  background: var(--pm-surface);
+  color: var(--pm-muted);
+  font-size: 13px;
+}
+
+.premium .pm-ugc__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Review quote on a dark fade at the bottom of the tile, under the play button */
+.premium .pm-ugc__quote {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px 8px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 45%, transparent);
+  color: var(--pm-white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.premium .pm-ugc__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pm-ink);
+  transform: translate(-50%, -50%);
+}
+
+.premium .pm-ugc__play svg {
+  width: 12px;
+  height: 14px;
+  margin-left: 2px;
+}
+
+.premium .pm-ugc :is(.pm-ugc__btn, .pm-ugc__tile, .pm-ugc__row, .pm-ugc__close):focus-visible {
+  outline: 2px solid var(--pm-ink);
+  outline-offset: 2px;
+}
+
+.premium .pm-ugc__dialog {
+  width: min(380px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.premium .pm-ugc__dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.premium .pm-ugc__player video {
+  display: block;
+  width: 100%;
+  max-height: 82vh;
+  border-radius: 14px;
+  background: #000;
+  object-fit: contain;
+}
+
+.premium .pm-ugc__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 8px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pm-white);
+  color: var(--pm-ink);
+  cursor: pointer;
+}
+
+@media (min-width: 750px) {
+  /* Heading in the middle, buttons at the right end; the two side columns stay equal */
+  .premium .pm-ugc__head {
+    display: grid;
+    grid-template-columns: minmax(148px, 1fr) auto minmax(148px, 1fr);
+    align-items: center;
+  }
+
+  .premium .pm-ugc__heading,
+  .premium .pm-ugc__subline {
+    grid-column: 2;
+  }
+
+  .premium .pm-ugc__nav {
+    grid-area: 1 / 3 / span 2;
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  .premium .pm-ugc__quote {
+    padding: 40px 12px 14px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .premium .pm-ugc__row {
+    margin: 0;
+    padding: 0 0 10px;
+  }
+
+  .premium .pm-ugc__item {
+    flex-basis: 200px;
+  }
+
+    }

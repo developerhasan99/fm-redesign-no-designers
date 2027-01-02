@@ -528,6 +528,8 @@
                   {% if pm_fb != blank %}data-pm-fb="{{ pm_fb | escape }}"{% endif %}
                   {% if pm_ff != blank %}data-pm-ff="{{ pm_ff | escape }}"{% endif %}
                   {% if pm_fs != blank %}data-pm-fs="{{ pm_fs | escape }}"{% endif %}
+                  data-pm-oc="{{ product.metafields.custom.occasion.value | escape }}"
+                  data-pm-gd="{{ product.metafields.custom.gender.value | escape }}"
                   {% endif %}
                   {% if settings.animations_reveal_on_scroll %}
                   data-cascade

@@ -1,0 +1,187 @@
+{%- comment -%}
+  UGC video row, ported from federicomahora.co (product pages) for collection landers, without its "Back to the offer" bar.
+  Each clip is a block: a video from Content > Files, an optional cover image and an optional review quote. Without any video the section prints
+  nothing on the storefront. Tiles load only the cover; the clip itself is fetched when the player opens.
+  Styles: assets/pm-s-ugc-videos.css.
+{%- endcomment -%}
+{%- capture tiles -%}
+  {%- for block in section.blocks -%}
+    {%- assign clip = block.settings.video -%}
+    {%- if clip != blank -%}
+      {%- liquid
+        comment
+          tallest mp4: Shopify's 480 rendition of a vertical clip is only 270px wide, the player is 380px
+        endcomment
+        assign picked = nil
+        for source in clip.sources
+          if source.format == 'mp4'
+            if picked == nil or source.height > picked.height
+              assign picked = source
+            endif
+          endif
+        endfor
+        assign cover = block.settings.cover | default: clip.preview_image
+        assign quote = block.settings.quote | strip | escape
+      -%}
+      <li class="pm-ugc__item" {{ block.shopify_attributes }}>
+        <button type="button" class="pm-ugc__tile" data-src="{{ picked.url }}" aria-label="{{ 'products.product.media.play_video' | t }} {{ forloop.index }}{% if quote != blank %}: “{{ quote }}”{% endif %}">
+          {%- if cover != blank -%}
+            <img src="{{ cover | image_url: width: 400 }}" alt="" width="200" height="311" loading="lazy">
+          {%- endif -%}
+          {%- if quote != blank -%}
+            <span class="pm-ugc__quote">“{{ quote }}”</span>
+          {%- endif -%}
+          <span class="pm-ugc__play" aria-hidden="true"><svg viewBox="0 0 10 12" width="12" height="14"><path d="M0 .8C0 .18.67-.2 1.2.12l8.4 5.2c.5.31.5 1.05 0 1.36l-8.4 5.2C.67 12.2 0 11.82 0 11.2V.8Z" fill="currentColor"/></svg></span>
+        </button>
+      </li>
+    {%- elsif request.design_mode -%}
+      <li class="pm-ugc__item" {{ block.shopify_attributes }}><span class="pm-ugc__tile pm-ugc__tile--empty">Pick a video</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign tiles = tiles | strip
+  assign heading = section.settings.heading | strip | escape
+  assign accent = section.settings.heading_accent | strip | escape
+  assign subline = section.settings.subline | strip | escape
+  assign title = heading | append: ' ' | append: accent | strip
+-%}
+
+{%- if tiles != blank or request.design_mode -%}
+  {{ 'pm-s-ugc-videos.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .premium .pm-ugc--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .premium .pm-ugc--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  {%- comment -%} The FM tokens (pm-base.css) only apply inside .premium {%- endcomment -%}
+  <div class="premium">
+  <pm-ugc class="pm-ugc pm-ugc--{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="pm-ugc__head">
+        {%- if title != blank -%}
+          <h2 class="pm-h2 pm-ugc__heading">{{ heading }}{% if accent != blank %} <em>{{ accent }}</em>{% endif %}</h2>
+        {%- endif -%}
+        {%- if subline != blank -%}
+          <p class="pm-ugc__subline">{{ subline }}</p>
+        {%- endif -%}
+        <div class="pm-ugc__nav">
+          <button type="button" class="pm-ugc__btn" data-rail="toggle" aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}">
+            <svg class="pm-ugc__pause" viewBox="0 0 14 14" width="16" height="16" fill="currentColor" aria-hidden="true"><rect height="10" rx="1" width="3" x="2.5" y="2"/><rect height="10" rx="1" width="3" x="8.5" y="2"/></svg>
+            <svg class="pm-ugc__resume" viewBox="0 0 14 14" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z"/></svg>
+          </button>
+          <button type="button" class="pm-ugc__btn" data-rail="-1" aria-label="{{ 'ts_l10n.foregaende' | t }}">‹</button>
+          <button type="button" class="pm-ugc__btn" data-rail="1" aria-label="{{ 'ts_l10n.nasta' | t }}">›</button>
+        </div>
+      </div>
+      <ul class="pm-ugc__row" role="list" tabindex="0" aria-label="{{ title | default: 'Video' }}">
+        {{ tiles }}
+      </ul>
+    </div>
+    <dialog class="pm-ugc__dialog" aria-label="Video">
+      <button type="button" class="pm-ugc__close" aria-label="{{ 'accessibility.close' | t }}">{%- render 'pm-icon', icon: 'close', size: 20 -%}</button>
+      <div class="pm-ugc__player"></div>
+    </dialog>
+  </pm-ugc>
+  </div>
+
+  <script>
+    (function () {
+      if (customElements.get('pm-ugc')) return;
+      customElements.define('pm-ugc', class extends HTMLElement {
+        connectedCallback() {
+          var self = this;
+          var row = this.querySelector('.pm-ugc__row');
+          var toggle = this.querySelector('[data-rail="toggle"]');
+          var dialog = this.querySelector('.pm-ugc__dialog');
+          var player = this.querySelector('.pm-ugc__player');
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var paused = reduce, hold = false, seen = false;
+
+          function sync() {
+            self.classList.toggle('is-paused', paused);
+            toggle.setAttribute('aria-label', paused ? {{ 'sections.slideshow.play_slideshow' | t | json }} : {{ 'sections.slideshow.pause_slideshow' | t | json }});
+          }
+          sync();
+
+          this.addEventListener('click', function (e) {
+            var rail = e.target.closest('[data-rail]');
+            var tile = e.target.closest('[data-src]');
+            if (rail === toggle) {
+              paused = !paused;
+              sync();
+            } else if (rail) {
+              row.scrollBy({ left: rail.dataset.rail * Math.round(row.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+            } else if (tile) {
+              var video = document.createElement('video');
+              video.controls = video.autoplay = video.playsInline = true;
+              video.src = tile.dataset.src;
+              player.replaceChildren(video);
+              dialog.showModal();
+            } else if (e.target === dialog || e.target.closest('.pm-ugc__close')) {
+              dialog.close();
+            }
+          });
+          dialog.addEventListener('close', function () { player.replaceChildren(); });
+
+          ['pointerdown', 'focusin', 'mouseenter', 'touchstart'].forEach(function (n) {
+            row.addEventListener(n, function () { hold = true; }, { passive: true });
+          });
+          ['mouseleave', 'focusout', 'touchend'].forEach(function (n) {
+            row.addEventListener(n, function () { hold = false; });
+          });
+          this.observer = new IntersectionObserver(function (list) { seen = list[list.length - 1].isIntersecting; });
+          this.observer.observe(row);
+          this.timer = setInterval(function () {
+            if (paused || hold || !seen || dialog.open || row.scrollWidth <= row.clientWidth) return;
+            row.scrollLeft += 1;
+            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) row.scrollLeft = 0;
+          }, 30);
+        }
+
+        disconnectedCallback() {
+          clearInterval(this.timer);
+          this.observer.disconnect();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "UGC videos",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Videos" },
+    { "type": "text", "id": "heading_accent", "label": "Heading, accent part", "info": "Second line of the heading, in gold italic. Empty hides it." },
+    { "type": "text", "id": "subline", "label": "Subline", "info": "Small line under the heading. Empty hides it." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Vertical clip. The section stays hidden on the store until at least one video is picked." },
+        { "type": "image_picker", "id": "cover", "label": "Cover image", "info": "Optional. Empty = first frame of the video." },
+        { "type": "text", "id": "quote", "label": "Review quote", "info": "What the person says in the video, up to 10 words, without quotation marks. Empty = no caption." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "UGC videos", "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }] }]
+}
+{% endschema %}
