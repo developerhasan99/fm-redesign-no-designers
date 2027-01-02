@@ -91,21 +91,21 @@
         "step_AmUxdp": {
           "type": "step",
           "settings": {
-            "step_title": "01 Välj hur många av dina favoritdofter du vill",
+            "step_title": "Välj 3 av dina favoritdofter",
             "step_description": "Och lägg dem i varukorgen"
           }
         },
         "step_hUWJha": {
           "type": "step",
           "settings": {
-            "step_title": "02 Få 30% RABATT PÅ HELA BESTÄLLNINGEN!",
+            "step_title": "Få <s style=\"color:#9a9a9a\">30% rabatt</s> den billigaste flaskan gratis!",
             "step_description": "Vi har överskott på lager och måste sälja slut på 100 000 flaskor. Passa på!"
           }
         },
         "step_QBLHD7": {
           "type": "step",
           "settings": {
-            "step_title": "03 Ju mer du lägger till, desto fler bonusar får du!",
+            "step_title": "Fyll på! Erbjudandet upprepas för var tredje flaska. Och ju mer du lägger till, desto fler bonusar får du!",
             "step_description": "Gratis flaskor beroende på ordervärde!"
           }
         },
