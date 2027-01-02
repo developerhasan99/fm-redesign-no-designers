@@ -598,10 +598,8 @@
   overflow: hidden;
   padding-block: 7px;
   white-space: nowrap;
-  /* Christmas sale: the header's dark green, a gold hairline on top, glowing gold dots (gold = the menu button) */
-  background: linear-gradient(180deg, #14502f 0%, #0e3b27 100%);
-  border-top: 1px solid #d4a72c;
-  box-shadow: 0 -4px 14px rgba(212, 167, 44, 0.35);
+  /* Same black as the header */
+  background: #121212;
   color: #fff;
 }
 
@@ -645,8 +643,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #d4a72c;
-  box-shadow: 0 0 6px 1px rgba(212, 167, 44, 0.9);
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
