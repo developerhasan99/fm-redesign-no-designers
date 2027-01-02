@@ -319,18 +319,18 @@
             "url": "shopify://collections/unisex"
           }
         },
-        "menu_item_dLfQGR": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Utique Duschgel",
-            "url": "shopify://collections/utique-duschgel"
-          }
-        },
         "menu_item_8Yf436": {
           "type": "menu_item",
           "settings": {
             "label": "Bästsäljare",
             "url": "shopify://collections/bestseller-singles"
+          }
+        },
+        "menu_item_dLfQGR": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Utique Duschgel",
+            "url": "shopify://collections/utique-duschgel"
           }
         },
         "menu_item_intense": {
@@ -384,8 +384,8 @@
         "mega_menu_item_PtL8ng",
         "mega_menu_item_LAwC3B",
         "menu_item_6QUbXP",
-        "menu_item_dLfQGR",
         "menu_item_8Yf436",
+        "menu_item_dLfQGR",
         "menu_item_intense",
         "menu_item_ValjSpara",
         "menu_item_JjXgCN",
