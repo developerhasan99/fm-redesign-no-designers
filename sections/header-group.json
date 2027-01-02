@@ -120,7 +120,7 @@
       "settings": {
         "style": "classic",
         "color_scheme": "scheme-4",
-        "enable_timer": true,
+        "enable_timer": false,
         "enable_badges": false,
         "primary_color": "#000000",
         "secondary_color": "#ffffff",
