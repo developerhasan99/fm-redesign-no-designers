@@ -832,8 +832,8 @@
         "background_color": "#ffffff",
         "makes_diferent_title": "Vad gör TryScent annorlunda?",
         "makes-different-image": "shopify://shop_images/Magyx_Website_05.webp",
-        "makes-different-btn-text": "Se våra paket",
-        "makes-different-btn-link": "shopify://collections/bundle",
+        "makes-different-btn-text": "",
+        "makes-different-btn-link": "",
         "padding_top": 72,
         "padding_bottom": 72
       }
