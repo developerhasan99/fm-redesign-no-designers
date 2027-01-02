@@ -3,8 +3,7 @@
   after the offer when the countdown is off. The Ribbon app embed (assets/ribbon.js of the app) renders its bar
   into the [data-ribbon-bar] div: tiers, amounts and labels come from Ribbon. This file only restyles it for the
   bar: the next tier's label as one line above the track (the other labels hidden; with Ribbon's heading switched
-  on, the heading instead), track and dots in the bar's colours, fill and reached dots in the bar's accent (the
-  countdown separator colour; Secondary when there is no countdown). Tapping it opens the cart drawer.
+  on, the heading instead), track, dots and fill in gold (same as the header's menu button). Tapping it opens the cart drawer.
   No data-ribbon-location: Ribbon's "side cart / cart page / product page" switches don't hide it here.
 
   Shown on the markets in the section's "Ribbon progress" settings. Ribbon hides it ([hidden]) when the shopper
@@ -23,13 +22,11 @@
     endif
   endif
 
-  # Background behind the bar: the countdown box, or the offer colour in its own slot. Accent: the countdown
-  # separators' colour; on the offer colour itself that would vanish, so there the bar's text colour.
+  # Background behind the bar: the countdown box, or the offer colour in its own slot.
   assign tr_bg = st.primary_color
-  assign tr_accent = st.secondary_color
+  assign tr_accent = '#d4a72c'
   if st.enable_timer
     assign tr_bg = st.timer_box_color
-    assign tr_accent = st.primary_color | color_lighten: 12
   endif
 -%}
 {%- if tr_on -%}
@@ -41,8 +38,8 @@
       --tr-accent: {{ tr_accent }};
       --tr-accent-hi: {{ tr_accent | color_lighten: 10 }};
       --tr-glow: {{ tr_accent | color_modify: 'alpha', 0.55 }};
-      --tr-empty: {{ st.secondary_color | color_modify: 'alpha', 0.2 }};
-      --tr-edge: {{ st.secondary_color | color_modify: 'alpha', 0.55 }};
+      --tr-empty: {{ tr_accent | color_modify: 'alpha', 0.3 }};
+      --tr-edge: {{ tr_accent }};
       --tr-rule: {{ st.secondary_color | color_modify: 'alpha', 0.15 }};
       flex: 0 1 340px;
       min-width: 260px;
