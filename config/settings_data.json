@@ -366,6 +366,11 @@
         "type": "shopify://apps/wiz/blocks/app-embed/240b6bc0-e686-4c07-8fde-eb7ee1949893",
         "disabled": false,
         "settings": {}
+      },
+      "4973120287902836474": {
+        "type": "shopify://apps/prism/blocks/prism-embed/01a2a634-7aa7-7b70-a1f1-27851d4902cd",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
